@@ -129,13 +129,23 @@
           <h2 id="h-ai">KI-Blasen-Monitor</h2>
           <span class="chip" id="ai-chip">…</span>
         </div>
-        <p class="small muted">Misst, wie überhitzt die Kurse der großen KI-Profiteure sind (Abstand zur 200-Tage-Linie, Jahresperformance, RSI, Marktbreite). Bewertungen wie das KGV sind nicht enthalten.</p>
+        <p class="small muted">Wie hoch ist das Risiko, dass die KI-Blase (weiter) platzt, und wie stark würde das Bitcoin treffen?</p>
+        <div class="phases" id="ai-phases" aria-label="Phase"></div>
+        <p class="small" id="ai-phase-text"></p>
+        <div class="bubble-head">
+          <div><div class="eyebrow">Einbruch-Risiko</div><div class="hero-number" id="ai-risk">…</div></div>
+          <div><div class="eyebrow">Ansteckung Bitcoin</div><div class="hero-sub" id="ai-contagion">…</div><div class="tiny muted" id="ai-corr"></div></div>
+        </div>
+        <ul class="signal-list" id="ai-parts"></ul>
+        <div class="eyebrow" style="margin-top:12px">Wie tief stehen die Leitwerte unter ihrem Hoch?</div>
         <div class="legend" id="ai-legend"></div>
         <div class="chart chart-sm" id="ai-chart"></div>
         <table class="table" id="ai-table">
-          <thead><tr><th>Wert</th><th class="num">1 J</th><th class="num">vs. SMA 200</th><th class="num">vom Hoch</th></tr></thead>
+          <thead><tr><th>Wert</th><th class="num">vom Hoch</th><th class="num">Fallhöhe</th><th>Trend</th></tr></thead>
           <tbody></tbody>
         </table>
+        <p class="tiny muted">Fallhöhe: Kursgewinn, der gegenüber dem Niveau von vor zwei Jahren noch im Kurs steckt. Trend: Lage zur 200-Tage-Linie. Bewertungen wie das KGV sind nicht enthalten.</p>
+        <details class="breakdown"><summary>Was müsste passieren, damit die Blase richtig platzt?</summary><div id="ai-scenario"></div></details>
       </section>
 
       <!-- Strategy -->
@@ -188,14 +198,31 @@
     <!-- Kauf-Forecast -->
     <section class="card" aria-labelledby="h-fc">
       <div class="card-head">
-        <h2 id="h-fc">Kauf-Forecast &amp; Crash-Strategie</h2>
+        <h2 id="h-fc">Kaufempfehlung, Forecast &amp; Crash-Strategie</h2>
         <div class="seg" role="group" aria-label="Zeitraum">
           <button data-fh="30">30 T</button>
           <button data-fh="90" class="active">90 T</button>
           <button data-fh="180">180 T</button>
         </div>
       </div>
-      <p class="small muted">2.000 simulierte Kursverläufe auf Basis echter Bitcoin-Tagesbewegungen der letzten vier Jahre, skaliert auf die aktuelle Volatilität, ohne angenommenen Trend. Das Modell zeigt Wahrscheinlichkeiten, keine Vorhersage. Den genauen Tiefpunkt kann niemand verlässlich bestimmen.</p>
+      <div class="fc-budget small">
+        <label for="fc-budget-input">Budget gesamt</label> <input id="fc-budget-input" type="number" min="0" step="100" value="10000" inputmode="decimal"> €
+        <label for="fc-invested-input">bereits investiert</label> <input id="fc-invested-input" type="number" min="0" step="100" value="0" inputmode="decimal"> €
+        <span class="muted tiny">(bleibt nur in deinem Browser)</span>
+      </div>
+      <div class="advice" id="fc-advice"></div>
+      <div class="eyebrow" style="margin-top:12px">Plan für das restliche Budget</div>
+      <table class="table" id="fc-plan">
+        <thead><tr><th>Tranche</th><th class="num">Kurs</th><th class="num">Abstand</th><th class="num">Chance (90 T)</th><th class="num">Anteil</th><th class="num">Betrag</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="pred-context" id="fc-eval"></div>
+      <details class="breakdown"><summary>Alle Faktoren der Empfehlung</summary>
+        <table class="table" id="fc-factors"><thead><tr><th>Faktor</th><th class="num">Wert</th><th class="num">Wirkung</th></tr></thead><tbody></tbody></table>
+        <p class="tiny muted">Wirkung: Beitrag zum Kauf-Score (positiv = heute mehr kaufen). Der Score bestimmt den Anteil des verbleibenden Budgets, der heute investiert wird (zwischen 5 % und 55 %); Schutzregeln können ihn begrenzen.</p>
+      </details>
+      <div class="eyebrow" style="margin-top:16px">Simulation des Tiefpunkts</div>
+      <p class="small muted">2.000 simulierte Kursverläufe auf Basis echter Bitcoin-Tagesbewegungen der letzten vier Jahre, skaliert auf die aktuelle Volatilität, ohne angenommenen Trend. Das Modell zeigt Wahrscheinlichkeiten, keine Vorhersage.</p>
       <div class="two-col two-col-inner">
         <div>
           <div class="eyebrow">Wo liegt das Tief wahrscheinlich?</div>
@@ -207,17 +234,10 @@
           <p class="small" id="fc-when"></p>
         </div>
       </div>
-      <div class="eyebrow" style="margin-top:16px">Gestaffelter Kaufplan</div>
-      <div class="fc-budget small"><label for="fc-budget-input">Budget</label> <input id="fc-budget-input" type="number" min="0" step="100" value="10000" inputmode="decimal"> <span class="muted">€ (bleibt nur in deinem Browser gespeichert)</span></div>
-      <table class="table" id="fc-plan">
-        <thead><tr><th>Stufe</th><th class="num">Kurs</th><th class="num">Abstand</th><th class="num">Wird erreicht</th><th class="num">Anteil</th><th class="num">Betrag</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <div class="pred-context" id="fc-eval"></div>
       <div class="eyebrow" style="margin-top:16px">Crash-Checkliste: Kapitulationsmerkmale</div>
       <ul class="checklist small" id="fc-crash"></ul>
       <p class="small" id="fc-crash-text"></p>
-      <p class="muted tiny">Keine Anlageberatung. Simulationen beruhen auf vergangenen Kursbewegungen; Extremereignisse können stärker ausfallen. Nicht ausgeführte Stufen werden im Modell am Ende des Zeitraums zum dann gültigen Kurs gekauft.</p>
+      <p class="muted tiny">Keine Anlageberatung. Simulationen beruhen auf vergangenen Kursbewegungen; Extremereignisse können stärker ausfallen. Die Empfehlung wird bei jedem Laden neu berechnet und kann sich täglich ändern. Nicht ausgeführte Tranchen werden im Test am Ende des Zeitraums zum dann gültigen Kurs gekauft.</p>
     </section>
 
     <!-- Chip-Konflikt -->

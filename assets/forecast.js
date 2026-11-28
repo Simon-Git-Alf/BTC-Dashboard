@@ -158,3 +158,110 @@ export function crashChecklist(a, { fng = [], derivs = null, c4 = null } = {}) {
   const hits = items.filter((i) => i.ok === true).length;
   return { items, hits, stabilized: stab };
 }
+
+// ---------------- Tägliche Kaufempfehlung ----------------
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+/**
+ * Bewertet alle gemessenen Faktoren und leitet ab, welcher Anteil des verbleibenden Budgets heute investiert werden sollte.
+ * Ziel: das Risiko minimieren, deutlich zu hoch einzusteigen, ohne einen Anstieg komplett zu verpassen.
+ */
+export function buyAdvice({ a, st, macro, low30, ladder, crash, fng = [], c4 = null }) {
+  const v = a.values;
+  const S = a.price;
+  const factors = [];
+  const add = (key, label, f, w, value, text) => factors.push({ key, label, f: clamp(f, -1, 1), w, value, text });
+
+  add('heat', 'Bewertung (Überhitzungs-Score)', (50 - a.heat) / 50, 0.2, `${de(a.heat, 0)}/100`,
+    a.heat < 30 ? 'Indikatoren deutlich überverkauft: historisch günstige Zone.' : a.heat > 70 ? 'Indikatoren überhitzt: hohes Risiko, zu teuer zu kaufen.' : 'Bewertung im Mittelfeld.');
+
+  let cyc = a.mayer === null ? 0 : a.mayer < 0.8 ? 1 : a.mayer < 1 ? 0.5 : a.mayer < 1.5 ? 0 : a.mayer < 2.4 ? -0.5 : -1;
+  if (v.sma200w && S < v.sma200w) cyc += 0.3;
+  add('cycle', 'Zyklus (Mayer Multiple, 200-Wochen-Linie)', cyc, 0.15, `Mayer ${de(a.mayer, 2)}${v.sma200w ? `, ${S < v.sma200w ? 'unter' : 'über'} 200W` : ''}`,
+    cyc > 0.4 ? 'Kurs im historisch günstigen Bereich des Zyklus.' : cyc < -0.3 ? 'Kurs weit über dem langfristigen Durchschnitt.' : 'Zyklisch neutral.');
+
+  add('capit', 'Kapitulationsmerkmale', crash.hits / 4 - 0.25, 0.1, `${crash.hits} von ${crash.items.length}`,
+    crash.hits >= 4 ? 'Viele Merkmale einer Kapitulation: oft nahe an Tiefs.' : crash.hits >= 2 ? 'Teilweise Kapitulationsmerkmale.' : 'Keine Kapitulation erkennbar.');
+
+  const fv = fng.length ? fng[fng.length - 1].v : null;
+  if (fv !== null) add('fng', 'Stimmung (Fear & Greed, antizyklisch)', (50 - fv) / 50, 0.1, String(fv),
+    fv <= 20 ? 'Extreme Angst: antizyklisch ein Kaufargument.' : fv >= 75 ? 'Gier: antizyklisch Vorsicht.' : 'Keine extreme Stimmung.');
+
+  if (st) add('short', 'Kurzfrist-Momentum (fallendes Messer?)', st.score / 100, 0.15, `${st.score > 0 ? '+' : ''}${st.score}`,
+    st.score <= -30 ? 'Kurzfristig klar abwärts: lieber gestaffelt und abwartend kaufen.' : st.score >= 30 ? 'Kurzfristig aufwärts: Gefahr, Erholung zu verpassen.' : 'Kurzfristig ohne klare Richtung.');
+
+  const p10 = low30 ? low30.probBelow(S * 0.9) : null;
+  if (p10 !== null) add('down', 'Abwärtsrisiko 30 Tage (Simulation)', (0.35 - p10) / 0.35, 0.15, `${de(p10 * 100, 0)} % für −10 %`,
+    p10 > 0.45 ? 'Hohe Wahrscheinlichkeit, in den nächsten 30 Tagen 10 % günstiger kaufen zu können.' : p10 < 0.2 ? 'Geringe Wahrscheinlichkeit deutlich tieferer Kurse.' : 'Mittleres Risiko weiterer Rückgänge.');
+
+  if (macro && macro.radar) {
+    const r = macro.radar;
+    add('macro', 'Makro-Risiko (Radar)', r.alerts === 0 && r.warnings <= 2 ? 0.3 : -(r.alerts * 0.25 + r.warnings * 0.06), 0.1, `${r.alerts} Alarm, ${r.warnings} Warnung`,
+      r.alerts >= 2 ? 'Mehrere Makro-Alarme: Schocks können Bitcoin kurzfristig mitreißen.' : r.alerts === 1 ? 'Ein Makro-Alarm: erhöhte Vorsicht.' : 'Makro ruhig.');
+  }
+  if (macro && macro.bubble && macro.bubble.risk !== null) {
+    const b = macro.bubble;
+    const k = b.corrBtcQqq === null ? 0.5 : b.corrBtcQqq > 0.5 ? 1 : b.corrBtcQqq > 0.25 ? 0.6 : 0.3;
+    add('bubble', 'KI-Blase und Ansteckung', -(b.risk / 100) * k + 0.2, 0.05, `${b.risk}/100, Korrelation ${de(b.corrBtcQqq, 2)}`,
+      b.risk >= 60 && k >= 0.6 ? 'Einbruchrisiko bei Tech mit spürbarer Ansteckung für BTC.' : 'Geringe Belastung durch die KI-Blase.');
+  }
+
+  const wSum = factors.reduce((s, x) => s + x.w, 0);
+  const score = factors.reduce((s, x) => s + x.f * x.w, 0) / wSum; // -1 .. +1
+  factors.forEach((x) => { x.contrib = (x.f * x.w) / wSum; });
+  let todayShare = clamp(0.12 + 0.5 * score, 0.05, 0.55);
+
+  // Schutzregeln
+  const guards = [];
+  let ema21_4h = null;
+  if (c4 && c4.length > 30) {
+    const k = 2 / 22; let e = c4.slice(0, 21).reduce((s, x) => s + x.c, 0) / 21;
+    for (let i = 21; i < c4.length; i++) e = c4[i].c * k + e * (1 - k);
+    ema21_4h = e;
+  }
+  const knife = (v.change24h !== null && v.change24h <= -8) || (st && st.signals.some((x) => /Trend 4h/.test(x.label) && x.score <= -2) && v.change24h !== null && v.change24h <= -4);
+  if (knife) { todayShare = Math.min(todayShare, 0.05); guards.push(`Fallendes Messer: starker Rückgang bei klarem Abwärtstrend. Heute höchstens eine kleine Position, Rest erst nach einem 4h-Schluss über ${ema21_4h ? `${de(ema21_4h, 0)} $ (EMA 21, 4h)` : 'der EMA 21 (4h)'}.`); }
+  const peg = macro && macro.radar && macro.radar.items.find((i) => i.key.startsWith('peg-') && i.level === 'alert');
+  if (peg) { todayShare = 0; guards.push(`${peg.label} im Alarm: Stablecoin-Stress kann Panikverkäufe auslösen. Heute nicht kaufen.`); }
+  if (a.heat > 80) { todayShare = Math.min(todayShare, 0.05); guards.push('Markt stark überhitzt: neue Käufe minimal halten.'); }
+
+  // Rest: Limit-Orders (70 %) auf den Stufen der Kaufleiter, Trend-Reserve (30 %) für eine bestätigte Wende
+  const rest = 1 - todayShare;
+  const steps = ladder.steps.filter((x) => x.value < S * 0.99);
+  const lw = steps.map((_, i) => 1 + i * 0.5);
+  const lSum = lw.reduce((s, x) => s + x, 0) || 1;
+  const limitPart = steps.length ? rest * 0.7 : 0;
+  const limits = steps.map((x, i) => ({ ...x, share: limitPart * (lw[i] / lSum) }));
+  const ema21d = a.ma.ema21[a.ma.ema21.length - 1], sma50 = a.ma.sma50[a.ma.sma50.length - 1];
+  const trigPart = rest - limitPart;
+  const triggers = [];
+  const t1 = Math.max(ema21d || 0, S * 1.02), t2 = Math.max(t1 * 1.03, Math.min(sma50 || t1 * 1.08, t1 * 1.08));
+  triggers.push({ label: `Tagesschluss über der EMA 21 (Tag)`, value: t1, share: trigPart * 0.5 });
+  triggers.push({ label: t2 === sma50 ? 'Tagesschluss über der SMA 50' : 'Zweite Bestätigung (8 % über erstem Auslöser)', value: t2, share: trigPart * 0.5 });
+
+  const label = todayShare >= 0.45 ? 'Kräftig kaufen' : todayShare >= 0.3 ? 'Deutlicher Teilkauf' : todayShare >= 0.15 ? 'Teilkauf' : todayShare > 0 ? 'Kleine Position, sonst abwarten' : 'Heute nicht kaufen';
+  const top = [...factors].sort((x, y) => Math.abs(y.contrib) - Math.abs(x.contrib)).slice(0, 3);
+  return { score, todayShare, label, factors, guards, limits, triggers, top };
+}
+
+/** Testet den Tagesplan (heute, Limits, Trend-Auslöser) auf den simulierten Pfaden gegen einen Sofortkauf. */
+export function evaluateAdvice(sim, adv) {
+  const { P, paths, horizon, price } = sim;
+  const rel = [];
+  for (let p = 0; p < paths; p++) {
+    const base = p * horizon;
+    let btc = adv.todayShare / price;
+    let mn = Infinity;
+    for (let d = 0; d < horizon; d++) mn = Math.min(mn, P[base + d]);
+    const end = P[base + horizon - 1];
+    for (const l of adv.limits) btc += l.share / (mn <= l.value ? l.value : end);
+    for (const t of adv.triggers) {
+      let fill = end;
+      for (let d = 0; d < horizon; d++) if (P[base + d] >= t.value) { fill = P[base + d]; break; }
+      btc += t.share / fill;
+    }
+    rel.push((1 / btc / price - 1) * 100);
+  }
+  rel.sort((x, y) => x - y);
+  return { p10: quantile(rel, 0.1), median: quantile(rel, 0.5), p90: quantile(rel, 0.9), beatLump: rel.filter((x) => x < 0).length / rel.length };
+}

@@ -63,17 +63,23 @@ async function news(label, query, opts) {
 // ---------------- KI-Sektor ----------------
 const AI_TICKERS = [
   ['NVDA', 'Nvidia'], ['MSFT', 'Microsoft'], ['GOOGL', 'Alphabet'], ['AMZN', 'Amazon'], ['META', 'Meta'],
-  ['ORCL', 'Oracle'], ['AVGO', 'Broadcom'], ['AMD', 'AMD'], ['TSM', 'TSMC'], ['SOXX', 'Halbleiter-ETF'], ['QQQ', 'Nasdaq 100'],
+  ['ORCL', 'Oracle'], ['AVGO', 'Broadcom'], ['AMD', 'AMD'], ['TSM', 'TSMC'], ['CRWV', 'CoreWeave'], ['SOXX', 'Halbleiter-ETF'], ['QQQ', 'Nasdaq 100'],
 ];
 
 async function aiSector() {
   const rows = [];
   for (const [sym, name] of AI_TICKERS) {
     const r = await yahoo(sym);
-    if (r) rows.push({ symbol: sym, name, ...stats(r.series), spark: sym === 'NVDA' || sym === 'QQQ' || sym === 'SOXX' ? spark(r.series) : undefined });
+    if (r) {
+      const st = stats(r.series);
+      // Fallhöhe: Kursgewinn gegenüber dem Niveau vor rund 2 Jahren (Beginn der Datenreihe)
+      const base = r.series[0].c;
+      rows.push({ symbol: sym, name, ...st, base2y: round(base), fall: round(pct(st.last, base), 1), peakRunup: round(pct(st.high52, base), 1),
+        spark: ['NVDA', 'QQQ', 'SOXX', 'ORCL'].includes(sym) ? spark(r.series) : undefined, _series: r.series });
+    }
     await sleep(400);
   }
-  const stocks = rows.filter((r) => !['SOXX', 'QQQ'].includes(r.symbol));
+  const stocks = rows.filter((r) => !['SOXX', 'QQQ', 'CRWV'].includes(r.symbol));
   const avg = (f) => { const v = stocks.map(f).filter((x) => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const parts = [
     { label: 'Abstand zur 200-Tage-Linie (Ø)', raw: avg((r) => r.distSma200), s: null, lo: -15, hi: 40, unit: '%' },
@@ -223,6 +229,65 @@ async function kalshi() {
 }
 
 // ---------------- Risiko-Radar ----------------
+// ---------------- KI-Blasen-Risiko ----------------
+// Risiko eines (weiteren) deutlichen Einbruchs: Fallhöhe, Trendbruch, Kreditstress, Blasen-Schlagzeilen.
+function corrReturns(a, b, days = 90) {
+  const mb = new Map(b.map((p) => [new Date(p.t).toISOString().slice(0, 10), p.c]));
+  const pairs = [];
+  for (let i = 1; i < a.length; i++) {
+    const d0 = new Date(a[i - 1].t).toISOString().slice(0, 10), d1 = new Date(a[i].t).toISOString().slice(0, 10);
+    if (mb.has(d0) && mb.has(d1)) pairs.push([Math.log(a[i].c / a[i - 1].c), Math.log(mb.get(d1) / mb.get(d0))]);
+  }
+  const x = pairs.slice(-days);
+  if (x.length < 30) return null;
+  const mx = x.reduce((s, p) => s + p[0], 0) / x.length, my = x.reduce((s, p) => s + p[1], 0) / x.length;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (const [u, v] of x) { sxy += (u - mx) * (v - my); sxx += (u - mx) ** 2; syy += (v - my) ** 2; }
+  return sxy / Math.sqrt(sxx * syy);
+}
+
+function bubbleRisk(ai, aiNews, btcCandles) {
+  const stocks = ai.rows.filter((r) => !['SOXX', 'QQQ', 'CRWV'].includes(r.symbol));
+  const avg = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
+  const fall = avg(stocks.map((r) => r.fall).filter((v) => v !== null));          // verbleibender Gewinn vs. vor 2 Jahren
+  const runup = avg(stocks.map((r) => r.peakRunup).filter((v) => v !== null));    // Gewinn bis zum 52-Wochen-Hoch
+  const dd = avg(stocks.map((r) => r.drawdown).filter((v) => v !== null));
+  const below = stocks.length ? (stocks.filter((r) => r.distSma200 < 0).length / stocks.length) * 100 : null;
+  const credit = ai.rows.filter((r) => ['ORCL', 'CRWV'].includes(r.symbol)).map((r) => r.drawdown);
+  const creditDd = credit.length ? Math.min(...credit) : null;
+  const newsCount = (aiNews || []).filter((n) => /bubble|blase|burst|platz|crash|selloff|sell-off/i.test(n.title)).length;
+  const parts = [
+    { key: 'fall', label: 'Fallhöhe: Gewinn über dem Niveau von vor 2 Jahren (Ø)', raw: fall, unit: '%', s: fall === null ? null : scale(fall, 0, 150), w: 0.35,
+      note: 'Je mehr Kursgewinn noch im Markt steckt, desto tiefer kann es beim Platzen gehen.' },
+    { key: 'trend', label: 'Trendbruch: Anteil unter der 200-Tage-Linie', raw: below, unit: '%', s: below, w: 0.25,
+      note: 'Brechen die Leitwerte ihren langfristigen Trend, beginnt oft die Phase des Platzens.' },
+    { key: 'credit', label: 'Kreditstress: Oracle/CoreWeave vom Hoch (schwächster Wert)', raw: creditDd, unit: '%', s: creditDd === null ? null : scale(-creditDd, 10, 60), w: 0.25,
+      note: 'Schuldenfinanzierte KI-Infrastruktur reagiert zuerst, wenn Finanzierung knapp wird.' },
+    { key: 'news', label: 'Blasen- und Crash-Schlagzeilen (2 Tage)', raw: newsCount, unit: '', s: scale(newsCount, 0, 10), w: 0.15,
+      note: 'Häufen sich Blasen-Schlagzeilen, ist das Thema im Markt angekommen.' },
+  ];
+  const used = parts.filter((p) => p.s !== null);
+  const wSum = used.reduce((a, p) => a + p.w, 0);
+  const risk = wSum ? used.reduce((a, p) => a + p.s * p.w, 0) / wSum : null;
+  parts.forEach((p) => { p.raw = p.raw === null ? null : round(p.raw, 1); p.s = p.s === null ? null : round(p.s, 0); });
+
+  // Phase anhand von Aufblähung, Rückgang und Trend
+  let phase;
+  if (runup !== null && runup < 30) phase = { key: 'none', label: 'Keine Blase erkennbar', text: 'Die Kurse der KI-Werte sind in den letzten zwei Jahren nicht außergewöhnlich gestiegen.' };
+  else if (dd > -10 && below < 40) phase = { key: 'hot', label: 'Überhitzung', text: 'Starker Anstieg, Trend intakt. Das Risiko liegt in der Fallhöhe, ein Auslöser fehlt noch.' };
+  else if (dd > -25) phase = { key: 'burst', label: 'Platzen beginnt', text: 'Die Leitwerte fallen deutlich vom Hoch und brechen ihre Trends. In dieser Phase beschleunigen sich Rückgänge oft.' };
+  else if (below >= 60) phase = { key: 'selloff', label: 'Ausverkauf läuft', text: 'Breiter Rückgang deutlich unter die Hochs, die meisten Werte unter der 200-Tage-Linie. Ein Teil der Luft ist raus, die Fallhöhe entscheidet über den weiteren Verlauf.' };
+  else phase = { key: 'base', label: 'Bodenbildung möglich', text: 'Deutlicher Rückgang, aber erste Werte erholen sich über ihre 200-Tage-Linie.' };
+
+  const qqq = ai.rows.find((r) => r.symbol === 'QQQ');
+  const corr = btcCandles && qqq ? corrReturns(qqq._series, btcCandles.map((c) => ({ t: c[0], c: c[4] }))) : null;
+  return {
+    risk: round(risk, 0), parts, phase, runup: round(runup, 1), fall: round(fall, 1), drawdown: round(dd, 1),
+    corrBtcQqq: round(corr, 2),
+    contagion: corr === null ? null : corr > 0.5 ? 'hoch' : corr > 0.25 ? 'mittel' : 'gering',
+  };
+}
+
 function radar(m) {
   const items = [];
   const add = (key, label, value, display, level, note) => items.push({ key, label, value, display, level, note });
@@ -257,6 +322,7 @@ function radar(m) {
   const nvda = m.ai.rows.find((r) => r.symbol === 'NVDA');
   if (nvda) add('nvda', 'Nvidia: Abstand zum Hoch', nvda.drawdown, `${nvda.drawdown} %`, lv(nvda.drawdown, -25, -40, false), 'Leitaktie des KI-Booms.');
 
+  if (m.bubble && m.bubble.risk !== null) add('bubble', 'KI-Blase: Risiko eines (weiteren) Einbruchs', m.bubble.risk, `${m.bubble.risk}/100 · ${m.bubble.phase.label}`, lv(m.bubble.risk, 45, 65), `Ansteckung BTC (Korrelation zum Nasdaq, 90 Tage): ${m.bubble.corrBtcQqq ?? 'k. A.'}.`);
   const soxx = m.chips && m.chips.rows.find((r) => r.symbol === 'SOXX');
   if (soxx) add('chips', 'Chip-Konflikt: Halbleiter-ETF (1 Monat)', soxx.m1, `${soxx.m1 > 0 ? '+' : ''}${soxx.m1} %`, lv(soxx.m1, -10, -20, false), 'Marktreaktion auf Exportkontrollen, Gegenmaßnahmen und KI-Nachfrage.');
 
@@ -308,8 +374,11 @@ export async function buildMacro() {
     ],
   };
 
+  const bubble = bubbleRisk(ai, newsTopics.ai, btcCandles);
+  ai.rows.forEach((r) => { delete r._series; });
   const macro = {
     updated: new Date().toISOString(),
+    bubble,
     ai, strategy: st, stablecoins: stable, fred: fredData,
     vix: vixR ? { ...stats(vixR.series), spark: spark(vixR.series) } : null,
     dxy: dxyR ? stats(dxyR.series) : null,

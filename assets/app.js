@@ -1,6 +1,6 @@
 import { getCandles, getCandles4h, getFearGreed, getDerivatives, getCommunity, getJSON, CANDLE_SOURCES } from './sources.js';
 import { shortTerm, impliedFromAbove, predictionView } from './shortterm.js';
-import { simulate, lowStats, buildLadder, evaluate, crashChecklist } from './forecast.js';
+import { simulate, lowStats, buildLadder, crashChecklist, buyAdvice, evaluateAdvice } from './forecast.js';
 import { analyze, oscillatorState, fngLabelDe } from './analysis.js';
 import { lineChart } from './charts.js';
 
@@ -305,18 +305,40 @@ function alignSeries(list, index = false) {
   return { x: xs, series };
 }
 
+const PHASES = [['none', 'Keine Blase'], ['hot', 'Überhitzung'], ['burst', 'Platzen beginnt'], ['selloff', 'Ausverkauf'], ['base', 'Bodenbildung']];
 function renderAi(d) {
   const m = d.macro;
-  if (!m || !m.ai) { $('ai-table').querySelector('tbody').innerHTML = '<tr><td colspan="4" class="muted">Keine Daten</td></tr>'; return; }
-  const sc = m.ai.score;
-  const z = sc === null ? ['k. A.', 'neutral'] : sc >= 80 ? ['Stark überhitzt', 'critical'] : sc >= 60 ? ['Heiß', 'serious'] : sc >= 40 ? ['Normal', 'neutral'] : sc >= 20 ? ['Abgekühlt', 'good'] : ['Stark abgekühlt', 'good'];
-  chip($('ai-chip'), `${z[0]} · ${sc ?? 'k. A.'}/100`, z[1]);
-  $('ai-table').querySelector('tbody').innerHTML = m.ai.rows.map((r) => `<tr><td>${escapeHtml(r.name)} <span class="tiny muted">${r.symbol}</span></td><td class="num">${pctS(r.y1, 0)}</td><td class="num">${pctS(r.distSma200, 0)}</td><td class="num">${pctS(r.drawdown, 0)}</td></tr>`).join('');
-  const sp = m.ai.rows.filter((r) => r.spark);
-  const colors = { NVDA: 'var(--s1)', SOXX: 'var(--s2)', QQQ: 'var(--s3)' };
-  const { x, series } = alignSeries(sp.map((r) => ({ name: r.name, short: r.symbol, color: colors[r.symbol] || 'var(--s4)', points: r.spark })), true);
-  $('ai-legend').innerHTML = series.map((s) => `<span style="--c:${s.color}">${escapeHtml(s.name)}</span>`).join('') + '<span class="muted" style="--c:transparent">indexiert, Start = 100</span>';
-  if (x.length) lineChart($('ai-chart'), { x, series, endLabels: true, yFormat: (v) => nf(0).format(v), ttFormat: (v) => nf(1).format(v), label: 'KI-Aktien indexiert' });
+  const bb = m && m.bubble;
+  if (!m || !m.ai || !bb) { $('ai-table').querySelector('tbody').innerHTML = '<tr><td colspan="4" class="muted">Keine Daten (entstehen beim nächsten Lauf der Action)</td></tr>'; chip($('ai-chip'), 'k. A.', 'neutral'); return; }
+  const r = bb.risk;
+  const z = r === null ? ['k. A.', 'neutral'] : r >= 65 ? ['Hohes Risiko', 'critical'] : r >= 45 ? ['Erhöhtes Risiko', 'serious'] : r >= 25 ? ['Mäßiges Risiko', 'warning'] : ['Geringes Risiko', 'good'];
+  chip($('ai-chip'), `${z[0]} · ${r ?? 'k. A.'}/100`, z[1]);
+  $('ai-phases').innerHTML = PHASES.map(([k, l]) => `<span class="${k === bb.phase.key ? `on p-${k}` : ''}">${l}</span>`).join('');
+  $('ai-phase-text').innerHTML = `<strong>${escapeHtml(bb.phase.label)}:</strong> ${escapeHtml(bb.phase.text)}`;
+  $('ai-risk').textContent = r === null ? 'k. A.' : `${r}/100`;
+  $('ai-contagion').textContent = bb.contagion ? bb.contagion[0].toUpperCase() + bb.contagion.slice(1) : 'k. A.';
+  $('ai-corr').textContent = bb.corrBtcQqq === null ? '' : `Korrelation BTC zu Nasdaq 100 (90 Tage): ${num(bb.corrBtcQqq, 2)}. ${bb.corrBtcQqq > 0.5 ? 'Ein Tech-Einbruch würde Bitcoin sehr wahrscheinlich mitziehen.' : bb.corrBtcQqq > 0.25 ? 'Bitcoin läuft teilweise mit Tech-Aktien.' : 'Bitcoin bewegt sich derzeit weitgehend unabhängig von Tech-Aktien.'}`;
+  $('ai-parts').innerHTML = bb.parts.map((p) => {
+    const lvl = p.s === null ? ['●', 'flat'] : p.s >= 60 ? ['▲', 'down'] : p.s >= 35 ? ['●', 'flat'] : ['▼', 'up'];
+    const val = p.raw === null ? 'k. A.' : p.unit === '%' ? `${num(p.raw, 0)} %` : num(p.raw, 0);
+    return `<li><span class="arr ${lvl[1]}">${lvl[0]}</span><span>${escapeHtml(p.label)}</span><span class="sv">${val} · ${p.s ?? 'k. A.'}/100</span><span class="sd">${escapeHtml(p.note)}</span></li>`;
+  }).join('');
+  const rows = m.ai.rows;
+  $('ai-table').querySelector('tbody').innerHTML = rows.map((x) => `<tr><td>${escapeHtml(x.name)} <span class="tiny muted">${x.symbol}</span></td><td class="num">${pctS(x.drawdown, 0)}</td><td class="num">${x.fall === undefined || x.fall === null ? 'k. A.' : signed(x.fall, 0)}</td><td>${x.distSma200 === null ? 'k. A.' : x.distSma200 >= 0 ? '<span class="up">▲ intakt</span>' : '<span class="down">▼ gebrochen</span>'}</td></tr>`).join('');
+  // Abstand vom laufenden Hoch (Underwater-Chart)
+  const colors = { NVDA: 'var(--s1)', SOXX: 'var(--s2)', QQQ: 'var(--s3)', ORCL: 'var(--s4)' };
+  const sp = rows.filter((x) => x.spark && colors[x.symbol]).map((x) => {
+    let mx = -Infinity;
+    return { name: x.name, short: x.symbol, color: colors[x.symbol], points: x.spark.map(([t, v]) => { mx = Math.max(mx, v); return [t, (v / mx - 1) * 100]; }) };
+  });
+  if (sp.length) {
+    const { x, series } = alignSeries(sp);
+    $('ai-legend').innerHTML = series.map((s2) => `<span style="--c:${s2.color}">${escapeHtml(s2.name)}</span>`).join('') + '<span class="muted" style="--c:transparent">Linien: −20 % Bärenmarkt, −50 % Crash</span>';
+    const lo = Math.min(-55, ...series.flatMap((s2) => s2.values.filter((v) => v !== null)));
+    lineChart($('ai-chart'), { x, series, endLabels: true, yMin: Math.floor(lo / 10) * 10, yMax: 0, refLines: [{ y: -20 }, { y: -50 }], yFormat: (v) => `${nf(0).format(v)} %`, ttFormat: (v) => `${nf(1).format(v)} %`, label: 'Abstand vom Hoch der KI-Leitwerte' });
+  }
+  const item = m.radar.items.find((i) => i.key === 'bubble');
+  $('ai-scenario').innerHTML = item && item.scenario ? scenarioHtml(item.scenario) : '';
 }
 
 function renderStrategy(d) {
@@ -486,21 +508,48 @@ function renderBreaking(d) {
 // ---------------- Kauf-Forecast ----------------
 let fcHorizon = 90;
 const BUDGET_KEY = 'btc-dash-budget';
-function getBudget() {
-  const inp = $('fc-budget-input');
-  const v = parseFloat(inp.value);
-  return Number.isFinite(v) && v > 0 ? v : 0;
-}
+const INVESTED_KEY = 'btc-dash-invested';
+function numInput(id) { const v = parseFloat($(id).value); return Number.isFinite(v) && v > 0 ? v : 0; }
 
 function renderForecast(a, d) {
   const closes = d.candles.map((k) => k.c);
   const seed = Math.floor(Date.now() / 864e5); // gleicher Tag = gleiche Simulation
   const sim = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: fcHorizon, paths: 2000, seed });
   const low = lowStats(sim);
-  const lad = buildLadder(sim, low, { supports: a.supports });
-  const ev = evaluate(sim, lad);
-  state.fc = { sim, low, lad, ev };
+  const sim90 = fcHorizon === 90 ? sim : simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: 90, paths: 2000, seed });
+  const low90 = fcHorizon === 90 ? low : lowStats(sim90);
+  const sim30 = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: 30, paths: 2000, seed: seed + 1 });
+  const low30 = lowStats(sim30);
+  const ladder = buildLadder(sim90, low90, { supports: a.supports, dcaShare: 0 });
+  const crash = crashChecklist(a, { fng: d.fng, derivs: d.derivs, c4: d.c4 });
+  const adv = buyAdvice({ a, st: state.st, macro: d.macro, low30, ladder, crash, fng: d.fng, c4: d.c4 });
+  const ev = evaluateAdvice(sim90, adv);
 
+  // --- Empfehlung ---
+  const budget = numInput('fc-budget-input'), invested = numInput('fc-invested-input');
+  const remaining = Math.max(0, budget - invested);
+  const eur = (sh) => (remaining ? `${nf(0).format(remaining * sh)} €` : '');
+  const cls2 = adv.todayShare >= 0.3 ? 'a-strong' : adv.todayShare === 0 ? 'a-none' : adv.todayShare < 0.12 ? 'a-weak' : '';
+  $('fc-advice').className = `advice ${cls2}`;
+  $('fc-advice').innerHTML = `<div class="eyebrow">Empfehlung für heute, ${dateOnly.format(new Date())}</div>
+    <div class="big">${escapeHtml(adv.label)}: ${num(adv.todayShare * 100, 0)} %<small>${remaining ? `= ${eur(adv.todayShare)} von ${nf(0).format(remaining)} € verbleibendem Budget` : 'des verbleibenden Budgets'}</small></div>
+    <div class="small muted">Kauf-Score ${adv.score > 0 ? '+' : ''}${num(adv.score * 100, 0)} (−100 abwarten bis +100 kaufen) · aktueller Kurs ${usd(a.price)}</div>
+    <ul>${adv.guards.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}${adv.top.map((f) => `<li><strong>${escapeHtml(f.label)}</strong> (${escapeHtml(f.value)}): ${escapeHtml(f.text)}</li>`).join('')}</ul>`;
+
+  // --- Plan für den Rest ---
+  const row = (name, sub, price, dist, prob, sh) => `<tr><td>${name}${sub ? `<div class="tiny muted">${sub}</div>` : ''}</td><td class="num">${price}</td><td class="num">${dist}</td><td class="num">${prob}</td><td class="num">${num(sh * 100, 0)} %</td><td class="num">${eur(sh)}</td></tr>`;
+  $('fc-plan').querySelector('tbody').innerHTML =
+    row('<strong>Heute kaufen</strong>', 'zum aktuellen Kurs', usd(a.price), '', '', adv.todayShare)
+    + adv.limits.map((l) => row(`Limit-Order: ${escapeHtml(l.label)}`, l.anchor ? `an ${escapeHtml(l.anchor)}` : 'aus der Tiefpunkt-Simulation', usd(l.value), signed(l.dist, 1), `${num(l.prob * 100, 0)} %`, l.share)).join('')
+    + adv.triggers.map((t) => row(`Trend-Reserve: ${escapeHtml(t.label)}`, 'nachkaufen, wenn sich die Wende bestätigt', usd(t.value), signed((t.value / a.price - 1) * 100, 1), '', t.share)).join('');
+
+  $('fc-eval').innerHTML = `<div class="eyebrow">Wie robust ist dieser Plan? (Test auf 2.000 simulierten Verläufen, 90 Tage)</div>
+    <p class="small">Ø-Einstand im Median ${signed(ev.median, 1)} gegenüber einem Komplettkauf heute; in ${num(ev.beatLump * 100, 0)} % der Verläufe günstiger. Bei fallenden Kursen (beste 10 %): ${signed(ev.p10, 1)}. Bei schnell steigenden Kursen (schlechteste 10 %): ${signed(ev.p90, 1)}.</p>
+    <p class="small">Logik: Ein Teil wird heute investiert, damit ein Anstieg nicht komplett verpasst wird. Limit-Orders fangen weitere Rückgänge auf. Die Trend-Reserve kauft erst nach einer bestätigten Wende, so wird nicht im laufenden Abwärtstrend zu früh alles investiert. Die Empfehlung ändert sich mit den Daten; trage gekaufte Beträge oben unter „bereits investiert“ ein, dann bezieht sie sich auf den Rest.</p>`;
+
+  $('fc-factors').querySelector('tbody').innerHTML = adv.factors.map((f) => `<tr><td>${escapeHtml(f.label)}<div class="tiny muted">${escapeHtml(f.text)}</div></td><td class="num">${escapeHtml(f.value)}</td><td class="num ${cls(f.contrib)}">${f.contrib > 0 ? '+' : ''}${num(f.contrib * 100, 0)}</td></tr>`).join('');
+
+  // --- Tiefpunkt-Simulation ---
   const rows = [
     ['Wird in 75 % der Fälle erreicht', low.q75],
     ['Wird in 50 % der Fälle erreicht (Median)', low.q50],
@@ -509,31 +558,19 @@ function renderForecast(a, d) {
   ];
   $('fc-low').querySelector('tbody').innerHTML = rows.map(([l, v]) => `<tr><td>${l}</td><td class="num">${usd(v)}</td><td class="num">${signed((v / a.price - 1) * 100, 1)}</td></tr>`).join('')
     + `<tr><td colspan="3" class="tiny muted">Tiefster Kurs innerhalb von ${fcHorizon} Tagen. In ${num(low.noLowerShare * 100, 0)} % der Simulationen wird der heutige Kurs nicht mehr unterschritten.</td></tr>`;
-
   const maxW = Math.max(...low.byWeek);
   $('fc-weeks').innerHTML = low.byWeek.map((x, w) => `<span class="${w === 0 ? 'now' : w >= low.best.from && w <= low.best.to ? 'hl' : ''}" style="height:${(x / maxW) * 100}%" title="${w === 0 ? 'Heute ist das Tief' : `Woche ${w}`}: ${num(x * 100, 1)} %"></span>`).join('');
-  $('fc-when').innerHTML = `Am häufigsten fällt das Tief in <strong>Woche ${low.best.from} bis ${low.best.to}</strong> (${num(low.best.share * 100, 0)} % der Simulationen). Die Verteilung ist aber breit: Bei Zufallsbewegungen liegt das Tief oft am Anfang oder am Ende des Zeitraums. Ein exaktes Timing ist deshalb kaum möglich, gestaffelte Käufe sind robuster.`;
+  $('fc-when').innerHTML = `Am häufigsten fällt das Tief in <strong>Woche ${low.best.from} bis ${low.best.to}</strong> (${num(low.best.share * 100, 0)} % der Simulationen). Die Verteilung ist aber breit: Bei Zufallsbewegungen liegt das Tief oft am Anfang oder am Ende des Zeitraums. Ein exaktes Timing ist deshalb kaum möglich; deshalb kombiniert die Empfehlung einen Teilkauf heute mit Limits und Trend-Reserve.`;
 
-  const budget = getBudget();
-  const money = (sh) => (budget ? `${nf(0).format(budget * sh)} €` : '');
-  $('fc-plan').querySelector('tbody').innerHTML =
-    `<tr><td>Sparplan<div class="tiny muted">wöchentlich über ${fcHorizon} Tage</div></td><td class="num">laufend</td><td class="num"></td><td class="num">100 %</td><td class="num">${num(lad.dcaShare * 100, 0)} %</td><td class="num">${money(lad.dcaShare)}</td></tr>`
-    + lad.steps.map((st) => `<tr><td>${escapeHtml(st.label)}${st.anchor ? `<div class="tiny muted">an ${escapeHtml(st.anchor)}</div>` : ''}</td><td class="num">${usd(st.value)}</td><td class="num">${signed(st.dist, 1)}</td><td class="num">${num(st.prob * 100, 0)} %</td><td class="num">${num(st.share * 100, 0)} %</td><td class="num">${money(st.share)}</td></tr>`).join('');
-
-  const p = ev.plan, q = ev.dca;
-  $('fc-eval').innerHTML = `<div class="eyebrow">Test in der Simulation: Ø-Einstand im Vergleich zum Kauf zum heutigen Kurs</div>
-    <p class="small"><strong>Kaufplan:</strong> im Median ${signed(p.median, 1)}, in ${num(p.beatLump * 100, 0)} % der Fälle günstiger als heute. Gute Fälle (10 %): ${signed(p.p10, 1)}, schlechte Fälle (10 %): ${signed(p.p90, 1)}.</p>
-    <p class="small"><strong>Reiner Sparplan:</strong> im Median ${signed(q.median, 1)}, Spanne ${signed(q.p10, 1)} bis ${signed(q.p90, 1)}.</p>
-    <p class="small">Der Kaufplan holt in fallenden Märkten deutlich bessere Einstiege, zahlt bei schnell steigenden Kursen aber mehr, weil tiefe Stufen dann nicht ausgeführt werden. Er tauscht also Chance gegen das Risiko, einen Anstieg teurer nachzukaufen.</p>`;
-
-  const ck = crashChecklist(a, { fng: d.fng, derivs: d.derivs, c4: d.c4 });
+  // --- Crash-Checkliste ---
+  const ck = crash;
   $('fc-crash').innerHTML = ck.items.map((i) => `<li><span class="${i.ok ? 'ok' : 'no'}" aria-label="${i.ok ? 'erfüllt' : 'nicht erfüllt'}">${i.ok === null ? '·' : i.ok ? '✓' : '✕'}</span>${escapeHtml(i.label)} <span class="muted">(${escapeHtml(String(i.value))})</span></li>`).join('');
   const stabTxt = ck.stabilized === null ? '' : ck.stabilized ? ' Der 4h-Kurs schließt über seiner 21er-EMA: erstes Stabilisierungszeichen.' : ' Der 4h-Kurs liegt noch unter seiner 21er-EMA: noch keine Stabilisierung.';
   $('fc-crash-text').textContent = (ck.hits >= 4
-    ? `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Historisch lagen solche Phasen oft nahe an wichtigen Tiefs. Strategie im Crash: bestehende Kauf-Limits nicht stornieren, eine zusätzliche Tranche erst nach Stabilisierung einsetzen, keine Hebelprodukte.`
+    ? `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Historisch lagen solche Phasen oft nahe an wichtigen Tiefs. Im Crash: Limit-Orders stehen lassen, Trend-Reserve erst nach Stabilisierung einsetzen, keine Hebelprodukte.`
     : ck.hits >= 2
-      ? `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Erhöhte Angst, aber noch kein vollständiges Kapitulationsbild. Kaufplan laufen lassen, Liquidität für tiefere Stufen bereithalten.`
-      : `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Kein Crash-Umfeld; Kaufplan und Sparplan regulär.`) + stabTxt;
+      ? `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Erhöhte Angst, aber noch kein vollständiges Kapitulationsbild.`
+      : `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Kein Crash-Umfeld.`) + stabTxt;
 }
 
 // ---------------- Ablauf ----------------
@@ -596,11 +633,13 @@ async function load() {
 
 function bindOnce() {
   $('refresh-btn').addEventListener('click', load);
-  try { const b = localStorage.getItem(BUDGET_KEY); if (b) $('fc-budget-input').value = b; } catch { /* kein Speicher */ }
-  $('fc-budget-input').addEventListener('input', () => {
-    try { localStorage.setItem(BUDGET_KEY, $('fc-budget-input').value); } catch { /* kein Speicher */ }
-    if (state) renderForecast(state.a, state.d);
-  });
+  for (const [id, key] of [['fc-budget-input', BUDGET_KEY], ['fc-invested-input', INVESTED_KEY]]) {
+    try { const v = localStorage.getItem(key); if (v) $(id).value = v; } catch { /* kein Speicher */ }
+    $(id).addEventListener('input', () => {
+      try { localStorage.setItem(key, $(id).value); } catch { /* kein Speicher */ }
+      if (state) renderForecast(state.a, state.d);
+    });
+  }
   document.querySelectorAll('[data-fh]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('[data-fh]').forEach((x) => x.classList.toggle('active', x === b));
     fcHorizon = +b.dataset.fh;
