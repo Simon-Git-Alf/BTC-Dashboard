@@ -3,6 +3,7 @@
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
 import { fetchJSON, yahooDaily, fredSeries, googleNews, sleep } from './lib/fetch.mjs';
 import { sma, rsi } from '../assets/indicators.js';
+import { scenarioFor } from './lib/scenarios.mjs';
 
 const DATA = new URL('../data/', import.meta.url);
 const status = [];
@@ -213,7 +214,7 @@ async function kalshi() {
           const label = strike ? `${dir === 'down' ? 'unter' : 'über'} ${Math.round(strike).toLocaleString('de-DE')} $` : (m.yes_sub_title || m.title);
           return { label, strike, dir, prob: p === null ? null : round(p * 100, 1), volume: round(parseFloat(m.volume_fp ?? m.volume ?? 0), 0) };
         }).filter((m) => m.prob !== null && m.volume > 0).sort((a, b) => (a.strike ?? 0) - (b.strike ?? 0));
-        if (markets.length) { out.push({ title: `${e.title}${e.sub_title ? ` (${e.sub_title})` : ''}`, kind: label, url: `https://kalshi.com/markets/${series.toLowerCase()}`, markets }); break; }
+        if (markets.length) { out.push({ title: `${e.title}${e.sub_title ? ` (${e.sub_title})` : ''}`, kind: label, end: (e.markets[0] && e.markets[0].close_time) || null, url: `https://kalshi.com/markets/${series.toLowerCase()}`, markets }); break; }
       }
       ok(`Kalshi ${series}`);
     } catch (e) { fail(`Kalshi ${series}`, e); }
@@ -239,6 +240,7 @@ function radar(m) {
   if (f.stress) add('stress', 'Finanzstress-Index (St. Louis Fed)', f.stress.value, round(f.stress.value, 2), lv(f.stress.value, 0, 1.5), 'Über 0 überdurchschnittlicher Stress.');
   if (f.nfci) add('nfci', 'Finanzierungsbedingungen (Chicago Fed)', f.nfci.value, round(f.nfci.value, 2), lv(f.nfci.value, 0, 0.5), 'Über 0 straffer als im Schnitt.');
   if (f.y10) add('y10', 'US-Rendite 10 Jahre', f.y10.value, `${f.y10.value} %`, lv(f.y10.value, 4.75, 5.25), 'Hohe Renditen belasten Schuldner und Risiko-Assets.');
+  if (m.usdjpy) add('usdjpy', 'Yen-Aufwertung (USD/JPY, 1 Monat)', m.usdjpy.m1, `${m.usdjpy.m1 > 0 ? '+' : ''}${m.usdjpy.m1} %`, lv(m.usdjpy.m1, -3, -6, false), `USD/JPY bei ${m.usdjpy.last}. Fällt der Kurs schnell, wertet der Yen auf und Carry-Trades geraten unter Druck.`);
   if (f.jp10) add('jp10', 'Japan-Rendite 10 Jahre', f.jp10.value, `${round(f.jp10.value, 2)} %`, lv(f.jp10.value, 1.75, 2.5), 'Steigende JGB-Renditen können Yen-Carry-Trades auflösen.');
   for (const s of m.stablecoins) add(`peg-${s.symbol}`, `${s.symbol}-Bindung an den Dollar`, s.dev, `${s.price.toFixed(4)} $`, lv(Math.abs(s.dev), 0.5, 2), 'Abweichung über 0,5 % ist ein Warnsignal.');
   const st = m.strategy;
@@ -255,6 +257,10 @@ function radar(m) {
   const nvda = m.ai.rows.find((r) => r.symbol === 'NVDA');
   if (nvda) add('nvda', 'Nvidia: Abstand zum Hoch', nvda.drawdown, `${nvda.drawdown} %`, lv(nvda.drawdown, -25, -40, false), 'Leitaktie des KI-Booms.');
 
+  const soxx = m.chips && m.chips.rows.find((r) => r.symbol === 'SOXX');
+  if (soxx) add('chips', 'Chip-Konflikt: Halbleiter-ETF (1 Monat)', soxx.m1, `${soxx.m1 > 0 ? '+' : ''}${soxx.m1} %`, lv(soxx.m1, -10, -20, false), 'Marktreaktion auf Exportkontrollen, Gegenmaßnahmen und KI-Nachfrage.');
+
+  for (const it of items) it.scenario = scenarioFor(it.key, m);
   const w = { ok: 0, warn: 1, alert: 2, na: 0 };
   const scored = items.filter((i) => i.level !== 'na');
   const score = scored.length ? (scored.reduce((a, i) => a + w[i.level], 0) / (scored.length * 2)) * 100 : null;
@@ -272,6 +278,16 @@ export async function buildMacro() {
   const vixR = await yahoo('^VIX', '1y');
   const dxyR = await yahoo('DX-Y.NYB', '2y');
   const goldR = await yahoo('GC=F', '2y');
+  const jpyR = await yahoo('JPY=X', '2y');
+  // Chip-Konflikt USA/China: Halbleiter, Ausrüster, China-Aktien
+  const chipRows = [];
+  for (const [sym, name] of [['SOXX', 'Halbleiter-ETF'], ['NVDA', 'Nvidia'], ['AMD', 'AMD'], ['TSM', 'TSMC'], ['ASML', 'ASML'], ['FXI', 'China Large Caps (FXI)'], ['KWEB', 'China Internet (KWEB)']]) {
+    const known = ai.rows.find((r) => r.symbol === sym);
+    if (known) { chipRows.push({ ...known, spark: undefined }); continue; }
+    const r = await yahoo(sym);
+    if (r) chipRows.push({ symbol: sym, name, ...stats(r.series) });
+    await sleep(300);
+  }
   const st = await strategy(btcCandles);
   const stable = await stablecoins();
   const fredData = await fredAll();
@@ -282,6 +298,10 @@ export async function buildMacro() {
     strategy: await news('Strategy', '"Strategy" Saylor bitcoin OR MicroStrategy OR MSTR', { days: 3, limit: 8 }),
     credit: await news('Kredit/CDS', '"credit default swaps" (Oracle OR Meta OR Microsoft OR Alphabet OR Amazon OR CoreWeave OR hyperscaler) OR "AI debt" bonds', { days: 4, limit: 8 }),
     debt: [...await news('Verschuldung (EN)', '"global debt" OR "sovereign debt" OR "bond market" OR "Treasury yields"', { limit: 8 }), ...await news('Verschuldung (DE)', 'Staatsverschuldung OR Anleihemarkt OR Staatsanleihen', { lang: 'de', limit: 4 })],
+    chips: [
+      ...await news('Chip-Konflikt (EN)', 'chip "export controls" China OR "chip ban" China OR Nvidia China export OR "rare earths" China export', { days: 3, limit: 8 }),
+      ...await news('Chip-Konflikt (DE)', 'Exportkontrollen Chips China OR Chip-Exportverbot OR "seltene Erden" China', { lang: 'de', days: 3, limit: 4 }),
+    ],
     blackswan: [
       ...await news('Black Swan Krypto', 'crypto hack OR exploit OR depeg OR insolvency', { days: 3, limit: 6 }),
       ...await news('Black Swan Liquidationen', 'bitcoin liquidations OR "forced selling" OR "margin call"', { days: 3, limit: 4 }),
@@ -294,6 +314,8 @@ export async function buildMacro() {
     vix: vixR ? { ...stats(vixR.series), spark: spark(vixR.series) } : null,
     dxy: dxyR ? stats(dxyR.series) : null,
     gold: goldR ? stats(goldR.series) : null,
+    usdjpy: jpyR ? { ...stats(jpyR.series), spark: spark(jpyR.series) } : null,
+    chips: { rows: chipRows },
     predictions: { polymarket: poly, kalshi: kal },
     news: newsTopics,
     btcPrice,

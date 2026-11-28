@@ -1,4 +1,5 @@
-import { getCandles, getFearGreed, getDerivatives, getCommunity, getJSON, CANDLE_SOURCES } from './sources.js';
+import { getCandles, getCandles4h, getFearGreed, getDerivatives, getCommunity, getJSON, CANDLE_SOURCES } from './sources.js';
+import { shortTerm, impliedFromAbove, predictionView } from './shortterm.js';
 import { analyze, oscillatorState, fngLabelDe } from './analysis.js';
 import { lineChart } from './charts.js';
 
@@ -22,6 +23,7 @@ async function loadAll() {
   const cached = getJSON(`data/market.json${bust}`).catch(() => null);
   const sentimentP = getJSON(`data/sentiment.json${bust}`).catch(() => null);
   const macroP = getJSON(`data/macro.json${bust}`).catch(() => null);
+  const c4P = getCandles4h().catch(() => null);
 
   let candleRes = null;
   try {
@@ -64,7 +66,9 @@ async function loadAll() {
   }
   const macro = await macroP;
   status.push(macro ? { name: `Makro-Datei (${dateTime.format(new Date(macro.updated))})`, ok: true } : { name: 'Makro-Datei (data/macro.json)', ok: false, error: 'nicht vorhanden' });
-  return { candles: candleRes.candles, source: candleRes.source, fng, derivs, community, sentiment: sent, macro };
+  const c4 = await c4P;
+  status.push(c4 ? { name: '4h-Kerzen', ok: true } : { name: '4h-Kerzen (Kurzfrist-Kompass)', ok: false, error: 'nicht erreichbar' });
+  return { candles: candleRes.candles, source: candleRes.source, fng, derivs, community, sentiment: sent, macro, c4 };
 }
 
 function chip(node, text, tone) {
@@ -274,7 +278,7 @@ function renderRadar(d) {
   chip($('radar-chip'), `${label} · ${r.alerts} Alarm, ${r.warnings} Warnung`, tone);
   const order = { alert: 0, warn: 1, ok: 2, na: 3 };
   $('radar-list').innerHTML = [...r.items].sort((a, b) => order[a.level] - order[b.level]).map((i) =>
-    `<li><span class="lvl ${LVL[i.level][1]}">${LVL[i.level][0]}</span><span>${escapeHtml(i.label)}</span><span class="rv">${escapeHtml(String(i.display ?? 'k. A.'))}</span><span class="rn">${escapeHtml(i.note || '')}</span></li>`).join('');
+    `<li><span class="lvl ${LVL[i.level][1]}">${LVL[i.level][0]}</span><span>${escapeHtml(i.label)}</span><span class="rv">${escapeHtml(String(i.display ?? 'k. A.'))}</span><span class="rn">${escapeHtml(i.note || '')}</span>${i.scenario ? `<details${i.level === 'alert' ? ' open' : ''}><summary>Was müsste passieren?</summary>${scenarioHtml(i.scenario)}</details>` : ''}</li>`).join('');
   const ai = d.sentiment && d.sentiment.ai;
   $('macro-statement').textContent = ai && ai.macro ? ai.macro : '';
   $('macro-statement').hidden = !(ai && ai.macro);
@@ -374,6 +378,97 @@ function renderMacroNews(d) {
     : '<li class="muted">Keine aktuellen Meldungen zu diesem Thema.</li>';
 }
 
+function scenarioHtml(sc) {
+  return `<div class="scenario"><dl><dt>Auslöser</dt><dd>${escapeHtml(sc.trigger)}</dd><dt>Messbar an</dt><dd>${escapeHtml(sc.watch)}</dd><dt>Folgen für BTC</dt><dd>${escapeHtml(sc.impact)}</dd></dl></div>`;
+}
+
+// ---------------- Kurzfrist-Kompass ----------------
+function shortTermEvent(d) {
+  const poly = (d.macro && d.macro.predictions && d.macro.predictions.polymarket) || [];
+  return poly.find((e) => /above .* on|price on/i.test(e.title)) || null;
+}
+
+function renderShort(a, d) {
+  if (!d.c4 || d.c4.length < 60) {
+    $('short-signals').innerHTML = '<li class="muted">4-Stunden-Kerzen nicht erreichbar.</li>';
+    chip($('short-chip'), 'k. A.', 'neutral');
+    return;
+  }
+  const implied = impliedFromAbove(shortTermEvent(d));
+  const st = shortTerm(d.c4, a, { fng: d.fng, derivs: d.derivs, implied });
+  state.st = st;
+  const tone = st.score >= 15 ? 'good' : st.score <= -15 ? 'critical' : 'neutral';
+  chip($('short-chip'), st.label, tone);
+  $('short-score').textContent = `${st.score > 0 ? '+' : ''}${st.score}`;
+  $('short-marker').style.left = `${(st.score + 100) / 2}%`;
+  const arr = (x) => (x > 0 ? ['▲', 'up'] : x < 0 ? ['▼', 'down'] : ['●', 'flat']);
+  $('short-signals').innerHTML = st.signals.map((x) => { const [c, k] = arr(x.score); return `<li><span class="arr ${k}" aria-label="${k}">${c}</span><span>${escapeHtml(x.label)}</span><span class="sv">${escapeHtml(x.value)}</span><span class="sd">${escapeHtml(x.detail)}</span></li>`; }).join('');
+  const rows = [];
+  if (st.range1) rows.push(['Spanne 24 Std. (statistisch)', `${usd(st.range1.lo)} bis ${usd(st.range1.hi)}`]);
+  if (st.range7) rows.push(['Spanne 7 Tage (statistisch)', `${usd(st.range7.lo)} bis ${usd(st.range7.hi)}`]);
+  if (implied && implied.median) rows.push([`Wettmärkte ${implied.dateLabel}`, `Median ${usd(implied.median)}${implied.p25 && implied.p75 ? ` (${usd(implied.p25)} bis ${usd(implied.p75)})` : ''}`]);
+  rows.push(['Hoch / Tief 7 Tage', `${usd(st.swingHigh)} / ${usd(st.swingLow)}`]);
+  if (a.supports[0]) rows.push(['Nächste Unterstützung', `${usd(a.supports[0].value)} (${a.supports[0].label})`]);
+  if (a.resistances[0]) rows.push(['Nächster Widerstand', `${usd(a.resistances[0].value)} (${a.resistances[0].label})`]);
+  $('short-ranges').innerHTML = rows.map(([k, v]) => `<div><span class="muted">${escapeHtml(k)}</span><span>${escapeHtml(v)}</span></div>`).join('');
+  renderShortChart(d, st);
+}
+
+function renderShortChart(d, st) {
+  if (!d.c4 || !st) return;
+  const N = 84; // 14 Tage
+  const start = d.c4.length - N;
+  const series = [
+    { name: 'Kurs (4h)', short: 'Kurs', color: 'var(--s1)', values: d.c4.slice(start).map((k) => k.c) },
+    { name: 'EMA 9', short: 'EMA 9', color: 'var(--s2)', values: st.e9.slice(start) },
+    { name: 'EMA 21', short: 'EMA 21', color: 'var(--s3)', values: st.e21.slice(start) },
+  ];
+  $('short-legend').innerHTML = series.map((x) => `<span style="--c:${x.color}">${x.name}</span>`).join('');
+  lineChart($('short-chart'), { x: d.c4.slice(start).map((k) => k.t), series, endLabels: true, yFormat: (v) => `${nf(0).format(v / 1000)}k`, ttFormat: (v) => usd(v), label: 'Kurs 4 Stunden mit EMA 9 und 21' });
+}
+
+// ---------------- Wettmärkte im Gesamtbild ----------------
+function renderPredContext(a, d) {
+  const pv = predictionView(d.macro && d.macro.predictions, a);
+  if (!pv || !pv.rows.length) { $('pred-context').innerHTML = '<p class="muted small">Keine auswertbaren Wettmärkte.</p>'; $('pred-table-wrap').hidden = true; return; }
+  $('pred-table-wrap').hidden = false;
+  $('pred-context').innerHTML = `<div class="eyebrow">Wie passt das ins Gesamtbild?</div>${pv.points.map((p) => `<p class="small">${escapeHtml(p)}</p>`).join('')}`;
+  $('pred-table').querySelector('tbody').innerHTML = pv.rows.map((r) => `<tr><td>${r.dir === 'down' ? 'unter' : 'über'} ${usd(r.level)}<div class="tiny muted">bis ${dateOnly.format(new Date(r.end))} · ${signed(r.dist, 1)}</div></td><td>${escapeHtml(r.src)}</td><td class="num">${num(r.market, 1)} %</td><td class="num">${r.model === null ? 'k. A.' : `${num(r.model, 1)} %`}</td><td>${escapeHtml(r.verdict)}</td></tr>`).join('');
+}
+
+// ---------------- Chip-Konflikt ----------------
+function renderChips(d) {
+  const c = d.macro && d.macro.chips;
+  if (!c || !c.rows.length) { $('chips-table').querySelector('tbody').innerHTML = '<tr><td colspan="4" class="muted">Keine Daten</td></tr>'; chip($('chips-chip'), 'k. A.', 'neutral'); return; }
+  $('chips-table').querySelector('tbody').innerHTML = c.rows.map((r) => `<tr><td>${escapeHtml(r.name)} <span class="tiny muted">${r.symbol}</span></td><td class="num">${pctS(r.m1)}</td><td class="num">${pctS(r.m3)}</td><td class="num">${pctS(r.drawdown, 0)}</td></tr>`).join('');
+  const item = d.macro.radar.items.find((i) => i.key === 'chips');
+  if (item) {
+    chip($('chips-chip'), `${LVL[item.level][0]} · Halbleiter ${item.display}`, item.level === 'alert' ? 'critical' : item.level === 'warn' ? 'serious' : 'good');
+    $('chips-scenario').innerHTML = item.scenario ? `<div class="eyebrow" style="margin-top:12px">Eskalationspfad</div>${scenarioHtml(item.scenario)}` : '';
+  }
+  const news = (d.macro.news && d.macro.news.chips) || [];
+  $('chips-news').innerHTML = news.length ? news.map((n) => `<li><span>${n.url ? `<a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.title)}</a>` : escapeHtml(n.title)}<span class="meta">${escapeHtml(n.source || '')}${n.date ? ` · ${dateTime.format(new Date(n.date))}` : ''}</span></span></li>`).join('') : '<li class="muted">Keine aktuellen Meldungen.</li>';
+}
+
+// ---------------- Medien-Kontrast ----------------
+function renderMedia(d) {
+  const mc = d.sentiment && d.sentiment.mediaContrast;
+  const ai = d.sentiment && d.sentiment.ai;
+  $('media-statement').textContent = ai && ai.media ? ai.media : '';
+  $('media-statement').hidden = !(ai && ai.media);
+  if (!mc) { $('media-cols').innerHTML = '<p class="muted small">Noch keine Daten. Sie entstehen beim nächsten Lauf der GitHub Action.</p>'; return; }
+  const col = (g, title) => {
+    const tot = g.positive + g.neutral + g.negative || 1;
+    const bar = `<div class="tonebar" aria-hidden="true"><span class="p" style="width:${(g.positive / tot) * 100}%"></span><span class="z" style="width:${(g.neutral / tot) * 100}%"></span><span class="n" style="width:${(g.negative / tot) * 100}%"></span></div>`;
+    const items = g.items.slice(0, 10).map((h) => {
+      const [t, c2] = h.tone > 0 ? ['positiv', 'pos'] : h.tone < 0 ? ['negativ', 'neg'] : ['neutral', 'neu'];
+      return `<li><span class="tone ${c2}">${t}</span><span>${h.url ? `<a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(h.title)}</a>` : escapeHtml(h.title)}<span class="meta">${escapeHtml(h.source)}</span></span></li>`;
+    }).join('');
+    return `<div class="media-col"><h3>${title}</h3><div class="meta">Tonalität ${g.score === null ? 'k. A.' : `${num(g.score, 0)}/100`} · ${g.positive} positiv, ${g.neutral} neutral, ${g.negative} negativ${g.topics && g.topics.length ? ` · Themen: ${escapeHtml(g.topics.join(', '))}` : ''}</div>${bar}<ul class="headlines">${items || '<li class="muted">Keine Beiträge</li>'}</ul></div>`;
+  };
+  $('media-cols').innerHTML = col(mc.mainstream, 'Etablierte Medien') + col(mc.alternative, 'Alternative Quellen');
+}
+
 // ---------------- Ablauf ----------------
 let state = null;
 
@@ -382,7 +477,11 @@ function renderAll() {
   renderHeader(a, d);
   renderHero(a);
   renderMood(a, d);
+  renderShort(a, d);
   renderRadar(d);
+  renderPredContext(a, d);
+  renderChips(d);
+  renderMedia(d);
   renderAi(d);
   renderStrategy(d);
   renderCredit(d);
@@ -400,6 +499,7 @@ function renderAll() {
 function renderChartsOnly() {
   if (!state) return;
   renderCharts(state.a, state.d);
+  renderShortChart(state.d, state.st);
   renderAi(state.d);
   renderStrategy(state.d);
   renderCredit(state.d);

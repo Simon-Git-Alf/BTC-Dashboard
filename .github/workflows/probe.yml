@@ -1,0 +1,31 @@
+name: Branch-Test Datenskripte (temporär)
+on:
+  push:
+    branches: ['claude/**']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/update-data.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Ergebnis anzeigen
+        run: |
+          node -e '
+            const m = require("./data/macro.json"), s = require("./data/sentiment.json");
+            console.log("RADAR", m.radar.items.map(i => i.key + "=" + i.display + "[" + i.level + "]" + (i.scenario ? "+S" : "")).join(" | "));
+            console.log("CHIPS", m.chips.rows.map(r => r.symbol + ":" + r.m1 + "/" + r.drawdown).join(" "));
+            console.log("JPY", JSON.stringify(m.usdjpy && {last: m.usdjpy.last, m1: m.usdjpy.m1}));
+            console.log("KALSHI", m.predictions.kalshi.map(e => e.kind + " end " + e.end).join(" | "));
+            for (const n of m.news.chips) console.log("CHIPNEWS", n.source, "|", n.title);
+            const mc = s.mediaContrast;
+            for (const k of ["mainstream","alternative"]) { const g = mc[k]; console.log("MEDIA", k, g.score, g.positive, g.neutral, g.negative, g.topics.join(","), g.items.length); g.items.slice(0,6).forEach(i => console.log("   ", i.source, "|", i.title)); }
+            console.log("SOURCES", s.sources.filter(x => /Alternativ|Etablierte/.test(x.name)).map(x => x.name + ":" + (x.ok ? x.count : x.error)).join(" | "));
+            console.log("AI-MAKRO", s.ai && s.ai.macro);
+            console.log("AI-MEDIEN", s.ai && s.ai.media);
+          '

@@ -240,3 +240,39 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .pbar .track { height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; }
 .pbar .fill { height: 100%; background: var(--s1); border-radius: 4px; }
 .pbar .pv { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Kurzfrist-Kompass */
+.short-grid { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 24px; margin-bottom: 8px; }
+@media (max-width: 820px) { .short-grid { grid-template-columns: 1fr; } }
+.gauge-div .s1 { background: var(--critical); } .gauge-div .s2 { background: var(--serious); }
+.gauge-div .s3 { background: color-mix(in srgb, var(--neutral) 45%, var(--surface)); }
+.gauge-div .s4 { background: color-mix(in srgb, var(--good) 45%, var(--surface)); } .gauge-div .s5 { background: var(--good); }
+.ranges { margin-top: 12px; display: grid; gap: 4px; }
+.ranges div { display: flex; justify-content: space-between; gap: 8px; }
+.ranges span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+.signal-list { list-style: none; padding: 0; margin: 0; }
+.signal-list li { display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 8px; padding: 6px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
+.signal-list .arr { font-weight: 700; text-align: center; }
+.signal-list .arr.up { color: var(--good-ink); } .signal-list .arr.down { color: var(--critical-ink); } .signal-list .arr.flat { color: var(--ink-2); }
+.signal-list .sv { font-variant-numeric: tabular-nums; font-weight: 600; }
+.signal-list .sd { grid-column: 2 / 4; font-size: 12px; color: var(--ink-2); }
+
+/* Wettmärkte im Gesamtbild */
+.pred-context { background: var(--chip-bg); border-radius: 10px; padding: 12px 14px; margin: 8px 0 12px; }
+.pred-context p { margin: 0 0 8px; max-width: 95ch; }
+.pred-context p:last-child { margin-bottom: 0; }
+
+/* Eskalationspfade */
+.radar details { grid-column: 1 / 4; font-size: 13px; }
+.radar summary { cursor: pointer; color: var(--s1); font-size: 12px; }
+.scenario dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 6px 0 4px; }
+.scenario dt { font-weight: 600; color: var(--ink-2); }
+.scenario dd { margin: 0; }
+@media (max-width: 560px) { .scenario dl { grid-template-columns: 1fr; } .scenario dd { margin-bottom: 6px; } }
+
+/* Medien-Kontrast */
+.media-col h3 { font-size: 14px; margin: 0 0 4px; }
+.media-col .meta { font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
+.tonebar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; margin: 4px 0 8px; }
+.tonebar span { display: block; }
+.tonebar .p { background: var(--good); } .tonebar .z { background: color-mix(in srgb, var(--neutral) 45%, var(--surface)); } .tonebar .n { background: var(--critical); }

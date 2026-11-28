@@ -64,6 +64,31 @@
       </details>
     </section>
 
+
+    <!-- Kurzfrist-Kompass -->
+    <section class="card" aria-labelledby="h-short">
+      <div class="card-head">
+        <h2 id="h-short">Kurzfrist-Kompass (Stunden bis 2 Wochen)</h2>
+        <span class="chip" id="short-chip">…</span>
+      </div>
+      <div class="short-grid">
+        <div>
+          <div class="eyebrow">Kurzfrist-Score</div>
+          <div class="hero-number"><span id="short-score">…</span></div>
+          <div class="gauge gauge-div" aria-hidden="true">
+            <div class="gauge-seg s1"></div><div class="gauge-seg s2"></div><div class="gauge-seg s3"></div><div class="gauge-seg s4"></div><div class="gauge-seg s5"></div>
+            <div class="gauge-marker" id="short-marker"></div>
+          </div>
+          <div class="gauge-labels small muted"><span>bärisch</span><span>neutral</span><span>bullisch</span></div>
+          <div class="ranges small" id="short-ranges"></div>
+        </div>
+        <ul class="signal-list" id="short-signals"></ul>
+      </div>
+      <div class="legend" id="short-legend"></div>
+      <div class="chart chart-sm" id="short-chart"></div>
+      <p class="muted tiny">Signale auf 4-Stunden-Basis. Die Spannen sind statistisch aus der 30-Tage-Volatilität berechnet (ca. 68 % Wahrscheinlichkeit) und keine Prognose.</p>
+    </section>
+
     <!-- Sentiment-Statement -->
     <section class="card" aria-labelledby="h-mood">
       <div class="card-head">
@@ -136,7 +161,41 @@
     <section class="card" aria-labelledby="h-pred">
       <h2 id="h-pred">Wettmärkte zum Bitcoin-Kurs</h2>
       <p class="small muted">Implizite Wahrscheinlichkeiten von Polymarket und Kalshi. Sie spiegeln die Einschätzung der Wettenden, keine Prognose. Bei wenig Umsatz sind die Werte ungenau.</p>
+      <div class="pred-context" id="pred-context"></div>
+      <details class="breakdown" id="pred-table-wrap">
+        <summary>Alle Marken: Wettmarkt vs. Volatilitätsmodell</summary>
+        <table class="table" id="pred-table">
+          <thead><tr><th>Marke</th><th>Quelle</th><th class="num">Wettmarkt</th><th class="num">Modell</th><th>Einordnung</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="tiny muted">Modell: Wahrscheinlichkeit, dass der Kurs die Marke bis zum Stichtag mindestens einmal berührt, bei unveränderter 30-Tage-Volatilität und ohne Trend. Vereinfachung; reale Kurse haben dickere Ränder.</p>
+      </details>
       <div class="pred-grid" id="pred-grid"></div>
+    </section>
+
+
+    <!-- Chip-Konflikt -->
+    <section class="card" aria-labelledby="h-chips">
+      <div class="card-head">
+        <h2 id="h-chips">Chip-Konflikt USA/China</h2>
+        <span class="chip" id="chips-chip">…</span>
+      </div>
+      <p class="small muted">Exportkontrollen der USA für Hochleistungschips und Fertigungsanlagen, Gegenmaßnahmen Chinas. Die Marktreaktion zeigt, wie stark Anleger das Thema gewichten.</p>
+      <table class="table" id="chips-table">
+        <thead><tr><th>Wert</th><th class="num">1 Monat</th><th class="num">3 Monate</th><th class="num">vom Hoch</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="scenario" id="chips-scenario"></div>
+      <div class="eyebrow" style="margin-top:12px">Aktuelle Meldungen</div>
+      <ul class="headlines" id="chips-news"></ul>
+    </section>
+
+    <!-- Medien-Kontrast -->
+    <section class="card" aria-labelledby="h-media">
+      <h2 id="h-media">Medien-Kontrast: etablierte vs. alternative Quellen</h2>
+      <p class="small muted">Gleiche Themen, unterschiedliche Erzählungen. Etablierte Medien: große Nachrichtenhäuser über Google News. Alternative Quellen: unabhängige Finanzblogs und Bitcoin-nahe Autoren. Beide Seiten haben eigene Blickwinkel und Interessen; die Gegenüberstellung soll Unterschiede sichtbar machen, nicht eine Seite bestätigen.</p>
+      <p class="statement" id="media-statement"></p>
+      <div class="two-col two-col-inner" id="media-cols"></div>
     </section>
 
     <!-- Makro-News -->
@@ -146,6 +205,7 @@
         <div class="seg" role="group" aria-label="Thema" id="mnews-seg">
           <button data-topic="ai" class="active">KI</button>
           <button data-topic="strategy">Strategy</button>
+          <button data-topic="chips">Chips</button>
           <button data-topic="credit">Kredit/CDS</button>
           <button data-topic="debt">Verschuldung</button>
           <button data-topic="blackswan">Black Swan</button>

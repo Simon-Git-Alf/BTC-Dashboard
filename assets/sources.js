@@ -110,3 +110,14 @@ export async function getCommunity() {
   if (out.upPct === null && out.dominance === null) throw new Error('CoinGecko nicht erreichbar');
   return out;
 }
+
+// 4-Stunden-Kerzen für kurzfristige Signale (ca. 50 Tage).
+export async function getCandles4h() {
+  const parse = (rows) => rows.map((k) => ({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }));
+  for (const host of ['https://api.binance.com', 'https://data-api.binance.vision']) {
+    try { return parse(await getJSON(`${host}/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=300`)); } catch { /* nächste Quelle */ }
+  }
+  const d = await getJSON('https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=240');
+  const key = Object.keys(d.result).find((k) => k !== 'last');
+  return d.result[key].slice(-300).map((k) => ({ t: k[0] * 1000, o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[6] }));
+}
