@@ -54,6 +54,7 @@ export function scenarioFor(key, m) {
       };
     case 'qqq':
     case 'nvda':
+    case 'bubble':
       return {
         trigger: 'Die großen Tech-Konzerne kürzen ihre KI-Investitionen oder die Gewinne enttäuschen; Anleger zweifeln an der Rendite der Rechenzentren.',
         watch: 'Sinkende Capex-Prognosen von Microsoft, Alphabet, Amazon, Meta; Nasdaq 100 mehr als 20 % unter dem Hoch.',

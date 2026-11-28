@@ -21,36 +21,102 @@ const quantile = (sorted, q) => {
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
 };
 
+/** Marktphase eines Tages aus Kurs und SMA 200 (Lage und Steigung über 30 Tage). */
+export function regimeAt(closes, sma200, i) {
+  const s = sma200[i], s30 = sma200[i - 30];
+  if (s === null || s === undefined || s30 === null || s30 === undefined) return null;
+  if (closes[i] < s && s < s30) return 'bear';
+  if (closes[i] > s && s > s30) return 'bull';
+  return 'neutral';
+}
+export const REGIME_DE = { bear: 'Bärenmarkt', bull: 'Bullenmarkt', neutral: 'Übergangsphase' };
+
+/** Phase mit Bestätigung: gilt erst, wenn sie an mindestens 10 der letzten 15 Tage vorlag. Liefert auch die Dauer. */
+export function confirmedRegime(closes, sma200, i = closes.length - 1) {
+  const raw = regimeAt(closes, sma200, i);
+  let since = 0;
+  for (let j = i; j > 30 && regimeAt(closes, sma200, j) === raw; j--) since++;
+  let cnt = 0;
+  for (let j = Math.max(31, i - 14); j <= i; j++) if (regimeAt(closes, sma200, j) === raw) cnt++;
+  if (raw === null) return { raw: null, since: 0, confirmed: 'neutral', isConfirmed: false };
+  return { raw, since, confirmed: cnt >= 10 ? raw : 'neutral', isConfirmed: cnt >= 10 };
+}
+
 /**
- * Simuliert Kurspfade. Historische Tagesrenditen der letzten ~4 Jahre werden ohne Trend (mittelwertbereinigt)
- * und auf die aktuelle 30-Tage-Volatilität skaliert in 5-Tages-Blöcken gezogen (erhält Volatilitäts-Cluster und dicke Ränder).
+ * Simuliert Kurspfade per Block-Bootstrap echter Tagesrenditen (zusammenhängende 5-Tages-Blöcke aus der Original-Historie).
+ * Mit sma200: Phasenwechsel nach historischen Übergangswahrscheinlichkeiten (Markov-Kette je Block), Start in der heutigen Phase.
+ * Trend je Phase wird nach statistischer Sicherheit geschrumpft (Faktor max(0, 1 - 1/t²)); Volatilität wird auf eine
+ * Mischung aus aktueller 30-Tage- und langfristiger Volatilität skaliert (Volatilität kehrt zum Mittel zurück).
  */
-export function simulate({ closes, price, vol30, horizon = 90, paths = 2000, seed = 1 }) {
-  const rets = [];
-  for (let i = Math.max(1, closes.length - 1460); i < closes.length; i++) rets.push(Math.log(closes[i] / closes[i - 1]));
-  const mean = rets.reduce((a, b) => a + b, 0) / rets.length;
-  const sd = Math.sqrt(rets.reduce((a, b) => a + (b - mean) ** 2, 0) / (rets.length - 1));
-  const target = vol30 ? vol30 / 100 / Math.sqrt(365) : sd;
-  const k = target / sd;
-  const r = rets.map((x) => (x - mean) * k);
-  const rand = rng(seed);
+export function simulate({ closes, price, vol30, horizon = 90, paths = 2000, seed = 1, sma200 = null }) {
   const B = 5;
+  const n = closes.length;
+  const ret = new Float64Array(n);
+  for (let i = 1; i < n; i++) ret[i] = Math.log(closes[i] / closes[i - 1]);
+  const first = sma200 ? 31 : Math.max(1, n - 1460);
+  const reg = new Array(n).fill(null);
+  if (sma200) for (let i = 31; i < n; i++) reg[i] = regimeAt(closes, sma200, i);
+  const allIdx = []; for (let i = first; i < n; i++) allIdx.push(i);
+  const sdOf = (arr) => { const m = arr.reduce((x, y) => x + y, 0) / arr.length; return { m, sd: Math.sqrt(arr.reduce((x, y) => x + (y - m) ** 2, 0) / (arr.length - 1)) }; };
+  const glob = sdOf(allIdx.map((i) => ret[i]));
+  // Ziel-Volatilität: Mischung aus aktueller und langfristiger (h=30: 60 % aktuell, h=90: 33 %, h=180: 20 %)
+  const w = 45 / (45 + horizon);
+  const s30 = vol30 ? vol30 / 100 / Math.sqrt(365) : glob.sd;
+  const target = Math.sqrt(w * s30 ** 2 + (1 - w) * glob.sd ** 2);
+  const k = target / glob.sd;
+
+  // Startpunkte je Phase (Block beginnt an einem Tag dieser Phase, nächste Tage folgen im Original)
+  const states = sma200 ? ['bear', 'neutral', 'bull'] : ['all'];
+  const starts = {}, drift = {}, info = {}, poolMean = {};
+  for (const st of states) {
+    const idx = st === 'all' ? allIdx.filter((i) => i + B < n) : allIdx.filter((i) => reg[i - 1] === st && i + B < n);
+    starts[st] = idx;
+    // Mittel der Renditen, die aus diesem Pool tatsächlich gezogen werden (Blockstart plus 4 Folgetage)
+    const blockRets = []; for (const i of idx) for (let j = 0; j < B; j++) blockRets.push(ret[i + j]);
+    poolMean[st] = blockRets.length ? blockRets.reduce((x, y) => x + y, 0) / blockRets.length : glob.m;
+    if (st === 'all' || idx.length < 60) { drift[st] = 0; info[st] = { days: idx.length, t: 0, shrink: 0, monthly: 0 }; continue; }
+    const { m, sd } = sdOf(idx.map((i) => ret[i]));
+    const t = (m - glob.m) / (sd / Math.sqrt(idx.length));
+    const shrink = Math.max(0, 1 - 1 / (t * t));
+    drift[st] = (m - glob.m) * shrink; // nur der phasentypische Teil über dem Gesamtmittel
+    info[st] = { days: idx.length, t, shrink, monthly: (Math.exp(drift[st] * 30) - 1) * 100 };
+  }
+  // Übergangsmatrix auf Blockebene
+  const trans = {};
+  if (sma200) {
+    for (const a of states) trans[a] = Object.fromEntries(states.map((b) => [b, 0]));
+    for (let i = 31; i + B < n; i++) if (reg[i] && reg[i + B]) trans[reg[i]][reg[i + B]]++;
+    for (const a of states) { const tot = states.reduce((x, b) => x + trans[a][b], 0) || 1; for (const b of states) trans[a][b] /= tot; }
+  }
+  const fallback = allIdx.filter((i) => i + B < n);
+  let fallbackMean = 0; { let c = 0; for (const i of fallback) for (let j = 0; j < B; j++) { fallbackMean += ret[i + j]; c++; } fallbackMean = c ? fallbackMean / c : 0; }
+  const nowReg = sma200 ? (reg[n - 1] || 'neutral') : 'all';
+  const rand = rng(seed);
   const P = new Float32Array(paths * horizon);
   const minP = new Float64Array(paths), minDay = new Int32Array(paths), finalP = new Float64Array(paths);
   for (let p = 0; p < paths; p++) {
-    let lp = Math.log(price), mn = price, md = 0, d = 0;
+    let lp = Math.log(price), mn = price, md = 0, d = 0, st = nowReg;
     while (d < horizon) {
-      const start = Math.floor(rand() * (r.length - B));
+      const usePhase = starts[st] && starts[st].length >= 30;
+      const pool = usePhase ? starts[st] : fallback;
+      const pm = usePhase ? poolMean[st] : fallbackMean;
+      const s0 = pool[Math.floor(rand() * pool.length)];
       for (let j = 0; j < B && d < horizon; j++, d++) {
-        lp += r[start + j];
+        // Phasen-Mittel entfernen (Schwankung bleibt), dann den geschrumpften Phasentrend genau einmal addieren
+        lp += (ret[s0 + j] - pm) * k + (usePhase ? drift[st] || 0 : 0);
         const v = Math.exp(lp);
         P[p * horizon + d] = v;
         if (v < mn) { mn = v; md = d + 1; }
       }
+      if (sma200) { // nächste Phase ziehen
+        let u = rand(), acc = 0;
+        for (const b of states) { acc += trans[st][b]; if (u <= acc) { st = b; break; } }
+      }
     }
     minP[p] = mn; minDay[p] = md; finalP[p] = P[p * horizon + horizon - 1];
   }
-  return { P, minP, minDay, finalP, paths, horizon, price, sigmaYear: target * Math.sqrt(365) };
+  return { P, minP, minDay, finalP, paths, horizon, price, sigmaYear: target * Math.sqrt(365), regime: sma200 ? nowReg : null, regimeInfo: info, trans,
+    regimeDays: sma200 && info[nowReg] ? info[nowReg].days : 0, driftMonth: sma200 && info[nowReg] ? info[nowReg].monthly : 0 };
 }
 
 /** Verteilung des Tiefpunkts: Kursquantile und Zeitpunkt nach Wochen. */
@@ -77,63 +143,6 @@ export function lowStats(sim) {
   };
 }
 
-/**
- * Kaufleiter: ein Teil wird als Sparplan wöchentlich investiert, der Rest als Limit-Kauforders auf Stufen,
- * die aus der Tiefpunkt-Verteilung und technischen Marken abgeleitet werden. Tiefere Stufen bekommen mehr Gewicht.
- */
-export function buildLadder(sim, low, { supports = [], dcaShare = 0.3 } = {}) {
-  const S = sim.price;
-  const raw = [
-    { q: 'q75', label: 'Flacher Rücksetzer', value: low.q75 },
-    { q: 'q50', label: 'Mittleres Szenario', value: low.q50 },
-    { q: 'q25', label: 'Tiefes Szenario', value: low.q25 },
-    { q: 'q10', label: 'Crash-Szenario', value: low.q10 },
-  ].filter((x) => x.value < S * 0.995);
-  // Auf nahe technische Marken (±3 %) einrasten, das macht die Stufen nachvollziehbarer
-  for (const st of raw) {
-    const near = supports.filter((s) => s.value < S && Math.abs(s.value / st.value - 1) < 0.03).sort((a, b) => Math.abs(a.value - st.value) - Math.abs(b.value - st.value))[0];
-    if (near) { st.value = near.value; st.anchor = near.label; }
-  }
-  // doppelte Stufen (z. B. gleiche Marke) zusammenfassen
-  const steps = [];
-  for (const st of raw) if (!steps.some((x) => Math.abs(x.value / st.value - 1) < 0.01)) steps.push(st);
-  const weights = [1, 1.5, 2, 2.5].slice(0, steps.length);
-  const wSum = weights.reduce((a, b) => a + b, 0) || 1;
-  steps.forEach((st, i) => {
-    st.share = (1 - dcaShare) * (weights[i] / wSum);
-    st.prob = low.probBelow(st.value);
-    st.dist = (st.value / S - 1) * 100;
-  });
-  return { dcaShare: steps.length ? dcaShare : 1, steps };
-}
-
-/** Testet Leiter, reinen Sparplan und Sofortkauf auf allen simulierten Pfaden. */
-export function evaluate(sim, ladder) {
-  const { P, paths, horizon, price } = sim;
-  const weeks = Math.max(1, Math.floor(horizon / 7));
-  const planCost = new Float64Array(paths), dcaCost = new Float64Array(paths);
-  for (let p = 0; p < paths; p++) {
-    const base = p * horizon;
-    // Sparplan: gleiche Beträge zu Wochenbeginn (Woche 0 = heute)
-    let dcaBtc = 0;
-    for (let w = 0; w < weeks; w++) dcaBtc += (1 / weeks) / (w === 0 ? price : P[base + w * 7 - 1]);
-    dcaCost[p] = 1 / dcaBtc;
-    let btc = ladder.dcaShare * dcaBtc; // Sparplan-Anteil
-    let mn = Infinity;
-    for (let d = 0; d < horizon; d++) mn = Math.min(mn, P[base + d]);
-    for (const st of ladder.steps) {
-      // Limit-Order wird ausgeführt, wenn der Kurs die Stufe erreicht; sonst am Ende zum dann gültigen Kurs nachkaufen
-      btc += st.share / (mn <= st.value ? st.value : P[base + horizon - 1]);
-    }
-    planCost[p] = 1 / btc;
-  }
-  const summarize = (arr) => {
-    const rel = Array.from(arr, (c) => (c / price - 1) * 100).sort((a, b) => a - b);
-    return { p10: quantile(rel, 0.1), median: quantile(rel, 0.5), p90: quantile(rel, 0.9), beatLump: rel.filter((x) => x < 0).length / rel.length };
-  };
-  return { plan: summarize(planCost), dca: summarize(dcaCost) };
-}
-
 /** Crash-Checkliste: typische Kapitulationsmerkmale, jeweils mit aktuellem Stand. */
 export function crashChecklist(a, { fng = [], derivs = null, c4 = null } = {}) {
   const v = a.values;
@@ -158,3 +167,4 @@ export function crashChecklist(a, { fng = [], derivs = null, c4 = null } = {}) {
   const hits = items.filter((i) => i.ok === true).length;
   return { items, hits, stabilized: stab };
 }
+

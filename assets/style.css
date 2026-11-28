@@ -288,3 +288,32 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .weekbars span.now { background: var(--s4); }
 .fc-budget { margin: 6px 0 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .fc-budget input { font: inherit; width: 120px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+
+/* KI-Blasen-Monitor */
+.phases { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin: 8px 0 6px; }
+.phases span { font-size: 11px; text-align: center; padding: 6px 2px; background: var(--chip-bg); color: var(--ink-2); line-height: 1.2; }
+.phases span:first-child { border-radius: 6px 0 0 6px; } .phases span:last-child { border-radius: 0 6px 6px 0; }
+.phases span.on { background: var(--serious); color: #0b0b0b; font-weight: 700; }
+.phases span.on.p-none, .phases span.on.p-base { background: var(--good); color: #fff; }
+.phases span.on.p-burst { background: var(--critical); color: #fff; }
+.bubble-head { display: flex; gap: 32px; flex-wrap: wrap; margin: 8px 0; align-items: flex-end; }
+
+/* Tägliche Kaufempfehlung */
+.advice { border: 1px solid var(--border); border-left: 4px solid var(--s1); border-radius: 10px; padding: 12px 14px; margin: 8px 0; }
+.advice.a-strong { border-left-color: var(--good); } .advice.a-weak { border-left-color: var(--serious); } .advice.a-none { border-left-color: var(--critical); }
+.advice .big { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.advice .big small { font-size: 15px; font-weight: 500; color: var(--ink-2); margin-left: 6px; }
+.advice ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+.advice .guard { color: var(--critical-ink); font-weight: 600; }
+.fc-budget input { width: 110px; }
+
+/* Plan-Einstellungen */
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 16px; margin-top: 8px; }
+.settings-grid label { display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); }
+.settings-grid input { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
+.progress { height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+.progress span { display: block; height: 100%; background: var(--s1); }
+
+.log-buy { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; }
+.log-buy input[type=number] { width: 110px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
+.advice .warn { color: var(--ink); background: color-mix(in srgb, var(--warning) 25%, transparent); border-radius: 4px; padding: 0 4px; }

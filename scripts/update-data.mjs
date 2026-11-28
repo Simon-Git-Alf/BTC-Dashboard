@@ -270,7 +270,7 @@ async function aiStatement(context) {
       system: 'Du bist ein nüchterner Krypto-Marktanalyst. Du schreibst auf Deutsch, knapp und sachlich, ohne Gedankenstriche und ohne Floskeln. Du gibst keine Anlageberatung und erfindest keine Fakten: Du stützt dich ausschließlich auf die gelieferten Daten und Schlagzeilen.',
       messages: [{
         role: 'user',
-        content: `Schreibe drei kurze Abschnitte und beginne jeden mit seiner Markierung in einer eigenen Zeile.\n\n[STIMMUNG]\n3 bis 4 Sätze zur Stimmung am Bitcoin-Markt: dominierende Themen aus Nachrichten und Foren, ob die Stimmung zu den technischen Indikatoren passt oder ihnen widerspricht, und worauf man in den nächsten Tagen achten sollte.\n\n[MAKRO]\n4 bis 6 Sätze zu Makro und Risiken: KI-Sektor (Überhitzung oder Abkühlung), Chip-Konflikt USA/China laut Schlagzeilen und Marktreaktion, Yen und Japan-Zinsen, Strategy (MSTR), Kreditmärkte und Verschuldung, Wettmärkte. Nenne die auffälligsten Warnsignale aus dem Risiko-Radar und ordne ein, was das für Bitcoin bedeuten kann. Wenn Daten fehlen, sag das statt zu raten.\n\n[MEDIEN]\n2 bis 3 Sätze: Wo unterscheiden sich etablierte Medien und alternative Quellen in Themen, Erzählung und Tonfall? Benenne konkrete Gegensätze, ohne Partei zu ergreifen und ohne Behauptungen einer Seite als Tatsache darzustellen.\n\nAntworte nur mit den drei Abschnitten.\n\n<daten>\n${JSON.stringify(context, null, 1)}\n</daten>`,
+        content: `Schreibe drei kurze Abschnitte und beginne jeden mit seiner Markierung in einer eigenen Zeile.\n\n[STIMMUNG]\n3 bis 4 Sätze zur Stimmung am Bitcoin-Markt: dominierende Themen aus Nachrichten und Foren, ob die Stimmung zu den technischen Indikatoren passt oder ihnen widerspricht, und worauf man in den nächsten Tagen achten sollte.\n\n[MAKRO]\n4 bis 6 Sätze zu Makro und Risiken: KI-Blase (Phase und Risiko eines weiteren Einbruchs, Ansteckung für Bitcoin), Chip-Konflikt USA/China laut Schlagzeilen und Marktreaktion, Yen und Japan-Zinsen, Strategy (MSTR), Kreditmärkte und Verschuldung, Wettmärkte. Nenne die auffälligsten Warnsignale aus dem Risiko-Radar und ordne ein, was das für Bitcoin bedeuten kann. Wenn Daten fehlen, sag das statt zu raten.\n\n[MEDIEN]\n2 bis 3 Sätze: Wo unterscheiden sich etablierte Medien und alternative Quellen in Themen, Erzählung und Tonfall? Benenne konkrete Gegensätze, ohne Partei zu ergreifen und ohne Behauptungen einer Seite als Tatsache darzustellen.\n\nAntworte nur mit den drei Abschnitten.\n\n<daten>\n${JSON.stringify(context, null, 1)}\n</daten>`,
       }],
     });
     if (response.stop_reason === 'refusal') return null;
@@ -289,7 +289,7 @@ async function aiStatement(context) {
 function macroContext(m) {
   const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o && o[k] !== undefined).map((k) => [k, o[k]]));
   return {
-    ki_sektor_ueberhitzung_0_100: m.ai.score,
+    ki_blase: m.bubble ? { risiko_0_100: m.bubble.risk, phase: m.bubble.phase.label, fallhoehe_pct: m.bubble.fall, korrelation_btc_nasdaq: m.bubble.corrBtcQqq } : null,
     ki_aktien: m.ai.rows.map((r) => ({ symbol: r.symbol, kurs: r.last, abstand_sma200_pct: r.distSma200, perf_1j_pct: r.y1, vom_hoch_pct: r.drawdown })),
     strategy: { aktie: pick(m.strategy.price, ['last', 'm1', 'y1', 'drawdown']), relativ_zu_btc: m.strategy.vsBtc, bestaende: m.strategy.holdings },
     risiko_radar: m.radar.items.map((i) => `${i.label}: ${i.display} (${i.level})`),

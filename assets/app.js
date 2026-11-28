@@ -1,6 +1,7 @@
 import { getCandles, getCandles4h, getFearGreed, getDerivatives, getCommunity, getJSON, CANDLE_SOURCES } from './sources.js';
 import { shortTerm, impliedFromAbove, predictionView } from './shortterm.js';
-import { simulate, lowStats, buildLadder, evaluate, crashChecklist } from './forecast.js';
+import { simulate, lowStats, crashChecklist, REGIME_DE } from './forecast.js';
+import { planToday, planBacktest } from './advisor.js';
 import { analyze, oscillatorState, fngLabelDe } from './analysis.js';
 import { lineChart } from './charts.js';
 
@@ -305,18 +306,40 @@ function alignSeries(list, index = false) {
   return { x: xs, series };
 }
 
+const PHASES = [['none', 'Keine Blase'], ['hot', 'Überhitzung'], ['burst', 'Platzen beginnt'], ['selloff', 'Ausverkauf'], ['base', 'Bodenbildung']];
 function renderAi(d) {
   const m = d.macro;
-  if (!m || !m.ai) { $('ai-table').querySelector('tbody').innerHTML = '<tr><td colspan="4" class="muted">Keine Daten</td></tr>'; return; }
-  const sc = m.ai.score;
-  const z = sc === null ? ['k. A.', 'neutral'] : sc >= 80 ? ['Stark überhitzt', 'critical'] : sc >= 60 ? ['Heiß', 'serious'] : sc >= 40 ? ['Normal', 'neutral'] : sc >= 20 ? ['Abgekühlt', 'good'] : ['Stark abgekühlt', 'good'];
-  chip($('ai-chip'), `${z[0]} · ${sc ?? 'k. A.'}/100`, z[1]);
-  $('ai-table').querySelector('tbody').innerHTML = m.ai.rows.map((r) => `<tr><td>${escapeHtml(r.name)} <span class="tiny muted">${r.symbol}</span></td><td class="num">${pctS(r.y1, 0)}</td><td class="num">${pctS(r.distSma200, 0)}</td><td class="num">${pctS(r.drawdown, 0)}</td></tr>`).join('');
-  const sp = m.ai.rows.filter((r) => r.spark);
-  const colors = { NVDA: 'var(--s1)', SOXX: 'var(--s2)', QQQ: 'var(--s3)' };
-  const { x, series } = alignSeries(sp.map((r) => ({ name: r.name, short: r.symbol, color: colors[r.symbol] || 'var(--s4)', points: r.spark })), true);
-  $('ai-legend').innerHTML = series.map((s) => `<span style="--c:${s.color}">${escapeHtml(s.name)}</span>`).join('') + '<span class="muted" style="--c:transparent">indexiert, Start = 100</span>';
-  if (x.length) lineChart($('ai-chart'), { x, series, endLabels: true, yFormat: (v) => nf(0).format(v), ttFormat: (v) => nf(1).format(v), label: 'KI-Aktien indexiert' });
+  const bb = m && m.bubble;
+  if (!m || !m.ai || !bb) { $('ai-table').querySelector('tbody').innerHTML = '<tr><td colspan="4" class="muted">Keine Daten (entstehen beim nächsten Lauf der Action)</td></tr>'; chip($('ai-chip'), 'k. A.', 'neutral'); return; }
+  const r = bb.risk;
+  const z = r === null ? ['k. A.', 'neutral'] : r >= 65 ? ['Hohes Risiko', 'critical'] : r >= 45 ? ['Erhöhtes Risiko', 'serious'] : r >= 25 ? ['Mäßiges Risiko', 'warning'] : ['Geringes Risiko', 'good'];
+  chip($('ai-chip'), `${z[0]} · ${r ?? 'k. A.'}/100`, z[1]);
+  $('ai-phases').innerHTML = PHASES.map(([k, l]) => `<span class="${k === bb.phase.key ? `on p-${k}` : ''}">${l}</span>`).join('');
+  $('ai-phase-text').innerHTML = `<strong>${escapeHtml(bb.phase.label)}:</strong> ${escapeHtml(bb.phase.text)}`;
+  $('ai-risk').textContent = r === null ? 'k. A.' : `${r}/100`;
+  $('ai-contagion').textContent = bb.contagion ? bb.contagion[0].toUpperCase() + bb.contagion.slice(1) : 'k. A.';
+  $('ai-corr').textContent = bb.corrBtcQqq === null ? '' : `Korrelation BTC zu Nasdaq 100 (90 Tage): ${num(bb.corrBtcQqq, 2)}. ${bb.corrBtcQqq > 0.5 ? 'Ein Tech-Einbruch würde Bitcoin sehr wahrscheinlich mitziehen.' : bb.corrBtcQqq > 0.25 ? 'Bitcoin läuft teilweise mit Tech-Aktien.' : 'Bitcoin bewegt sich derzeit weitgehend unabhängig von Tech-Aktien.'}`;
+  $('ai-parts').innerHTML = bb.parts.map((p) => {
+    const lvl = p.s === null ? ['●', 'flat'] : p.s >= 60 ? ['▲', 'down'] : p.s >= 35 ? ['●', 'flat'] : ['▼', 'up'];
+    const val = p.raw === null ? 'k. A.' : p.unit === '%' ? `${num(p.raw, 0)} %` : num(p.raw, 0);
+    return `<li><span class="arr ${lvl[1]}">${lvl[0]}</span><span>${escapeHtml(p.label)}</span><span class="sv">${val} · ${p.s ?? 'k. A.'}/100</span><span class="sd">${escapeHtml(p.note)}</span></li>`;
+  }).join('');
+  const rows = m.ai.rows;
+  $('ai-table').querySelector('tbody').innerHTML = rows.map((x) => `<tr><td>${escapeHtml(x.name)} <span class="tiny muted">${x.symbol}</span></td><td class="num">${pctS(x.drawdown, 0)}</td><td class="num">${x.fall === undefined || x.fall === null ? 'k. A.' : signed(x.fall, 0)}</td><td>${x.distSma200 === null ? 'k. A.' : x.distSma200 >= 0 ? '<span class="up">▲ intakt</span>' : '<span class="down">▼ gebrochen</span>'}</td></tr>`).join('');
+  // Abstand vom laufenden Hoch (Underwater-Chart)
+  const colors = { NVDA: 'var(--s1)', SOXX: 'var(--s2)', QQQ: 'var(--s3)', ORCL: 'var(--s4)' };
+  const sp = rows.filter((x) => x.spark && colors[x.symbol]).map((x) => {
+    let mx = -Infinity;
+    return { name: x.name, short: x.symbol, color: colors[x.symbol], points: x.spark.map(([t, v]) => { mx = Math.max(mx, v); return [t, (v / mx - 1) * 100]; }) };
+  });
+  if (sp.length) {
+    const { x, series } = alignSeries(sp);
+    $('ai-legend').innerHTML = series.map((s2) => `<span style="--c:${s2.color}">${escapeHtml(s2.name)}</span>`).join('') + '<span class="muted" style="--c:transparent">Linien: −20 % Bärenmarkt, −50 % Crash</span>';
+    const lo = Math.min(-55, ...series.flatMap((s2) => s2.values.filter((v) => v !== null)));
+    lineChart($('ai-chart'), { x, series, endLabels: true, yMin: Math.floor(lo / 10) * 10, yMax: 0, refLines: [{ y: -20 }, { y: -50 }], yFormat: (v) => `${nf(0).format(v)} %`, ttFormat: (v) => `${nf(1).format(v)} %`, label: 'Abstand vom Hoch der KI-Leitwerte' });
+  }
+  const item = m.radar.items.find((i) => i.key === 'bubble');
+  $('ai-scenario').innerHTML = item && item.scenario ? scenarioHtml(item.scenario) : '';
 }
 
 function renderStrategy(d) {
@@ -485,22 +508,108 @@ function renderBreaking(d) {
 
 // ---------------- Kauf-Forecast ----------------
 let fcHorizon = 90;
-const BUDGET_KEY = 'btc-dash-budget';
-function getBudget() {
-  const inp = $('fc-budget-input');
-  const v = parseFloat(inp.value);
-  return Number.isFinite(v) && v > 0 ? v : 0;
+const PLAN_KEY = 'btc-dash-plan-v2';
+const PLAN_FIELDS = ['pl-budget', 'pl-start', 'pl-end', 'pl-res', 'pl-l1', 'pl-l2', 'pl-inv', 'pl-resused', 'pl-todaybought', 'pl-todaydate'];
+// Datum als lokaler Tag (YYYY-MM-DD), unabhängig von UTC
+const isoDay = (t) => { const x = new Date(t); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+function localDay(str) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+  if (!m || +m[1] < 2000 || +m[1] > 2100) return null;
+  return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
 }
+function readPlan() {
+  const num2 = (id) => { const v = parseFloat($(id).value); return Number.isFinite(v) && v >= 0 ? v : 0; };
+  const start = localDay($('pl-start').value) ?? localDay(isoDay(Date.now()));
+  const end = localDay($('pl-end').value) ?? localDay('2027-03-31');
+  return {
+    budget: num2('pl-budget'), start, end,
+    reservePct: Math.min(0.6, num2('pl-res') / 100), levels: [num2('pl-l1'), num2('pl-l2')].filter((x) => x > 0),
+    invested: num2('pl-inv'), reserveUsed: num2('pl-resused'),
+    todayBought: $('pl-todaydate').value === isoDay(Date.now()) ? num2('pl-todaybought') : 0,
+  };
+}
+function savePlan() {
+  try { localStorage.setItem(PLAN_KEY, JSON.stringify(Object.fromEntries(PLAN_FIELDS.map((f) => [f, $(f).value])))); } catch { /* kein Speicher */ }
+}
+let backtestCache = null, backtestKey = null;
 
 function renderForecast(a, d) {
   const closes = d.candles.map((k) => k.c);
   const seed = Math.floor(Date.now() / 864e5); // gleicher Tag = gleiche Simulation
-  const sim = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: fcHorizon, paths: 2000, seed });
-  const low = lowStats(sim);
-  const lad = buildLadder(sim, low, { supports: a.supports });
-  const ev = evaluate(sim, lad);
-  state.fc = { sim, low, lad, ev };
+  const sma200 = a.ma.sma200;
+  const cfg = readPlan();
+  const daysLeft = Math.max(1, Math.round((cfg.end - new Date(new Date().toDateString()).getTime()) / 864e5) + 1);
 
+  // Simulation bis Planende (für die Chance der Reserve-Limits) und für den gewählten Zeitraum
+  const simPlan = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: Math.min(730, daysLeft), paths: 2000, seed, sma200 });
+  const lowPlan = lowStats(simPlan);
+  const sim = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: fcHorizon, paths: 2000, seed: seed + 1, sma200 });
+  const low = lowStats(sim);
+  const plan = planToday({ a, d, cfg, low: lowPlan });
+  state.plan = plan;
+  const eur = (x) => `${nf(0).format(x)} €`;
+
+  // --- Empfehlung ---
+  const cls2 = plan.errors.length || plan.phase === 'pending' ? 'a-none' : plan.m >= 1.1 ? 'a-strong' : plan.m <= 0.6 ? 'a-weak' : '';
+  const ra = plan.reserveAction;
+  const head = plan.phase === 'error' ? 'Keine Empfehlung'
+    : plan.phase === 'pending' ? 'Heute nichts kaufen'
+      : plan.today > 0.5 ? `Heute ${eur(plan.today)} kaufen` : 'Heute nichts weiter kaufen';
+  const sub = plan.phase === 'active' || plan.phase === 'release'
+    ? `${escapeHtml(plan.label)} · Faktor ${num(plan.m, 2)}${plan.week > 0 ? ` · Richtwert diese Woche ${eur(plan.week)}` : ''}${plan.progress.todayBought > 0 ? ` · heute schon eingetragen ${eur(plan.progress.todayBought)}` : ''}`
+    : escapeHtml(plan.label);
+  $('fc-advice').className = `advice ${cls2}`;
+  $('fc-advice').innerHTML = `<div class="eyebrow">Empfehlung für heute, ${dateOnly.format(new Date())}</div>
+    <div class="big">${head}<small>${sub}</small></div>
+    ${ra ? `<div class="small"><strong>Reserve:</strong> ${escapeHtml(ra.text)} <strong>${eur(ra.amount)}</strong></div>` : ''}
+    <ul>${plan.errors.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}${plan.warnings.map((g) => `<li><span class="warn">Hinweis:</span> ${escapeHtml(g)}</li>`).join('')}${plan.guards.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}
+      ${plan.phase === 'release' ? `<li><strong>Nachlauf:</strong> Das Planende ist erreicht. Restliches Kernbudget und ungenutzte Reserve werden über ${plan.progress.daysInRelease} weitere Tage verteilt.</li>` : ''}
+      <li><strong>Bodenbildung:</strong> ${plan.bottom.score <= -0.3 ? 'Der Abverkauf verschärft sich noch, die Rate ist gesenkt.' : plan.bottom.score >= 0.3 ? 'Es gibt Anzeichen einer Bodenbildung, die Rate ist erhöht.' : 'Keine klare Richtung, Rate nahe normal.'} (Signal ${num(plan.bottom.score * 100, 0)}/100)</li>
+      <li><strong>Bewertung:</strong> ${plan.val >= 0.3 ? 'günstig' : plan.val <= -0.3 ? 'teuer' : 'neutral'} (${num(plan.val * 100, 0)}/100). ${plan.val > 0 && plan.bottom.score > 0 ? 'Günstige Bewertung verstärkt die Erhöhung.' : ''}</li>
+      <li><strong>Marktphase:</strong> ${REGIME_DE[plan.reg.raw] || 'k. A.'}${plan.reg.raw ? ` seit ${plan.reg.since} Tagen${plan.reg.isConfirmed ? '' : ' (noch unbestätigt)'}` : ''}.</li></ul>
+    <div class="tiny muted">Nach dem Kauf unten eintragen, dann gilt der Tag als erledigt. Wer nicht täglich kauft, nimmt den Wochen-Richtwert; nicht gekaufte Beträge verteilen sich automatisch auf die restlichen Tage.</div>`;
+  const amt = $('log-amount');
+  if (document.activeElement !== amt) amt.value = ra ? Math.round(ra.amount) : Math.round(plan.today);
+  if (document.activeElement !== $('log-reserve')) $('log-reserve').checked = !!ra && plan.today <= 0.5;
+
+  // --- Plan-Stand ---
+  const pr = plan.progress;
+  $('fc-status').querySelector('tbody').innerHTML = [
+    ['Investiert', `${eur(pr.invested)} von ${eur(cfg.budget)} (${num(pr.pct * 100, 0)} %)<div class="progress"><span style="width:${Math.min(100, pr.pct * 100)}%"></span></div>`],
+    ['Zeit vergangen', `${num(pr.elapsedPct * 100, 0)} % · noch ${pr.daysLeft} Tage bis ${dateOnly.format(new Date(cfg.end))}<div class="progress"><span style="width:${pr.elapsedPct * 100}%"></span></div>`],
+    ['Kernbudget übrig', `${eur(pr.coreLeft)} von ${eur(pr.coreBudget)}`],
+    ['Normale Tagesrate', `${eur(pr.daysLeft ? pr.coreLeft / pr.daysLeft : pr.coreLeft)} (Faktor 1)`],
+    ['Reserve übrig', `${eur(pr.reserveLeft)} von ${eur(pr.reserveBudget)}`],
+  ].map(([k, v]) => `<tr><td>${k}</td><td class="num">${v}</td></tr>`).join('');
+
+  // --- Reserve ---
+  $('fc-reserve').querySelector('tbody').innerHTML = plan.levels.length ? plan.levels.map((l) => `<tr><td>${usd(l.level)}${l.filled ? ' <span class="tiny muted">(ausgeführt)</span>' : l.hitNow ? ' <strong class="up">jetzt erreicht</strong>' : ''}</td><td class="num">${signed(l.dist, 1)}</td><td class="num">${l.prob === null ? 'k. A.' : `${num(l.prob * 100, 0)} %`}</td><td class="num">${eur(l.amount)}</td></tr>`).join('') : (plan.progress.reserveBudget > 0 ? '<tr><td colspan="4" class="muted">Keine Reserve-Limits gesetzt.</td></tr>' : '<tr><td colspan="4" class="muted">Keine Crash-Reserve eingestellt.</td></tr>');
+  $('fc-reserve-rules').textContent = 'Freigabe-Regeln: Wird ein Limit erreicht, wird diese Tranche gekauft (Limits werden von oben nach unten abgearbeitet). Bei bestätigtem Bullenmarkt wird die ungenutzte Reserve auf die restlichen Plantage verteilt, nach Planende über 5 Wochen. Die Chance ist aus der Simulation bis Planende geschätzt.';
+
+  // --- Faktoren ---
+  const bp = plan.bottom.parts;
+  const fmtRaw = (k, r) => (typeof r === 'string' ? r : k === 'ema' ? signed(r, 1) : k === 'vol' ? num(r, 2) : num(r, 0));
+  $('fc-factors').querySelector('tbody').innerHTML = Object.entries(bp).map(([k, p]) => `<tr><td>${escapeHtml(p.label)}</td><td class="num">${escapeHtml(fmtRaw(k, p.raw))}</td><td class="num ${cls(p.s)}">${p.s === null ? 'k. A.' : `${p.s > 0 ? '+' : ''}${num(p.s * 100, 0)}`}</td></tr>`).join('')
+    + `<tr><td><strong>Bodenbildungs-Signal (Mittel)</strong></td><td class="num"></td><td class="num ${cls(plan.bottom.score)}"><strong>${num(plan.bottom.score * 100, 0)}</strong></td></tr>`
+    + `<tr><td>Bewertung (Mayer Multiple ${num(a.mayer, 2)}, 200-Wochen-Linie)</td><td class="num"></td><td class="num ${cls(plan.val)}">${num(plan.val * 100, 0)}</td></tr>`
+    + `<tr><td><strong>Faktor für die Tagesrate</strong></td><td class="num"></td><td class="num"><strong>${num(plan.m, 2)}</strong></td></tr>`;
+
+  // --- Historischer Test ---
+  const key = `${d.candles.length}-${d.candles[d.candles.length - 1].t}`;
+  if (backtestKey !== key) { backtestCache = planBacktest(d.candles); backtestKey = key; }
+  const bt = backtestCache;
+  if (!bt.n) { $('fc-backtest').innerHTML = '<p class="small muted">Für den historischen Test reicht die verfügbare Kurshistorie gerade nicht aus (Live-Quelle mit kurzer Historie).</p>'; }
+  else {
+  const tbl = (rows) => `<table class="table"><thead><tr><th>Variante</th><th class="num">Median</th><th class="num">schlechteste 10 %</th><th class="num">schlimmster</th><th class="num">besser als Sparplan</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${escapeHtml(r.name)}</td><td class="num">${num(r.median, 1)} %</td><td class="num">${num(r.p90, 1)} %</td><td class="num">${num(r.worst, 1)} %</td><td class="num">${r.beat === null ? '' : `${num(r.beat * 100, 0)} %`}</td></tr>`).join('')}</tbody></table>`;
+  $('fc-backtest').innerHTML = `<p class="small muted">${bt.n} Zeiträume à ${Math.round(bt.H / 30)} Monate seit ${dateOnly.format(new Date(bt.from))} (Start alle 14 Tage). Kennzahl: Wie weit lag der Ø-Kaufpreis über dem tiefsten Kurs des Zeitraums? Kleiner ist besser. Reserve-Limits im Test relativ zum Startkurs (−24 % und −33 %).</p>
+    ${tbl(bt.all)}${bt.bear ? `<div class="eyebrow" style="margin-top:8px">Nur Starts im Bärenmarkt (${bt.nBear}), vergleichbar mit heute</div>${tbl(bt.bear)}` : ''}
+    <p class="small">Einordnung: Das Bodenbildungs-Signal verändert das Ergebnis kaum (im Rahmen des Zufalls). Die Crash-Reserve wirkt wie eine Versicherung: über alle Zeiträume leicht teurer, aber deutlich mildere schlimmste Fälle; in Bärenmarkt-Phasen verbessert sie Median und schlimmsten Fall. Die Zeiträume überlappen sich, und es gab nur einen großen Bärenmarkt; die Aussagekraft ist begrenzt.</p>`;
+  }
+
+  // --- Tiefpunkt-Simulation ---
+  $('fc-regime').textContent = sim.regime
+    ? `Start in der Phase „${REGIME_DE[sim.regime]}“; die Phase kann im Verlauf wechseln (historische Übergangswahrscheinlichkeiten). Phasentrend statistisch geschrumpft: ${signed(sim.driftMonth, 1)} pro Monat. Volatilität: Mischung aus aktuellem und langfristigem Wert.`
+    : 'Simulation ohne Phasenmodell.';
   const rows = [
     ['Wird in 75 % der Fälle erreicht', low.q75],
     ['Wird in 50 % der Fälle erreicht (Median)', low.q50],
@@ -509,31 +618,15 @@ function renderForecast(a, d) {
   ];
   $('fc-low').querySelector('tbody').innerHTML = rows.map(([l, v]) => `<tr><td>${l}</td><td class="num">${usd(v)}</td><td class="num">${signed((v / a.price - 1) * 100, 1)}</td></tr>`).join('')
     + `<tr><td colspan="3" class="tiny muted">Tiefster Kurs innerhalb von ${fcHorizon} Tagen. In ${num(low.noLowerShare * 100, 0)} % der Simulationen wird der heutige Kurs nicht mehr unterschritten.</td></tr>`;
-
   const maxW = Math.max(...low.byWeek);
   $('fc-weeks').innerHTML = low.byWeek.map((x, w) => `<span class="${w === 0 ? 'now' : w >= low.best.from && w <= low.best.to ? 'hl' : ''}" style="height:${(x / maxW) * 100}%" title="${w === 0 ? 'Heute ist das Tief' : `Woche ${w}`}: ${num(x * 100, 1)} %"></span>`).join('');
-  $('fc-when').innerHTML = `Am häufigsten fällt das Tief in <strong>Woche ${low.best.from} bis ${low.best.to}</strong> (${num(low.best.share * 100, 0)} % der Simulationen). Die Verteilung ist aber breit: Bei Zufallsbewegungen liegt das Tief oft am Anfang oder am Ende des Zeitraums. Ein exaktes Timing ist deshalb kaum möglich, gestaffelte Käufe sind robuster.`;
+  $('fc-when').innerHTML = `Am häufigsten fällt das Tief in <strong>Woche ${low.best.from} bis ${low.best.to}</strong> (${num(low.best.share * 100, 0)} % der Simulationen). Die Verteilung ist breit; ein exaktes Timing ist kaum möglich. Deshalb verteilt der Plan die Käufe über die Zeit und hält eine Reserve für tiefe Kurse.`;
 
-  const budget = getBudget();
-  const money = (sh) => (budget ? `${nf(0).format(budget * sh)} €` : '');
-  $('fc-plan').querySelector('tbody').innerHTML =
-    `<tr><td>Sparplan<div class="tiny muted">wöchentlich über ${fcHorizon} Tage</div></td><td class="num">laufend</td><td class="num"></td><td class="num">100 %</td><td class="num">${num(lad.dcaShare * 100, 0)} %</td><td class="num">${money(lad.dcaShare)}</td></tr>`
-    + lad.steps.map((st) => `<tr><td>${escapeHtml(st.label)}${st.anchor ? `<div class="tiny muted">an ${escapeHtml(st.anchor)}</div>` : ''}</td><td class="num">${usd(st.value)}</td><td class="num">${signed(st.dist, 1)}</td><td class="num">${num(st.prob * 100, 0)} %</td><td class="num">${num(st.share * 100, 0)} %</td><td class="num">${money(st.share)}</td></tr>`).join('');
-
-  const p = ev.plan, q = ev.dca;
-  $('fc-eval').innerHTML = `<div class="eyebrow">Test in der Simulation: Ø-Einstand im Vergleich zum Kauf zum heutigen Kurs</div>
-    <p class="small"><strong>Kaufplan:</strong> im Median ${signed(p.median, 1)}, in ${num(p.beatLump * 100, 0)} % der Fälle günstiger als heute. Gute Fälle (10 %): ${signed(p.p10, 1)}, schlechte Fälle (10 %): ${signed(p.p90, 1)}.</p>
-    <p class="small"><strong>Reiner Sparplan:</strong> im Median ${signed(q.median, 1)}, Spanne ${signed(q.p10, 1)} bis ${signed(q.p90, 1)}.</p>
-    <p class="small">Der Kaufplan holt in fallenden Märkten deutlich bessere Einstiege, zahlt bei schnell steigenden Kursen aber mehr, weil tiefe Stufen dann nicht ausgeführt werden. Er tauscht also Chance gegen das Risiko, einen Anstieg teurer nachzukaufen.</p>`;
-
+  // --- Crash-Checkliste ---
   const ck = crashChecklist(a, { fng: d.fng, derivs: d.derivs, c4: d.c4 });
   $('fc-crash').innerHTML = ck.items.map((i) => `<li><span class="${i.ok ? 'ok' : 'no'}" aria-label="${i.ok ? 'erfüllt' : 'nicht erfüllt'}">${i.ok === null ? '·' : i.ok ? '✓' : '✕'}</span>${escapeHtml(i.label)} <span class="muted">(${escapeHtml(String(i.value))})</span></li>`).join('');
   const stabTxt = ck.stabilized === null ? '' : ck.stabilized ? ' Der 4h-Kurs schließt über seiner 21er-EMA: erstes Stabilisierungszeichen.' : ' Der 4h-Kurs liegt noch unter seiner 21er-EMA: noch keine Stabilisierung.';
-  $('fc-crash-text').textContent = (ck.hits >= 4
-    ? `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Historisch lagen solche Phasen oft nahe an wichtigen Tiefs. Strategie im Crash: bestehende Kauf-Limits nicht stornieren, eine zusätzliche Tranche erst nach Stabilisierung einsetzen, keine Hebelprodukte.`
-    : ck.hits >= 2
-      ? `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Erhöhte Angst, aber noch kein vollständiges Kapitulationsbild. Kaufplan laufen lassen, Liquidität für tiefere Stufen bereithalten.`
-      : `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Kein Crash-Umfeld; Kaufplan und Sparplan regulär.`) + stabTxt;
+  $('fc-crash-text').textContent = `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt.${ck.hits >= 4 ? ' Historisch lagen solche Phasen oft nahe an wichtigen Tiefs; Reserve-Limits stehen lassen.' : ''}` + stabTxt;
 }
 
 // ---------------- Ablauf ----------------
@@ -541,28 +634,18 @@ let state = null;
 
 function renderAll() {
   const { a, d } = state;
-  renderHeader(a, d);
-  renderHero(a);
-  renderMood(a, d);
-  renderShort(a, d);
-  renderBreaking(d);
-  renderForecast(a, d);
-  renderRadar(d);
-  renderPredContext(a, d);
-  renderChips(d);
-  renderMedia(d);
-  renderAi(d);
-  renderStrategy(d);
-  renderCredit(d);
-  renderPredictions(d);
-  renderMacroNews(d);
-  renderTiles(a, d);
-  renderTables(a, d);
-  renderSignals(a);
-  renderDerivs(a, d);
-  renderHeadlines(d);
-  renderStatus(d);
-  renderCharts(a, d);
+  const steps = [
+    ['Kopfzeile', () => renderHeader(a, d)], ['Gesamtbild', () => renderHero(a)], ['Stimmung', () => renderMood(a, d)],
+    ['Kurzfrist-Kompass', () => renderShort(a, d)], ['Eilmeldungen', () => renderBreaking(d)], ['Kaufplan', () => renderForecast(a, d)],
+    ['Risiko-Radar', () => renderRadar(d)], ['Wettmärkte-Einordnung', () => renderPredContext(a, d)], ['Chip-Konflikt', () => renderChips(d)],
+    ['Medien-Kontrast', () => renderMedia(d)], ['KI-Blase', () => renderAi(d)], ['Strategy', () => renderStrategy(d)], ['Kredit', () => renderCredit(d)],
+    ['Wettmärkte', () => renderPredictions(d)], ['Makro-News', () => renderMacroNews(d)], ['Kacheln', () => renderTiles(a, d)],
+    ['Tabellen', () => renderTables(a, d)], ['Signale', () => renderSignals(a)], ['Derivate', () => renderDerivs(a, d)],
+    ['Stimmen', () => renderHeadlines(d)], ['Quellen', () => renderStatus(d)], ['Charts', () => renderCharts(a, d)],
+  ];
+  const failed = [];
+  for (const [name, fn] of steps) { try { fn(); } catch (e) { failed.push(name); console.error(name, e); } }
+  if (failed.length) { $('error').hidden = false; $('error').textContent = `Einige Bereiche konnten nicht angezeigt werden: ${failed.join(', ')}. Die übrigen Daten sind aktuell.`; }
 }
 
 function renderChartsOnly() {
@@ -596,9 +679,26 @@ async function load() {
 
 function bindOnce() {
   $('refresh-btn').addEventListener('click', load);
-  try { const b = localStorage.getItem(BUDGET_KEY); if (b) $('fc-budget-input').value = b; } catch { /* kein Speicher */ }
-  $('fc-budget-input').addEventListener('input', () => {
-    try { localStorage.setItem(BUDGET_KEY, $('fc-budget-input').value); } catch { /* kein Speicher */ }
+  try {
+    const saved = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null');
+    if (saved) for (const id of PLAN_FIELDS) if (saved[id] !== undefined && saved[id] !== null) $(id).value = saved[id];
+  } catch { /* kein Speicher */ }
+  if (localDay($('pl-start').value) === null) { $('pl-start').value = isoDay(Date.now()); savePlan(); }
+  if (localDay($('pl-end').value) === null) { $('pl-end').value = '2027-03-31'; savePlan(); }
+  for (const id of PLAN_FIELDS) $(id).addEventListener('input', () => { savePlan(); if (state) renderForecast(state.a, state.d); });
+  $('log-btn').addEventListener('click', () => {
+    const v = parseFloat($('log-amount').value);
+    if (!Number.isFinite(v) || v <= 0) { $('log-msg').textContent = 'Bitte einen Betrag größer 0 eingeben.'; return; }
+    const add = (id, x) => { $(id).value = String(Math.round(((parseFloat($(id).value) || 0) + x) * 100) / 100); };
+    add('pl-inv', v);
+    if ($('log-reserve').checked) add('pl-resused', v);
+    else {
+      const today = isoDay(Date.now());
+      if ($('pl-todaydate').value !== today) { $('pl-todaydate').value = today; $('pl-todaybought').value = '0'; }
+      add('pl-todaybought', v);
+    }
+    savePlan();
+    $('log-msg').textContent = `${nf(0).format(v)} € eingetragen${$('log-reserve').checked ? ' (Reserve)' : ''}.`;
     if (state) renderForecast(state.a, state.d);
   });
   document.querySelectorAll('[data-fh]').forEach((b) => b.addEventListener('click', () => {
