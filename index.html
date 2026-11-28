@@ -198,29 +198,44 @@
     <!-- Kauf-Forecast -->
     <section class="card" aria-labelledby="h-fc">
       <div class="card-head">
-        <h2 id="h-fc">Kaufempfehlung, Forecast &amp; Crash-Strategie</h2>
+        <h2 id="h-fc">Kaufplan, Forecast &amp; Crash-Reserve</h2>
         <div class="seg" role="group" aria-label="Zeitraum">
           <button data-fh="30">30 T</button>
           <button data-fh="90" class="active">90 T</button>
           <button data-fh="180">180 T</button>
         </div>
       </div>
-      <div class="fc-budget small">
-        <label for="fc-budget-input">Budget gesamt</label> <input id="fc-budget-input" type="number" min="0" step="100" value="10000" inputmode="decimal"> €
-        <label for="fc-invested-input">bereits investiert</label> <input id="fc-invested-input" type="number" min="0" step="100" value="0" inputmode="decimal"> €
-        <span class="muted tiny">(bleibt nur in deinem Browser)</span>
-      </div>
-      <div class="advice" id="fc-advice"></div>
-      <div class="eyebrow" style="margin-top:12px">Plan für das restliche Budget</div>
-      <table class="table" id="fc-plan">
-        <thead><tr><th>Tranche</th><th class="num">Kurs</th><th class="num">Abstand</th><th class="num">Chance (90 T)</th><th class="num">Anteil</th><th class="num">Betrag</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <div class="pred-context" id="fc-eval"></div>
-      <details class="breakdown"><summary>Alle Faktoren der Empfehlung</summary>
-        <table class="table" id="fc-factors"><thead><tr><th>Faktor</th><th class="num">Wert</th><th class="num">Wirkung</th></tr></thead><tbody></tbody></table>
-        <p class="tiny muted">Wirkung: Beitrag zum Kauf-Score (positiv = heute mehr kaufen). Der Score bestimmt den Anteil des verbleibenden Budgets, der heute investiert wird (zwischen 5 % und 55 %); Schutzregeln können ihn begrenzen.</p>
+      <details class="breakdown plan-settings" id="fc-settings" open>
+        <summary>Plan-Einstellungen (bleiben nur in deinem Browser gespeichert)</summary>
+        <div class="settings-grid small">
+          <label>Budget gesamt (€)<input id="pl-budget" type="number" min="0" step="100" value="10000" inputmode="decimal"></label>
+          <label>Planstart<input id="pl-start" type="date"></label>
+          <label>Planende<input id="pl-end" type="date" value="2027-03-31"></label>
+          <label>Crash-Reserve (%)<input id="pl-res" type="number" min="0" max="60" step="5" value="25"></label>
+          <label>Reserve-Limit 1 ($)<input id="pl-l1" type="number" min="0" step="500" value="45000"></label>
+          <label>Reserve-Limit 2 ($)<input id="pl-l2" type="number" min="0" step="500" value="40000"></label>
+          <label>Bereits investiert gesamt (€)<input id="pl-inv" type="number" min="0" step="10" value="0"></label>
+          <label>davon aus der Reserve (€)<input id="pl-resused" type="number" min="0" step="10" value="0"></label>
+        </div>
       </details>
+      <div class="advice" id="fc-advice"></div>
+      <div class="two-col two-col-inner">
+        <div>
+          <div class="eyebrow">Plan-Stand</div>
+          <table class="table" id="fc-status"><tbody></tbody></table>
+        </div>
+        <div>
+          <div class="eyebrow">Crash-Reserve</div>
+          <table class="table" id="fc-reserve"><thead><tr><th>Limit</th><th class="num">Abstand</th><th class="num">Chance bis Planende</th><th class="num">Betrag</th></tr></thead><tbody></tbody></table>
+          <p class="tiny muted" id="fc-reserve-rules"></p>
+        </div>
+      </div>
+      <details class="breakdown"><summary>Warum diese Tagesrate? (Bodenbildungs-Signal und Bewertung)</summary>
+        <table class="table" id="fc-factors"><thead><tr><th>Signal</th><th class="num">Wert</th><th class="num">Wirkung</th></tr></thead><tbody></tbody></table>
+        <p class="tiny muted">Tagesrate = verbleibendes Kernbudget ÷ verbleibende Tage × Faktor. Faktor = 1 + 0,5 × Bodensignal, bei Bodenbildung und günstiger Bewertung zusätzlich + 0,5 × Bodensignal × Bewertung; begrenzt auf 0,5 bis 2. Nicht gekaufte Beträge verteilen sich automatisch auf die restlichen Tage.</p>
+      </details>
+      <div class="eyebrow" style="margin-top:16px">Historischer Test dieser Logik</div>
+      <div id="fc-backtest"></div>
       <div class="eyebrow" style="margin-top:16px">Simulation des Tiefpunkts</div>
       <p class="small muted">2.000 simulierte Kursverläufe auf Basis echter Bitcoin-Tagesbewegungen. Das Modell zeigt Wahrscheinlichkeiten, keine Vorhersage.</p>
       <p class="small" id="fc-regime"></p>
@@ -238,7 +253,7 @@
       <div class="eyebrow" style="margin-top:16px">Crash-Checkliste: Kapitulationsmerkmale</div>
       <ul class="checklist small" id="fc-crash"></ul>
       <p class="small" id="fc-crash-text"></p>
-      <p class="muted tiny">Keine Anlageberatung. Simulationen beruhen auf vergangenen Kursbewegungen; Extremereignisse können stärker ausfallen. Die Empfehlung wird bei jedem Laden neu berechnet und kann sich täglich ändern. Nicht ausgeführte Tranchen werden im Test am Ende des Zeitraums zum dann gültigen Kurs gekauft.</p>
+      <p class="muted tiny">Keine Anlageberatung. Simulationen beruhen auf vergangenen Kursbewegungen; Extremereignisse können stärker ausfallen. Die Tagesrate wird bei jedem Laden neu berechnet. Trage Käufe unter „Bereits investiert“ ein, damit der Plan stimmt.</p>
     </section>
 
     <!-- Chip-Konflikt -->

@@ -306,3 +306,10 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .advice ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
 .advice .guard { color: var(--critical-ink); font-weight: 600; }
 .fc-budget input { width: 110px; }
+
+/* Plan-Einstellungen */
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 16px; margin-top: 8px; }
+.settings-grid label { display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); }
+.settings-grid input { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
+.progress { height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+.progress span { display: block; height: 100%; background: var(--s1); }

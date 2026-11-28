@@ -17,7 +17,7 @@ Tägliches Dashboard zur Lage am Bitcoin-Markt: technische Indikatoren, Fear & G
 | Stimmen | Schlagzeilen (CoinDesk, Cointelegraph, Bitcoin Magazine, Decrypt, Google News), Hacker News, Stocktwits, optional Reddit |
 | Kurzfrist-Kompass | 4-Stunden-Signale (EMA 9/21, MACD, RSI), Tagestrend, Funding, Wettmarkt-Median, statistische Kursspannen 24 Std./7 Tage |
 | Eilmeldungen | Watcher Guru (öffentlicher Telegram-Kanal), alle 2 Stunden aktualisiert |
-| Kaufempfehlung & Forecast | Tägliche Empfehlung (Anteil des Restbudgets für heute) aus acht Faktoren mit Schutzregeln, Limit-Orders und Trend-Reserve; Monte-Carlo-Simulation des Tiefpunkts; Test gegen Sofortkauf; Crash-Checkliste |
+| Kaufplan & Forecast | Festes Budget bis zu einem Enddatum: Tagesrate = Restbudget ÷ Resttage × Faktor (0,5 bis 2) nach Bodenbildungs-Signal und Bewertung; Crash-Reserve mit Limits und Freigabe-Regeln; historischer Test (`node scripts/backtest-strategies.mjs`); Tiefpunkt-Simulation mit Phasenwechseln; Crash-Checkliste |
 | Makro & Risiko-Radar | Ampel mit Eskalationspfaden (Auslöser, Messgröße, Folgen für BTC) aus USD/JPY, VIX, Anleihe-Risikoaufschlägen, Finanzstress-Indizes, Renditen (USA, Deutschland, Japan), Stablecoin-Bindung, Strategy, Nasdaq, Nvidia |
 | KI-Blasen-Monitor | Einbruch-Risiko (Fallhöhe, Trendbruch, Kreditstress, Schlagzeilen), Phase, Ansteckung für BTC (Korrelation zum Nasdaq), Abstand vom Hoch der Leitwerte |
 | Strategy (MSTR) | Aktie, Entwicklung relativ zu BTC, Bitcoin-Bestand, Einstandspreis, Buchgewinn |
