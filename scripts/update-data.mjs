@@ -89,6 +89,71 @@ async function collectNews() {
   return out;
 }
 
+// ---------------- Medien-Kontrast ----------------
+// Etablierte Medien über Google News (Quellenfilter), alternative Quellen über ihre RSS-Feeds.
+const MAINSTREAM_QUERIES = [
+  ['Etablierte Medien (EN)', 'bitcoin (site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:ft.com OR site:wsj.com OR site:apnews.com OR site:nytimes.com)', 'en'],
+  ['Etablierte Medien (DE)', 'Bitcoin (site:handelsblatt.com OR site:faz.net OR site:spiegel.de OR site:tagesschau.de OR site:sueddeutsche.de OR site:zeit.de OR site:boerse.ard.de)', 'de'],
+];
+const ALT_FEEDS = [
+  ['ZeroHedge', 'https://feeds.feedburner.com/zerohedge/feed'],
+  ['Wolf Street', 'https://wolfstreet.com/feed/'],
+  ['Lyn Alden', 'https://www.lynalden.com/feed/'],
+  ['Arthur Hayes', 'https://cryptohayes.medium.com/feed'],
+  ['Blocktrainer', 'https://www.blocktrainer.de/feed/'],
+  ['Mises DE', 'https://www.misesde.org/feed/'],
+  ['Naked Capitalism', 'https://www.nakedcapitalism.com/feed'],
+];
+const RELEVANT = /bitcoin|btc|crypto|krypto|fed\b|federal reserve|inflation|debt|schulden|dollar|gold|yen|japan|china|chip|\bai\b|ki-|recession|rezession|bank|treasury|liquidity|liquidität|zins|rate|bond|anleihe|stablecoin|etf|saylor|strategy|nvidia/i;
+const TOPICS = [
+  ['Notenbanken/Zinsen', /fed\b|federal reserve|rate cut|rate hike|zins|ezb|ecb|boj|powell|notenbank/i],
+  ['Inflation/Geldentwertung', /inflation|debase|geldentwertung|money printing|gelddrucken/i],
+  ['Schulden/Anleihen', /debt|schulden|bond|anleihe|treasury|deficit|defizit/i],
+  ['KI/Tech', /\bai\b|ki-|nvidia|chip|tech/i],
+  ['China/Geopolitik', /china|taiwan|tariff|zoll|sanction|sanktion|export/i],
+  ['ETF/Institutionelle', /etf|blackrock|institution|saylor|strategy/i],
+  ['Regulierung', /regulat|sec\b|ban\b|verbot|regulierung|gesetz/i],
+  ['Crash/Rezession', /crash|recession|rezession|collapse|panic|panik|liquidation/i],
+  ['Gold/Sachwerte', /gold|silver|silber/i],
+  ['Liquidität/Banken', /liquidity|liquidität|bank|repo/i],
+];
+
+async function collectMediaContrast() {
+  const group = () => ({ items: [] });
+  const main = group(), alt = group();
+  const since = Date.now() - 72 * 3600e3;
+  for (const [name, q, lang] of MAINSTREAM_QUERIES) {
+    try {
+      const loc = lang === 'de' ? 'hl=de&gl=DE&ceid=DE:de' : 'hl=en-US&gl=US&ceid=US:en';
+      const items = parseRss(await fetchText(`https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:3d`)}&${loc}`)).filter((i) => RELEVANT.test(i.title)).slice(0, 15);
+      items.forEach((i) => {
+        const src = (i.title.match(/ - ([^-]+)$/) || [])[1] || name;
+        main.items.push({ title: i.title.replace(/ - [^-]+$/, ''), url: i.url, source: src.trim(), date: i.date });
+      });
+      status(name, true, items.length);
+    } catch (e) { status(name, false, 0, e.message); }
+  }
+  await Promise.all(ALT_FEEDS.map(async ([name, url]) => {
+    try {
+      const items = parseRss(await fetchText(url)).filter((i) => (!i.date || i.date >= since - 4 * 864e5) && RELEVANT.test(i.title)).slice(0, 8);
+      items.forEach((i) => alt.items.push({ title: i.title, url: i.url, source: name, date: i.date }));
+      status(`Alternativ: ${name}`, true, items.length);
+    } catch (e) { status(`Alternativ: ${name}`, false, 0, e.message); }
+  }));
+  const finish = (g) => {
+    g.items.forEach((i) => { i.tone = tone(i.title); });
+    g.items.sort((a, b) => (b.date || 0) - (a.date || 0));
+    g.positive = g.items.filter((i) => i.tone > 0).length;
+    g.negative = g.items.filter((i) => i.tone < 0).length;
+    g.neutral = g.items.length - g.positive - g.negative;
+    g.score = g.items.length ? Math.round(50 + (g.items.reduce((a, i) => a + i.tone, 0) / g.items.length) * 50) : null;
+    g.topics = TOPICS.map(([t, re]) => [t, g.items.filter((i) => re.test(i.title)).length]).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([t]) => t);
+    g.items = g.items.slice(0, 25);
+    return g;
+  };
+  return { mainstream: finish(main), alternative: finish(alt) };
+}
+
 const SUBREDDITS = ['Bitcoin', 'BitcoinMarkets', 'CryptoCurrency'];
 
 // Reddit blockiert anonyme Anfragen von GitHub-Servern. Mit einer eigenen Reddit-App
@@ -176,7 +241,7 @@ async function aiStatement(context) {
       system: 'Du bist ein nüchterner Krypto-Marktanalyst. Du schreibst auf Deutsch, knapp und sachlich, ohne Gedankenstriche und ohne Floskeln. Du gibst keine Anlageberatung und erfindest keine Fakten: Du stützt dich ausschließlich auf die gelieferten Daten und Schlagzeilen.',
       messages: [{
         role: 'user',
-        content: `Schreibe zwei kurze Abschnitte und beginne jeden mit seiner Markierung in einer eigenen Zeile.\n\n[STIMMUNG]\n3 bis 4 Sätze zur Stimmung am Bitcoin-Markt: dominierende Themen aus Nachrichten und Foren, ob die Stimmung zu den technischen Indikatoren passt oder ihnen widerspricht, und worauf man in den nächsten Tagen achten sollte.\n\n[MAKRO]\n3 bis 5 Sätze zu Makro und Risiken: KI-Sektor (Überhitzung oder Abkühlung), Strategy (MSTR), Kreditmärkte und Verschuldung, Wettmärkte. Nenne die auffälligsten Warnsignale aus dem Risiko-Radar und ordne ein, was das für Bitcoin bedeuten kann. Wenn Daten fehlen, sag das statt zu raten.\n\nAntworte nur mit den beiden Abschnitten.\n\n<daten>\n${JSON.stringify(context, null, 1)}\n</daten>`,
+        content: `Schreibe drei kurze Abschnitte und beginne jeden mit seiner Markierung in einer eigenen Zeile.\n\n[STIMMUNG]\n3 bis 4 Sätze zur Stimmung am Bitcoin-Markt: dominierende Themen aus Nachrichten und Foren, ob die Stimmung zu den technischen Indikatoren passt oder ihnen widerspricht, und worauf man in den nächsten Tagen achten sollte.\n\n[MAKRO]\n4 bis 6 Sätze zu Makro und Risiken: KI-Sektor (Überhitzung oder Abkühlung), Chip-Konflikt USA/China laut Schlagzeilen und Marktreaktion, Yen und Japan-Zinsen, Strategy (MSTR), Kreditmärkte und Verschuldung, Wettmärkte. Nenne die auffälligsten Warnsignale aus dem Risiko-Radar und ordne ein, was das für Bitcoin bedeuten kann. Wenn Daten fehlen, sag das statt zu raten.\n\n[MEDIEN]\n2 bis 3 Sätze: Wo unterscheiden sich etablierte Medien und alternative Quellen in Themen, Erzählung und Tonfall? Benenne konkrete Gegensätze, ohne Partei zu ergreifen und ohne Behauptungen einer Seite als Tatsache darzustellen.\n\nAntworte nur mit den drei Abschnitten.\n\n<daten>\n${JSON.stringify(context, null, 1)}\n</daten>`,
       }],
     });
     if (response.stop_reason === 'refusal') return null;
@@ -184,7 +249,7 @@ async function aiStatement(context) {
     if (!text) return null;
     const part = (tag) => { const m = text.match(new RegExp(`\\[${tag}\\]\\s*([\\s\\S]*?)(?=\\n\\s*\\[[A-Z]+\\]|$)`)); return m ? m[1].trim() : null; };
     const statement = part('STIMMUNG') || text;
-    return { model: response.model, statement, macro: part('MAKRO'), generated: new Date().toISOString() };
+    return { model: response.model, statement, macro: part('MAKRO'), media: part('MEDIEN'), generated: new Date().toISOString() };
   } catch (e) {
     console.error('Claude-Statement fehlgeschlagen:', e.message);
     return null;
@@ -199,6 +264,8 @@ function macroContext(m) {
     ki_aktien: m.ai.rows.map((r) => ({ symbol: r.symbol, kurs: r.last, abstand_sma200_pct: r.distSma200, perf_1j_pct: r.y1, vom_hoch_pct: r.drawdown })),
     strategy: { aktie: pick(m.strategy.price, ['last', 'm1', 'y1', 'drawdown']), relativ_zu_btc: m.strategy.vsBtc, bestaende: m.strategy.holdings },
     risiko_radar: m.radar.items.map((i) => `${i.label}: ${i.display} (${i.level})`),
+    chip_konflikt_maerkte: (m.chips ? m.chips.rows : []).map((r) => `${r.name}: 1 Monat ${r.m1} %, vom Hoch ${r.drawdown} %`),
+    usd_jpy: m.usdjpy ? { kurs: m.usdjpy.last, monat_pct: m.usdjpy.m1 } : null,
     kredit_und_schulden: Object.fromEntries(Object.entries(m.fred).map(([k, v]) => [v.label, `${v.value} ${v.unit} (vor 1 Jahr: ${v.y1 ?? 'k. A.'})`])),
     wettmaerkte: [...m.predictions.polymarket, ...m.predictions.kalshi].map((e) => ({ titel: e.title, maerkte: e.markets.slice(0, 12).map((x) => `${x.label}: ${x.prob} %`) })),
     schlagzeilen: Object.fromEntries(Object.entries(m.news).map(([k, v]) => [k, v.slice(0, 6).map((n) => n.title)])),
@@ -224,6 +291,9 @@ async function main() {
     console.error('Kursdaten fehlgeschlagen:', e.message);
     try { market = JSON.parse(await readFile(new URL('market.json', DATA), 'utf8')); } catch { /* keine alten Daten */ }
   }
+
+  let media = null;
+  try { media = await collectMediaContrast(); } catch (e) { console.error('Medien-Kontrast fehlgeschlagen:', e.message); }
 
   let macro = null;
   try { macro = await buildMacro(); } catch (e) { console.error('Makrodaten fehlgeschlagen:', e.message); }
@@ -265,6 +335,7 @@ async function main() {
       .slice(0, 40)
       .map(({ title, url, source, kind, tone: t, score: s, comments }) => ({ title, url, source, kind, tone: t, score: s ?? null, comments: comments ?? null })),
     sources: sourceStatus.sort((a, b) => a.name.localeCompare(b.name)),
+    mediaContrast: media,
     ai: null,
   };
 
@@ -288,6 +359,10 @@ async function main() {
       schlagzeilen_und_forentitel: sentiment.headlines.slice(0, 30).map((h) => `[${h.source}] ${h.title}`),
       stocktwits_beispiele: stocktwits ? stocktwits.samples : [],
       makro: macro ? macroContext(macro) : 'nicht verfügbar',
+      medien_kontrast: media ? {
+        etablierte_medien: { tonalitaet: media.mainstream.score, themen: media.mainstream.topics, schlagzeilen: media.mainstream.items.slice(0, 15).map((i) => `[${i.source}] ${i.title}`) },
+        alternative_quellen: { tonalitaet: media.alternative.score, themen: media.alternative.topics, schlagzeilen: media.alternative.items.slice(0, 15).map((i) => `[${i.source}] ${i.title}`) },
+      } : 'nicht verfügbar',
     };
     sentiment.ai = await aiStatement(ctx);
   }

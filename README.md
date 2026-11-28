@@ -15,11 +15,14 @@ Tägliches Dashboard zur Lage am Bitcoin-Markt: technische Indikatoren, Fear & G
 | Signale & Marken | Kauf- und Verkaufssignale, Unterstützungen und Widerstände |
 | Derivate | Funding Rate, Open Interest, Long/Short-Verhältnis (Binance Futures) |
 | Stimmen | Schlagzeilen (CoinDesk, Cointelegraph, Bitcoin Magazine, Decrypt, Google News), Hacker News, Stocktwits, optional Reddit |
-| Makro & Risiko-Radar | Ampel aus VIX, Anleihe-Risikoaufschlägen, Finanzstress-Indizes, Renditen (USA, Deutschland, Japan), Stablecoin-Bindung, Strategy, Nasdaq, Nvidia |
+| Kurzfrist-Kompass | 4-Stunden-Signale (EMA 9/21, MACD, RSI), Tagestrend, Funding, Wettmarkt-Median, statistische Kursspannen 24 Std./7 Tage |
+| Makro & Risiko-Radar | Ampel mit Eskalationspfaden (Auslöser, Messgröße, Folgen für BTC) aus USD/JPY, VIX, Anleihe-Risikoaufschlägen, Finanzstress-Indizes, Renditen (USA, Deutschland, Japan), Stablecoin-Bindung, Strategy, Nasdaq, Nvidia |
 | KI-Blasen-Monitor | Überhitzung der KI-Aktien (Nvidia, Microsoft, Alphabet, Amazon, Meta, Oracle, Broadcom, AMD, TSMC) |
 | Strategy (MSTR) | Aktie, Entwicklung relativ zu BTC, Bitcoin-Bestand, Einstandspreis, Buchgewinn |
 | Kredit & Verschuldung | US-Staatsschulden, Schuldenquote, Zinsausgaben, Renditen, Fed-Bilanz, Risikoaufschläge (FRED) |
-| Wettmärkte | Wahrscheinlichkeiten für BTC-Kursmarken (Polymarket, Kalshi) |
+| Wettmärkte | Wahrscheinlichkeiten für BTC-Kursmarken (Polymarket, Kalshi), Vergleich mit Volatilitätsmodell und technische Einordnung |
+| Chip-Konflikt USA/China | Halbleiter, ASML, China-Aktien, Meldungen, Eskalationspfad |
+| Medien-Kontrast | Etablierte Medien vs. alternative Quellen (ZeroHedge, Wolf Street, Naked Capitalism, Lyn Alden, Arthur Hayes, Blocktrainer, Mises DE): Tonalität, Themen, KI-Gegenüberstellung |
 | Makro-Nachrichten | KI, Strategy, Kredit/CDS, Verschuldung, Black Swan |
 
 ## Wie es funktioniert
