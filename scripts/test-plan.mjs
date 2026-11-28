@@ -8,7 +8,7 @@ const candles = mk.candles.map(([t,o,h,l,c,v])=>({t,o,h,l,c,v}));
 const a0 = analyze({ candles, fng: mk.fng });
 const d = { candles, fng: mk.fng, macro, source: 'Binance' };
 const D = (s) => { const [y,m,dd] = s.split('-').map(Number); return new Date(y, m-1, dd).getTime(); };
-const base = { budget: 10000, start: D('2026-11-28'), end: D('2027-03-31'), reservePct: 0.25, levels: [45000, 40000], invested: 0, reserveUsed: 0, todayBought: 0 };
+const base = { budget: 10000, start: D('2026-11-28'), end: D('2027-03-31'), reservePct: 0.25, levels: [45000, 40000], invested: 0, reserveUsed: 0, todayBought: 0, lastBuy: null, minBuy: 0 };
 const now = new Date(2026, 10, 28, 12).getTime();
 const withPrice = (p, chg = a0.values.change24h) => ({ ...a0, price: p, values: { ...a0.values, change24h: chg } });
 let ok = 0, bad = 0;
@@ -31,11 +31,11 @@ check('3 Stablecoin-Alarm: heute 0, Woche 0, keine Reserve-Aktion', r.today === 
 // 4 Nachlauf: 35 Tage nach Planende täglich der Empfehlung folgen
 let cfg = { ...base, start: D('2026-08-01'), end: D('2026-11-27'), invested: 6000, reserveUsed: 0 };
 let spent = 0;
-for (let k = 0; k < 40; k++) { const t = new Date(2026, 10, 28 + k, 12).getTime(); const x = planToday({ a: a0, d, cfg, now: t }); const buy = x.today; cfg = { ...cfg, invested: cfg.invested + buy, reserveUsed: cfg.reserveUsed + Math.max(0, Math.min(buy, x.progress.reserveLeft - 0)) * 0 }; spent += buy; }
+for (let k = 0; k < 40; k++) { const t = new Date(2026, 10, 28 + k, 12).getTime(); const x = planToday({ a: a0, d, cfg, now: t }); const buy = x.today; cfg = { ...cfg, invested: cfg.invested + buy, lastBuy: buy > 0 ? dayStart(t) : cfg.lastBuy }; spent += buy; }
 check('4 Nachlauf: Rest (4000 €) wird innerhalb 35 Tagen vollständig investiert', Math.abs(spent - 4000) < 1, `investiert ${spent.toFixed(2)} €`);
 // 5 Nach Eintragen gilt der Tag als erledigt
 r = planToday({ a: a0, d, cfg: base, now }); const t1 = r.today;
-r = planToday({ a: a0, d, cfg: { ...base, invested: t1, todayBought: t1 }, now });
+r = planToday({ a: a0, d, cfg: { ...base, invested: t1, todayBought: t1, lastBuy: dayStart(now) }, now });
 check('5 Nach Eintragen: heute nichts weiter', r.today < 0.01 && r.label === 'Für heute erledigt', `vorher ${t1.toFixed(2)}, danach ${r.today.toFixed(4)}`);
 // 6 Ende inklusive und letzter Tag
 r = planToday({ a: a0, d, cfg: { ...base, invested: 7000 }, now: new Date(2027, 2, 31, 1, 30).getTime() });
@@ -67,12 +67,33 @@ check('20 Veralteter Kurs: Warnung und Hinweis am Limit', r.warnings.some(w => /
 console.log(`\n${ok} OK, ${bad} Fehler`);
 // Zusatz: Nachlauf mit korrekt als Reserve eingetragenen Käufen ebenfalls vollständig
 { let c2 = { ...base, start: D('2026-08-01'), end: D('2026-11-27'), invested: 6000, reserveUsed: 0 }, sp = 0;
-  for (let k = 0; k < 40; k++) { const t = new Date(2026, 10, 28 + k, 12).getTime(); const x = planToday({ a: a0, d, cfg: c2, now: t }); c2 = { ...c2, invested: c2.invested + x.today }; sp += x.today; }
+  for (let k = 0; k < 40; k++) { const t = new Date(2026, 10, 28 + k, 12).getTime(); const x = planToday({ a: a0, d, cfg: c2, now: t }); c2 = { ...c2, invested: c2.invested + x.today, lastBuy: x.today > 0 ? dayStart(t) : c2.lastBuy }; sp += x.today; }
   check('4b Nachlauf: nie über Budget, auch bei weiterem Eintragen', Math.abs(sp - 4000) < 1 && c2.invested <= 10000.01, `investiert ${sp.toFixed(2)} €, gesamt ${c2.invested.toFixed(2)}`); }
 // Zusatz: ganzer Plan, täglich befolgt, endet exakt beim Budget (Kernbudget bis Ende, Reserve im Nachlauf)
 { let c3 = { ...base }, sp = 0, days = 0;
-  for (let k = 0; k < 170; k++) { const t = new Date(2026, 10, 28 + k, 12).getTime(); const x = planToday({ a: a0, d, cfg: c3, now: t }); c3 = { ...c3, invested: c3.invested + x.today }; sp += x.today; if (x.today > 0) days = k; }
+  for (let k = 0; k < 170; k++) { const t = new Date(2026, 10, 28 + k, 12).getTime(); const x = planToday({ a: a0, d, cfg: c3, now: t }); c3 = { ...c3, invested: c3.invested + x.today, lastBuy: x.today > 0 ? dayStart(t) : c3.lastBuy }; sp += x.today; if (x.today > 0) days = k; }
   check('Gesamter Plan täglich befolgt: genau das Budget investiert', Math.abs(c3.invested - 10000) < 1, `${c3.invested.toFixed(2)} € investiert, letzter Kauf an Tag ${days}`); }
 // Zusatz: Bullenmarkt-Freigabe verteilt Reserve und bleibt im Budget
 console.log(`\n${ok} OK, ${bad} Fehler (inkl. Zusatztests)`);
+
+// ---------- Mindestkauf (5 % des Budgets = 500 €) ----------
+{ const mb = { ...base, minBuy: 500 };
+  let x = planToday({ a: a0, d, cfg: mb, now });
+  check('M1 Erster Tag: unter 500 € kein Kauf, nächster Kauf angekündigt', x.today === 0 && x.nextBuy && x.nextBuy.days >= 5, `fällig ${x.due.toFixed(2)} €, nächster in ${x.nextBuy && x.nextBuy.days} Tagen`);
+  const t9 = new Date(2026, 10, 28 + 9, 12).getTime();
+  x = planToday({ a: a0, d, cfg: mb, now: t9 });
+  check('M2 Nach 10 Tagen ohne Kauf: Kauf ≥ 500 €', x.today >= 500, `${x.today.toFixed(2)} €`);
+  // Ganzer Plan mit Mindestkauf, täglich befolgt
+  let c = { ...mb }, buys = [];
+  for (let k = 0; k < 175; k++) { const t = new Date(2026, 10, 28 + k, 12).getTime(); const y = planToday({ a: a0, d, cfg: c, now: t }); if (y.today > 0) { buys.push({ k, amt: y.today, last: y.dayTarget >= y.progress.coreLeft - 0.01 }); c = { ...c, invested: c.invested + y.today, lastBuy: dayStart(t) }; } }
+  const small = buys.filter((b, i) => b.amt < 499.99 && i < buys.length - 1);
+  check('M3 Ganzer Plan: genau das Budget investiert', Math.abs(c.invested - 10000) < 1, `${c.invested.toFixed(2)} € in ${buys.length} Käufen`);
+  check('M4 Alle Käufe ≥ 500 € (außer dem allerletzten Restkauf)', small.length === 0, small.map(b => b.amt.toFixed(0)).join(', ') || `kleinster ${Math.min(...buys.map(b=>b.amt)).toFixed(0)} €`);
+  // Reserve-Rest unter Mindestkauf wird nicht einzeln gekauft
+  x = planToday({ a: withPrice(44000), d, cfg: { ...mb, invested: 1240, reserveUsed: 1240 }, now });
+  check('M5 Reserve-Rest 10 € unter Mindestkauf: kein Einzelkauf', !x.reserveAction);
+  x = planToday({ a: withPrice(44000), d, cfg: mb, now });
+  check('M6 Volle Reserve-Tranche (1.250 €) wird gekauft', x.reserveAction && Math.round(x.reserveAction.amount) === 1250);
+}
+console.log(`\n${ok} OK, ${bad} Fehler (mit Mindestkauf)`);
 if (bad) process.exit(1);

@@ -53,7 +53,7 @@ const RELEASE_DAYS = 35;
 
 /**
  * Heutige Empfehlung für den Plan.
- * cfg: { budget, start, end (lokale Tagesbeginne; Ende inklusive), reservePct, levels: [$...], invested, reserveUsed, todayBought }
+ * cfg: { budget, start, end (lokale Tagesbeginne; Ende inklusive), reservePct, levels: [$...], invested, reserveUsed, todayBought, lastBuy (lokaler Tag des letzten Kaufs aus dem Kernbudget), minBuy (€) }
  * todayBought: heute bereits eingetragene Käufe aus dem Kernbudget (sind auch in invested enthalten).
  */
 export function planToday({ a, d, cfg, low = null, now = Date.now() }) {
@@ -96,26 +96,49 @@ export function planToday({ a, d, cfg, low = null, now = Date.now() }) {
   const daysInRelease = Math.max(0, daysBetween(today0, releaseEnd));
   const bullRelease = !notStarted && daysLeft > 0 && reg.confirmed === 'bull' && reserveLeft > 1;
 
-  let phase, dayTarget = 0, pool0 = 0, week = 0;
+  // Ansparen bis zum Mindestbetrag: Seit dem letzten Kauf läuft pro Tag die normale Rate auf (× Faktor).
+  // Gekauft wird erst, wenn der fällige Betrag den Mindestkauf erreicht, am letzten Tag einer Phase oder wenn der Rest kleiner ist.
+  const minBuy = Math.max(0, cfg.minBuy || 0);
+  let phase, pool0 = 0, rate = 0, daysPhase = 0, phaseStart = cfg.start, due = 0, lastDay = false, poolNow = 0;
   const coreLeft0 = coreLeft + todayBought; // Stand zu Tagesbeginn
   if (errors.length) phase = 'error';
   else if (notStarted) phase = 'pending';
   else if (daysLeft > 0) {
     phase = 'active';
     pool0 = coreLeft0 + (bullRelease ? reserveLeft : 0);
-    const base = pool0 / daysLeft;
-    dayTarget = daysLeft === 1 ? (knife ? pool0 * 0.5 : pool0) : base * m;
-    week = Math.min(pool0, base * 7 * m);
+    poolNow = coreLeft + (bullRelease ? reserveLeft : 0);
+    daysPhase = daysLeft;
     if (bullRelease) guards.push('Bullenmarkt bestätigt: die ungenutzte Reserve wird mit auf die restlichen Plantage verteilt.');
-    if (daysLeft === 1 && knife) guards.push('Letzter Plantag mit starkem Tagesverlust: nur die Hälfte heute, der Rest wird im Nachlauf verteilt.');
   } else {
     phase = 'release';
     pool0 = totalLeft + todayBought;
-    const left = Math.max(1, daysInRelease);
-    dayTarget = daysInRelease <= 1 ? (knife ? pool0 * 0.5 : pool0) : (pool0 / left) * m;
-    week = Math.min(pool0, (pool0 / left) * 7 * m);
+    poolNow = totalLeft;
+    daysPhase = Math.max(1, daysInRelease);
+    phaseStart = cfg.end + DAY;
   }
-  let today = Math.max(0, Math.min(dayTarget - todayBought, phase === 'release' || bullRelease ? totalLeft : coreLeft));
+  let daysSince = 0;
+  if (phase === 'active' || phase === 'release') {
+    rate = pool0 / daysPhase;
+    lastDay = daysPhase <= 1;
+    const fromStart = Math.max(1, daysBetween(phaseStart, today0) + 1);
+    daysSince = cfg.lastBuy !== null && cfg.lastBuy !== undefined && cfg.lastBuy >= phaseStart ? Math.max(0, daysBetween(cfg.lastBuy, today0)) : fromStart;
+    daysSince = Math.min(daysSince, fromStart);
+    due = lastDay ? (knife ? pool0 * 0.5 : pool0) : rate * daysSince * m;
+    due = Math.min(due, poolNow);
+    if (lastDay && knife) guards.push('Letzter Tag mit starkem Tagesverlust: nur die Hälfte heute, der Rest wird danach verteilt.');
+  }
+  // Kleiner Rest wird nur gekauft, wenn danach nichts mehr folgt (Nachlauf bzw. keine Reserve mehr); sonst wandert er weiter.
+  const finalPhase = phase === 'release' || (phase === 'active' && totalLeft - poolNow < 0.5);
+  const reachesMin = due >= minBuy - 0.005 || (finalPhase && (lastDay || due >= poolNow - 0.005));
+  let today = due > 0.005 && reachesMin ? due : 0;
+  // Voraussichtlicher nächster Kauf, wenn heute unter dem Mindestbetrag
+  let nextBuy = null;
+  if (!reachesMin && rate * m > 0) {
+    const days = Math.ceil((Math.min(minBuy, poolNow) - due) / (rate * m));
+    nextBuy = { days: Math.max(1, days), amount: Math.min(poolNow, rate * m * (daysSince + Math.max(1, days))) };
+  }
+  let week = Math.min(poolNow, rate * 7 * m);
+  const dayTarget = due;
 
   // Reserve-Limits (absteigend sortiert; Tranche k ist erledigt, wenn insgesamt k+1 Tranchen aus der Reserve gekauft wurden)
   const lv = reserveBudget > 0 ? [...cfg.levels].filter((x) => x > 0).sort((x, y) => y - x) : [];
@@ -129,7 +152,7 @@ export function planToday({ a, d, cfg, low = null, now = Date.now() }) {
   const hits = levels.filter((l) => l.hitNow);
   if (phase === 'active' && !bullRelease && hits.length) {
     const amount = Math.max(0, Math.min(reserveLeft, Math.max(...hits.map((l) => l.cum)) - reserveUsed));
-    if (amount > 0.5) reserveAction = { type: 'limit', amount, text: `Reserve-Limit ${hits.map((l) => Math.round(l.level).toLocaleString('de-DE') + ' $').join(' und ')} erreicht: diese Tranche kaufen und unter „aus der Reserve“ eintragen.` };
+    if (amount > 0.5 && (amount >= Math.min(minBuy, perLevel) - 0.5)) reserveAction = { type: 'limit', amount, text: `Reserve-Limit ${hits.map((l) => Math.round(l.level).toLocaleString('de-DE') + ' $').join(' und ')} erreicht: diese Tranche kaufen und unter „aus der Reserve“ eintragen.` };
   }
 
   if (peg) { today = 0; week = 0; reserveAction = null; guards.push(`${peg.label} im Alarm: heute nichts kaufen, auch nicht aus der Reserve, bis sich die Lage klärt.`); }
@@ -142,9 +165,10 @@ export function planToday({ a, d, cfg, low = null, now = Date.now() }) {
   else if (phase === 'pending') label = `Plan startet am ${new Date(cfg.start).toLocaleDateString('de-DE')}`;
   else if (peg) label = 'Heute nicht kaufen';
   else if (today <= 0.5 && todayBought > 0) label = 'Für heute erledigt';
+  else if (today <= 0.5 && nextBuy) label = 'Betrag sammelt sich bis zum Mindestkauf';
   else if (phase === 'release') label = 'Nachlauf nach Planende';
   else label = m >= 1.4 ? 'Mehr kaufen als üblich' : m >= 1.1 ? 'Etwas mehr als üblich' : m > 0.9 ? 'Normale Rate' : m > 0.6 ? 'Weniger als üblich' : 'Minimum (Abverkauf läuft)';
-  return { phase, today, week, m, label, bottom, val, reg, guards, warnings, errors, levels, reserveAction, progress, dayTarget };
+  return { phase, today, week, m, label, bottom, val, reg, guards, warnings, errors, levels, reserveAction, progress, dayTarget, due, minBuy, nextBuy, rate, daysSince };
 }
 
 // ---------------- Historischer Test ----------------
