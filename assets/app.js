@@ -1,6 +1,6 @@
 import { getCandles, getCandles4h, getFearGreed, getDerivatives, getCommunity, getJSON, CANDLE_SOURCES } from './sources.js';
 import { shortTerm, impliedFromAbove, predictionView } from './shortterm.js';
-import { simulate, lowStats, buildLadder, crashChecklist, buyAdvice, evaluateAdvice } from './forecast.js';
+import { simulate, lowStats, buildLadder, crashChecklist, buyAdvice, evaluateAdvice, REGIME_DE } from './forecast.js';
 import { analyze, oscillatorState, fngLabelDe } from './analysis.js';
 import { lineChart } from './charts.js';
 
@@ -514,15 +514,16 @@ function numInput(id) { const v = parseFloat($(id).value); return Number.isFinit
 function renderForecast(a, d) {
   const closes = d.candles.map((k) => k.c);
   const seed = Math.floor(Date.now() / 864e5); // gleicher Tag = gleiche Simulation
-  const sim = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: fcHorizon, paths: 2000, seed });
+  const sma200 = a.ma.sma200;
+  const sim = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: fcHorizon, paths: 2000, seed, sma200 });
   const low = lowStats(sim);
-  const sim90 = fcHorizon === 90 ? sim : simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: 90, paths: 2000, seed });
+  const sim90 = fcHorizon === 90 ? sim : simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: 90, paths: 2000, seed, sma200 });
   const low90 = fcHorizon === 90 ? low : lowStats(sim90);
-  const sim30 = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: 30, paths: 2000, seed: seed + 1 });
+  const sim30 = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: 30, paths: 2000, seed: seed + 1, sma200 });
   const low30 = lowStats(sim30);
   const ladder = buildLadder(sim90, low90, { supports: a.supports, dcaShare: 0 });
   const crash = crashChecklist(a, { fng: d.fng, derivs: d.derivs, c4: d.c4 });
-  const adv = buyAdvice({ a, st: state.st, macro: d.macro, low30, ladder, crash, fng: d.fng, c4: d.c4 });
+  const adv = buyAdvice({ a, st: state.st, macro: d.macro, low30, ladder, crash, fng: d.fng, c4: d.c4, regime: sim90.regime });
   const ev = evaluateAdvice(sim90, adv);
 
   // --- Empfehlung ---
@@ -533,7 +534,7 @@ function renderForecast(a, d) {
   $('fc-advice').className = `advice ${cls2}`;
   $('fc-advice').innerHTML = `<div class="eyebrow">Empfehlung für heute, ${dateOnly.format(new Date())}</div>
     <div class="big">${escapeHtml(adv.label)}: ${num(adv.todayShare * 100, 0)} %<small>${remaining ? `= ${eur(adv.todayShare)} von ${nf(0).format(remaining)} € verbleibendem Budget` : 'des verbleibenden Budgets'}</small></div>
-    <div class="small muted">Kauf-Score ${adv.score > 0 ? '+' : ''}${num(adv.score * 100, 0)} (−100 abwarten bis +100 kaufen) · aktueller Kurs ${usd(a.price)}</div>
+    <div class="small muted">Kauf-Score ${adv.score > 0 ? '+' : ''}${num(adv.score * 100, 0)} (−100 abwarten bis +100 kaufen) · aktueller Kurs ${usd(a.price)} · Marktphase: ${sim90.regime ? REGIME_DE[sim90.regime] : 'k. A.'}${sim90.regime === 'bear' ? ' (Abwärtsrisiko, Momentum und Makro stärker gewichtet)' : ''}</div>
     <ul>${adv.guards.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}${adv.top.map((f) => `<li><strong>${escapeHtml(f.label)}</strong> (${escapeHtml(f.value)}): ${escapeHtml(f.text)}</li>`).join('')}</ul>`;
 
   // --- Plan für den Rest ---
@@ -545,7 +546,7 @@ function renderForecast(a, d) {
 
   $('fc-eval').innerHTML = `<div class="eyebrow">Wie robust ist dieser Plan? (Test auf 2.000 simulierten Verläufen, 90 Tage)</div>
     <p class="small">Ø-Einstand im Median ${signed(ev.median, 1)} gegenüber einem Komplettkauf heute; in ${num(ev.beatLump * 100, 0)} % der Verläufe günstiger. Bei fallenden Kursen (beste 10 %): ${signed(ev.p10, 1)}. Bei schnell steigenden Kursen (schlechteste 10 %): ${signed(ev.p90, 1)}.</p>
-    <p class="small">Logik: Ein Teil wird heute investiert, damit ein Anstieg nicht komplett verpasst wird. Limit-Orders fangen weitere Rückgänge auf. Die Trend-Reserve kauft erst nach einer bestätigten Wende, so wird nicht im laufenden Abwärtstrend zu früh alles investiert. Die Empfehlung ändert sich mit den Daten; trage gekaufte Beträge oben unter „bereits investiert“ ein, dann bezieht sie sich auf den Rest.</p>`;
+    <p class="small">Logik: Ein Teil wird heute investiert, damit ein Anstieg nicht komplett verpasst wird. Limit-Orders fangen weitere Rückgänge auf. Die Trend-Reserve kauft erst nach einer bestätigten Wende, so wird nicht im laufenden Abwärtstrend zu früh alles investiert. Die Empfehlung ändert sich mit den Daten; trage gekaufte Beträge oben unter „bereits investiert“ ein, dann bezieht sie sich auf den Rest.</p>${sim90.regime === 'bear' ? '<p class="small muted">Hinweis: In der Bärenmarkt-Phase nimmt die Simulation den halbierten historischen Abwärtstrend an. Der Test begünstigt dadurch das Abwarten; steigt der Kurs entgegen dem Trend, wird der Plan teurer (siehe schlechteste 10 %).</p>' : ''}`;
 
   $('fc-factors').querySelector('tbody').innerHTML = adv.factors.map((f) => `<tr><td>${escapeHtml(f.label)}<div class="tiny muted">${escapeHtml(f.text)}</div></td><td class="num">${escapeHtml(f.value)}</td><td class="num ${cls(f.contrib)}">${f.contrib > 0 ? '+' : ''}${num(f.contrib * 100, 0)}</td></tr>`).join('');
 
@@ -556,6 +557,9 @@ function renderForecast(a, d) {
     ['Wird in 25 % der Fälle erreicht', low.q25],
     ['Wird in 10 % der Fälle erreicht (Crash)', low.q10],
   ];
+  $('fc-regime').textContent = sim.regime
+    ? `Marktphase heute: ${REGIME_DE[sim.regime]}. Die Simulation zieht nur Kursbewegungen aus vergleichbaren Phasen der letzten vier Jahre (${sim.regimeDays} Handelstage) und übernimmt deren Trend zur Hälfte: ${signed(sim.driftMonth, 1)} pro Monat. Volatilität skaliert auf den aktuellen Wert.`
+    : 'Simulation ohne Trendannahme (zu wenig vergleichbare Phasen in den Daten).';
   $('fc-low').querySelector('tbody').innerHTML = rows.map(([l, v]) => `<tr><td>${l}</td><td class="num">${usd(v)}</td><td class="num">${signed((v / a.price - 1) * 100, 1)}</td></tr>`).join('')
     + `<tr><td colspan="3" class="tiny muted">Tiefster Kurs innerhalb von ${fcHorizon} Tagen. In ${num(low.noLowerShare * 100, 0)} % der Simulationen wird der heutige Kurs nicht mehr unterschritten.</td></tr>`;
   const maxW = Math.max(...low.byWeek);

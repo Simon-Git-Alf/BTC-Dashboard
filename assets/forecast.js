@@ -21,18 +21,39 @@ const quantile = (sorted, q) => {
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
 };
 
+/** Marktphase eines Tages aus Kurs und SMA 200 (Lage und Steigung über 30 Tage). */
+export function regimeAt(closes, sma200, i) {
+  const s = sma200[i], s30 = sma200[i - 30];
+  if (s === null || s === undefined || s30 === null || s30 === undefined) return null;
+  if (closes[i] < s && s < s30) return 'bear';
+  if (closes[i] > s && s > s30) return 'bull';
+  return 'neutral';
+}
+export const REGIME_DE = { bear: 'Bärenmarkt', bull: 'Bullenmarkt', neutral: 'Übergangsphase' };
+
 /**
- * Simuliert Kurspfade. Historische Tagesrenditen der letzten ~4 Jahre werden ohne Trend (mittelwertbereinigt)
- * und auf die aktuelle 30-Tage-Volatilität skaliert in 5-Tages-Blöcken gezogen (erhält Volatilitäts-Cluster und dicke Ränder).
+ * Simuliert Kurspfade per Block-Bootstrap echter Tagesrenditen, skaliert auf die aktuelle 30-Tage-Volatilität.
+ * Mit sma200 werden nur Renditen aus der gleichen Marktphase wie heute gezogen (Bär, Bulle, Übergang).
+ * Deren Trend fließt halbiert ein (Schrumpfung wegen kleiner Stichprobe); ohne sma200 gibt es keinen Trend.
  */
-export function simulate({ closes, price, vol30, horizon = 90, paths = 2000, seed = 1 }) {
-  const rets = [];
-  for (let i = Math.max(1, closes.length - 1460); i < closes.length; i++) rets.push(Math.log(closes[i] / closes[i - 1]));
+export function simulate({ closes, price, vol30, horizon = 90, paths = 2000, seed = 1, sma200 = null }) {
+  const start0 = sma200 ? 31 : Math.max(31, closes.length - 1460); // Phasenmodell: volle Historie, sonst letzte 4 Jahre
+  const all = [];
+  for (let i = start0; i < closes.length; i++) all.push({ r: Math.log(closes[i] / closes[i - 1]), reg: sma200 ? regimeAt(closes, sma200, i - 1) : null });
+  const nowReg = sma200 ? regimeAt(closes, sma200, closes.length - 1) : null;
+  let pool = all;
+  let regime = null;
+  if (nowReg) {
+    const same = all.filter((x) => x.reg === nowReg);
+    if (same.length >= 120) { pool = same; regime = nowReg; }
+  }
+  const rets = pool.map((x) => x.r);
   const mean = rets.reduce((a, b) => a + b, 0) / rets.length;
   const sd = Math.sqrt(rets.reduce((a, b) => a + (b - mean) ** 2, 0) / (rets.length - 1));
   const target = vol30 ? vol30 / 100 / Math.sqrt(365) : sd;
   const k = target / sd;
-  const r = rets.map((x) => (x - mean) * k);
+  const drift = regime ? mean * 0.5 : 0;
+  const r = rets.map((x) => (x - mean) * k + drift);
   const rand = rng(seed);
   const B = 5;
   const P = new Float32Array(paths * horizon);
@@ -50,7 +71,7 @@ export function simulate({ closes, price, vol30, horizon = 90, paths = 2000, see
     }
     minP[p] = mn; minDay[p] = md; finalP[p] = P[p * horizon + horizon - 1];
   }
-  return { P, minP, minDay, finalP, paths, horizon, price, sigmaYear: target * Math.sqrt(365) };
+  return { P, minP, minDay, finalP, paths, horizon, price, sigmaYear: target * Math.sqrt(365), regime, regimeDays: regime ? rets.length : 0, driftMonth: (Math.exp(drift * 30) - 1) * 100 };
 }
 
 /** Verteilung des Tiefpunkts: Kursquantile und Zeitpunkt nach Wochen. */
@@ -166,50 +187,56 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
  * Bewertet alle gemessenen Faktoren und leitet ab, welcher Anteil des verbleibenden Budgets heute investiert werden sollte.
  * Ziel: das Risiko minimieren, deutlich zu hoch einzusteigen, ohne einen Anstieg komplett zu verpassen.
  */
-export function buyAdvice({ a, st, macro, low30, ladder, crash, fng = [], c4 = null }) {
+export function buyAdvice({ a, st, macro, low30, ladder, crash, fng = [], c4 = null, regime = null }) {
+  // Im Bärenmarkt zählen Abwärtsrisiko, Momentum und Makro mehr, eine günstige Bewertung allein weniger.
+  const bear = regime === 'bear', bull = regime === 'bull';
+  const W = bear ? { heat: 0.1, cycle: 0.08, capit: 0.1, fng: 0.07, short: 0.2, down: 0.22, macro: 0.15, bubble: 0.08 }
+    : bull ? { heat: 0.2, cycle: 0.15, capit: 0.05, fng: 0.1, short: 0.15, down: 0.15, macro: 0.1, bubble: 0.1 }
+      : { heat: 0.18, cycle: 0.12, capit: 0.1, fng: 0.1, short: 0.15, down: 0.17, macro: 0.1, bubble: 0.08 };
+  const downNeutral = bear ? 0.25 : 0.35;
   const v = a.values;
   const S = a.price;
   const factors = [];
   const add = (key, label, f, w, value, text) => factors.push({ key, label, f: clamp(f, -1, 1), w, value, text });
 
-  add('heat', 'Bewertung (Überhitzungs-Score)', (50 - a.heat) / 50, 0.2, `${de(a.heat, 0)}/100`,
+  add('heat', 'Bewertung (Überhitzungs-Score)', (50 - a.heat) / 50, W.heat, `${de(a.heat, 0)}/100`,
     a.heat < 30 ? 'Indikatoren deutlich überverkauft: historisch günstige Zone.' : a.heat > 70 ? 'Indikatoren überhitzt: hohes Risiko, zu teuer zu kaufen.' : 'Bewertung im Mittelfeld.');
 
   let cyc = a.mayer === null ? 0 : a.mayer < 0.8 ? 1 : a.mayer < 1 ? 0.5 : a.mayer < 1.5 ? 0 : a.mayer < 2.4 ? -0.5 : -1;
   if (v.sma200w && S < v.sma200w) cyc += 0.3;
-  add('cycle', 'Zyklus (Mayer Multiple, 200-Wochen-Linie)', cyc, 0.15, `Mayer ${de(a.mayer, 2)}${v.sma200w ? `, ${S < v.sma200w ? 'unter' : 'über'} 200W` : ''}`,
+  add('cycle', 'Zyklus (Mayer Multiple, 200-Wochen-Linie)', cyc, W.cycle, `Mayer ${de(a.mayer, 2)}${v.sma200w ? `, ${S < v.sma200w ? 'unter' : 'über'} 200W` : ''}`,
     cyc > 0.4 ? 'Kurs im historisch günstigen Bereich des Zyklus.' : cyc < -0.3 ? 'Kurs weit über dem langfristigen Durchschnitt.' : 'Zyklisch neutral.');
 
-  add('capit', 'Kapitulationsmerkmale', crash.hits / 4 - 0.25, 0.1, `${crash.hits} von ${crash.items.length}`,
+  add('capit', 'Kapitulationsmerkmale', crash.hits / 4 - 0.25, W.capit, `${crash.hits} von ${crash.items.length}`,
     crash.hits >= 4 ? 'Viele Merkmale einer Kapitulation: oft nahe an Tiefs.' : crash.hits >= 2 ? 'Teilweise Kapitulationsmerkmale.' : 'Keine Kapitulation erkennbar.');
 
   const fv = fng.length ? fng[fng.length - 1].v : null;
-  if (fv !== null) add('fng', 'Stimmung (Fear & Greed, antizyklisch)', (50 - fv) / 50, 0.1, String(fv),
+  if (fv !== null) add('fng', 'Stimmung (Fear & Greed, antizyklisch)', (50 - fv) / 50, W.fng, String(fv),
     fv <= 20 ? 'Extreme Angst: antizyklisch ein Kaufargument.' : fv >= 75 ? 'Gier: antizyklisch Vorsicht.' : 'Keine extreme Stimmung.');
 
-  if (st) add('short', 'Kurzfrist-Momentum (fallendes Messer?)', st.score / 100, 0.15, `${st.score > 0 ? '+' : ''}${st.score}`,
+  if (st) add('short', 'Kurzfrist-Momentum (fallendes Messer?)', st.score / 100, W.short, `${st.score > 0 ? '+' : ''}${st.score}`,
     st.score <= -30 ? 'Kurzfristig klar abwärts: lieber gestaffelt und abwartend kaufen.' : st.score >= 30 ? 'Kurzfristig aufwärts: Gefahr, Erholung zu verpassen.' : 'Kurzfristig ohne klare Richtung.');
 
   const p10 = low30 ? low30.probBelow(S * 0.9) : null;
-  if (p10 !== null) add('down', 'Abwärtsrisiko 30 Tage (Simulation)', (0.35 - p10) / 0.35, 0.15, `${de(p10 * 100, 0)} % für −10 %`,
+  if (p10 !== null) add('down', 'Abwärtsrisiko 30 Tage (Simulation)', (downNeutral - p10) / downNeutral, W.down, `${de(p10 * 100, 0)} % für −10 %`,
     p10 > 0.45 ? 'Hohe Wahrscheinlichkeit, in den nächsten 30 Tagen 10 % günstiger kaufen zu können.' : p10 < 0.2 ? 'Geringe Wahrscheinlichkeit deutlich tieferer Kurse.' : 'Mittleres Risiko weiterer Rückgänge.');
 
   if (macro && macro.radar) {
     const r = macro.radar;
-    add('macro', 'Makro-Risiko (Radar)', r.alerts === 0 && r.warnings <= 2 ? 0.3 : -(r.alerts * 0.25 + r.warnings * 0.06), 0.1, `${r.alerts} Alarm, ${r.warnings} Warnung`,
+    add('macro', 'Makro-Risiko (Radar)', r.alerts === 0 && r.warnings <= 2 ? 0.3 : -(r.alerts * 0.25 + r.warnings * 0.06), W.macro, `${r.alerts} Alarm, ${r.warnings} Warnung`,
       r.alerts >= 2 ? 'Mehrere Makro-Alarme: Schocks können Bitcoin kurzfristig mitreißen.' : r.alerts === 1 ? 'Ein Makro-Alarm: erhöhte Vorsicht.' : 'Makro ruhig.');
   }
   if (macro && macro.bubble && macro.bubble.risk !== null) {
     const b = macro.bubble;
     const k = b.corrBtcQqq === null ? 0.5 : b.corrBtcQqq > 0.5 ? 1 : b.corrBtcQqq > 0.25 ? 0.6 : 0.3;
-    add('bubble', 'KI-Blase und Ansteckung', -(b.risk / 100) * k + 0.2, 0.05, `${b.risk}/100, Korrelation ${de(b.corrBtcQqq, 2)}`,
+    add('bubble', 'KI-Blase und Ansteckung', -(b.risk / 100) * k + 0.2, W.bubble, `${b.risk}/100, Korrelation ${de(b.corrBtcQqq, 2)}`,
       b.risk >= 60 && k >= 0.6 ? 'Einbruchrisiko bei Tech mit spürbarer Ansteckung für BTC.' : 'Geringe Belastung durch die KI-Blase.');
   }
 
   const wSum = factors.reduce((s, x) => s + x.w, 0);
   const score = factors.reduce((s, x) => s + x.f * x.w, 0) / wSum; // -1 .. +1
   factors.forEach((x) => { x.contrib = (x.f * x.w) / wSum; });
-  let todayShare = clamp(0.12 + 0.5 * score, 0.05, 0.55);
+  let todayShare = clamp((bear ? 0.08 : bull ? 0.15 : 0.12) + 0.5 * score, 0.05, 0.55);
 
   // Schutzregeln
   const guards = [];
@@ -228,7 +255,7 @@ export function buyAdvice({ a, st, macro, low30, ladder, crash, fng = [], c4 = n
   // Rest: Limit-Orders (70 %) auf den Stufen der Kaufleiter, Trend-Reserve (30 %) für eine bestätigte Wende
   const rest = 1 - todayShare;
   const steps = ladder.steps.filter((x) => x.value < S * 0.99);
-  const lw = steps.map((_, i) => 1 + i * 0.5);
+  const lw = steps.map((_, i) => 1 + i * (bear ? 0.8 : 0.5));
   const lSum = lw.reduce((s, x) => s + x, 0) || 1;
   const limitPart = steps.length ? rest * 0.7 : 0;
   const limits = steps.map((x, i) => ({ ...x, share: limitPart * (lw[i] / lSum) }));
@@ -241,7 +268,7 @@ export function buyAdvice({ a, st, macro, low30, ladder, crash, fng = [], c4 = n
 
   const label = todayShare >= 0.45 ? 'Kräftig kaufen' : todayShare >= 0.3 ? 'Deutlicher Teilkauf' : todayShare >= 0.15 ? 'Teilkauf' : todayShare > 0 ? 'Kleine Position, sonst abwarten' : 'Heute nicht kaufen';
   const top = [...factors].sort((x, y) => Math.abs(y.contrib) - Math.abs(x.contrib)).slice(0, 3);
-  return { score, todayShare, label, factors, guards, limits, triggers, top };
+  return { score, todayShare, label, factors, guards, limits, triggers, top, regime };
 }
 
 /** Testet den Tagesplan (heute, Limits, Trend-Auslöser) auf den simulierten Pfaden gegen einen Sofortkauf. */
