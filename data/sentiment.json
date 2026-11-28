@@ -1,0 +1,451 @@
+{
+ "updated": "2026-11-28T10:58:00.623Z",
+ "score": 55.2,
+ "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
+ "counts": {
+  "news": {
+   "positive": 9,
+   "negative": 15,
+   "neutral": 21
+  },
+  "forum": {
+   "positive": 0,
+   "negative": 0,
+   "neutral": 0
+  }
+ },
+ "stocktwits": {
+  "bull": 19,
+  "bear": 4,
+  "total": 30
+ },
+ "headlines": [
+  {
+   "title": "Bitcoin fällt erneut unter 60'000 Dollar: Wie gross ist das nächste Absturzrisiko? - finanzen.ch",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUnhJTmY2dmVCdVd3OFhoR2VKRjRxZGhOMnl5cTFCYUlIQ1BhbGpYdGVRSE5jMHNhdlN5WHNMMG9LYWNpcUVLQkptVEpSdXNrckVJZUEwb2syWlVBb3V1cGZwMWdLOUM4cmoxQ2VuSXg1RDczcHQ1U3R6ZWpVX2xzYU8zWEh1dXVmdnpYc0lNZXlwV1d1MjJKcE45MVlvTEUyRGw0TWNldXcwNHR1TzRXQzZFNmFwWjBlS0dVSE9VQ3JiSEdsX2dUQWdwRGJRVG8?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin fällt erneut unter die 60.000-Dollar-Marke: Warum der Kurs unter Druck steht und was Anleger beobachten - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQU1gzeFE2Z3Z6a190end5OUViSU9oMDJCc3Z5NG1lbHp0Q2ZBOWtNREY4OHdSTTdpY3lYbWVhZDVqTjQ4Sl9JNmJDT0NWX1RfNWJEOTM0YmQ0dEZlVF9tQ3gwTlZwd2djTFRhODNFR0t0OHFlcXp3bldYc3Fhc2ViZHo4LVBwTUZTbzZ2Mi10ZUpHcDBtN2VBNzNfZXlXS19QVDZwT3VleHljcUlwQTQ3T0ZIUm41MjYwcE5JTkFjakw0NXFhRVYyODJ4eUxyREk5WHdYcERyZzc1WkdITkMtb1hpbkRMX1FOZjBrSUh0R2VmUQ?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "New Credit Cards Offering 4% Cash Back in Bitcoin Are Coming Soon. Do They Deserve a Place In Your Wallet? - The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNa0NBTFNVU19laWVGNXJBMXJZUHNTRlIwRnI0SWU1dm9DU08zblRaVGNqaXUwVUVGbmN3M2hFdkg1amItVzlpaW9UVFAtcXJaenhJY05JekN2RWpybllMeXpHMVNzeERpMTBjMW52OWY5QnpPc002aDhVcGctbnZFX241UXN1WExoY2c4SFIxb0N2dTVsU1dqLUJkRnJWV0pqY21zc1h6X3lvZ1k3TEZrNWhMcjR0YW9GeEs5SklFSWthejNrQ3EzRy0xQ0k2VnlyS2EyV0xoaVIwUWhCTE9F?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin vor dem Death Cross: Droht Anlegern jetzt ein Absturz wie 2022? - BTC-ECHO",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPekpfd3d1Z29Rd2xaVkpLMHY5RDNoR2hwTjVpVE5uQW0zNmhPX2tXLXhmdzI3S0tHaUFNc3g0eUNnUXI3amZwZVA5aWtZNlNFYkRDSW1PWmVBb2pMR2xYYTBTTW56UWpxRzQ4MWN3OWZ3UkFSMFNkaDlQSXJsbndvT0Z5VUY2NW5Qejk3Wk5rQm1SMm96RUpXSF9McG5YTFRlTWc?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Negativrekord: Bitcoin ist seit 417 Tagen im Bärenmarkt - FinanzNachrichten.de",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMXhQcVFoX3R6SGhJQ01vN1hwOTR1RHA4em0xSHB4S0pnOWdHLU1pTjAxaWpwaG1mQzNacXd2aE1ScE9mYjZFQ211dnNJTU1sNjBhS3JvczhjdmMwV2pkMVJXT04zRHVKX3U4N1kyOXFBOWVJeTBla3dWY0RoaDJoWW9HdktCWkpGS19VU3BMYXRNNUQzX01qSXlpTDVhUnlzd3BIQngyYmhWWDdKUnVzX0VIenk4ODV5YXN2YUIzNnZxRnc?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Learn Why The Bull Case For Strategy (MSTR) Could Change Following Bitcoin Buying ادامه - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTjJYUnBYNUhWTk5NX3FzU0xvRlhQaVZibTU2eHhsd25vaXVpR21udHIwQ0dEOGRaWUlucE9rY2c0QnRrMkg4V1dKN2htZzZRODdCZ2ZheGp4b2lWcFN0aUkxa1ExeHVXZ2NrTDRVdHhBU1lDWGFoQlpITG1LLWNLRTFvdEFIVXk4MkphSWFQSDhjXzJzRUNNMA?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 1,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Negativrekord: Bitcoin ist seit 417 Tagen im Bärenmarkt - Ariva",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOdTZuQ1BvSTItNG9PcjZ3Mi1WS2FyMUZubUt1SUFQazZObTh2M1hLU2ZZblBkR0xtYXRSRWFUdFk4dkZ6clVvckNyOFVTVGZrTGVfZ1pJcUlhNHB6YmR3eHF6R0VvcEJpLXFlbXFCT1JVWEZFeUR4WWlMbVVsOEZpRGhLNW50LXNlMVJQQkh0aWsxdVJHT0tFQXhB?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "BlackRock Bitcoin ETF Loses $2.8 Billion in Eight Consecutive Trading Sessions - TradingView",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVkk5cXI2b042dmVoanQ4a25WMDd4bjE0VHNKLWZUa2wyNHJyblotQlFwejJXUVN5QWozM3BpdUZ2NjZvV2xJbzRtU1NxNF9EMWdrNnd4XzlPZjV2N01TWkxuUk5HVGt2OWhNYmRGWUpQUWdoWVNNT2FXaXQ5MzdXM0ozcHBqLWw1Mm8tRlROdHhVZkEwTGFYOTNHa1BDM09hZXpvRG12UXhVRmY1NGhBellsU2dISzI3LXBFT3A3MUpkWU1BLXFuc0d1Skc0dTg2?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Kryptowährungen im Überblick: Aktueller Marktbericht zu Bitcoin & Co. - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZ09BREpVQWVOUndZMlBYUWhTdWJ1OE81MmFaTGpTaFl6a1IzTXJyck1HQWhQNnF1RzdBd01fTUI2UUZ6OEFrLUo0TWcwcTVOTlRsaU1nZE9yTDdLYVhfNUdxX3ZjYkwteDU0bFhfYmRLalhveWlaUThPTkRZd3lSVlhPTUFRMV9kbFhsM0xrcWE4Zw?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Forscher melden Durchbruch bei der Kryptografie hinter Bitcoin - Forschung und Wissen",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMXpyNmtvejQ4TVBzU25IRkJ2akpucUdzekxWVW16SjRKQUxRczFEVUVFTDVlNUNndnlDUGJhNVdPa3lIcGtROEkwbDRKOUt3U2R6cmNZYUFsT1BYYW84WV8tQ1RzSjRaX2Rka0wyWDFCQ1U0cks4VTdNRXRFbE9OdGpfenBmcm41RG9MdTlNRnlYa2FVSlpPUnJwZnp5ZjJjTHRsbTZaa19zSENwU3Q1MnM4cnhBUnZibk51cnRhcm93OGVRRWJJ?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "There’s ‘A Tourist Element’ To Bitcoin, But True Believers Are Dug In At $60,000, Says Eric Balchunas - TradingView",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOMk44SUtFU1NrcVZNY3BNWFhXMmZLZ1dqMVpLNy15YXUtZjFNX0hvVkVVZEtUcmxkU2ZWWFRvSWpLaUZQa1VDOXFQY0xaQldCT0VZSGtnRUJjWFFWNVhXVVEtbXYzcXdfWmlwSjFlWHRCTXVNeDI1YnRmZzlORmRkeE04YU1LV1A0R2VnSmVuOC1iZ2JkeVhJc2VuNzFBM04yeUdtTTRucTZqMzhBdThlVEVYZW5oU3JFR2pXLXpvQVRHbVhSUHpxdmtGV3pFamd1SDlWREx3WWRlUHRUVllkdWw5UG9aUjdQTWxoNUhn?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin's Slide Is a Stock-Market Story, Not a Crypto One, Analyst Says, With $100,000 Seen by Early 2027 - BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1lX0hDSW9WbFBJTmZ5cTQwMnF5Rlg0dDRTTmsxcDdkYWhvVDZfaUUwekJCc1p0ejQxSURXUmhHbElUZFhoTzVHM3hndmVXVHBCRF96RGFFNlJrNFRMTnRqR0tKZFIweTBUV0U3d2ljWHh4WVlHMWc?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "JST steigt laut CMC-Daten entgegen der Tagesrichtung von Bitcoin um +3,61 % - CoinMarketCap",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1wWjlJR2Q1eWdWV1lJTWNHNE5DdlVUMHJQLXNYbEdnSVlCMW52UmZGVE5NZHRDUUlsb3o3TGxaRkhYUU12R0hnZmthYXNfcDRDRERURDZhZ0JJOUJvQ1ltbEZlZGNBOW56RlAwT09sZTVkRW9m?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Whales Scooped Up 121,000 Bitcoin Through a 30% Drop - Cointribune",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOQUFuLWVyVnlLTnRkd2pfaWhJLWx5WVczSUxxWDRjMUdTcHF5QkRiU1FsWmN5Vm5FaE9TdnZMcjhaS2FCZWVNYkF0S0JWRFEwVEJNbUFZWGJJeGp0bTZxbTN3QWlabjRNZHYzNTlJZ1cxdFpZLUgyVktmaDJjNkR6RHM4MmpWYm9YWUE?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin price falls below $60,000 as whales buy dip, ETF outflows mount - Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVG5RbV9WdldtMjdNQUg3YlpJeHNjYmEzeVFyLXVQV1NkSW84TFRKMXQ0LVM3cG42WkZsYWtpRHMxZ0lnQ2RnRFAwc0NuU01FZmdSZ2dhNklrQzNLMkFjM2dzTU94MGlOMnVXczl6SVBsU1hwZmpEZEJlVXk3ZzBDZXVkSFg4cXhLem9lNFBrRWtNR0x3Y3pTRzZGODdxQTFuWWZpVi1peEdGdGhQZy0zNVJOSmRtaGVhS21qNERFTlhESHNMc3lIZWowYw?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -1,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin rutscht unter 60.000 Dollar: Zunehmende ETF-Abflüsse belasten trotz Wal-Käufen - Investing.com Deutsch",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNc3NUY2k3WTJUejZ5UWUyZjBfM2t5MERJLUYyWXh6bU51eXF0THFIcFpZZWpTaHRPRndZOVk5TVp2akl0MmFZRkxVUWs3V1RfbzZYQkNyUzgwVzF6YlNKcW9PV19QMHdSMlg1Q2FraS1EUlNsVUZ4Zndja00yekNjNDhtMnBMM1BZaHk2VktkNnVUUlJoXzJ2SVhxNlpzTTc1d2lOZ1pJUWgwcnhNZ2h3NldyZlZwNGptb01qYXNxRG1tZ0RJTmctaDVqeWNpanBOWkZJM0dXVQ?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Coinbase CEO Brian Armstrong Scales Back Bitcoin Prediction, Still Sees Nearly 7x Upside By 2030 - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQU13U0lZV0VSRDV3QmhVLUxrZk5leHdWVUpBOWFYSks4ZXo5aVBlVXUyd3k2YWd3SHpqSWp4MU9Pd3ItLWlTRm9tdFp4OVZRNTlTd0QwZS1tcjRNdVo4MHQtTDlzUnF3V2M1Zk9mOFp5bWYzRktwQy10b0VINXF6ZzdLZmtJRnZqNlRXS0ozTmhQaHd5YW4zWnRkSDZYaHVVZEE?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Gold, Silber und Bitcoin unter Druck: Warum der Uranmarkt trotz Rekordpreisen eigenen Regeln folgt - FinanzNachrichten.de",
+   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOQkJRNnl1YkxLMjAxMFRYQThyZG9jTUhfbk9YdXZUOVF1Tndyek9PRVhtbkp4WGtVRWNxcDNnMzJtZ2ZwTDJHY3lDaFBaWUxPZXJvaTVtbGdqMWxlcTIyakV6a2toZUttYVZEVFFKdEtQSlFya2Q0NzlGTlU5NklydVRjVHpGdmhlUy1Wa0d1c3A4WW5BclFCUFJWZjQyVjdZekw2LW1iYXBhVWhGQUFaLUYyVjRkLUFaYVJ6N0RXVV91cmhrQ29YcTRNbkVuZGEwa29GNXM1cjNIVUQ4VWdvSVJpTFl6enlIV2NZY2htQ21hd0lZU21RcmJB?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Fällt Bitcoin auf 28.200 US-Dollar? Analyst geht trotzdem “nicht als Bär ins Jahr 2027” - BTC-ECHO",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOEtlUGppU1NTM3ZxTllnT2JfNzJSc3plOEo3MmFMZTZRYjdmalA1cWR3Yk5iWmhRNlNrYmlMYWR4eGQ2R2FSdFFjWHlmQjB0OFNmZl9ja1I2cF9HNEdlOE9tM2JxS1N4UHhSYTc3dXJFQm00WU5KaU5EUFMxS0Z5QVBfMFU0OVUxU1RCNUM2WDJNMmVOSlhfWWZEaWFDUnl4Sno3XzV2SXJaSXM0eS1MWVh6MkpzQXJNakhRNW5pc2Y?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Swiss Spot Bitcoin ETF Begins Trading on SIX Swiss Exchange - FinanceX Magazine",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQXZVLVFURG9MaHA4a2MzXzdETTZGc1BuaG1SdXo4Z1UxM2VIYjdXTWpCQjVXNW5BMXBZbDRhNTBsdzZQNVpXSkR3cWFmM0dVaFgyOFJtcGk3Rmw3a2VfT1VLQ1FkUmsxRTlyZ2pPSmVrb2t6cWh4amROUlplcjBIUVp4SWJTN01QQjVoZ3E0Ym9pc01IQWp5SEpoeWdOUQ?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Wie Anleger 2026 bei Trade Republic Bitcoin kaufen können - WirtschaftsWoche",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE16em9GMndVWEIyM3lmUTZnem5PVGNEbWFHR05FX25BVU5VR0lSRUlaT2stV3BPdTJyOTZBcElUYzJKZS1xcHM3a2JOMGI3UVlQM3FjQzNZTE5VVmVseFRsTE44bjJVLUplQjRRMzBTaw?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "How Low Can Bitcoin, Ethereum and XRP Fall? 4 Price Levels to Watch - BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1CQjI5VGhxZXdfMHc5YTF6NlE3YVA3YVY4Vy1vVTlhci1ud1hzUE8yNG0tcDc0RlJVdWhmTVVfenVQOUYtWTN4M2JrSnBpOG8tbWU0S0t1ekF3bHl6Ni1hS2c0dUpUcHV1RFkzVVl6bkx2X2I0VzZXMGF3?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Could AI Break Bitcoin? Not Yet, Research Firm K33 Says",
+   "url": "https://decrypt.co/384218/could-ai-break-bitcoin-not-yet-research-firm-k33-says",
+   "source": "Decrypt",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin-Prognose: Rutscht der Kurs vor der Fed-Sitzung im Dezember Richtung 50.000 US-Dollar? - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNa3E3YkFfOG56Yy1EdGxTUUxNM3VYOVB3bk9kWUV5WUpHRWhnVVJNUFpDR3dleXMtMmhLZXNGRXpwV3h1cjFhT0c1eUppUUpXOVpsSTdubU5uRlVYSGNBb2J3a29ISV9KMVdoTGg2SUNwWGZlOFlsTVNWMGJjdVBKMXN5YlBiZkxod05zd2RmY0xFTm5CcktwMGlKVEJlQW82TEIxbXR4RTRWSnUybkFUcDk4a1dpUXZoVHR3elQ0TEdoYlZ2bWRVZU9TQjUxUUdJSFYxRGxiRFExRDJlanljR2lMc2dUOURIeHl3cUxnN2REUQ?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "4 Scary Bitcoin Charts That Suggest This Bear Market Is Different",
+   "url": "https://decrypt.co/384177/bitcoin-4-scary-charts-crypto-winter-bear-market",
+   "source": "Decrypt",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "4 Scary Bitcoin Charts That Suggest This Bear Market Is Different - Decrypt",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XTlZrWkEtc3R3a21nb29sZm9oODFOYTJ1MmMtTlRiZGZ6aEZack9WLVQyQjN1NWJUeUVWLVA1OE9ObE02MlczNnVfOHR5TEZFT216LWlYanAtWFpTaDBoNUNTLXpkUXNXS0V4dE9keUp0QVRfclpkWnowY2lFRlk?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin whales pile into BTC despite shrinking profit cushion",
+   "url": "https://cointelegraph.com/markets/bitcoin-whales-pile-btc-despite-shrinking-profit-cushion?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Bounces as Optimism Returns to Markets After Holiday - Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYWFrcmFmLV9SaV9CS3VndG9JeHhjek1zVWpxVFNudkFEVE1sQktUZGo1eXhGQ0xYZVpiVk15TkVmVTV1MDFzUkFqOUg1RUFXeDRRLUdxU1JPTl9PRi1jVndVT2d5SXRwNkhlMTU1WjlOb0xWWFZ5aHpCazRNVUE0MklQbjY4WUlGZjJ6SHM2NjJTWGQ5YVUxYlpLeDV1V0thMnBIQTAwVFBscl91ZzA2Zw?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Strategys niedriges mNAV und hohe ETF-Abflüsse: JPMorgan identifiziert Signale der Kapitulation bei Bitcoin - Blocktrainer",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOOHZMQjBIclNuRTNsVzBhaV9aejZvWlJhZV9jcHkyNE9fSWhZNnZNUE5BbFUyZ1k5WVhYMTUtVFZjVVhlVGpLVTVieG1Wd1pTRWx5ckFtaUs5c3Y3RnVUV1ppQzRyT3Q1T25UMU5rY296SktxTmxELUxISmt5SkJaY1JhYTRTLXdPVlBoQmQtOUlfbjdkcjNtSjEweWJsZw?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "$7 Billion in Bitcoin Options Just Expired: Here’s What It Means",
+   "url": "https://decrypt.co/384154/7-billion-bitcoin-options-just-expired-what-it-means",
+   "source": "Decrypt",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Russia’s VTB Opens Bitcoin Trading as Central Bank Finalizes Crypto Test",
+   "url": "https://bitcoinmagazine.com/news/russia-vtb-bitcoin-trading-crypto-test",
+   "source": "Bitcoin Magazine",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Russia’s VTB Opens Bitcoin Trading as Central Bank Finalizes Crypto Test - Bitcoin Magazine",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9hdTlKSjE4Q0NveXJDcUVSaVFSb2hwU3VBWEhtNXJOa2FWSDJWXzlTZnN2LXpDLTRjSDE3RDc2cmhyRTdrV0lFeWN6eENPUU12eEFjb0x2Zkgwa0trSzN4RkJDMTNqTVlWam9JTS1sYVkyeGVmQnIzNWd2MA?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin price drops below $59K as Anthropic joins tech stock rebound",
+   "url": "https://cointelegraph.com/markets/bitcoin-price-below-59k-anthropic-tech-stock-rebound?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Peter St. Onge: “Massively Bullish” for Bitcoin if Fed Abandons 2% Inflation Target",
+   "url": "https://bitcoinmagazine.com/videos/peter-st-onge-massively-bullish-for-bitcoin-if-fed-abandons-2-inflation-target",
+   "source": "Bitcoin Magazine",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Price Trades Near $61,300 as Tech Stock Futures Rally",
+   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-61300-tech-futures",
+   "source": "Bitcoin Magazine",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "‘No Reason To Panic... Yet’—Fears Of Secret AI ‘Bombshells’ Trigger ‘Urgent’ Bitcoin And Crypto Price Warnings - Forbes",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPeGhwa0ZmeXpyNDhQZzQ1SWJ4U3R3RkJJeHdHSG42QnlBQkxOOFVVYVdnZWw3SGt0dThpN2pLdzhkeFhGREtTWGs3OVh0dGd5RzdQc3U1SGFIeTZvdGlXTDB2QldpYXV5X1FsMTRoWWliNEM5R0Y4MGtSSXppbDFpN2ZMajNWMGxnWU5JUXJpY3RPRVhWbU44bDZkMVdTZkJQX000VFBWZzhqWXhuTk5PRTVwTFZLaWhubTNQLVluX2NZdGx6c3FmanU0Wm1abDFhbFh1aTRJWEtNY01aSHI2R0E0M1I3YS12Y2ZLZzBB?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -1,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Galaxy Withdraws Call That Bitcoin’s Bear Market Ended in June",
+   "url": "https://bitcoinmagazine.com/markets/galaxy-withdraws-bitcoin-bear",
+   "source": "Bitcoin Magazine",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin-Haltefrist: Kabinettstermin schon wieder abgesagt - Blocktrainer",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRDdvdW9taEVSQ1ppejdPM2ZkTlJYellRTzlUcV9URWFING5LT3J0QW80SS1Gb0x0TkJuUzc2Szh1d0lRNmNCYlRWNFhXa01MODI4WVdsQVpMLVJKSTBxOGZrUmxZNGxEWnR0bF9IUXgwbUxkOGVncmo3ZGNXb3ByWnVtR3E4Y3p6bWRycUlrSEtWV00?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin 'death cross' is coming. Here's what happened after previous 13.",
+   "url": "https://www.coindesk.com/daybook-us/2026/11/27/bitcoin-death-cross-is-coming-here-s-what-happened-after-previous-13",
+   "source": "CoinDesk",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "A 'death cross' in the bitcoin (BTC) price is coming: Crypto Daily - CoinDesk",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSTU4ZXNlWnE3bDVJSHl2TXFLVFpXb3NqZXgxblJ0N3haWmtwc2dZVldlMlZuSngxTmtkNllyX3pDOWdqTjV2WmszMFRESnd4T2YxWTJpM0tHOW1oQ0FwZTN2RDF3NFE5dXdSUWhVZWIzZGxuejlpVU1OeDZUVzhzbU5uY0NDdmtfQjdYRk5kYWZOYTBONTQyaXQ2VWhhbWF1Vjk0XzdoMHhXalVlVnlGRUo0NWdZdw?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  }
+ ],
+ "sources": [
+  {
+   "name": "Bitcoin Magazine",
+   "ok": true,
+   "count": 4,
+   "error": null
+  },
+  {
+   "name": "CoinDesk",
+   "ok": true,
+   "count": 5,
+   "error": null
+  },
+  {
+   "name": "Cointelegraph",
+   "ok": true,
+   "count": 3,
+   "error": null
+  },
+  {
+   "name": "Decrypt",
+   "ok": true,
+   "count": 3,
+   "error": null
+  },
+  {
+   "name": "Google News (DE)",
+   "ok": true,
+   "count": 15,
+   "error": null
+  },
+  {
+   "name": "Google News (EN)",
+   "ok": true,
+   "count": 15,
+   "error": null
+  },
+  {
+   "name": "Reddit r/Bitcoin",
+   "ok": false,
+   "count": 0,
+   "error": "HTTP 404"
+  },
+  {
+   "name": "Reddit r/BitcoinMarkets",
+   "ok": false,
+   "count": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "name": "Reddit r/CryptoCurrency",
+   "ok": false,
+   "count": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "name": "Stocktwits",
+   "ok": true,
+   "count": 30,
+   "error": null
+  }
+ ],
+ "ai": {
+  "model": "claude-opus-5-5",
+  "statement": "Bitcoin notiert bei 59.267 US-Dollar und damit erneut unter der Marke von 60.000 Dollar. Die Schlagzeilen drehen sich vor allem um anhaltende Abflüsse aus den Spot-ETFs (allein beim BlackRock-ETF 2,8 Milliarden Dollar in acht Handelstagen), ein drohendes Death Cross, den seit 417 Tagen andauernden Bärenmarkt und Kapitulationssignale laut JPMorgan, während gleichzeitig über umfangreiche Wal-Käufe von 121.000 BTC berichtet wird. Der Fear-&-Greed-Index von 10 passt zu den technischen Indikatoren, die mit einem Tages-RSI von 25,5, einem Mayer Multiple von 0,83 und einem Überhitzungs-Score von 10 eine stark überverkaufte Lage zeigen, während die Stocktwits-Stimmung mit 19 bullischen zu 4 bärischen Beiträgen (bei nur 30 Beiträgen insgesamt) deutlich optimistischer ausfällt und damit dem Gesamtbild widerspricht. In den nächsten Tagen sind vor allem die Entwicklung der ETF-Flüsse, das Halten oder Zurückerobern der 60.000-Dollar-Marke und die Erwartungen an die Fed-Sitzung im Dezember zu beobachten.",
+  "generated": "2026-11-28T10:58:09.854Z"
+ }
+}
