@@ -276,3 +276,15 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .tonebar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; margin: 4px 0 8px; }
 .tonebar span { display: block; }
 .tonebar .p { background: var(--good); } .tonebar .z { background: color-mix(in srgb, var(--neutral) 45%, var(--surface)); } .tonebar .n { background: var(--critical); }
+
+/* Eilmeldungen */
+.breaking { max-height: 360px; }
+.breaking .when { flex: none; width: 64px; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* Kauf-Forecast */
+.weekbars { display: flex; align-items: flex-end; gap: 2px; height: 110px; margin: 6px 0 4px; border-bottom: 1px solid var(--axis); }
+.weekbars span { flex: 1; background: var(--s1); border-radius: 3px 3px 0 0; min-height: 1px; position: relative; }
+.weekbars span.hl { background: var(--s2); }
+.weekbars span.now { background: var(--s4); }
+.fc-budget { margin: 6px 0 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fc-budget input { font: inherit; width: 120px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }

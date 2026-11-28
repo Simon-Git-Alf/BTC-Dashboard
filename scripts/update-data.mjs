@@ -194,6 +194,32 @@ async function collectReddit() {
 }
 
 // Hacker News (Algolia-API): Tech-Community-Diskussionen zu Bitcoin der letzten 48 Stunden.
+// Öffentlicher Telegram-Kanal über die Web-Vorschau t.me/s/<kanal> (kein Konto nötig).
+const TELEGRAM_CHANNELS = [['Watcher Guru', 'WatcherGuru']];
+const htmlText = (h) => h.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/\s+/g, ' ').trim();
+
+async function collectTelegram() {
+  const out = [];
+  for (const [name, handle] of TELEGRAM_CHANNELS) {
+    try {
+      const html = await fetchText(`https://t.me/s/${handle}`);
+      const parts = html.split('data-post="').slice(1);
+      const msgs = parts.map((p) => {
+        const post = p.slice(0, p.indexOf('"'));
+        const tm = p.match(/class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/);
+        const dt = p.match(/<time[^>]*datetime="([^"]+)"/);
+        return tm ? { title: htmlText(tm[1]), url: `https://t.me/${post}`, date: dt ? Date.parse(dt[1]) : null } : null;
+      }).filter((m) => m && m.title.length > 10);
+      const since = Date.now() - 48 * 3600e3;
+      const recent = msgs.filter((m) => !m.date || m.date >= since).reverse().slice(0, 30);
+      recent.forEach((m) => out.push({ ...m, source: `${name} (Telegram)`, kind: 'news', tone: tone(m.title), weight: 1.2 }));
+      status(`${name} (Telegram)`, true, recent.length);
+    } catch (e) { status(`${name} (Telegram)`, false, 0, e.message); }
+  }
+  return out;
+}
+
 async function collectHackerNews() {
   try {
     const since = Math.floor(Date.now() / 1000) - 48 * 3600;
@@ -298,11 +324,11 @@ async function main() {
   let macro = null;
   try { macro = await buildMacro(); } catch (e) { console.error('Makrodaten fehlgeschlagen:', e.message); }
 
-  const [news, reddit, hn, stocktwits] = await Promise.all([collectNews(), collectReddit(), collectHackerNews(), collectStocktwits()]);
+  const [news, reddit, hn, stocktwits, telegram] = await Promise.all([collectNews(), collectReddit(), collectHackerNews(), collectStocktwits(), collectTelegram()]);
 
   // Duplikate (gleicher Titel) entfernen
   const seen = new Set();
-  const items = [...news, ...reddit, ...hn].filter((i) => {
+  const items = [...telegram, ...news, ...reddit, ...hn].filter((i) => {
     const k = i.title.toLowerCase().slice(0, 80);
     if (seen.has(k)) return false;
     seen.add(k);
@@ -336,6 +362,7 @@ async function main() {
       .map(({ title, url, source, kind, tone: t, score: s, comments }) => ({ title, url, source, kind, tone: t, score: s ?? null, comments: comments ?? null })),
     sources: sourceStatus.sort((a, b) => a.name.localeCompare(b.name)),
     mediaContrast: media,
+    breaking: telegram.slice(0, 15).map(({ title, url, date, source, tone: t }) => ({ title, url, date, source, tone: t })),
     ai: null,
   };
 
@@ -358,13 +385,20 @@ async function main() {
       stocktwits: sentiment.stocktwits,
       schlagzeilen_und_forentitel: sentiment.headlines.slice(0, 30).map((h) => `[${h.source}] ${h.title}`),
       stocktwits_beispiele: stocktwits ? stocktwits.samples : [],
+      eilmeldungen_watcher_guru: telegram.slice(0, 15).map((m) => m.title),
       makro: macro ? macroContext(macro) : 'nicht verfügbar',
       medien_kontrast: media ? {
         etablierte_medien: { tonalitaet: media.mainstream.score, themen: media.mainstream.topics, schlagzeilen: media.mainstream.items.slice(0, 15).map((i) => `[${i.source}] ${i.title}`) },
         alternative_quellen: { tonalitaet: media.alternative.score, themen: media.alternative.topics, schlagzeilen: media.alternative.items.slice(0, 15).map((i) => `[${i.source}] ${i.title}`) },
       } : 'nicht verfügbar',
     };
-    sentiment.ai = await aiStatement(ctx);
+    // KI-Statement nur beim Morgenlauf und bei manuellen Läufen; sonst das letzte behalten (spart Kosten)
+    if (process.env.RUN_AI === 'false') {
+      try { sentiment.ai = JSON.parse(await readFile(new URL('sentiment.json', DATA), 'utf8')).ai || null; } catch { sentiment.ai = null; }
+      console.log('KI-Statement: übersprungen (Zwischenlauf), vorheriges übernommen');
+    } else {
+      sentiment.ai = await aiStatement(ctx);
+    }
   }
 
   await writeFile(new URL('sentiment.json', DATA), JSON.stringify(sentiment, null, 1));

@@ -1,0 +1,24 @@
+name: Branch-Test Datenskripte (temporär)
+on:
+  push:
+    branches: ['claude/**']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/update-data.mjs
+        env:
+          RUN_AI: 'false'
+      - name: Ergebnis anzeigen
+        run: |
+          node -e '
+            const s = require("./data/sentiment.json");
+            console.log("TG", JSON.stringify(s.sources.filter(x => /Telegram/.test(x.name))));
+            for (const b of s.breaking) console.log("BREAK", new Date(b.date).toISOString(), b.tone, "|", b.title.slice(0, 160));
+            console.log("AI kept:", !!s.ai);
+          '

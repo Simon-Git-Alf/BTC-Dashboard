@@ -100,6 +100,16 @@
     </section>
 
 
+
+    <!-- Eilmeldungen -->
+    <section class="card" aria-labelledby="h-breaking">
+      <div class="card-head">
+        <h2 id="h-breaking">Eilmeldungen</h2>
+        <span class="muted tiny" id="breaking-src"></span>
+      </div>
+      <ul class="headlines breaking" id="breaking"></ul>
+    </section>
+
     <!-- Risiko-Radar -->
     <section class="card" aria-labelledby="h-radar">
       <div class="card-head">
@@ -173,6 +183,42 @@
       <div class="pred-grid" id="pred-grid"></div>
     </section>
 
+
+
+    <!-- Kauf-Forecast -->
+    <section class="card" aria-labelledby="h-fc">
+      <div class="card-head">
+        <h2 id="h-fc">Kauf-Forecast &amp; Crash-Strategie</h2>
+        <div class="seg" role="group" aria-label="Zeitraum">
+          <button data-fh="30">30 T</button>
+          <button data-fh="90" class="active">90 T</button>
+          <button data-fh="180">180 T</button>
+        </div>
+      </div>
+      <p class="small muted">2.000 simulierte Kursverläufe auf Basis echter Bitcoin-Tagesbewegungen der letzten vier Jahre, skaliert auf die aktuelle Volatilität, ohne angenommenen Trend. Das Modell zeigt Wahrscheinlichkeiten, keine Vorhersage. Den genauen Tiefpunkt kann niemand verlässlich bestimmen.</p>
+      <div class="two-col two-col-inner">
+        <div>
+          <div class="eyebrow">Wo liegt das Tief wahrscheinlich?</div>
+          <table class="table" id="fc-low"><tbody></tbody></table>
+        </div>
+        <div>
+          <div class="eyebrow">Wann tritt das Tief auf? (Anteil der Simulationen je Woche)</div>
+          <div class="weekbars" id="fc-weeks"></div>
+          <p class="small" id="fc-when"></p>
+        </div>
+      </div>
+      <div class="eyebrow" style="margin-top:16px">Gestaffelter Kaufplan</div>
+      <div class="fc-budget small"><label for="fc-budget-input">Budget</label> <input id="fc-budget-input" type="number" min="0" step="100" value="10000" inputmode="decimal"> <span class="muted">€ (bleibt nur in deinem Browser gespeichert)</span></div>
+      <table class="table" id="fc-plan">
+        <thead><tr><th>Stufe</th><th class="num">Kurs</th><th class="num">Abstand</th><th class="num">Wird erreicht</th><th class="num">Anteil</th><th class="num">Betrag</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="pred-context" id="fc-eval"></div>
+      <div class="eyebrow" style="margin-top:16px">Crash-Checkliste: Kapitulationsmerkmale</div>
+      <ul class="checklist small" id="fc-crash"></ul>
+      <p class="small" id="fc-crash-text"></p>
+      <p class="muted tiny">Keine Anlageberatung. Simulationen beruhen auf vergangenen Kursbewegungen; Extremereignisse können stärker ausfallen. Nicht ausgeführte Stufen werden im Modell am Ende des Zeitraums zum dann gültigen Kurs gekauft.</p>
+    </section>
 
     <!-- Chip-Konflikt -->
     <section class="card" aria-labelledby="h-chips">
