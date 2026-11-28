@@ -73,6 +73,22 @@ const FEEDS = [
   ['Google News (DE)', 'https://news.google.com/rss/search?q=bitcoin+when:1d&hl=de&gl=DE&ceid=DE:de'],
 ];
 
+async function collectNews() {
+  const out = [];
+  const since = Date.now() - 36 * 3600e3;
+  await Promise.all(FEEDS.map(async ([name, url]) => {
+    try {
+      let items = parseRss(await fetchText(url));
+      items = items.filter((i) => !i.date || i.date >= since);
+      if (!name.startsWith('Google')) items = items.filter((i) => /bitcoin|btc/i.test(i.title));
+      items = items.slice(0, 15);
+      items.forEach((i) => out.push({ ...i, source: name, kind: 'news', tone: tone(i.title), weight: 1 }));
+      status(name, true, items.length);
+    } catch (e) { status(name, false, 0, e.message); }
+  }));
+  return out;
+}
+
 const SUBREDDITS = ['Bitcoin', 'BitcoinMarkets', 'CryptoCurrency'];
 
 // Reddit blockiert anonyme Anfragen von GitHub-Servern. Mit einer eigenen Reddit-App
