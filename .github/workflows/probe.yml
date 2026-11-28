@@ -1,0 +1,14 @@
+name: Probe Datenquellen (temporär)
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/probe.mjs']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/probe.mjs
