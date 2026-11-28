@@ -76,6 +76,12 @@ jobs:
           sed -i -E "s#(assets/[a-z]+\.(js|css))\"#\1?v=$V\"#g" _site/index.html
           sed -i -E "s#(from '\./[a-z]+\.js)'#\1?v=$V'#g" _site/assets/*.js
           grep -o 'assets/[a-z]*\.[a-z]*?v=[^"]*' _site/index.html
+          # Kennung des Programmcodes (ändert sich nur bei Code-Änderungen, nicht bei Daten-Updates)
+          CODE=$(cat index.html assets/*.js assets/*.css | sha256sum | cut -c1-12)
+          VER=$(node --input-type=module -e "import { CURRENT_VERSION } from './assets/changelog.js'; console.log(CURRENT_VERSION)")
+          sed -i "s#<meta name=\"build\" content=\"dev\">#<meta name=\"build\" content=\"$CODE\">#" _site/index.html
+          printf '{"version":"%s","code":"%s"}\n' "$VER" "$CODE" > _site/version.json
+          cat _site/version.json; grep -o '<meta name="build"[^>]*>' _site/index.html
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

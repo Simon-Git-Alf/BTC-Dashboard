@@ -2,6 +2,10 @@
 // important: true markiert Änderungen an der Kauflogik oder an Empfehlungen.
 export const CHANGELOG = [
   {
+    version: '1.7', date: '2026-11-28', title: 'Hinweis auf neue Versionen',
+    items: ['Beim Laden und bei „Jetzt aktualisieren“ prüft die Seite, ob eine neuere Version veröffentlicht wurde', 'Wenn ja: Hinweis „Neue Version verfügbar“ mit Button zum Neuladen'],
+  },
+  {
     version: '1.6', date: '2026-11-28', title: 'Was ist neu',
     items: ['Neuer Bereich „Was ist neu“ mit allen Versionen', 'Hinweis oben, wenn sich seit deinem letzten Besuch etwas geändert hat'],
   },

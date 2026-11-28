@@ -2,6 +2,11 @@
 
 Die gleiche Liste steht im Dashboard unter „Was ist neu“. Einträge mit ⚠️ ändern die Kauflogik.
 
+## Version 1.7 (28.11.2026): Hinweis auf neue Versionen
+
+* Beim Laden und bei „Jetzt aktualisieren“ prüft die Seite, ob eine neuere Version veröffentlicht wurde
+* Wenn ja: Hinweis „Neue Version verfügbar“ mit Button zum Neuladen
+
 ## Version 1.6 (28.11.2026): Was ist neu
 
 * Neuer Bereich „Was ist neu“ mit allen Versionen
