@@ -2,7 +2,8 @@ name: Tägliches Daten-Update und Veröffentlichung
 
 on:
   schedule:
-    - cron: "43 4 * * *"   # täglich 04:43 UTC (morgens in Deutschland)
+    - cron: "43 4 * * *"     # täglich 04:43 UTC: kompletter Lauf mit KI-Statement
+    - cron: "13 */2 * * *"   # alle 2 Stunden: Kurse, News, Telegram, Makro (ohne KI-Statement)
   workflow_dispatch:        # manuell über "Run workflow" startbar
   push:
     branches: [main]
@@ -38,6 +39,7 @@ jobs:
       - name: Kurs-, Sentiment- und Makrodaten sammeln
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RUN_AI: ${{ github.event_name != 'schedule' || github.event.schedule == '43 4 * * *' }}
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
         run: node scripts/update-data.mjs
@@ -49,7 +51,7 @@ jobs:
           git add data
           if ! git diff --cached --quiet; then
             git commit -m "Daten-Update $(date -u +'%Y-%m-%d %H:%M') UTC"
-            git push
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push
           fi
 
   # Getrennter Job: Schlägt die Veröffentlichung fehl (z. B. privates Repo ohne Pages),
@@ -69,6 +71,11 @@ jobs:
         run: |
           mkdir -p _site
           cp -r index.html assets data _site/
+          # Versionsnummer an alle Skript- und CSS-Adressen hängen, damit Browser nie alte Dateien aus dem Cache mischen
+          V="${GITHUB_SHA::8}-${GITHUB_RUN_NUMBER}"
+          sed -i -E "s#(assets/[a-z]+\.(js|css))\"#\1?v=$V\"#g" _site/index.html
+          sed -i -E "s#(from '\./[a-z]+\.js)'#\1?v=$V'#g" _site/assets/*.js
+          grep -o 'assets/[a-z]*\.[a-z]*?v=[^"]*' _site/index.html
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

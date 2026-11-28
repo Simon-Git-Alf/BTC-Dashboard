@@ -16,6 +16,8 @@ Tägliches Dashboard zur Lage am Bitcoin-Markt: technische Indikatoren, Fear & G
 | Derivate | Funding Rate, Open Interest, Long/Short-Verhältnis (Binance Futures) |
 | Stimmen | Schlagzeilen (CoinDesk, Cointelegraph, Bitcoin Magazine, Decrypt, Google News), Hacker News, Stocktwits, optional Reddit |
 | Kurzfrist-Kompass | 4-Stunden-Signale (EMA 9/21, MACD, RSI), Tagestrend, Funding, Wettmarkt-Median, statistische Kursspannen 24 Std./7 Tage |
+| Eilmeldungen | Watcher Guru (öffentlicher Telegram-Kanal), alle 2 Stunden aktualisiert |
+| Kauf-Forecast | Monte-Carlo-Simulation: wo und wann das Tief wahrscheinlich liegt, gestaffelter Kaufplan mit Budget, Test gegen Sofortkauf und Sparplan, Crash-Checkliste |
 | Makro & Risiko-Radar | Ampel mit Eskalationspfaden (Auslöser, Messgröße, Folgen für BTC) aus USD/JPY, VIX, Anleihe-Risikoaufschlägen, Finanzstress-Indizes, Renditen (USA, Deutschland, Japan), Stablecoin-Bindung, Strategy, Nasdaq, Nvidia |
 | KI-Blasen-Monitor | Überhitzung der KI-Aktien (Nvidia, Microsoft, Alphabet, Amazon, Meta, Oracle, Broadcom, AMD, TSMC) |
 | Strategy (MSTR) | Aktie, Entwicklung relativ zu BTC, Bitcoin-Bestand, Einstandspreis, Buchgewinn |
@@ -28,7 +30,7 @@ Tägliches Dashboard zur Lage am Bitcoin-Markt: technische Indikatoren, Fear & G
 ## Wie es funktioniert
 
 * **Live im Browser:** Kurs (Binance, Fallback Kraken), Fear & Greed (alternative.me), Derivate (Binance Futures) und Community-Daten (CoinGecko) werden beim Öffnen der Seite frisch geladen.
-* **Täglich per GitHub Action** (`.github/workflows/daily.yml`, 04:43 UTC): `scripts/update-data.mjs` sammelt Schlagzeilen und Foren-Beiträge, bewertet die Tonalität und speichert `data/sentiment.json`. Zusätzlich wird `data/market.json` als Fallback für die Kursdaten abgelegt. Danach wird die Seite über GitHub Pages veröffentlicht.
+* **Alle 2 Stunden per GitHub Action** (`.github/workflows/daily.yml`; KI-Statement nur beim Morgenlauf um 04:43 UTC und bei manuellen Läufen): `scripts/update-data.mjs` sammelt Schlagzeilen und Foren-Beiträge, bewertet die Tonalität und speichert `data/sentiment.json`. Zusätzlich wird `data/market.json` als Fallback für die Kursdaten abgelegt. Danach wird die Seite über GitHub Pages veröffentlicht.
 
 ## Einrichtung
 

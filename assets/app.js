@@ -1,5 +1,6 @@
 import { getCandles, getCandles4h, getFearGreed, getDerivatives, getCommunity, getJSON, CANDLE_SOURCES } from './sources.js';
 import { shortTerm, impliedFromAbove, predictionView } from './shortterm.js';
+import { simulate, lowStats, buildLadder, evaluate, crashChecklist } from './forecast.js';
 import { analyze, oscillatorState, fngLabelDe } from './analysis.js';
 import { lineChart } from './charts.js';
 
@@ -469,6 +470,72 @@ function renderMedia(d) {
   $('media-cols').innerHTML = col(mc.mainstream, 'Etablierte Medien') + col(mc.alternative, 'Alternative Quellen');
 }
 
+// ---------------- Eilmeldungen ----------------
+function renderBreaking(d) {
+  const b = (d.sentiment && d.sentiment.breaking) || [];
+  const src = d.sentiment && d.sentiment.sources && d.sentiment.sources.find((x) => /Telegram/.test(x.name));
+  $('breaking-src').textContent = src ? `Watcher Guru (Telegram) · Stand ${dateTime.format(new Date(d.sentiment.updated))}` : '';
+  if (!b.length) { $('breaking').innerHTML = `<li class="muted">${src && !src.ok ? 'Telegram-Kanal derzeit nicht erreichbar.' : 'Noch keine Eilmeldungen gesammelt.'}</li>`; return; }
+  const tf = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  $('breaking').innerHTML = b.map((m) => {
+    const [t, c] = m.tone > 0 ? ['positiv', 'pos'] : m.tone < 0 ? ['negativ', 'neg'] : ['neutral', 'neu'];
+    return `<li><span class="when">${m.date ? tf.format(new Date(m.date)) : ''}</span><span>${m.url ? `<a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.title)}</a>` : escapeHtml(m.title)}<span class="meta"><span class="tone ${c}">${t}</span></span></span></li>`;
+  }).join('');
+}
+
+// ---------------- Kauf-Forecast ----------------
+let fcHorizon = 90;
+const BUDGET_KEY = 'btc-dash-budget';
+function getBudget() {
+  const inp = $('fc-budget-input');
+  const v = parseFloat(inp.value);
+  return Number.isFinite(v) && v > 0 ? v : 0;
+}
+
+function renderForecast(a, d) {
+  const closes = d.candles.map((k) => k.c);
+  const seed = Math.floor(Date.now() / 864e5); // gleicher Tag = gleiche Simulation
+  const sim = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: fcHorizon, paths: 2000, seed });
+  const low = lowStats(sim);
+  const lad = buildLadder(sim, low, { supports: a.supports });
+  const ev = evaluate(sim, lad);
+  state.fc = { sim, low, lad, ev };
+
+  const rows = [
+    ['Wird in 75 % der Fälle erreicht', low.q75],
+    ['Wird in 50 % der Fälle erreicht (Median)', low.q50],
+    ['Wird in 25 % der Fälle erreicht', low.q25],
+    ['Wird in 10 % der Fälle erreicht (Crash)', low.q10],
+  ];
+  $('fc-low').querySelector('tbody').innerHTML = rows.map(([l, v]) => `<tr><td>${l}</td><td class="num">${usd(v)}</td><td class="num">${signed((v / a.price - 1) * 100, 1)}</td></tr>`).join('')
+    + `<tr><td colspan="3" class="tiny muted">Tiefster Kurs innerhalb von ${fcHorizon} Tagen. In ${num(low.noLowerShare * 100, 0)} % der Simulationen wird der heutige Kurs nicht mehr unterschritten.</td></tr>`;
+
+  const maxW = Math.max(...low.byWeek);
+  $('fc-weeks').innerHTML = low.byWeek.map((x, w) => `<span class="${w === 0 ? 'now' : w >= low.best.from && w <= low.best.to ? 'hl' : ''}" style="height:${(x / maxW) * 100}%" title="${w === 0 ? 'Heute ist das Tief' : `Woche ${w}`}: ${num(x * 100, 1)} %"></span>`).join('');
+  $('fc-when').innerHTML = `Am häufigsten fällt das Tief in <strong>Woche ${low.best.from} bis ${low.best.to}</strong> (${num(low.best.share * 100, 0)} % der Simulationen). Die Verteilung ist aber breit: Bei Zufallsbewegungen liegt das Tief oft am Anfang oder am Ende des Zeitraums. Ein exaktes Timing ist deshalb kaum möglich, gestaffelte Käufe sind robuster.`;
+
+  const budget = getBudget();
+  const money = (sh) => (budget ? `${nf(0).format(budget * sh)} €` : '');
+  $('fc-plan').querySelector('tbody').innerHTML =
+    `<tr><td>Sparplan<div class="tiny muted">wöchentlich über ${fcHorizon} Tage</div></td><td class="num">laufend</td><td class="num"></td><td class="num">100 %</td><td class="num">${num(lad.dcaShare * 100, 0)} %</td><td class="num">${money(lad.dcaShare)}</td></tr>`
+    + lad.steps.map((st) => `<tr><td>${escapeHtml(st.label)}${st.anchor ? `<div class="tiny muted">an ${escapeHtml(st.anchor)}</div>` : ''}</td><td class="num">${usd(st.value)}</td><td class="num">${signed(st.dist, 1)}</td><td class="num">${num(st.prob * 100, 0)} %</td><td class="num">${num(st.share * 100, 0)} %</td><td class="num">${money(st.share)}</td></tr>`).join('');
+
+  const p = ev.plan, q = ev.dca;
+  $('fc-eval').innerHTML = `<div class="eyebrow">Test in der Simulation: Ø-Einstand im Vergleich zum Kauf zum heutigen Kurs</div>
+    <p class="small"><strong>Kaufplan:</strong> im Median ${signed(p.median, 1)}, in ${num(p.beatLump * 100, 0)} % der Fälle günstiger als heute. Gute Fälle (10 %): ${signed(p.p10, 1)}, schlechte Fälle (10 %): ${signed(p.p90, 1)}.</p>
+    <p class="small"><strong>Reiner Sparplan:</strong> im Median ${signed(q.median, 1)}, Spanne ${signed(q.p10, 1)} bis ${signed(q.p90, 1)}.</p>
+    <p class="small">Der Kaufplan holt in fallenden Märkten deutlich bessere Einstiege, zahlt bei schnell steigenden Kursen aber mehr, weil tiefe Stufen dann nicht ausgeführt werden. Er tauscht also Chance gegen das Risiko, einen Anstieg teurer nachzukaufen.</p>`;
+
+  const ck = crashChecklist(a, { fng: d.fng, derivs: d.derivs, c4: d.c4 });
+  $('fc-crash').innerHTML = ck.items.map((i) => `<li><span class="${i.ok ? 'ok' : 'no'}" aria-label="${i.ok ? 'erfüllt' : 'nicht erfüllt'}">${i.ok === null ? '·' : i.ok ? '✓' : '✕'}</span>${escapeHtml(i.label)} <span class="muted">(${escapeHtml(String(i.value))})</span></li>`).join('');
+  const stabTxt = ck.stabilized === null ? '' : ck.stabilized ? ' Der 4h-Kurs schließt über seiner 21er-EMA: erstes Stabilisierungszeichen.' : ' Der 4h-Kurs liegt noch unter seiner 21er-EMA: noch keine Stabilisierung.';
+  $('fc-crash-text').textContent = (ck.hits >= 4
+    ? `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Historisch lagen solche Phasen oft nahe an wichtigen Tiefs. Strategie im Crash: bestehende Kauf-Limits nicht stornieren, eine zusätzliche Tranche erst nach Stabilisierung einsetzen, keine Hebelprodukte.`
+    : ck.hits >= 2
+      ? `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Erhöhte Angst, aber noch kein vollständiges Kapitulationsbild. Kaufplan laufen lassen, Liquidität für tiefere Stufen bereithalten.`
+      : `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt. Kein Crash-Umfeld; Kaufplan und Sparplan regulär.`) + stabTxt;
+}
+
 // ---------------- Ablauf ----------------
 let state = null;
 
@@ -478,6 +545,8 @@ function renderAll() {
   renderHero(a);
   renderMood(a, d);
   renderShort(a, d);
+  renderBreaking(d);
+  renderForecast(a, d);
   renderRadar(d);
   renderPredContext(a, d);
   renderChips(d);
@@ -527,6 +596,16 @@ async function load() {
 
 function bindOnce() {
   $('refresh-btn').addEventListener('click', load);
+  try { const b = localStorage.getItem(BUDGET_KEY); if (b) $('fc-budget-input').value = b; } catch { /* kein Speicher */ }
+  $('fc-budget-input').addEventListener('input', () => {
+    try { localStorage.setItem(BUDGET_KEY, $('fc-budget-input').value); } catch { /* kein Speicher */ }
+    if (state) renderForecast(state.a, state.d);
+  });
+  document.querySelectorAll('[data-fh]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-fh]').forEach((x) => x.classList.toggle('active', x === b));
+    fcHorizon = +b.dataset.fh;
+    if (state) renderForecast(state.a, state.d);
+  }));
   document.querySelectorAll('[data-range]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('[data-range]').forEach((x) => x.classList.toggle('active', x === b));
     range = +b.dataset.range;
