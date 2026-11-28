@@ -27,11 +27,13 @@ const BULL = ['bull', 'bullish', 'rally', 'rallies', 'surge', 'surges', 'soar', 
   'breaks out', 'pump', 'moon', 'adoption', 'inflow', 'inflows', 'approval', 'approved', 'gain', 'gains', 'jump', 'jumps', 'climb', 'climbs',
   'rebound', 'rebounds', 'recover', 'recovers', 'recovery', 'uptrend', 'accumulate', 'accumulation', 'buying', 'buy the dip', 'hodl',
   'reserve', 'higher', 'optimism', 'optimistic', 'strong', 'green',
+  'reclaims', 'record', 'surges', 'adopts', 'approves', 'inflow',
   'steigt', 'steigen', 'rallye', 'rekord', 'allzeithoch', 'gewinne', 'zuflüsse', 'erholung', 'kaufen', 'optimistisch'];
 const BEAR = ['bear', 'bearish', 'crash', 'crashes', 'plunge', 'plunges', 'dump', 'dumps', 'sell-off', 'selloff', 'sell off', 'falls', 'fall',
   'drop', 'drops', 'slump', 'slumps', 'decline', 'declines', 'fear', 'fears', 'liquidation', 'liquidations', 'outflow', 'outflows', 'ban',
   'hack', 'hacked', 'lawsuit', 'warning', 'warns', 'bubble', 'capitulation', 'correction', 'tumble', 'tumbles', 'sink', 'sinks', 'slide',
   'lower', 'weak', 'risk', 'recession', 'panic', 'red', 'bottom',
+  'depeg', 'depegs', 'fraud', 'failure', 'collapse', 'delist', 'liquidated', 'default', 'bankrupt', 'bankruptcy', 'shut down', 'crashes',
   'fällt', 'fallen', 'absturz', 'einbruch', 'verluste', 'abflüsse', 'warnung', 'angst', 'blase', 'panik', 'korrektur'];
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -209,7 +211,8 @@ async function collectTelegram() {
         const post = p.slice(0, p.indexOf('"'));
         const tm = p.match(/class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/);
         const dt = p.match(/<time[^>]*datetime="([^"]+)"/);
-        return tm ? { title: htmlText(tm[1]), url: `https://t.me/${post}`, date: dt ? Date.parse(dt[1]) : null } : null;
+        const clean = tm ? htmlText(tm[1]).replace(/📰\s*https?:\/\/\S+/g, '').replace(/@WatcherGuru/gi, '').replace(/^JUST IN:\s*/i, '').trim() : '';
+        return tm ? { title: clean, url: `https://t.me/${post}`, date: dt ? Date.parse(dt[1]) : null } : null;
       }).filter((m) => m && m.title.length > 10);
       const since = Date.now() - 48 * 3600e3;
       const recent = msgs.filter((m) => !m.date || m.date >= since).reverse().slice(0, 30);
