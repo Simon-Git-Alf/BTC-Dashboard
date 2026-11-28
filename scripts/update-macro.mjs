@@ -183,7 +183,11 @@ async function polymarket() {
         const outs = parseArr(m.outcomes), prices = parseArr(m.outcomePrices).map(Number);
         const yi = outs.findIndex((o) => /^yes$/i.test(o));
         return { label: m.groupItemTitle || m.question, threshold: m.groupItemThreshold !== undefined ? +m.groupItemThreshold : null, prob: yi >= 0 ? round(prices[yi] * 100, 1) : null, volume: round(+m.volume, 0) };
-      }).filter((m) => m.prob !== null).sort((a, b) => (a.threshold ?? 0) - (b.threshold ?? 0)),
+      }).filter((m) => m.prob !== null).map((m) => {
+        const num = parseFloat(String(m.label).replace(/[^\d.]/g, ''));
+        const down = /↓|below|less|dip/i.test(m.label);
+        return { ...m, level: Number.isFinite(num) ? num : null, dir: down ? 'down' : /↑|above|reach|hit/i.test(m.label) ? 'up' : null };
+      }).sort((a, b) => (a.dir === b.dir ? (a.level ?? 0) - (b.level ?? 0) : a.dir === 'down' ? -1 : 1)),
     })).filter((e) => e.markets.length);
     ok('Polymarket', `${events.length} Events`);
     return events;
@@ -194,14 +198,22 @@ async function kalshi() {
   const out = [];
   for (const [series, label] of [['KXBTCMAXM', 'Höchstkurs im Monat'], ['KXBTCMINMON', 'Tiefstkurs im Monat'], ['KXBTCMAXY', 'Höchstkurs im Jahr'], ['KXBTCMINY', 'Tiefstkurs im Jahr']]) {
     try {
-      const j = await fetchJSON(`https://api.elections.kalshi.com/trade-api/v2/events?series_ticker=${series}&status=open&with_nested_markets=true&limit=1`);
+      const j = await fetchJSON(`https://api.elections.kalshi.com/trade-api/v2/events?series_ticker=${series}&status=open&with_nested_markets=true&limit=4`);
       for (const e of j.events || []) {
+        const closesSoon = (e.markets || []).some((m) => Date.parse(m.close_time) < Date.now() + 3 * 864e5);
+        if (closesSoon) continue;
         const markets = (e.markets || []).map((m) => {
           const bid = parseFloat(m.yes_bid_dollars), ask = parseFloat(m.yes_ask_dollars), last = parseFloat(m.last_price_dollars);
-          const mid = bid > 0 && ask > 0 && ask < 1 ? (bid + ask) / 2 : last;
-          return { label: m.yes_sub_title || m.title, strike: m.floor_strike ?? m.cap_strike ?? null, prob: Number.isFinite(mid) ? round(mid * 100, 1) : null, volume: round(parseFloat(m.volume_fp ?? m.volume ?? 0), 0) };
+          // Mittelkurs nur bei engem Spread; sonst ist der Wert nicht aussagekräftig
+          let p = null;
+          if (Number.isFinite(bid) && Number.isFinite(ask) && ask > 0 && ask - bid <= 0.1) p = (bid + ask) / 2;
+          else if (Number.isFinite(ask) && ask > 0 && ask <= 0.03) p = ask / 2; // sehr unwahrscheinliche Marken
+          const strike = m.strike_type === 'less' ? (m.cap_strike ?? m.floor_strike) : (m.floor_strike ?? m.cap_strike);
+          const dir = m.strike_type === 'less' || /below/i.test(m.yes_sub_title || '') ? 'down' : 'up';
+          const label = strike ? `${dir === 'down' ? 'unter' : 'über'} ${Math.round(strike).toLocaleString('de-DE')} $` : (m.yes_sub_title || m.title);
+          return { label, strike, dir, prob: p === null ? null : round(p * 100, 1), volume: round(parseFloat(m.volume_fp ?? m.volume ?? 0), 0) };
         }).filter((m) => m.prob !== null && m.volume > 0).sort((a, b) => (a.strike ?? 0) - (b.strike ?? 0));
-        if (markets.length) out.push({ title: `${e.title}${e.sub_title ? ` (${e.sub_title})` : ''}`, kind: label, url: `https://kalshi.com/markets/${series.toLowerCase()}`, markets });
+        if (markets.length) { out.push({ title: `${e.title}${e.sub_title ? ` (${e.sub_title})` : ''}`, kind: label, url: `https://kalshi.com/markets/${series.toLowerCase()}`, markets }); break; }
       }
       ok(`Kalshi ${series}`);
     } catch (e) { fail(`Kalshi ${series}`, e); }
@@ -270,7 +282,10 @@ export async function buildMacro() {
     strategy: await news('Strategy', '"Strategy" Saylor bitcoin OR MicroStrategy OR MSTR', { days: 3, limit: 8 }),
     credit: await news('Kredit/CDS', '"credit default swaps" (Oracle OR Meta OR Microsoft OR Alphabet OR Amazon OR CoreWeave OR hyperscaler) OR "AI debt" bonds', { days: 4, limit: 8 }),
     debt: [...await news('Verschuldung (EN)', '"global debt" OR "sovereign debt" OR "bond market" OR "Treasury yields"', { limit: 8 }), ...await news('Verschuldung (DE)', 'Staatsverschuldung OR Anleihemarkt OR Staatsanleihen', { lang: 'de', limit: 4 })],
-    blackswan: await news('Black Swan', '(crypto OR bitcoin) (hack OR exploit OR insolvency OR depeg OR bankruptcy OR liquidation cascade)', { days: 2, limit: 8 }),
+    blackswan: [
+      ...await news('Black Swan Krypto', 'crypto hack OR exploit OR depeg OR insolvency', { days: 3, limit: 6 }),
+      ...await news('Black Swan Liquidationen', 'bitcoin liquidations OR "forced selling" OR "margin call"', { days: 3, limit: 4 }),
+    ],
   };
 
   const macro = {
