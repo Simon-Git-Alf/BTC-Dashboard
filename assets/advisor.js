@@ -46,54 +46,105 @@ export function valuationSignal(mayer, w200ratio) {
 /** Faktor für die Tagesrate. */
 export const multiplier = (bottom, val) => clamp(1 + 0.5 * bottom + (bottom > 0 && val > 0 ? 0.5 * bottom * val : 0), 0.5, 2);
 
+/** Lokaler Tagesbeginn (Mitternacht in der Zeitzone des Browsers). */
+export const dayStart = (t) => { const x = new Date(t); return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+const daysBetween = (a, b) => Math.round((dayStart(b) - dayStart(a)) / DAY);
+const RELEASE_DAYS = 35;
+
 /**
  * Heutige Empfehlung für den Plan.
- * cfg: { budget, start (ms), end (ms), reservePct, levels: [l1, l2], invested, reserveUsed }
+ * cfg: { budget, start, end (lokale Tagesbeginne; Ende inklusive), reservePct, levels: [$...], invested, reserveUsed, todayBought }
+ * todayBought: heute bereits eingetragene Käufe aus dem Kernbudget (sind auch in invested enthalten).
  */
 export function planToday({ a, d, cfg, low = null, now = Date.now() }) {
   const C = d.candles.map((k) => k.c), n = C.length;
-  const e21 = a.ma.ema21;
-  const bottom = bottomSignal(C, e21, n - 1);
+  const bottom = bottomSignal(C, a.ma.ema21, n - 1);
   const val = valuationSignal(a.mayer, a.values.sma200w ? a.price / a.values.sma200w : null);
   let m = multiplier(bottom.score, val);
   const reg = confirmedRegime(C, a.ma.sma200);
+  const errors = [], warnings = [], guards = [];
 
   const reserveBudget = cfg.budget * cfg.reservePct;
   const coreBudget = cfg.budget - reserveBudget;
+  const reserveUsed = Math.min(cfg.reserveUsed, reserveBudget);
   const coreInvested = Math.max(0, cfg.invested - cfg.reserveUsed);
-  const coreLeft = Math.max(0, coreBudget - coreInvested);
-  const daysLeft = Math.max(0, Math.ceil((cfg.end - now) / DAY));
-  const daysTotal = Math.max(1, Math.ceil((cfg.end - cfg.start) / DAY));
-  const guards = [];
+  // Alles ist durch das tatsächlich verbleibende Gesamtbudget begrenzt (egal, wie Käufe eingetragen wurden)
+  const totalLeft = Math.max(0, cfg.budget - cfg.invested);
+  const reserveLeft = Math.min(Math.max(0, reserveBudget - reserveUsed), totalLeft);
+  const coreLeft = Math.max(0, Math.min(coreBudget - coreInvested, totalLeft - reserveLeft));
+  const todayBought = Math.min(cfg.todayBought || 0, coreInvested);
+
+  if (cfg.start > cfg.end) errors.push('Planstart liegt nach dem Planende. Bitte die Daten korrigieren.');
+  if (!(cfg.budget > 0)) errors.push('Bitte oben in den Plan-Einstellungen ein Budget eintragen.');
+  if (cfg.invested > cfg.budget + 0.5) warnings.push('Investiert ist mehr als das Budget. Bitte Eingaben prüfen.');
+  if (cfg.reserveUsed > cfg.invested + 0.5) warnings.push('„Davon aus der Reserve“ ist größer als „Bereits investiert“. Bitte Eingaben prüfen.');
+  if (cfg.reserveUsed > reserveBudget + 0.5) warnings.push('Aus der Reserve wurde mehr gekauft, als die Reserve vorsieht.');
+  const stale = /Zwischenspeicher/.test(d.source || '');
+  if (stale) warnings.push('Live-Kurse nicht erreichbar, der Kurs kann bis zu einen Tag alt sein. Limits und Tagesverlust vor dem Kauf selbst prüfen.');
 
   const v = a.values;
   const knife = v.change24h !== null && v.change24h <= -8;
-  if (knife) { m = Math.min(m, 0.5); guards.push('Starker Tagesverlust (≥ 8 %): Tagesrate auf das Minimum gesenkt. Nicht ins fallende Messer greifen; nicht gekaufte Beträge verteilen sich automatisch auf die folgenden Tage.'); }
-  const peg = d.macro && d.macro.radar && d.macro.radar.items.find((i) => i.key.startsWith('peg-') && i.level === 'alert');
-  let today = daysLeft > 0 ? (coreLeft / daysLeft) * m : coreLeft;
-  if (peg) { today = 0; guards.push(`${peg.label} im Alarm: heute nicht kaufen, bis sich die Lage klärt.`); }
-  today = Math.min(today, coreLeft);
-  const week = daysLeft > 0 ? Math.min(coreLeft, (coreLeft / daysLeft) * 7 * m) : coreLeft;
+  if (knife) { m = Math.min(m, 0.5); guards.push('Starker Tagesverlust (≥ 8 %): Rate auf das Minimum gesenkt. Nicht gekaufte Beträge verteilen sich auf die folgenden Tage.'); }
+  const peg = d.macro && d.macro.radar && Array.isArray(d.macro.radar.items) ? d.macro.radar.items.find((i) => String(i.key).startsWith('peg-') && i.level === 'alert') : null;
 
-  // Reserve
-  const reserveLeft = Math.max(0, reserveBudget - cfg.reserveUsed);
-  const perLevel = reserveBudget / cfg.levels.length;
-  const levels = cfg.levels.map((L, k) => {
-    const filledBefore = cfg.reserveUsed >= perLevel * (k + 1) - 1;
-    const hitNow = a.price <= L;
-    const prob = low && daysLeft > 0 ? low.probBelow(L) : null;
-    return { level: L, amount: perLevel, filled: filledBefore, hitNow: hitNow && !filledBefore, dist: (L / a.price - 1) * 100, prob };
+  // Phase des Plans
+  const today0 = dayStart(now);
+  const daysLeft = errors.length ? 0 : Math.max(0, daysBetween(today0, cfg.end) + 1); // inklusive heute und Endtag
+  const daysTotal = Math.max(1, daysBetween(cfg.start, cfg.end) + 1);
+  const notStarted = today0 < cfg.start;
+  const releaseEnd = cfg.end + RELEASE_DAYS * DAY;
+  const daysInRelease = Math.max(0, daysBetween(today0, releaseEnd));
+  const bullRelease = !notStarted && daysLeft > 0 && reg.confirmed === 'bull' && reserveLeft > 1;
+
+  let phase, dayTarget = 0, pool0 = 0, week = 0;
+  const coreLeft0 = coreLeft + todayBought; // Stand zu Tagesbeginn
+  if (errors.length) phase = 'error';
+  else if (notStarted) phase = 'pending';
+  else if (daysLeft > 0) {
+    phase = 'active';
+    pool0 = coreLeft0 + (bullRelease ? reserveLeft : 0);
+    const base = pool0 / daysLeft;
+    dayTarget = daysLeft === 1 ? (knife ? pool0 * 0.5 : pool0) : base * m;
+    week = Math.min(pool0, base * 7 * m);
+    if (bullRelease) guards.push('Bullenmarkt bestätigt: die ungenutzte Reserve wird mit auf die restlichen Plantage verteilt.');
+    if (daysLeft === 1 && knife) guards.push('Letzter Plantag mit starkem Tagesverlust: nur die Hälfte heute, der Rest wird im Nachlauf verteilt.');
+  } else {
+    phase = 'release';
+    pool0 = totalLeft + todayBought;
+    const left = Math.max(1, daysInRelease);
+    dayTarget = daysInRelease <= 1 ? (knife ? pool0 * 0.5 : pool0) : (pool0 / left) * m;
+    week = Math.min(pool0, (pool0 / left) * 7 * m);
+  }
+  let today = Math.max(0, Math.min(dayTarget - todayBought, phase === 'release' || bullRelease ? totalLeft : coreLeft));
+
+  // Reserve-Limits (absteigend sortiert; Tranche k ist erledigt, wenn insgesamt k+1 Tranchen aus der Reserve gekauft wurden)
+  const lv = reserveBudget > 0 ? [...cfg.levels].filter((x) => x > 0).sort((x, y) => y - x) : [];
+  const perLevel = lv.length ? reserveBudget / lv.length : 0;
+  const levels = lv.map((L, k) => {
+    const cum = perLevel * (k + 1);
+    const filled = reserveUsed >= cum - 0.5;
+    return { level: L, amount: perLevel, cum, filled, hitNow: !filled && a.price <= L, dist: (L / a.price - 1) * 100, prob: low && daysLeft > 0 ? low.probBelow(L) : null };
   });
   let reserveAction = null;
-  const hit = levels.filter((l) => l.hitNow);
-  if (hit.length) reserveAction = { type: 'limit', amount: Math.min(reserveLeft, hit.reduce((s, l) => s + l.amount, 0)), text: `Reserve-Limit ${hit.map((l) => Math.round(l.level).toLocaleString('de-DE') + ' $').join(' und ')} erreicht: diese Tranche kaufen.` };
-  else if (reserveLeft > 1 && (daysLeft === 0 || reg.confirmed === 'bull')) {
-    reserveAction = { type: 'release', amount: reserveLeft / 35, text: daysLeft === 0 ? 'Plan-Ende erreicht: ungenutzte Reserve über 5 Wochen verteilt nachkaufen.' : 'Bullenmarkt bestätigt: Reserve wird über 5 Wochen verteilt freigegeben.' };
+  const hits = levels.filter((l) => l.hitNow);
+  if (phase === 'active' && !bullRelease && hits.length) {
+    const amount = Math.max(0, Math.min(reserveLeft, Math.max(...hits.map((l) => l.cum)) - reserveUsed));
+    if (amount > 0.5) reserveAction = { type: 'limit', amount, text: `Reserve-Limit ${hits.map((l) => Math.round(l.level).toLocaleString('de-DE') + ' $').join(' und ')} erreicht: diese Tranche kaufen und unter „aus der Reserve“ eintragen.` };
   }
 
-  const progress = { invested: cfg.invested, pct: cfg.budget ? cfg.invested / cfg.budget : 0, daysLeft, daysTotal, elapsedPct: clamp(1 - daysLeft / daysTotal, 0, 1), coreLeft, reserveLeft, coreBudget, reserveBudget };
-  const label = m >= 1.4 ? 'Mehr kaufen als üblich' : m >= 1.1 ? 'Etwas mehr als üblich' : m > 0.9 ? 'Normale Rate' : m > 0.6 ? 'Weniger als üblich' : 'Minimum (Abverkauf läuft)';
-  return { today, week, m, label, bottom, val, reg, guards, levels, reserveAction, progress };
+  if (peg) { today = 0; week = 0; reserveAction = null; guards.push(`${peg.label} im Alarm: heute nichts kaufen, auch nicht aus der Reserve, bis sich die Lage klärt.`); }
+  if (stale && reserveAction) { reserveAction.text += ' Achtung: Kurs möglicherweise veraltet, Limit vor dem Kauf prüfen.'; }
+
+  const progress = { invested: cfg.invested, pct: cfg.budget ? Math.min(1, cfg.invested / cfg.budget) : 0, daysLeft, daysTotal,
+    elapsedPct: clamp(1 - daysLeft / daysTotal, 0, 1), coreLeft, reserveLeft, coreBudget, reserveBudget, todayBought, daysInRelease };
+  let label;
+  if (phase === 'error') label = 'Eingaben prüfen';
+  else if (phase === 'pending') label = `Plan startet am ${new Date(cfg.start).toLocaleDateString('de-DE')}`;
+  else if (peg) label = 'Heute nicht kaufen';
+  else if (today <= 0.5 && todayBought > 0) label = 'Für heute erledigt';
+  else if (phase === 'release') label = 'Nachlauf nach Planende';
+  else label = m >= 1.4 ? 'Mehr kaufen als üblich' : m >= 1.1 ? 'Etwas mehr als üblich' : m > 0.9 ? 'Normale Rate' : m > 0.6 ? 'Weniger als üblich' : 'Minimum (Abverkauf läuft)';
+  return { phase, today, week, m, label, bottom, val, reg, guards, warnings, errors, levels, reserveAction, progress, dayTarget };
 }
 
 // ---------------- Historischer Test ----------------
@@ -149,5 +200,6 @@ export function planBacktest(candles, { H = 120, X = 35, step = 14 } = {}) {
     return { name: k, median: q(a, 0.5), p90: q(a, 0.9), worst: Math.max(...a), beat: k === 'Tages-Sparplan' ? null : a.filter((x, i) => x < b[i]).length / a.length };
   });
   const all = res[V[0][0]].map((_, i) => i);
+  if (!all.length) return { n: 0, nBear: 0, from: null, all: [], bear: null, H };
   return { n: all.length, nBear: bear.length, from: candles[first].t, all: summarize(all), bear: bear.length ? summarize(bear) : null, H };
 }

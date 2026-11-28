@@ -38,6 +38,7 @@ export function confirmedRegime(closes, sma200, i = closes.length - 1) {
   for (let j = i; j > 30 && regimeAt(closes, sma200, j) === raw; j--) since++;
   let cnt = 0;
   for (let j = Math.max(31, i - 14); j <= i; j++) if (regimeAt(closes, sma200, j) === raw) cnt++;
+  if (raw === null) return { raw: null, since: 0, confirmed: 'neutral', isConfirmed: false };
   return { raw, since, confirmed: cnt >= 10 ? raw : 'neutral', isConfirmed: cnt >= 10 };
 }
 
@@ -66,13 +67,16 @@ export function simulate({ closes, price, vol30, horizon = 90, paths = 2000, see
 
   // Startpunkte je Phase (Block beginnt an einem Tag dieser Phase, nächste Tage folgen im Original)
   const states = sma200 ? ['bear', 'neutral', 'bull'] : ['all'];
-  const starts = {}, drift = {}, info = {};
+  const starts = {}, drift = {}, info = {}, poolMean = {};
   for (const st of states) {
     const idx = st === 'all' ? allIdx.filter((i) => i + B < n) : allIdx.filter((i) => reg[i - 1] === st && i + B < n);
     starts[st] = idx;
+    // Mittel der Renditen, die aus diesem Pool tatsächlich gezogen werden (Blockstart plus 4 Folgetage)
+    const blockRets = []; for (const i of idx) for (let j = 0; j < B; j++) blockRets.push(ret[i + j]);
+    poolMean[st] = blockRets.length ? blockRets.reduce((x, y) => x + y, 0) / blockRets.length : glob.m;
     if (st === 'all' || idx.length < 60) { drift[st] = 0; info[st] = { days: idx.length, t: 0, shrink: 0, monthly: 0 }; continue; }
     const { m, sd } = sdOf(idx.map((i) => ret[i]));
-    const t = m / (sd / Math.sqrt(idx.length));
+    const t = (m - glob.m) / (sd / Math.sqrt(idx.length));
     const shrink = Math.max(0, 1 - 1 / (t * t));
     drift[st] = (m - glob.m) * shrink; // nur der phasentypische Teil über dem Gesamtmittel
     info[st] = { days: idx.length, t, shrink, monthly: (Math.exp(drift[st] * 30) - 1) * 100 };
@@ -84,6 +88,8 @@ export function simulate({ closes, price, vol30, horizon = 90, paths = 2000, see
     for (let i = 31; i + B < n; i++) if (reg[i] && reg[i + B]) trans[reg[i]][reg[i + B]]++;
     for (const a of states) { const tot = states.reduce((x, b) => x + trans[a][b], 0) || 1; for (const b of states) trans[a][b] /= tot; }
   }
+  const fallback = allIdx.filter((i) => i + B < n);
+  let fallbackMean = 0; { let c = 0; for (const i of fallback) for (let j = 0; j < B; j++) { fallbackMean += ret[i + j]; c++; } fallbackMean = c ? fallbackMean / c : 0; }
   const nowReg = sma200 ? (reg[n - 1] || 'neutral') : 'all';
   const rand = rng(seed);
   const P = new Float32Array(paths * horizon);
@@ -91,10 +97,13 @@ export function simulate({ closes, price, vol30, horizon = 90, paths = 2000, see
   for (let p = 0; p < paths; p++) {
     let lp = Math.log(price), mn = price, md = 0, d = 0, st = nowReg;
     while (d < horizon) {
-      const pool = starts[st] && starts[st].length >= 30 ? starts[st] : starts[states[0]] && starts[states[0]].length ? starts[states[0]] : allIdx;
+      const usePhase = starts[st] && starts[st].length >= 30;
+      const pool = usePhase ? starts[st] : fallback;
+      const pm = usePhase ? poolMean[st] : fallbackMean;
       const s0 = pool[Math.floor(rand() * pool.length)];
       for (let j = 0; j < B && d < horizon; j++, d++) {
-        lp += (ret[s0 + j] - glob.m) * k + (drift[st] || 0);
+        // Phasen-Mittel entfernen (Schwankung bleibt), dann den geschrumpften Phasentrend genau einmal addieren
+        lp += (ret[s0 + j] - pm) * k + (usePhase ? drift[st] || 0 : 0);
         const v = Math.exp(lp);
         P[p * horizon + d] = v;
         if (v < mn) { mn = v; md = d + 1; }

@@ -216,9 +216,17 @@
           <label>Reserve-Limit 2 ($)<input id="pl-l2" type="number" min="0" step="500" value="40000"></label>
           <label>Bereits investiert gesamt (€)<input id="pl-inv" type="number" min="0" step="10" value="0"></label>
           <label>davon aus der Reserve (€)<input id="pl-resused" type="number" min="0" step="10" value="0"></label>
+          <input id="pl-todaybought" type="hidden" value="0"><input id="pl-todaydate" type="hidden" value="">
         </div>
       </details>
       <div class="advice" id="fc-advice"></div>
+      <div class="log-buy small" id="fc-log">
+        <label for="log-amount">Kauf eintragen:</label>
+        <input id="log-amount" type="number" min="0" step="1" inputmode="decimal"> €
+        <label><input id="log-reserve" type="checkbox"> aus der Reserve</label>
+        <button class="btn" id="log-btn" type="button">Als gekauft eintragen</button>
+        <span class="muted tiny" id="log-msg"></span>
+      </div>
       <div class="two-col two-col-inner">
         <div>
           <div class="eyebrow">Plan-Stand</div>

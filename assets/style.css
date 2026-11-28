@@ -313,3 +313,7 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .settings-grid input { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
 .progress { height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; margin-top: 4px; }
 .progress span { display: block; height: 100%; background: var(--s1); }
+
+.log-buy { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; }
+.log-buy input[type=number] { width: 110px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; }
+.advice .warn { color: var(--ink); background: color-mix(in srgb, var(--warning) 25%, transparent); border-radius: 4px; padding: 0 4px; }

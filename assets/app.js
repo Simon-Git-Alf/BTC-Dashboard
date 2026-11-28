@@ -509,29 +509,39 @@ function renderBreaking(d) {
 // ---------------- Kauf-Forecast ----------------
 let fcHorizon = 90;
 const PLAN_KEY = 'btc-dash-plan-v2';
-const PLAN_FIELDS = ['pl-budget', 'pl-start', 'pl-end', 'pl-res', 'pl-l1', 'pl-l2', 'pl-inv', 'pl-resused'];
-const isoDay = (t) => new Date(t).toISOString().slice(0, 10);
+const PLAN_FIELDS = ['pl-budget', 'pl-start', 'pl-end', 'pl-res', 'pl-l1', 'pl-l2', 'pl-inv', 'pl-resused', 'pl-todaybought', 'pl-todaydate'];
+// Datum als lokaler Tag (YYYY-MM-DD), unabhängig von UTC
+const isoDay = (t) => { const x = new Date(t); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+function localDay(str) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+  if (!m || +m[1] < 2000 || +m[1] > 2100) return null;
+  return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+}
 function readPlan() {
   const num2 = (id) => { const v = parseFloat($(id).value); return Number.isFinite(v) && v >= 0 ? v : 0; };
-  const dt = (id, fb) => { const v = Date.parse($(id).value); return Number.isFinite(v) ? v : fb; };
-  const start = dt('pl-start', Date.now());
+  const start = localDay($('pl-start').value) ?? localDay(isoDay(Date.now()));
+  const end = localDay($('pl-end').value) ?? localDay('2027-03-31');
   return {
-    budget: num2('pl-budget'), start, end: Math.max(dt('pl-end', Date.parse('2027-03-31')), start + 864e5),
+    budget: num2('pl-budget'), start, end,
     reservePct: Math.min(0.6, num2('pl-res') / 100), levels: [num2('pl-l1'), num2('pl-l2')].filter((x) => x > 0),
     invested: num2('pl-inv'), reserveUsed: num2('pl-resused'),
+    todayBought: $('pl-todaydate').value === isoDay(Date.now()) ? num2('pl-todaybought') : 0,
   };
 }
-let backtestCache = null;
+function savePlan() {
+  try { localStorage.setItem(PLAN_KEY, JSON.stringify(Object.fromEntries(PLAN_FIELDS.map((f) => [f, $(f).value])))); } catch { /* kein Speicher */ }
+}
+let backtestCache = null, backtestKey = null;
 
 function renderForecast(a, d) {
   const closes = d.candles.map((k) => k.c);
   const seed = Math.floor(Date.now() / 864e5); // gleicher Tag = gleiche Simulation
   const sma200 = a.ma.sma200;
   const cfg = readPlan();
-  const daysLeft = Math.max(1, Math.ceil((cfg.end - Date.now()) / 864e5));
+  const daysLeft = Math.max(1, Math.round((cfg.end - new Date(new Date().toDateString()).getTime()) / 864e5) + 1);
 
   // Simulation bis Planende (für die Chance der Reserve-Limits) und für den gewählten Zeitraum
-  const simPlan = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: Math.min(400, daysLeft), paths: 2000, seed, sma200 });
+  const simPlan = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: Math.min(730, daysLeft), paths: 2000, seed, sma200 });
   const lowPlan = lowStats(simPlan);
   const sim = simulate({ closes, price: a.price, vol30: a.values.vol30, horizon: fcHorizon, paths: 2000, seed: seed + 1, sma200 });
   const low = lowStats(sim);
@@ -540,17 +550,27 @@ function renderForecast(a, d) {
   const eur = (x) => `${nf(0).format(x)} €`;
 
   // --- Empfehlung ---
-  const cls2 = plan.m >= 1.1 ? 'a-strong' : plan.m <= 0.6 ? 'a-weak' : '';
+  const cls2 = plan.errors.length || plan.phase === 'pending' ? 'a-none' : plan.m >= 1.1 ? 'a-strong' : plan.m <= 0.6 ? 'a-weak' : '';
   const ra = plan.reserveAction;
+  const head = plan.phase === 'error' ? 'Keine Empfehlung'
+    : plan.phase === 'pending' ? 'Heute nichts kaufen'
+      : plan.today > 0.5 ? `Heute ${eur(plan.today)} kaufen` : 'Heute nichts weiter kaufen';
+  const sub = plan.phase === 'active' || plan.phase === 'release'
+    ? `${escapeHtml(plan.label)} · Faktor ${num(plan.m, 2)}${plan.week > 0 ? ` · Richtwert diese Woche ${eur(plan.week)}` : ''}${plan.progress.todayBought > 0 ? ` · heute schon eingetragen ${eur(plan.progress.todayBought)}` : ''}`
+    : escapeHtml(plan.label);
   $('fc-advice').className = `advice ${cls2}`;
   $('fc-advice').innerHTML = `<div class="eyebrow">Empfehlung für heute, ${dateOnly.format(new Date())}</div>
-    <div class="big">Heute ${eur(plan.today)} kaufen<small>${escapeHtml(plan.label)} · Faktor ${num(plan.m, 2)} · Richtwert diese Woche ${eur(plan.week)}</small></div>
-    ${ra ? `<div class="small"><strong>Reserve:</strong> ${escapeHtml(ra.text)} ${ra.type === 'limit' ? `<strong>${eur(ra.amount)}</strong>` : `<strong>${eur(ra.amount)} pro Tag</strong>`}</div>` : ''}
-    <ul>${plan.guards.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}
+    <div class="big">${head}<small>${sub}</small></div>
+    ${ra ? `<div class="small"><strong>Reserve:</strong> ${escapeHtml(ra.text)} <strong>${eur(ra.amount)}</strong></div>` : ''}
+    <ul>${plan.errors.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}${plan.warnings.map((g) => `<li><span class="warn">Hinweis:</span> ${escapeHtml(g)}</li>`).join('')}${plan.guards.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}
+      ${plan.phase === 'release' ? `<li><strong>Nachlauf:</strong> Das Planende ist erreicht. Restliches Kernbudget und ungenutzte Reserve werden über ${plan.progress.daysInRelease} weitere Tage verteilt.</li>` : ''}
       <li><strong>Bodenbildung:</strong> ${plan.bottom.score <= -0.3 ? 'Der Abverkauf verschärft sich noch, die Rate ist gesenkt.' : plan.bottom.score >= 0.3 ? 'Es gibt Anzeichen einer Bodenbildung, die Rate ist erhöht.' : 'Keine klare Richtung, Rate nahe normal.'} (Signal ${num(plan.bottom.score * 100, 0)}/100)</li>
       <li><strong>Bewertung:</strong> ${plan.val >= 0.3 ? 'günstig' : plan.val <= -0.3 ? 'teuer' : 'neutral'} (${num(plan.val * 100, 0)}/100). ${plan.val > 0 && plan.bottom.score > 0 ? 'Günstige Bewertung verstärkt die Erhöhung.' : ''}</li>
-      <li><strong>Marktphase:</strong> ${REGIME_DE[plan.reg.raw] || 'k. A.'} seit ${plan.reg.since} Tagen${plan.reg.isConfirmed ? '' : ' (noch unbestätigt)'}.</li></ul>
-    <div class="tiny muted">Wer nicht täglich kauft, nimmt den Wochen-Richtwert; nicht gekaufte Beträge verteilen sich automatisch auf die restlichen Tage.</div>`;
+      <li><strong>Marktphase:</strong> ${REGIME_DE[plan.reg.raw] || 'k. A.'}${plan.reg.raw ? ` seit ${plan.reg.since} Tagen${plan.reg.isConfirmed ? '' : ' (noch unbestätigt)'}` : ''}.</li></ul>
+    <div class="tiny muted">Nach dem Kauf unten eintragen, dann gilt der Tag als erledigt. Wer nicht täglich kauft, nimmt den Wochen-Richtwert; nicht gekaufte Beträge verteilen sich automatisch auf die restlichen Tage.</div>`;
+  const amt = $('log-amount');
+  if (document.activeElement !== amt) amt.value = ra ? Math.round(ra.amount) : Math.round(plan.today);
+  if (document.activeElement !== $('log-reserve')) $('log-reserve').checked = !!ra && plan.today <= 0.5;
 
   // --- Plan-Stand ---
   const pr = plan.progress;
@@ -563,8 +583,8 @@ function renderForecast(a, d) {
   ].map(([k, v]) => `<tr><td>${k}</td><td class="num">${v}</td></tr>`).join('');
 
   // --- Reserve ---
-  $('fc-reserve').querySelector('tbody').innerHTML = plan.levels.length ? plan.levels.map((l) => `<tr><td>${usd(l.level)}${l.filled ? ' <span class="tiny muted">(ausgeführt)</span>' : l.hitNow ? ' <strong class="up">jetzt erreicht</strong>' : ''}</td><td class="num">${signed(l.dist, 1)}</td><td class="num">${l.prob === null ? 'k. A.' : `${num(l.prob * 100, 0)} %`}</td><td class="num">${eur(l.amount)}</td></tr>`).join('') : '<tr><td colspan="4" class="muted">Keine Reserve-Limits gesetzt.</td></tr>';
-  $('fc-reserve-rules').textContent = 'Freigabe-Regeln: Wird ein Limit erreicht, wird diese Tranche gekauft. Ungenutzte Reserve wird nach Planende oder bei bestätigtem Bullenmarkt über 5 Wochen verteilt nachgekauft. Die Chance ist aus der Simulation bis Planende geschätzt.';
+  $('fc-reserve').querySelector('tbody').innerHTML = plan.levels.length ? plan.levels.map((l) => `<tr><td>${usd(l.level)}${l.filled ? ' <span class="tiny muted">(ausgeführt)</span>' : l.hitNow ? ' <strong class="up">jetzt erreicht</strong>' : ''}</td><td class="num">${signed(l.dist, 1)}</td><td class="num">${l.prob === null ? 'k. A.' : `${num(l.prob * 100, 0)} %`}</td><td class="num">${eur(l.amount)}</td></tr>`).join('') : (plan.progress.reserveBudget > 0 ? '<tr><td colspan="4" class="muted">Keine Reserve-Limits gesetzt.</td></tr>' : '<tr><td colspan="4" class="muted">Keine Crash-Reserve eingestellt.</td></tr>');
+  $('fc-reserve-rules').textContent = 'Freigabe-Regeln: Wird ein Limit erreicht, wird diese Tranche gekauft (Limits werden von oben nach unten abgearbeitet). Bei bestätigtem Bullenmarkt wird die ungenutzte Reserve auf die restlichen Plantage verteilt, nach Planende über 5 Wochen. Die Chance ist aus der Simulation bis Planende geschätzt.';
 
   // --- Faktoren ---
   const bp = plan.bottom.parts;
@@ -575,12 +595,16 @@ function renderForecast(a, d) {
     + `<tr><td><strong>Faktor für die Tagesrate</strong></td><td class="num"></td><td class="num"><strong>${num(plan.m, 2)}</strong></td></tr>`;
 
   // --- Historischer Test ---
-  if (!backtestCache) backtestCache = planBacktest(d.candles);
+  const key = `${d.candles.length}-${d.candles[d.candles.length - 1].t}`;
+  if (backtestKey !== key) { backtestCache = planBacktest(d.candles); backtestKey = key; }
   const bt = backtestCache;
+  if (!bt.n) { $('fc-backtest').innerHTML = '<p class="small muted">Für den historischen Test reicht die verfügbare Kurshistorie gerade nicht aus (Live-Quelle mit kurzer Historie).</p>'; }
+  else {
   const tbl = (rows) => `<table class="table"><thead><tr><th>Variante</th><th class="num">Median</th><th class="num">schlechteste 10 %</th><th class="num">schlimmster</th><th class="num">besser als Sparplan</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${escapeHtml(r.name)}</td><td class="num">${num(r.median, 1)} %</td><td class="num">${num(r.p90, 1)} %</td><td class="num">${num(r.worst, 1)} %</td><td class="num">${r.beat === null ? '' : `${num(r.beat * 100, 0)} %`}</td></tr>`).join('')}</tbody></table>`;
   $('fc-backtest').innerHTML = `<p class="small muted">${bt.n} Zeiträume à ${Math.round(bt.H / 30)} Monate seit ${dateOnly.format(new Date(bt.from))} (Start alle 14 Tage). Kennzahl: Wie weit lag der Ø-Kaufpreis über dem tiefsten Kurs des Zeitraums? Kleiner ist besser. Reserve-Limits im Test relativ zum Startkurs (−24 % und −33 %).</p>
     ${tbl(bt.all)}${bt.bear ? `<div class="eyebrow" style="margin-top:8px">Nur Starts im Bärenmarkt (${bt.nBear}), vergleichbar mit heute</div>${tbl(bt.bear)}` : ''}
     <p class="small">Einordnung: Das Bodenbildungs-Signal verändert das Ergebnis kaum (im Rahmen des Zufalls). Die Crash-Reserve wirkt wie eine Versicherung: über alle Zeiträume leicht teurer, aber deutlich mildere schlimmste Fälle; in Bärenmarkt-Phasen verbessert sie Median und schlimmsten Fall. Die Zeiträume überlappen sich, und es gab nur einen großen Bärenmarkt; die Aussagekraft ist begrenzt.</p>`;
+  }
 
   // --- Tiefpunkt-Simulation ---
   $('fc-regime').textContent = sim.regime
@@ -610,28 +634,18 @@ let state = null;
 
 function renderAll() {
   const { a, d } = state;
-  renderHeader(a, d);
-  renderHero(a);
-  renderMood(a, d);
-  renderShort(a, d);
-  renderBreaking(d);
-  renderForecast(a, d);
-  renderRadar(d);
-  renderPredContext(a, d);
-  renderChips(d);
-  renderMedia(d);
-  renderAi(d);
-  renderStrategy(d);
-  renderCredit(d);
-  renderPredictions(d);
-  renderMacroNews(d);
-  renderTiles(a, d);
-  renderTables(a, d);
-  renderSignals(a);
-  renderDerivs(a, d);
-  renderHeadlines(d);
-  renderStatus(d);
-  renderCharts(a, d);
+  const steps = [
+    ['Kopfzeile', () => renderHeader(a, d)], ['Gesamtbild', () => renderHero(a)], ['Stimmung', () => renderMood(a, d)],
+    ['Kurzfrist-Kompass', () => renderShort(a, d)], ['Eilmeldungen', () => renderBreaking(d)], ['Kaufplan', () => renderForecast(a, d)],
+    ['Risiko-Radar', () => renderRadar(d)], ['Wettmärkte-Einordnung', () => renderPredContext(a, d)], ['Chip-Konflikt', () => renderChips(d)],
+    ['Medien-Kontrast', () => renderMedia(d)], ['KI-Blase', () => renderAi(d)], ['Strategy', () => renderStrategy(d)], ['Kredit', () => renderCredit(d)],
+    ['Wettmärkte', () => renderPredictions(d)], ['Makro-News', () => renderMacroNews(d)], ['Kacheln', () => renderTiles(a, d)],
+    ['Tabellen', () => renderTables(a, d)], ['Signale', () => renderSignals(a)], ['Derivate', () => renderDerivs(a, d)],
+    ['Stimmen', () => renderHeadlines(d)], ['Quellen', () => renderStatus(d)], ['Charts', () => renderCharts(a, d)],
+  ];
+  const failed = [];
+  for (const [name, fn] of steps) { try { fn(); } catch (e) { failed.push(name); console.error(name, e); } }
+  if (failed.length) { $('error').hidden = false; $('error').textContent = `Einige Bereiche konnten nicht angezeigt werden: ${failed.join(', ')}. Die übrigen Daten sind aktuell.`; }
 }
 
 function renderChartsOnly() {
@@ -667,14 +681,24 @@ function bindOnce() {
   $('refresh-btn').addEventListener('click', load);
   try {
     const saved = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null');
-    if (saved) for (const id of PLAN_FIELDS) if (saved[id] !== undefined) $(id).value = saved[id];
+    if (saved) for (const id of PLAN_FIELDS) if (saved[id] !== undefined && saved[id] !== null) $(id).value = saved[id];
   } catch { /* kein Speicher */ }
-  if (!$('pl-start').value) {
-    $('pl-start').value = isoDay(Date.now());
-    try { localStorage.setItem(PLAN_KEY, JSON.stringify(Object.fromEntries(PLAN_FIELDS.map((f) => [f, $(f).value])))); } catch { /* kein Speicher */ }
-  }
-  for (const id of PLAN_FIELDS) $(id).addEventListener('input', () => {
-    try { localStorage.setItem(PLAN_KEY, JSON.stringify(Object.fromEntries(PLAN_FIELDS.map((f) => [f, $(f).value])))); } catch { /* kein Speicher */ }
+  if (localDay($('pl-start').value) === null) { $('pl-start').value = isoDay(Date.now()); savePlan(); }
+  if (localDay($('pl-end').value) === null) { $('pl-end').value = '2027-03-31'; savePlan(); }
+  for (const id of PLAN_FIELDS) $(id).addEventListener('input', () => { savePlan(); if (state) renderForecast(state.a, state.d); });
+  $('log-btn').addEventListener('click', () => {
+    const v = parseFloat($('log-amount').value);
+    if (!Number.isFinite(v) || v <= 0) { $('log-msg').textContent = 'Bitte einen Betrag größer 0 eingeben.'; return; }
+    const add = (id, x) => { $(id).value = String(Math.round(((parseFloat($(id).value) || 0) + x) * 100) / 100); };
+    add('pl-inv', v);
+    if ($('log-reserve').checked) add('pl-resused', v);
+    else {
+      const today = isoDay(Date.now());
+      if ($('pl-todaydate').value !== today) { $('pl-todaydate').value = today; $('pl-todaybought').value = '0'; }
+      add('pl-todaybought', v);
+    }
+    savePlan();
+    $('log-msg').textContent = `${nf(0).format(v)} € eingetragen${$('log-reserve').checked ? ' (Reserve)' : ''}.`;
     if (state) renderForecast(state.a, state.d);
   });
   document.querySelectorAll('[data-fh]').forEach((b) => b.addEventListener('click', () => {
