@@ -20,11 +20,11 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Abhängigkeiten installieren
         run: npm install --no-audit --no-fund
@@ -35,9 +35,11 @@ jobs:
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then echo "ANTHROPIC_API_KEY ist hinterlegt."; else echo "::warning::ANTHROPIC_API_KEY fehlt, Statement wird regelbasiert erzeugt."; fi
 
-      - name: Kurs-, Fear-&-Greed- und Sentimentdaten sammeln
+      - name: Kurs-, Sentiment- und Makrodaten sammeln
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
         run: node scripts/update-data.mjs
 
       - name: Daten committen
@@ -59,7 +61,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
 
@@ -68,9 +70,9 @@ jobs:
           mkdir -p _site
           cp -r index.html assets data _site/
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

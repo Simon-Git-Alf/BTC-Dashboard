@@ -1,0 +1,311 @@
+// Makro-, Risiko- und Wettmarktdaten für das Dashboard (data/macro.json).
+// Läuft täglich in der GitHub Action. Jede Quelle ist optional: Fehler werden protokolliert, nicht abgebrochen.
+import { writeFile, readFile, mkdir } from 'node:fs/promises';
+import { fetchJSON, yahooDaily, fredSeries, googleNews, sleep } from './lib/fetch.mjs';
+import { sma, rsi } from '../assets/indicators.js';
+
+const DATA = new URL('../data/', import.meta.url);
+const status = [];
+const ok = (name, info = '') => status.push({ name, ok: true, info });
+const fail = (name, e) => status.push({ name, ok: false, error: e.message || String(e) });
+const round = (v, d = 2) => (v === null || v === undefined || Number.isNaN(v) ? null : Math.round(v * 10 ** d) / 10 ** d);
+const pct = (a, b) => (a / b - 1) * 100;
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const scale = (v, lo, hi) => clamp(((v - lo) / (hi - lo)) * 100, 0, 100);
+
+// Kennzahlen aus einer Tagesreihe [{t,c}]
+function stats(series) {
+  const c = series.map((p) => p.c);
+  const n = c.length;
+  const last = c[n - 1];
+  const s200 = sma(c, 200)[n - 1];
+  const s50 = sma(c, 50)[n - 1];
+  const r = rsi(c, 14)[n - 1];
+  const hi = Math.max(...c.slice(-252));
+  const back = (d) => (n > d ? pct(last, c[n - 1 - d]) : null);
+  return {
+    last: round(last), d1: round(back(1)), m1: round(back(21)), m3: round(back(63)), y1: round(back(252)),
+    distSma200: s200 ? round(pct(last, s200)) : null, distSma50: s50 ? round(pct(last, s50)) : null,
+    rsi: round(r, 1), drawdown: round(pct(last, hi)), high52: round(hi),
+  };
+}
+// Verlauf für Mini-Charts: wöchentliche Punkte des letzten Jahres
+const spark = (series, days = 365) => {
+  const cut = series[series.length - 1].t - days * 864e5;
+  return series.filter((p, i) => p.t >= cut && (i % 5 === 0 || i === series.length - 1)).map((p) => [p.t, round(p.c ?? p.v, 4)]);
+};
+
+async function yahoo(symbol, range = '2y') {
+  try {
+    const r = await yahooDaily(symbol, range);
+    ok(`Yahoo ${symbol}`);
+    return r;
+  } catch (e) { fail(`Yahoo ${symbol}`, e); return null; }
+}
+
+async function fred(id, years = 6) {
+  try {
+    const s = await fredSeries(id, years);
+    ok(`FRED ${id}`);
+    return s;
+  } catch (e) { fail(`FRED ${id}`, e); return null; }
+}
+
+async function news(label, query, opts) {
+  try {
+    const items = await googleNews(query, opts);
+    ok(`News: ${label}`, `${items.length}`);
+    return items;
+  } catch (e) { fail(`News: ${label}`, e); return []; }
+}
+
+// ---------------- KI-Sektor ----------------
+const AI_TICKERS = [
+  ['NVDA', 'Nvidia'], ['MSFT', 'Microsoft'], ['GOOGL', 'Alphabet'], ['AMZN', 'Amazon'], ['META', 'Meta'],
+  ['ORCL', 'Oracle'], ['AVGO', 'Broadcom'], ['AMD', 'AMD'], ['TSM', 'TSMC'], ['SOXX', 'Halbleiter-ETF'], ['QQQ', 'Nasdaq 100'],
+];
+
+async function aiSector() {
+  const rows = [];
+  for (const [sym, name] of AI_TICKERS) {
+    const r = await yahoo(sym);
+    if (r) rows.push({ symbol: sym, name, ...stats(r.series), spark: sym === 'NVDA' || sym === 'QQQ' || sym === 'SOXX' ? spark(r.series) : undefined });
+    await sleep(400);
+  }
+  const stocks = rows.filter((r) => !['SOXX', 'QQQ'].includes(r.symbol));
+  const avg = (f) => { const v = stocks.map(f).filter((x) => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const parts = [
+    { label: 'Abstand zur 200-Tage-Linie (Ø)', raw: avg((r) => r.distSma200), s: null, lo: -15, hi: 40, unit: '%' },
+    { label: 'Performance 1 Jahr (Ø)', raw: avg((r) => r.y1), s: null, lo: -10, hi: 80, unit: '%' },
+    { label: 'RSI 14 (Ø)', raw: avg((r) => r.rsi), s: null, lo: 35, hi: 75, unit: '' },
+    { label: 'Anteil über 200-Tage-Linie', raw: stocks.length ? (stocks.filter((r) => r.distSma200 > 0).length / stocks.length) * 100 : null, s: null, lo: 20, hi: 100, unit: '%' },
+  ];
+  parts.forEach((p) => { p.s = p.raw === null ? null : round(scale(p.raw, p.lo, p.hi), 0); p.raw = round(p.raw, 1); });
+  const used = parts.filter((p) => p.s !== null);
+  const score = used.length ? used.reduce((a, p) => a + p.s, 0) / used.length : null;
+  return { score: round(score, 0), parts, rows };
+}
+
+// ---------------- Strategy (MSTR) ----------------
+async function strategy(btcCandles) {
+  const out = { price: null, holdings: null };
+  const r = await yahoo('MSTR');
+  if (r) {
+    Object.assign(out, { price: stats(r.series), spark: spark(r.series) });
+    // MSTR relativ zu BTC (Tagesschluss, gleiche Kalendertage)
+    if (btcCandles && btcCandles.length) {
+      const btc = new Map(btcCandles.map((c) => [new Date(c[0]).toISOString().slice(0, 10), c[4]]));
+      const ratio = r.series.map((p) => {
+        const b = btc.get(new Date(p.t).toISOString().slice(0, 10));
+        return b ? { t: p.t, c: p.c / b * 1e4 } : null;
+      }).filter(Boolean);
+      if (ratio.length > 30) {
+        const st = stats(ratio);
+        out.vsBtc = { m1: st.m1, m3: st.m3, y1: st.y1, drawdown: st.drawdown };
+      }
+    }
+  }
+  try {
+    const t = await fetchJSON('https://api.coingecko.com/api/v3/companies/public_treasury/bitcoin');
+    const s = t.companies.find((c) => /strategy|microstrategy/i.test(c.name));
+    out.treasury = { totalCompanies: round(t.total_holdings, 0), totalValueUsd: round(t.total_value_usd, 0) };
+    if (s) {
+      out.holdings = {
+        btc: s.total_holdings, valueUsd: round(s.total_current_value_usd, 0), costUsd: round(s.total_entry_value_usd, 0),
+        avgCost: s.total_holdings ? round(s.total_entry_value_usd / s.total_holdings, 0) : null, supplyPct: s.percentage_of_total_supply,
+      };
+      out.holdings.unrealizedPct = out.holdings.costUsd ? round(pct(out.holdings.valueUsd, out.holdings.costUsd), 1) : null;
+    }
+    out.topCompanies = t.companies.slice(0, 6).map((c) => ({ name: c.name, btc: c.total_holdings }));
+    ok('CoinGecko Treasuries');
+  } catch (e) { fail('CoinGecko Treasuries', e); }
+  return out;
+}
+
+// ---------------- Stablecoins ----------------
+async function stablecoins() {
+  try {
+    const p = await fetchJSON('https://api.coingecko.com/api/v3/simple/price?ids=tether,usd-coin,dai&vs_currencies=usd');
+    ok('CoinGecko Stablecoins');
+    return [['USDT', p.tether], ['USDC', p['usd-coin']], ['DAI', p.dai]].filter(([, v]) => v).map(([k, v]) => ({ symbol: k, price: v.usd, dev: round((v.usd - 1) * 100, 3) }));
+  } catch (e) { fail('CoinGecko Stablecoins', e); return []; }
+}
+
+// ---------------- FRED: Kredit, Zinsen, Verschuldung ----------------
+const FRED = {
+  hyOas: ['BAMLH0A0HYM2', 'Risikoaufschlag High-Yield-Anleihen (USA)', '%'],
+  igOas: ['BAMLC0A0CM', 'Risikoaufschlag Investment-Grade-Anleihen (USA)', '%'],
+  bbbOas: ['BAMLC0A4CBBB', 'Risikoaufschlag BBB-Anleihen (USA)', '%'],
+  stress: ['STLFSI4', 'St. Louis Fed Financial Stress Index', ''],
+  nfci: ['NFCI', 'Chicago Fed Financial Conditions', ''],
+  y10: ['DGS10', 'Rendite 10-jährige US-Staatsanleihe', '%'],
+  curve: ['T10Y2Y', 'Zinskurve 10J minus 2J (USA)', '%-Pkt.'],
+  debt: ['GFDEBTN', 'US-Staatsschulden gesamt', 'Mio. $'],
+  debtGdp: ['GFDEGDQ188S', 'US-Staatsschulden in % des BIP', '%'],
+  interest: ['A091RC1Q027SBEA', 'US-Zinsausgaben des Bundes (annualisiert)', 'Mrd. $'],
+  jp10: ['IRLTLT01JPM156N', 'Rendite 10-jährige japanische Staatsanleihe', '%'],
+  de10: ['IRLTLT01DEM156N', 'Rendite 10-jährige Bundesanleihe', '%'],
+  fedBs: ['WALCL', 'Bilanzsumme der US-Notenbank', 'Mio. $'],
+};
+
+async function fredAll() {
+  const out = {};
+  for (const [key, [id, label, unit]] of Object.entries(FRED)) {
+    const s = await fred(id, key === 'debtGdp' || key === 'interest' || key === 'debt' ? 12 : 4);
+    if (s) {
+      const last = s[s.length - 1];
+      const ago = (days) => { const t = last.t - days * 864e5; const p = [...s].reverse().find((x) => x.t <= t); return p ? p.v : null; };
+      out[key] = { id, label, unit, value: last.v, date: last.t, m1: ago(30), y1: ago(365), spark: s.filter((_, i) => i % Math.max(1, Math.floor(s.length / 80)) === 0 || i === s.length - 1).map((p) => [p.t, p.v]) };
+    }
+    await sleep(300);
+  }
+  return out;
+}
+
+// ---------------- Wettmärkte ----------------
+const parseArr = (v) => { try { return Array.isArray(v) ? v : JSON.parse(v); } catch { return []; } };
+
+async function polymarket() {
+  try {
+    const ev = await fetchJSON('https://gamma-api.polymarket.com/events?closed=false&tag_slug=bitcoin&limit=100&order=volume24hr&ascending=false');
+    const soon = Date.now() + 36 * 3600e3;
+    const cand = ev.filter((e) => /bitcoin|btc/i.test(e.title) && /price|hit|above|below|reach/i.test(e.title) && Date.parse(e.endDate) > soon)
+      .sort((a, b) => Date.parse(a.endDate) - Date.parse(b.endDate));
+    // Je Typ das nächstliegende Event: Kurs an einem Datum, Höchst-/Tiefstkurs im Monat, im Jahr
+    const pick = [];
+    const take = (re, minDays = 1.5) => { const e = cand.find((x) => re.test(x.title) && !pick.includes(x) && Date.parse(x.endDate) > Date.now() + minDays * 864e5); if (e) pick.push(e); };
+    take(/above .* on|price on/i);
+    take(/hit in (january|february|march|april|may|june|july|august|september|october|november|december)/i, 7);
+    take(/(in|by) 20\d\d|this year|end of/i, 7);
+    const events = pick.map((e) => ({
+      title: e.title, url: `https://polymarket.com/event/${e.slug}`, end: e.endDate, volume: round(+e.volume, 0),
+      markets: (e.markets || []).filter((m) => !m.closed && m.active !== false).map((m) => {
+        const outs = parseArr(m.outcomes), prices = parseArr(m.outcomePrices).map(Number);
+        const yi = outs.findIndex((o) => /^yes$/i.test(o));
+        return { label: m.groupItemTitle || m.question, threshold: m.groupItemThreshold !== undefined ? +m.groupItemThreshold : null, prob: yi >= 0 ? round(prices[yi] * 100, 1) : null, volume: round(+m.volume, 0) };
+      }).filter((m) => m.prob !== null).map((m) => {
+        const num = parseFloat(String(m.label).replace(/[^\d.]/g, ''));
+        const down = /↓|below|less|dip/i.test(m.label);
+        return { ...m, level: Number.isFinite(num) ? num : null, dir: down ? 'down' : /↑|above|reach|hit/i.test(m.label) ? 'up' : null };
+      }).sort((a, b) => (a.dir === b.dir ? (a.level ?? 0) - (b.level ?? 0) : a.dir === 'down' ? -1 : 1)),
+    })).filter((e) => e.markets.length);
+    ok('Polymarket', `${events.length} Events`);
+    return events;
+  } catch (e) { fail('Polymarket', e); return []; }
+}
+
+async function kalshi() {
+  const out = [];
+  for (const [series, label] of [['KXBTCMAXM', 'Höchstkurs im Monat'], ['KXBTCMINMON', 'Tiefstkurs im Monat'], ['KXBTCMAXY', 'Höchstkurs im Jahr'], ['KXBTCMINY', 'Tiefstkurs im Jahr']]) {
+    try {
+      const j = await fetchJSON(`https://api.elections.kalshi.com/trade-api/v2/events?series_ticker=${series}&status=open&with_nested_markets=true&limit=4`);
+      for (const e of j.events || []) {
+        const closesSoon = (e.markets || []).some((m) => Date.parse(m.close_time) < Date.now() + 3 * 864e5);
+        if (closesSoon) continue;
+        const markets = (e.markets || []).map((m) => {
+          const bid = parseFloat(m.yes_bid_dollars), ask = parseFloat(m.yes_ask_dollars), last = parseFloat(m.last_price_dollars);
+          // Mittelkurs nur bei engem Spread; sonst ist der Wert nicht aussagekräftig
+          let p = null;
+          if (Number.isFinite(bid) && Number.isFinite(ask) && ask > 0 && ask - bid <= 0.1) p = (bid + ask) / 2;
+          else if (Number.isFinite(ask) && ask > 0 && ask <= 0.03) p = ask / 2; // sehr unwahrscheinliche Marken
+          const strike = m.strike_type === 'less' ? (m.cap_strike ?? m.floor_strike) : (m.floor_strike ?? m.cap_strike);
+          const dir = m.strike_type === 'less' || /below/i.test(m.yes_sub_title || '') ? 'down' : 'up';
+          const label = strike ? `${dir === 'down' ? 'unter' : 'über'} ${Math.round(strike).toLocaleString('de-DE')} $` : (m.yes_sub_title || m.title);
+          return { label, strike, dir, prob: p === null ? null : round(p * 100, 1), volume: round(parseFloat(m.volume_fp ?? m.volume ?? 0), 0) };
+        }).filter((m) => m.prob !== null && m.volume > 0).sort((a, b) => (a.strike ?? 0) - (b.strike ?? 0));
+        if (markets.length) { out.push({ title: `${e.title}${e.sub_title ? ` (${e.sub_title})` : ''}`, kind: label, url: `https://kalshi.com/markets/${series.toLowerCase()}`, markets }); break; }
+      }
+      ok(`Kalshi ${series}`);
+    } catch (e) { fail(`Kalshi ${series}`, e); }
+  }
+  return out;
+}
+
+// ---------------- Risiko-Radar ----------------
+function radar(m) {
+  const items = [];
+  const add = (key, label, value, display, level, note) => items.push({ key, label, value, display, level, note });
+  const lv = (v, warn, alert, higherIsWorse = true) => (v === null || v === undefined ? 'na'
+    : higherIsWorse ? (v >= alert ? 'alert' : v >= warn ? 'warn' : 'ok') : (v <= alert ? 'alert' : v <= warn ? 'warn' : 'ok'));
+  const f = m.fred;
+  const vix = m.vix && m.vix.last;
+  add('vix', 'Aktien-Volatilität (VIX)', vix, vix, lv(vix, 20, 30), 'Über 20 nervös, über 30 Panik.');
+  if (f.hyOas) {
+    const chg = f.hyOas.m1 !== null ? f.hyOas.value - f.hyOas.m1 : null;
+    const l = lv(f.hyOas.value, 4, 5.5);
+    add('hy', 'Ramsch-Anleihen-Spread', f.hyOas.value, `${f.hyOas.value} %`, chg !== null && chg > 1 ? 'alert' : l, `Aufschlag für riskante Firmenanleihen. 30 Tage: ${chg === null ? 'k. A.' : `${chg > 0 ? '+' : ''}${round(chg, 2)} %-Pkt.`}`);
+  }
+  if (f.bbbOas) add('bbb', 'BBB-Anleihen-Spread', f.bbbOas.value, `${f.bbbOas.value} %`, lv(f.bbbOas.value, 1.6, 2.3), 'Unterste Investment-Grade-Stufe; hier stehen viele schuldenfinanzierte Konzerne.');
+  if (f.stress) add('stress', 'Finanzstress-Index (St. Louis Fed)', f.stress.value, round(f.stress.value, 2), lv(f.stress.value, 0, 1.5), 'Über 0 überdurchschnittlicher Stress.');
+  if (f.nfci) add('nfci', 'Finanzierungsbedingungen (Chicago Fed)', f.nfci.value, round(f.nfci.value, 2), lv(f.nfci.value, 0, 0.5), 'Über 0 straffer als im Schnitt.');
+  if (f.y10) add('y10', 'US-Rendite 10 Jahre', f.y10.value, `${f.y10.value} %`, lv(f.y10.value, 4.75, 5.25), 'Hohe Renditen belasten Schuldner und Risiko-Assets.');
+  if (f.jp10) add('jp10', 'Japan-Rendite 10 Jahre', f.jp10.value, `${round(f.jp10.value, 2)} %`, lv(f.jp10.value, 1.75, 2.5), 'Steigende JGB-Renditen können Yen-Carry-Trades auflösen.');
+  for (const s of m.stablecoins) add(`peg-${s.symbol}`, `${s.symbol}-Bindung an den Dollar`, s.dev, `${s.price.toFixed(4)} $`, lv(Math.abs(s.dev), 0.5, 2), 'Abweichung über 0,5 % ist ein Warnsignal.');
+  const st = m.strategy;
+  if (st.price) {
+    add('mstr-dd', 'Strategy: Abstand zum 52-Wochen-Hoch', st.price.drawdown, `${st.price.drawdown} %`, lv(st.price.drawdown, -50, -70, false), 'Starker Kursverfall erschwert neue Kapitalaufnahme.');
+    if (st.vsBtc) add('mstr-btc', 'Strategy relativ zu Bitcoin (3 Monate)', st.vsBtc.m3, `${st.vsBtc.m3 > 0 ? '+' : ''}${st.vsBtc.m3} %`, lv(st.vsBtc.m3, -20, -35, false), 'Fällt die Aktie deutlich stärker als BTC, schrumpft die Prämie auf die Bitcoin-Bestände.');
+  }
+  if (st.holdings && st.holdings.avgCost && m.btcPrice) {
+    const d = pct(m.btcPrice, st.holdings.avgCost);
+    add('mstr-cost', 'BTC-Kurs vs. Strategy-Einstandspreis', d, `${d > 0 ? '+' : ''}${round(d, 1)} %`, lv(d, 10, 0, false), `Durchschnittlicher Kaufpreis ca. ${Math.round(st.holdings.avgCost).toLocaleString('de-DE')} $. Darunter liegen die Bestände im Verlust.`);
+  }
+  const qqq = m.ai.rows.find((r) => r.symbol === 'QQQ');
+  if (qqq) add('qqq', 'Nasdaq 100: Abstand zum Hoch', qqq.drawdown, `${qqq.drawdown} %`, lv(qqq.drawdown, -10, -20, false), 'Technologiewerte als Risikobarometer.');
+  const nvda = m.ai.rows.find((r) => r.symbol === 'NVDA');
+  if (nvda) add('nvda', 'Nvidia: Abstand zum Hoch', nvda.drawdown, `${nvda.drawdown} %`, lv(nvda.drawdown, -25, -40, false), 'Leitaktie des KI-Booms.');
+
+  const w = { ok: 0, warn: 1, alert: 2, na: 0 };
+  const scored = items.filter((i) => i.level !== 'na');
+  const score = scored.length ? (scored.reduce((a, i) => a + w[i.level], 0) / (scored.length * 2)) * 100 : null;
+  return { items, score: round(score, 0), alerts: items.filter((i) => i.level === 'alert').length, warnings: items.filter((i) => i.level === 'warn').length };
+}
+
+// ---------------- Ablauf ----------------
+export async function buildMacro() {
+  await mkdir(DATA, { recursive: true });
+  let btcCandles = null;
+  try { btcCandles = JSON.parse(await readFile(new URL('market.json', DATA), 'utf8')).candles; } catch { /* optional */ }
+  const btcPrice = btcCandles ? btcCandles[btcCandles.length - 1][4] : null;
+
+  const ai = await aiSector();
+  const vixR = await yahoo('^VIX', '1y');
+  const dxyR = await yahoo('DX-Y.NYB', '2y');
+  const goldR = await yahoo('GC=F', '2y');
+  const st = await strategy(btcCandles);
+  const stable = await stablecoins();
+  const fredData = await fredAll();
+  const [poly, kal] = [await polymarket(), await kalshi()];
+
+  const newsTopics = {
+    ai: [...await news('KI-Blase (EN)', '"AI bubble" OR "AI capex" OR "AI spending"', { limit: 8 }), ...await news('KI-Blase (DE)', 'KI-Blase OR "KI-Investitionen"', { lang: 'de', limit: 4 })],
+    strategy: await news('Strategy', '"Strategy" Saylor bitcoin OR MicroStrategy OR MSTR', { days: 3, limit: 8 }),
+    credit: await news('Kredit/CDS', '"credit default swaps" (Oracle OR Meta OR Microsoft OR Alphabet OR Amazon OR CoreWeave OR hyperscaler) OR "AI debt" bonds', { days: 4, limit: 8 }),
+    debt: [...await news('Verschuldung (EN)', '"global debt" OR "sovereign debt" OR "bond market" OR "Treasury yields"', { limit: 8 }), ...await news('Verschuldung (DE)', 'Staatsverschuldung OR Anleihemarkt OR Staatsanleihen', { lang: 'de', limit: 4 })],
+    blackswan: [
+      ...await news('Black Swan Krypto', 'crypto hack OR exploit OR depeg OR insolvency', { days: 3, limit: 6 }),
+      ...await news('Black Swan Liquidationen', 'bitcoin liquidations OR "forced selling" OR "margin call"', { days: 3, limit: 4 }),
+    ],
+  };
+
+  const macro = {
+    updated: new Date().toISOString(),
+    ai, strategy: st, stablecoins: stable, fred: fredData,
+    vix: vixR ? { ...stats(vixR.series), spark: spark(vixR.series) } : null,
+    dxy: dxyR ? stats(dxyR.series) : null,
+    gold: goldR ? stats(goldR.series) : null,
+    predictions: { polymarket: poly, kalshi: kal },
+    news: newsTopics,
+    btcPrice,
+  };
+  macro.radar = radar(macro);
+  macro.sources = status;
+  await writeFile(new URL('macro.json', DATA), JSON.stringify(macro));
+  console.log(`macro.json: KI-Score ${ai.score}, Risiko-Score ${macro.radar.score} (${macro.radar.alerts} Alarm, ${macro.radar.warnings} Warnung), Polymarket ${poly.length}, Kalshi ${kal.length}`);
+  for (const s of status) console.log(`  ${s.ok ? 'OK ' : 'ERR'} ${s.name} ${s.ok ? s.info : s.error}`);
+  return macro;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  buildMacro().catch((e) => { console.error(e); process.exit(1); });
+}

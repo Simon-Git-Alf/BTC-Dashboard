@@ -19,6 +19,10 @@
         <div class="price" id="price">…</div>
         <div class="small" id="price-sub"></div>
       </div>
+      <div class="refresh">
+        <button id="refresh-btn" class="btn" type="button">↻ Jetzt aktualisieren</button>
+        <a class="btn btn-ghost" href="https://github.com/Simon-Git-Alf/BTC-Dashboard/actions/workflows/daily.yml" target="_blank" rel="noopener noreferrer" title="Öffnet GitHub. Dort mit „Run workflow“ News, Sentiment und Makrodaten neu sammeln lassen.">News &amp; Makro neu sammeln ↗</a>
+      </div>
     </div>
   </header>
 
@@ -68,6 +72,86 @@
       </div>
       <p class="statement" id="mood-statement">…</p>
       <p class="muted tiny" id="mood-source"></p>
+    </section>
+
+
+    <!-- Risiko-Radar -->
+    <section class="card" aria-labelledby="h-radar">
+      <div class="card-head">
+        <h2 id="h-radar">Makro &amp; Risiko-Radar</h2>
+        <span class="chip" id="radar-chip">…</span>
+      </div>
+      <p class="statement" id="macro-statement"></p>
+      <p class="muted tiny" id="macro-statement-src"></p>
+      <ul class="radar" id="radar-list"></ul>
+      <p class="muted tiny" id="macro-updated"></p>
+    </section>
+
+    <div class="two-col">
+      <!-- KI-Blase -->
+      <section class="card" aria-labelledby="h-ai">
+        <div class="card-head">
+          <h2 id="h-ai">KI-Blasen-Monitor</h2>
+          <span class="chip" id="ai-chip">…</span>
+        </div>
+        <p class="small muted">Misst, wie überhitzt die Kurse der großen KI-Profiteure sind (Abstand zur 200-Tage-Linie, Jahresperformance, RSI, Marktbreite). Bewertungen wie das KGV sind nicht enthalten.</p>
+        <div class="legend" id="ai-legend"></div>
+        <div class="chart chart-sm" id="ai-chart"></div>
+        <table class="table" id="ai-table">
+          <thead><tr><th>Wert</th><th class="num">1 J</th><th class="num">vs. SMA 200</th><th class="num">vom Hoch</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- Strategy -->
+      <section class="card" aria-labelledby="h-mstr">
+        <h2 id="h-mstr">Strategy (MSTR)</h2>
+        <p class="small muted">Größter börsennotierter Bitcoin-Halter. Ein erzwungener Verkauf der Bestände gilt als eines der großen Black-Swan-Risiken für Bitcoin.</p>
+        <div class="tiles tiles-flat tiles-compact" id="mstr-tiles"></div>
+        <div class="chart chart-sm" id="mstr-chart"></div>
+        <p class="tiny muted">Das mNAV (Börsenwert im Verhältnis zum Wert der Bitcoin-Bestände) ist nicht enthalten, weil es dafür keine verlässliche kostenlose Datenquelle gibt. Stattdessen zeigt „relativ zu Bitcoin“, ob die Aktie stärker fällt oder steigt als BTC.</p>
+      </section>
+    </div>
+
+    <!-- Kredit & Verschuldung -->
+    <section class="card" aria-labelledby="h-credit">
+      <h2 id="h-credit">Kreditmärkte &amp; Verschuldung</h2>
+      <p class="small muted">Risikoaufschläge auf Unternehmensanleihen zeigen, wie viel Ausfallrisiko Investoren einpreisen. CDS-Preise einzelner Konzerne (z. B. Oracle, Meta, Microsoft) sind nicht frei verfügbar; dazu siehst du unten die aktuellen Nachrichten.</p>
+      <div class="tiles tiles-flat tiles-compact" id="credit-tiles"></div>
+      <div class="two-col two-col-inner">
+        <div>
+          <div class="eyebrow">Risikoaufschläge USA</div>
+          <div class="legend" id="spread-legend"></div>
+          <div class="chart chart-sm" id="spread-chart"></div>
+        </div>
+        <div>
+          <div class="eyebrow">Staatsanleihe-Renditen 10 Jahre</div>
+          <div class="legend" id="yield-legend"></div>
+          <div class="chart chart-sm" id="yield-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wettmärkte -->
+    <section class="card" aria-labelledby="h-pred">
+      <h2 id="h-pred">Wettmärkte zum Bitcoin-Kurs</h2>
+      <p class="small muted">Implizite Wahrscheinlichkeiten von Polymarket und Kalshi. Sie spiegeln die Einschätzung der Wettenden, keine Prognose. Bei wenig Umsatz sind die Werte ungenau.</p>
+      <div class="pred-grid" id="pred-grid"></div>
+    </section>
+
+    <!-- Makro-News -->
+    <section class="card" aria-labelledby="h-mnews">
+      <div class="card-head">
+        <h2 id="h-mnews">Makro-Nachrichten</h2>
+        <div class="seg" role="group" aria-label="Thema" id="mnews-seg">
+          <button data-topic="ai" class="active">KI</button>
+          <button data-topic="strategy">Strategy</button>
+          <button data-topic="credit">Kredit/CDS</button>
+          <button data-topic="debt">Verschuldung</button>
+          <button data-topic="blackswan">Black Swan</button>
+        </div>
+      </div>
+      <ul class="headlines" id="mnews"></ul>
     </section>
 
     <!-- Kennzahlen-Kacheln -->
@@ -163,7 +247,9 @@
       <div class="method small">
         <p><strong>Überhitzungs-Score:</strong> gewichteter Mittelwert aus RSI (Tag und Woche), Stoch RSI, Bollinger %B, Mayer Multiple (Kurs / SMA 200), Kurs relativ zur 200-Wochen-Linie, Pi-Cycle-Verhältnis (SMA 111 / 2 × SMA 350), Abstand zur SMA 50, Fear &amp; Greed und, wenn verfügbar, Funding Rate. Jeder Baustein wird auf 0 bis 100 skaliert. Unter 40 gilt als überverkauft, über 60 als überkauft.</p>
         <p><strong>Trend:</strong> Lage des Kurses zu SMA 50, SMA 200 und EMA 21, Golden/Death Cross, MACD und Steigung der SMA 200.</p>
-        <p><strong>Sentiment:</strong> Eine GitHub Action sammelt täglich Schlagzeilen (CoinDesk, Cointelegraph, Bitcoin Magazine, Decrypt, Google News) sowie Reddit- und Stocktwits-Beiträge und bewertet die Tonalität mit einem Wortlexikon. Das ist grob und kann Ironie oder Kontext nicht erkennen. Optional formuliert Claude daraus ein Statement.</p>
+        <p><strong>Risiko-Radar:</strong> Ampel aus VIX, Risikoaufschlägen (FRED, ICE BofA), Finanzstress-Indizes der US-Notenbanken, Anleiherenditen, Stablecoin-Bindung, Strategy-Kennzahlen sowie Nasdaq und Nvidia. Die Schwellen sind Faustregeln, keine offiziellen Grenzwerte.</p>
+        <p><strong>KI-Blasen-Monitor:</strong> Durchschnitt aus Abstand zur 200-Tage-Linie, Jahresperformance, RSI und Anteil der Werte über der 200-Tage-Linie für Nvidia, Microsoft, Alphabet, Amazon, Meta, Oracle, Broadcom, AMD und TSMC (Yahoo Finance).</p>
+        <p><strong>Sentiment:</strong> Eine GitHub Action sammelt täglich Schlagzeilen (CoinDesk, Cointelegraph, Bitcoin Magazine, Decrypt, Google News) sowie Hacker-News-, Stocktwits- und, falls eingerichtet, Reddit-Beiträge und bewertet die Tonalität mit einem Wortlexikon. Das ist grob und kann Ironie oder Kontext nicht erkennen. Optional formuliert Claude daraus ein Statement.</p>
         <p><strong>Wichtig:</strong> Indikatoren beschreiben die Vergangenheit und liefern Wahrscheinlichkeiten, keine Gewissheiten. Schwellenwerte beruhen auf historischen Zyklen, die sich nicht wiederholen müssen. Dies ist keine Anlageberatung.</p>
       </div>
       <ul class="source-status small" id="source-status"></ul>

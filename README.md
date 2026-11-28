@@ -14,7 +14,13 @@ Tägliches Dashboard zur Lage am Bitcoin-Markt: technische Indikatoren, Fear & G
 | Bewertung & Zyklus | Mayer Multiple, Kurs/200W, Pi Cycle, Abstand zum Allzeithoch, Dominanz |
 | Signale & Marken | Kauf- und Verkaufssignale, Unterstützungen und Widerstände |
 | Derivate | Funding Rate, Open Interest, Long/Short-Verhältnis (Binance Futures) |
-| Stimmen | Schlagzeilen (CoinDesk, Cointelegraph, Bitcoin Magazine, Decrypt, Google News), Reddit (r/Bitcoin, r/BitcoinMarkets, r/CryptoCurrency), Stocktwits |
+| Stimmen | Schlagzeilen (CoinDesk, Cointelegraph, Bitcoin Magazine, Decrypt, Google News), Hacker News, Stocktwits, optional Reddit |
+| Makro & Risiko-Radar | Ampel aus VIX, Anleihe-Risikoaufschlägen, Finanzstress-Indizes, Renditen (USA, Deutschland, Japan), Stablecoin-Bindung, Strategy, Nasdaq, Nvidia |
+| KI-Blasen-Monitor | Überhitzung der KI-Aktien (Nvidia, Microsoft, Alphabet, Amazon, Meta, Oracle, Broadcom, AMD, TSMC) |
+| Strategy (MSTR) | Aktie, Entwicklung relativ zu BTC, Bitcoin-Bestand, Einstandspreis, Buchgewinn |
+| Kredit & Verschuldung | US-Staatsschulden, Schuldenquote, Zinsausgaben, Renditen, Fed-Bilanz, Risikoaufschläge (FRED) |
+| Wettmärkte | Wahrscheinlichkeiten für BTC-Kursmarken (Polymarket, Kalshi) |
+| Makro-Nachrichten | KI, Strategy, Kredit/CDS, Verschuldung, Black Swan |
 
 ## Wie es funktioniert
 
@@ -26,7 +32,8 @@ Tägliches Dashboard zur Lage am Bitcoin-Markt: technische Indikatoren, Fear & G
 1. Branch nach `main` mergen (geplante Actions laufen nur auf dem Standard-Branch).
 2. In GitHub unter **Settings → Pages → Build and deployment** als Quelle **GitHub Actions** wählen.
 3. Optional für das KI-Statement: unter **Settings → Secrets and variables → Actions** ein Secret `ANTHROPIC_API_KEY` anlegen. Ohne Key läuft alles, das Statement ist dann regelbasiert.
-4. Unter **Actions → Tägliches Daten-Update und Veröffentlichung → Run workflow** einmal manuell starten.
+4. Optional für Reddit: Reddit blockiert anonyme Anfragen von GitHub-Servern. Mit einer eigenen Reddit-App (Typ „script“) die Secrets `REDDIT_CLIENT_ID` und `REDDIT_CLIENT_SECRET` anlegen.
+5. Unter **Actions → Tägliches Daten-Update und Veröffentlichung → Run workflow** einmal manuell starten.
 
 Lokal testen: `python3 -m http.server` im Projektordner und `http://localhost:8000` öffnen (direktes Öffnen der Datei funktioniert wegen ES-Modulen nicht).
 
@@ -34,5 +41,7 @@ Lokal testen: `python3 -m http.server` im Projektordner und `http://localhost:80
 
 * Die Schwellenwerte (z. B. Mayer Multiple über 2,4, Wochen-RSI über 80) beruhen auf früheren Zyklen und müssen sich nicht wiederholen.
 * Die Sentiment-Bewertung per Wortlexikon ist grob und erkennt keine Ironie.
+* Der Button „Jetzt aktualisieren“ lädt die Live-Daten neu. „News & Makro neu sammeln“ öffnet die Action auf GitHub, dort mit „Run workflow“ starten.
+* CDS-Preise einzelner Konzerne und das mNAV von Strategy sind nicht frei verfügbar und daher nicht enthalten.
 * Reddit und Stocktwits blockieren teilweise Anfragen aus Rechenzentren. Der Status jeder Quelle steht unten im Dashboard.
 * Keine Anlageberatung.
