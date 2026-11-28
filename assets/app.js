@@ -509,7 +509,7 @@ function renderBreaking(d) {
 // ---------------- Kauf-Forecast ----------------
 let fcHorizon = 90;
 const PLAN_KEY = 'btc-dash-plan-v2';
-const PLAN_FIELDS = ['pl-budget', 'pl-start', 'pl-end', 'pl-res', 'pl-l1', 'pl-l2', 'pl-inv', 'pl-resused', 'pl-todaybought', 'pl-todaydate'];
+const PLAN_FIELDS = ['pl-budget', 'pl-start', 'pl-end', 'pl-res', 'pl-min', 'pl-l1', 'pl-l2', 'pl-inv', 'pl-resused', 'pl-todaybought', 'pl-todaydate'];
 // Datum als lokaler Tag (YYYY-MM-DD), unabhängig von UTC
 const isoDay = (t) => { const x = new Date(t); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
 function localDay(str) {
@@ -526,6 +526,8 @@ function readPlan() {
     reservePct: Math.min(0.6, num2('pl-res') / 100), levels: [num2('pl-l1'), num2('pl-l2')].filter((x) => x > 0),
     invested: num2('pl-inv'), reserveUsed: num2('pl-resused'),
     todayBought: $('pl-todaydate').value === isoDay(Date.now()) ? num2('pl-todaybought') : 0,
+    lastBuy: localDay($('pl-todaydate').value),
+    minBuy: num2('pl-budget') * Math.min(0.5, num2('pl-min') / 100),
   };
 }
 function savePlan() {
@@ -554,20 +556,24 @@ function renderForecast(a, d) {
   const ra = plan.reserveAction;
   const head = plan.phase === 'error' ? 'Keine Empfehlung'
     : plan.phase === 'pending' ? 'Heute nichts kaufen'
-      : plan.today > 0.5 ? `Heute ${eur(plan.today)} kaufen` : 'Heute nichts weiter kaufen';
+      : plan.today > 0.5 ? `Heute ${eur(plan.today)} kaufen` : plan.progress.todayBought > 0 ? 'Heute nichts weiter kaufen' : 'Heute kein Kauf';
   const sub = plan.phase === 'active' || plan.phase === 'release'
-    ? `${escapeHtml(plan.label)} · Faktor ${num(plan.m, 2)}${plan.week > 0 ? ` · Richtwert diese Woche ${eur(plan.week)}` : ''}${plan.progress.todayBought > 0 ? ` · heute schon eingetragen ${eur(plan.progress.todayBought)}` : ''}`
+    ? `${escapeHtml(plan.label)} · Faktor ${num(plan.m, 2)}${plan.progress.todayBought > 0 ? ` · heute schon eingetragen ${eur(plan.progress.todayBought)}` : ''}`
     : escapeHtml(plan.label);
+  const accrue = (plan.phase === 'active' || plan.phase === 'release') && plan.today <= 0.5 && plan.nextBuy
+    ? `<div class="small">Fällig seit dem letzten Kauf: <strong>${eur(plan.due)}</strong> von mindestens ${eur(plan.minBuy)}. Nächster Kauf voraussichtlich in <strong>${plan.nextBuy.days} ${plan.nextBuy.days === 1 ? 'Tag' : 'Tagen'}</strong> (ca. ${eur(plan.nextBuy.amount)}), je nach Faktor früher oder später.</div>`
+    : '';
   $('fc-advice').className = `advice ${cls2}`;
   $('fc-advice').innerHTML = `<div class="eyebrow">Empfehlung für heute, ${dateOnly.format(new Date())}</div>
     <div class="big">${head}<small>${sub}</small></div>
+    ${accrue}
     ${ra ? `<div class="small"><strong>Reserve:</strong> ${escapeHtml(ra.text)} <strong>${eur(ra.amount)}</strong></div>` : ''}
     <ul>${plan.errors.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}${plan.warnings.map((g) => `<li><span class="warn">Hinweis:</span> ${escapeHtml(g)}</li>`).join('')}${plan.guards.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}
       ${plan.phase === 'release' ? `<li><strong>Nachlauf:</strong> Das Planende ist erreicht. Restliches Kernbudget und ungenutzte Reserve werden über ${plan.progress.daysInRelease} weitere Tage verteilt.</li>` : ''}
       <li><strong>Bodenbildung:</strong> ${plan.bottom.score <= -0.3 ? 'Der Abverkauf verschärft sich noch, die Rate ist gesenkt.' : plan.bottom.score >= 0.3 ? 'Es gibt Anzeichen einer Bodenbildung, die Rate ist erhöht.' : 'Keine klare Richtung, Rate nahe normal.'} (Signal ${num(plan.bottom.score * 100, 0)}/100)</li>
       <li><strong>Bewertung:</strong> ${plan.val >= 0.3 ? 'günstig' : plan.val <= -0.3 ? 'teuer' : 'neutral'} (${num(plan.val * 100, 0)}/100). ${plan.val > 0 && plan.bottom.score > 0 ? 'Günstige Bewertung verstärkt die Erhöhung.' : ''}</li>
       <li><strong>Marktphase:</strong> ${REGIME_DE[plan.reg.raw] || 'k. A.'}${plan.reg.raw ? ` seit ${plan.reg.since} Tagen${plan.reg.isConfirmed ? '' : ' (noch unbestätigt)'}` : ''}.</li></ul>
-    <div class="tiny muted">Nach dem Kauf unten eintragen, dann gilt der Tag als erledigt. Wer nicht täglich kauft, nimmt den Wochen-Richtwert; nicht gekaufte Beträge verteilen sich automatisch auf die restlichen Tage.</div>`;
+    <div class="tiny muted">Gekauft wird erst ab dem Mindestkauf; bis dahin sammelt sich die tägliche Rate an. Nach dem Kauf unten eintragen, dann beginnt das Ansparen neu.</div>`;
   const amt = $('log-amount');
   if (document.activeElement !== amt) amt.value = ra ? Math.round(ra.amount) : Math.round(plan.today);
   if (document.activeElement !== $('log-reserve')) $('log-reserve').checked = !!ra && plan.today <= 0.5;
