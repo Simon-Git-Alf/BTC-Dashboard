@@ -1,17 +1,17 @@
 {
- "updated": "2026-11-28T11:46:50.144Z",
- "score": 54.4,
+ "updated": "2026-11-28T12:22:50.520Z",
+ "score": 54.7,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
    "positive": 7,
-   "negative": 16,
-   "neutral": 22
+   "negative": 15,
+   "neutral": 23
   },
   "forum": {
    "positive": 0,
    "negative": 0,
-   "neutral": 0
+   "neutral": 3
   }
  },
  "stocktwits": {
@@ -21,11 +21,65 @@
  },
  "headlines": [
   {
+   "title": "Buster the hamster home safe after hitching ride in Halloween pumpkin",
+   "url": "https://news.ycombinator.com/item?id=50660542",
+   "source": "Hacker News",
+   "kind": "forum",
+   "tone": 0,
+   "score": 6,
+   "comments": 1
+  },
+  {
+   "title": "Carpool – cut LLM costs by batching tasks and compiling repeated calls into code",
+   "url": "https://news.ycombinator.com/item?id=50666941",
+   "source": "Hacker News",
+   "kind": "forum",
+   "tone": 0,
+   "score": 2,
+   "comments": 1
+  },
+  {
+   "title": "Bitcoin Hashrate Hijacking Detected on Stratum V1",
+   "url": "https://news.ycombinator.com/item?id=50655352",
+   "source": "Hacker News",
+   "kind": "forum",
+   "tone": 0,
+   "score": 1,
+   "comments": 0
+  },
+  {
+   "title": "Aktuelle Kryptokurse: So stehen Bitcoin, Dogecoin & Co. - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZVhQTm1UdzlrWU5MWnlFbXFOWk1YU0JvX25KdENrQ0N2cWdOekNpOExVVk5IVVVZMG1QX0VaOGo1cVdpX2loblRFMDlUU3JvcUpXajhzUGJ0eTBkUzNPVGF4a0FMeEIySUp1UVRPMC1yekVzOU5vdFU4T1dnMktLWEE3emEyZktTZmtCZHZrNmlwWGMtZ0JEZnVDQ3dPZVI3MVJEekpkSG9rTEdvUzBJMHdxTTJFZFFxbnNJUEh1bw?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Digitalwährungen im Fokus: So bewegen sich Bitcoin & Co. am Samstagmittag - finanzen.ch",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQblVHaElTMWkwbGFUaG9pak1mMEplMkRGZXZLRTVIR0tWWG1waUI3MzIwYkhfRFRsaHZFRW9VLTFGbWhxY2dzbGZrc2lnYl9mN19LUENrZVZsZEo2WTgtM0U4U21zeUZZTGwwVzQ4R1NhdjFvaGgxWnMwQXk3RGc3cUExbFBHMWR6OUZWZzRuTnJ4cDExQUFIOFpaX3o4a2dEM3dIMVFsTkxtaDlmZmlsUjNycmltWjVGeVU4TUtrM1czdzM3?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Keel Infrastructure sells entire Bitcoin treasury worth $192M - Crypto Briefing",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5sUFA2RUJaZnRQZkhBVy1TUm1rVVNZSEFNakhmSDRscjMwYU9TMUhLd2JJNmtOeF93Q3JzYU9FeWYyaklGaWtkLVJPQ0tvdWRvLWxCMjRZb3BQbW9NOGY2dUlUcnlud1gwaHJJYjQ3TEV3b1FwbHFMYTNn?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin price falls below $60,000 as whales buy dip, ETF outflows mount - Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVG5RbV9WdldtMjdNQUg3YlpJeHNjYmEzeVFyLXVQV1NkSW84TFRKMXQ0LVM3cG42WkZsYWtpRHMxZ0lnQ2RnRFAwc0NuU01FZmdSZ2dhNklrQzNLMkFjM2dzTU94MGlOMnVXczl6SVBsU1hwZmpEZEJlVXk3ZzBDZXVkSFg4cXhLem9lNFBrRWtNR0x3Y3pTRzZGODdxQTFuWWZpVi1peEdGdGhQZy0zNVJOSmRtaGVhS21qNERFTlhESHNMc3lIZWowYw?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -1,
    "score": null,
    "comments": null
   },
@@ -39,29 +93,11 @@
    "comments": null
   },
   {
-   "title": "Bitcoin fällt erneut unter die 60.000-Dollar-Marke: Warum der Kurs unter Druck steht und was Anleger beobachten - Finanzen.net",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQU1gzeFE2Z3Z6a190end5OUViSU9oMDJCc3Z5NG1lbHp0Q2ZBOWtNREY4OHdSTTdpY3lYbWVhZDVqTjQ4Sl9JNmJDT0NWX1RfNWJEOTM0YmQ0dEZlVF9tQ3gwTlZwd2djTFRhODNFR0t0OHFlcXp3bldYc3Fhc2ViZHo4LVBwTUZTbzZ2Mi10ZUpHcDBtN2VBNzNfZXlXS19QVDZwT3VleHljcUlwQTQ3T0ZIUm41MjYwcE5JTkFjakw0NXFhRVYyODJ4eUxyREk5WHdYcERyZzc1WkdITkMtb1hpbkRMX1FOZjBrSUh0R2VmUQ?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "New Credit Cards Offering 4% Cash Back in Bitcoin Are Coming Soon. Do They Deserve a Place In Your Wallet? - The Motley Fool",
    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNa0NBTFNVU19laWVGNXJBMXJZUHNTRlIwRnI0SWU1dm9DU08zblRaVGNqaXUwVUVGbmN3M2hFdkg1amItVzlpaW9UVFAtcXJaenhJY05JekN2RWpybllMeXpHMVNzeERpMTBjMW52OWY5QnpPc002aDhVcGctbnZFX241UXN1WExoY2c4SFIxb0N2dTVsU1dqLUJkRnJWV0pqY21zc1h6X3lvZ1k3TEZrNWhMcjR0YW9GeEs5SklFSWthejNrQ3EzRy0xQ0k2VnlyS2EyV0xoaVIwUWhCTE9F?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin forecast: BTC/USD steadies as risk appetite returns for now - StoneX",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMVU5SWs5TlJmbzVqUzFxMEEwTkVjcmREX21INnJBMUlzRFFHRm0tdGpaTkRJNFhxUmJ1dEFrbU9mclJ6aXo1c0k0dlV2N1h2RjZCeUZJOGFnbndMMmZxZzJCTGZJODM0clVrSUxVUWxQRkVHXzB6QUJqcVdNTUF0d29LTDBqWmY2WHVwb3NtcnpXT1pvcjJNR25hQ3kxTkQ0enVINmk1MFhnMlhYY0Y3emxHRnQ?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -0.5,
    "score": null,
    "comments": null
   },
@@ -174,18 +210,9 @@
    "comments": null
   },
   {
-   "title": "Bitcoin rutscht unter 60.000 Dollar: Zunehmende ETF-Abflüsse belasten trotz Wal-Käufen - Investing.com Deutsch",
+   "title": "Bitcoin fällt unter 60.000 Dollar: Wale kaufen den Dip trotz anhaltender ETF-Abflüsse - Investing.com Deutsch",
    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNc3NUY2k3WTJUejZ5UWUyZjBfM2t5MERJLUYyWXh6bU51eXF0THFIcFpZZWpTaHRPRndZOVk5TVp2akl0MmFZRkxVUWs3V1RfbzZYQkNyUzgwVzF6YlNKcW9PV19QMHdSMlg1Q2FraS1EUlNsVUZ4Zndja00yekNjNDhtMnBMM1BZaHk2VktkNnVUUlJoXzJ2SVhxNlpzTTc1d2lOZ1pJUWgwcnhNZ2h3NldyZlZwNGptb01qYXNxRG1tZ0RJTmctaDVqeWNpanBOWkZJM0dXVQ?oc=5",
    "source": "Google News (DE)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin Price Forecast: BTC/USD 37% Crash Tests Yearly Low—Breakdown or Bounce? - StoneX",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPV2NXeGFoR3llbmVsT3JvZmR3djFnM3ZLWHJPc1hyWmd5STNONFdRRlVOOVFNOEdwT21Da2NtRy1VdDlIT21hZ1VxUlBLYWlHRWhybGwyRnVheEM0SkpIWVh1NGZ1cFRPcGVnSk1jREhVWmh5VVFQblJVak8wQ3hlZFVmeFhiaVNuSHkwWllGeTY3aHF0QzlPb3hVQng0Q1E4cUMxUGc0dU8tM0FLX0JhVW40TFZ5bXJSb3RYdjNKNzl5SGNHMVE?oc=5",
-   "source": "Google News (EN)",
    "kind": "news",
    "tone": -0.5,
    "score": null,
@@ -224,6 +251,15 @@
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "How Low Can Bitcoin, Ethereum and XRP Fall? 4 Price Levels to Watch - BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1CQjI5VGhxZXdfMHc5YTF6NlE3YVA3YVY4Vy1vVTlhci1ud1hzUE8yNG0tcDc0RlJVdWhmTVVfenVQOUYtWTN4M2JrSnBpOG8tbWU0S0t1ekF3bHl6Ni1hS2c0dUpUcHV1RFkzVVl6bkx2X2I0VzZXMGF3?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
    "score": null,
    "comments": null
   },
@@ -343,42 +379,6 @@
    "tone": 0.5,
    "score": null,
    "comments": null
-  },
-  {
-   "title": "Bitcoin Price Trades Near $61,300 as Tech Stock Futures Rally",
-   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-61300-tech-futures",
-   "source": "Bitcoin Magazine",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Galaxy Withdraws Call That Bitcoin’s Bear Market Ended in June",
-   "url": "https://bitcoinmagazine.com/markets/galaxy-withdraws-bitcoin-bear",
-   "source": "Bitcoin Magazine",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin 'death cross' is coming. Here's what happened after previous 13.",
-   "url": "https://www.coindesk.com/daybook-us/2026/11/27/bitcoin-death-cross-is-coming-here-s-what-happened-after-previous-13",
-   "source": "CoinDesk",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "A 'death cross' in the bitcoin (BTC) price is coming: Crypto Daily - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSTU4ZXNlWnE3bDVJSHl2TXFLVFpXb3NqZXgxblJ0N3haWmtwc2dZVldlMlZuSngxTmtkNllyX3pDOWdqTjV2WmszMFRESnd4T2YxWTJpM0tHOW1oQ0FwZTN2RDF3NFE5dXdSUWhVZWIzZGxuejlpVU1OeDZUVzhzbU5uY0NDdmtfQjdYRk5kYWZOYTBONTQyaXQ2VWhhbWF1Vjk0XzdoMHhXalVlVnlGRUo0NWdZdw?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
   }
  ],
  "sources": [
@@ -419,22 +419,16 @@
    "error": null
   },
   {
-   "name": "Reddit r/Bitcoin",
-   "ok": false,
-   "count": 0,
-   "error": "HTTP 429"
+   "name": "Hacker News",
+   "ok": true,
+   "count": 3,
+   "error": null
   },
   {
-   "name": "Reddit r/BitcoinMarkets",
+   "name": "Reddit",
    "ok": false,
    "count": 0,
-   "error": "HTTP 429"
-  },
-  {
-   "name": "Reddit r/CryptoCurrency",
-   "ok": false,
-   "count": 0,
-   "error": "HTTP 404"
+   "error": "blockiert GitHub-Server; REDDIT_CLIENT_ID/SECRET als Secret hinterlegen"
   },
   {
    "name": "Stocktwits",
@@ -445,7 +439,8 @@
  ],
  "ai": {
   "model": "claude-opus-5-5",
-  "statement": "Bitcoin notiert bei 59.201 US-Dollar und ist damit binnen sieben Tagen um 1,7 Prozent gefallen und erneut unter die Marke von 60.000 Dollar gerutscht. Die Schlagzeilen kreisen um ein drohendes Death Cross, einen Negativrekord von 417 Tagen im Bärenmarkt und zunehmende ETF-Abflüsse, denen als Gegengewicht berichtete Wal-Käufe von rund 121.000 BTC gegenüberstehen. Die überwiegend gedrückte Nachrichtenlage passt zu den technischen Indikatoren, die mit einem Tages-RSI von 25,4, einem Mayer Multiple von 0,82 und einem Fear-and-Greed-Wert von 10 eine stark überverkaufte Lage zeigen; die Stocktwits-Nutzer stellen sich dem mit 19 bullischen gegenüber 4 bärischen Einschätzungen und einem gereizten Ton deutlich entgegen. In den nächsten Tagen sind vor allem die in den Schlagzeilen genannte Unterstützung bei 58.105 Dollar, die weitere Entwicklung der ETF-Flüsse und die Erwartungen an die Fed-Sitzung im Dezember zu beobachten.",
-  "generated": "2026-11-28T11:46:59.666Z"
+  "statement": "Nachrichten drehen sich um den erneuten Fall unter 60.000 Dollar, ein drohendes Death Cross, 417 Tage Bärenmarkt und anhaltende ETF-Abflüsse; gleichzeitig wird berichtet, dass Wale rund 121.000 BTC während des Rückgangs gekauft haben. Der Fear-&-Greed-Index von 10 passt zu den technischen Daten (Tages-RSI 25,5, Mayer Multiple 0,83, Zone stark überverkauft), während das Textsentiment mit 54,7 neutral ausfällt und Stocktwits mit 19 bullischen zu 4 bärischen Beiträgen bei nur 30 Meldungen eher trotzig optimistisch und stark gereizt wirkt. Diese Diskrepanz zwischen Angst in den Indikatoren und Kaufbereitschaft in Foren ist typisch für überverkaufte Phasen, belegt aber noch keine Wende. In den nächsten Tagen sind die in einer Prognose genannte Unterstützung bei 58.105 Dollar, die ETF-Flüsse und die Fed-Sitzung im Dezember die relevanten Punkte.",
+  "macro": "Der KI-Sektor kühlt deutlich ab: Der Überhitzungswert liegt bei 16, Nvidia notiert 37 % unter dem Hoch, Oracle 57 %, der Halbleiter-ETF SOXX fast 17 % unter seinem 200-Tage-Schnitt, und Schlagzeilen zu Rekordtiefs bei CoreWeave-Anleihen zeigen Stress speziell bei KI-Krediten. Strategy hält 851.305 BTC zu einem Durchschnittspreis von 75.446 Dollar und liegt damit 21,4 % im Minus (Alert), die Aktie steht 58 % unter dem 52-Wochen-Hoch; ob daraus Verkaufsdruck entsteht, lässt sich aus den Daten nicht ableiten. Die breiten Kreditmärkte wirken noch stabil (Finanzstress-Indizes unauffällig, High-Yield-Spread 3,77 % nach 3 % vor einem Jahr), die Warnsignale kommen von den Renditen: US-Zehnjährige bei 4,85 % (warn), Japan bei 2,76 % (Alert), dazu ein VIX von 23,8. Die Wettmärkte sehen für den 30. November nur 37,5 % Wahrscheinlichkeit für einen Kurs über 60.000 Dollar und 59,5 % für ein Jahrestief unter 55.000 Dollar, Kursziele über 100.000 Dollar in diesem Jahr gelten als praktisch ausgeschlossen. Für Bitcoin bedeuten steigende Renditen, schwache Tech-Aktien und ein unter Wasser liegender Großhalter vorerst Gegenwind, zumal eine Schlagzeile die Kursschwäche ausdrücklich als Aktienmarktthema einordnet.",
+  "generated": "2026-11-28T12:23:07.337Z"
  }
 }
