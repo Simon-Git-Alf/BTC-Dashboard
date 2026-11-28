@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T20:13:15.403Z",
- "score": 43.1,
+ "updated": "2026-11-28T20:58:16.864Z",
+ "score": 36.9,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 14,
-   "negative": 18,
-   "neutral": 29
+   "positive": 15,
+   "negative": 15,
+   "neutral": 31
   },
   "forum": {
    "positive": 0,
@@ -15,11 +15,20 @@
   }
  },
  "stocktwits": {
-  "bull": 7,
-  "bear": 13,
+  "bull": 1,
+  "bear": 17,
   "total": 30
  },
  "headlines": [
+  {
+   "title": "Trump family crypto projects since launching: $MELANIA: -99.4% $TRUMP: -88.2% $WLFI: -94.0%",
+   "url": "https://t.me/WatcherGuru/16385",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
   {
    "title": "🇺🇸 President Trump says the SEC will soon require \"AI\" to be referred to as \"Super Intelligence.\"",
    "url": "https://t.me/WatcherGuru/16384",
@@ -138,15 +147,6 @@
    "comments": null
   },
   {
-   "title": "🇫🇷 France officially enters a technical recession.",
-   "url": "https://t.me/WatcherGuru/16365",
-   "source": "Watcher Guru (Telegram)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Best Crypto to Buy With $1,000 After Bitcoin’s Worst Month Since 2022 - 24/7 Wall St.",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOU1M2c1NSWDNNblVQRjJSTWlLLTQ0eHVoYmZDM1hjblJVeE9GNkd3RWRxM09hSFZnOGJxbF8yLXVtdDFLYUs2YzlCN3dyQjVUSFlleXlfdmtoVlNwUHpGS19oZERmT2NhM0FVZEtjRGtrMDlFMklIZzlQc3oyMFdNRzl0VTE5ei1GdWZpdGlFNlZXODBDTGFmb0NXNlN2Z25jeHBDNU9nYUJJNVFOeXpqTU8yeW51ZVIyRTNDb0xrUmlVdDA?oc=5",
    "source": "Google News (EN)",
@@ -156,8 +156,17 @@
    "comments": null
   },
   {
-   "title": "2017 Whale Moves Nearly 760 BTC as Bitcoin Price Struggles Below $60K - Cryptonews.net",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE04elBpOGw1TVVLSzF5bkJDNXlITXVRV05pbUM0X3EyZGRYVGlzTzI0LTlNLUM2WS00a09nbHczWXZfZXQ2OWY1MkRCZ0J2UFVOUU4tbUhvMGw?oc=5",
+   "title": "Bitcoin’s recovery faces a $12.9 billion liquidity problem as Tether supply continues to shrink - CryptoSlate",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNR1FOeTlzY294V3NxMktEZTJ3T3h1S1A0SDdhWER4cW13ZGZUNXlfQW05YTlkN2NyS0RIQUJ5Y2tVSzlfXzQyZVJrZG8tYnREcUpGdlVyZEd6SjJYaVYyM2s3UjJHY1BkZEtPbmQxNldjQmtMNGNnb2E5a3FJTUxTVTlKSmE3ZnJmUU9lWk5wQ0hmTXhRVXBfYU5UdGYxSnJvVm5QQVY0NXc0Z0ZlZXNSY0FYVVVkQjg3U0E?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Price Prediction: BTC Risks Dropping to $50K as Whales Capitulate - FXEmpire",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUGEwVk45eUpkQjdVeGNMOFpjV2JyRkxaQjg1d2ZtX0tWMUxRMnRENmRNR1ZPejlmUU9oWlhqclN5NXFHSWx5Q3Q4dEIzNXFmd3ZHUW43X1RIYXg3VVhUYkx6cmUxc0JQQzlzSnlNcjJiZFNVLUNfby16d3hIWHZwUWtNaEtsNjJtUG1uV1d1bml6M2l2WW9MbmZSczhkNmtXNXlILXgxR3ZYcTY5bDlseEFzTjVxeEtna2oyQlFnNndyWTY5NVVrV1pPYjRCQQ?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
@@ -228,15 +237,6 @@
    "comments": null
   },
   {
-   "title": "Bitcoin Price Prediction: BTC Risks a Drop to $50K as Whales Capitulated in November - FXEmpire",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUGEwVk45eUpkQjdVeGNMOFpjV2JyRkxaQjg1d2ZtX0tWMUxRMnRENmRNR1ZPejlmUU9oWlhqclN5NXFHSWx5Q3Q4dEIzNXFmd3ZHUW43X1RIYXg3VVhUYkx6cmUxc0JQQzlzSnlNcjJiZFNVLUNfby16d3hIWHZwUWtNaEtsNjJtUG1uV1d1bml6M2l2WW9MbmZSczhkNmtXNXlILXgxR3ZYcTY5bDlseEFzTjVxeEtna2oyQlFnNndyWTY5NVVrV1pPYjRCQQ?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Bitcoin-Fonds verlieren 5,78 Milliarden Dollar, Großanleger kaufen zu - Börse Global",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeGhIQUt1MHJVOWtEbnpkdWxPd0p5d1VMWDBHc1FzcmpqRGFkTW1aUkwxY0UwZ0dHUDlUMm1HNF9pSEVsT0JIcTR1cktwS3hYb2JPNWN4Q05jX2dxcGhRaGRBSDZDcWVHNGFFSUtVUmh3SE1rQUd6Y0I1RzhJUllRNDZvTmRRbWZOdVFGZHZDRVRhTi1KVGJ2NkEyN3dvVnpDNnNhVHJYYw?oc=5",
    "source": "Google News (DE)",
@@ -257,6 +257,15 @@
   {
    "title": "Coinbase Aktie: Minus 53 Prozent im Jahr, Umsatz um ein Drittel eingebrochen – und der Chef träumt von 400.000 Dollar je Bitcoin - AktienCheck.de",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNc0dINjF3TEVxako5MHYzdTFMbjFOS3lGQ1paYmNRYU1Pd2ozWVdrdmc5aWNhRmNKSGJ5VGRqRFZKaWhUVi1ralEzZk9LWWpKelZjN0FKeXl4X2Q4b0l1WDkxMzY3amJDRDUyUVZnNDVSZXlERFJmM1ZzVV9qb29HdEdRMnNnUUZ3QW1wZkJNMVBkbEVPMGZfM1JPMzE0OFdRcWsyZzlMNjhjOXZmdEE?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Digitalwährungen im Fokus: So bewegen sich Bitcoin & Co. am Samstagnachmittag - finanzen.ch",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPQUg0Q2xkVzJSZTNEc3VrRUZvQTdNckJKcHE1WV9lVUx4OUc2cXVNVE0wWHhNMmZMbnI5NmNRbEdNeGx3QmpTbWFrMG9UOWFPd3RhOGhyVHgybDZFZ3RDb3YtZmZ0dERfYWdCUHJnTnVFdkVUaEpSUmpXemotVDN4YXc3b3pNMVRvMi16ZVo2akduMHBhQzhrRUl0aENyMlVFcXpJYTRILXRLVTlhQjVrUVlERjhOc2M2MnYtUjQ3QVZORDdBOHNGY29B?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -365,15 +374,6 @@
   {
    "title": "Bitcoins bullischer Anleger mit 1-Million-USD-Kursziel: KI könnte den Kurs auf null senden - Yahoo Finanzen Deutschland",
    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMGx5R0s2QWtvUWo5cFJZVHhvYXRpNlN0MlZ1Vi0tazNfZjNQRkVJQjA4NVVaQy1ZTlhtTVMyT3ZPLWtta29tVm9OME1BUEkyWlBncU9Henhpems0ekVMWldVS1E0eHBvRVRyZnMwWHFkR3d4Y1pqd0N3ay01ZEJtc2lIc0NscDNzVkVNQTdXWGlTR2RrSkpQWg?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Aktuelle Kryptokurse: So stehen Bitcoin, Dogecoin & Co. - Finanzen.net",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZVhQTm1UdzlrWU5MWnlFbXFOWk1YU0JvX25KdENrQ0N2cWdOekNpOExVVk5IVVVZMG1QX0VaOGo1cVdpX2loblRFMDlUU3JvcUpXajhzUGJ0eTBkUzNPVGF4a0FMeEIySUp1UVRPMC1yekVzOU5vdFU4T1dnMktLWEE3emEyZktTZmtCZHZrNmlwWGMtZ0JEZnVDQ3dPZVI3MVJEekpkSG9rTEdvUzBJMHdxTTJFZFFxbnNJUEh1bw?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -578,6 +578,13 @@
      "tone": 0
     },
     {
+     "title": "U.S. Stock Futures Higher as AI Trade Steadies for Thanksgiving Break",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYVpJLTJSaU9XYTF3eFlMR2RLUl9zblNqVXpYQ2k2MGk4M3dZdGduVzRxWEZHWVJFX052TVIta1lIS2xILVBtdUVRYTRtMUloa21KXzhaUGFBdDdWcVdjNTFwcXRwcUhtaFg5ZUthalFGd0ZzWl9vbjJUX21KSWdLa2ZGdm1pa05HM0VTd0FWNHBtSWdTVVNfYW5mcUtHeDlWd2F3NU00MWxIVzQwNUF4dkJn?oc=5",
+     "source": "WSJ",
+     "date": 1795698060000,
+     "tone": 0.5
+    },
+    {
      "title": "QRT to Merge $2 Billion Hedge Fund With Flagship Qube Strategy",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQc0JSOUkxU0ZqRjlYby04QURWWklrbDdyRE1taTZycUZ4d3dYUTJrYlVCVEplRVZQcUlwcFZlN2NDYUpRQ0pXQlZqd01mVEl4WV9ZMV80TjNTRUR5NVRvT21xZVpKWGZxLVViNDVTVUZHWEs0U0JuM0EyVWpWdzNfMEVxVXgxZ2NiSmtZUzJDa2VON0UxYUZxN0FUR19VbF9KWE5Ma2VRTk92amJMbTVLZ0ZR?oc=5",
      "source": "Bloomberg.com",
@@ -618,19 +625,12 @@
      "source": "WSJ",
      "date": 1795642080000,
      "tone": 0
-    },
-    {
-     "title": "Bitcoin Funds Head for Worst Month as Outflows Near $5 Billion",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVlZrR3hSRnRhN2p1U3ktUnBnZnc2LWJ4Zk1GdWdCaFpsY3Z5emp6LWJ4bXVEZVl6UVVRN1VZcm90cWQ3Vlo2SkthYTZGT3NxbEJ6ZlJSWWFpNFRvcGgyZ1hNYzhQQkV0UFdnUXhkUy1tZ1QwemJfUjVGbmVqQUZtTnRmaU5HY1JWXzZVY0JJeXdWRFRYNnRfVGRQLVV1QmRIMC15aW5ZWGhXM2pjUE80Mjhn?oc=5",
-     "source": "Bloomberg.com",
-     "date": 1795637877000,
-     "tone": -0.5
     }
    ],
-   "positive": 4,
-   "negative": 4,
+   "positive": 5,
+   "negative": 3,
    "neutral": 10,
-   "score": 53,
+   "score": 56,
    "topics": [
     "KI/Tech",
     "China/Geopolitik",
@@ -794,6 +794,13 @@
  },
  "breaking": [
   {
+   "title": "Trump family crypto projects since launching: $MELANIA: -99.4% $TRUMP: -88.2% $WLFI: -94.0%",
+   "url": "https://t.me/WatcherGuru/16385",
+   "date": 1795898428000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": 0
+  },
+  {
    "title": "🇺🇸 President Trump says the SEC will soon require \"AI\" to be referred to as \"Super Intelligence.\"",
    "url": "https://t.me/WatcherGuru/16384",
    "date": 1795892739000,
@@ -883,13 +890,6 @@
    "date": 1795797038000,
    "source": "Watcher Guru (Telegram)",
    "tone": 0
-  },
-  {
-   "title": "🇫🇷 France officially enters a technical recession.",
-   "url": "https://t.me/WatcherGuru/16365",
-   "date": 1795796321000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": -0.5
   }
  ],
  "ai": {
