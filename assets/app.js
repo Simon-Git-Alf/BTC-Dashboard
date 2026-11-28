@@ -660,6 +660,22 @@ function renderChangelog() {
   });
 }
 
+// ---------------- Neue Version verfügbar? ----------------
+// Vergleicht die Code-Kennung dieser Seite mit der zuletzt veröffentlichten (version.json, wird beim Veröffentlichen erzeugt).
+async function checkForUpdate() {
+  const own = document.querySelector('meta[name="build"]')?.content;
+  if (!own || own === 'dev') return; // lokal bzw. ungebaut: nichts prüfen
+  try {
+    const v = await getJSON(`version.json?t=${Date.now()}`);
+    if (!v || !v.code || v.code === own) { $('update').hidden = true; return; }
+    $('update').innerHTML = `<h2>Neue Version verfügbar${v.version ? ` (Version ${escapeHtml(v.version)})` : ''}</h2>
+      <p class="small">Seit dem Öffnen der Seite wurde eine neue Version veröffentlicht. Lade die Seite neu, um sie zu nutzen; danach siehst du, was sich geändert hat.</p>
+      <div class="actions"><button class="btn" type="button" id="update-btn">Seite neu laden</button></div>`;
+    $('update').hidden = false;
+    $('update-btn').addEventListener('click', () => { location.replace(`${location.pathname}?v=${encodeURIComponent(v.code)}${location.hash}`); });
+  } catch { /* Prüfung ist optional */ }
+}
+
 // ---------------- Ablauf ----------------
 let state = null;
 
@@ -689,6 +705,7 @@ function renderChartsOnly() {
 }
 
 async function load() {
+  checkForUpdate();
   const btn = $('refresh-btn');
   btn.disabled = true;
   btn.textContent = '↻ Lädt …';
