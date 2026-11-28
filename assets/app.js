@@ -362,7 +362,7 @@ function renderPredictions(d) {
   $('pred-grid').innerHTML = events.map((e) => {
     const end = e.end ? ` · endet ${dateOnly.format(new Date(e.end))}` : '';
     const vol = e.volume ? ` · Volumen ${num(e.volume / 1e6, 1)} Mio. $` : '';
-    const rows = e.markets.slice(0, 14).map((m) => `<div class="pbar"><span class="lab" title="${escapeHtml(m.label)}">${escapeHtml(m.label)}</span><span class="track"><span class="fill" style="width:${Math.max(0, Math.min(100, m.prob))}%;display:block"></span></span><span class="pv">${num(m.prob, m.prob < 10 ? 1 : 0)} %</span></div>`).join('');
+    const rows = e.markets.slice(0, 26).map((m) => `<div class="pbar"><span class="lab" title="${escapeHtml(m.label)}">${escapeHtml(m.label)}</span><span class="track"><span class="fill" style="width:${Math.max(0, Math.min(100, m.prob))}%;display:block"></span></span><span class="pv">${num(m.prob, m.prob < 10 ? 1 : 0)} %</span></div>`).join('');
     return `<div class="pred"><h3><a href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(e.title)}</a></h3><div class="meta">${e.src}${e.kind ? ` · ${escapeHtml(e.kind)}` : ''}${end}${vol}</div>${rows}</div>`;
   }).join('');
 }
