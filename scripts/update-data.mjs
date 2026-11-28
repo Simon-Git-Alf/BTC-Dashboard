@@ -5,8 +5,9 @@
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { getCandles, getFearGreed, CANDLE_SOURCES } from '../assets/sources.js';
 import { analyze } from '../assets/analysis.js';
+import { buildMacro } from './update-macro.mjs';
 
-const UA = 'btc-dashboard/1.0 (daily sentiment job)';
+const UA = 'linux:btc-dashboard:v1.1 (personal market dashboard)';
 const DATA = new URL('../data/', import.meta.url);
 const sourceStatus = [];
 const status = (name, ok, count, error) => sourceStatus.push({ name, ok, count, error: error || null });
@@ -74,42 +75,55 @@ const FEEDS = [
 
 const SUBREDDITS = ['Bitcoin', 'BitcoinMarkets', 'CryptoCurrency'];
 
-async function collectNews() {
-  const out = [];
-  const since = Date.now() - 36 * 3600e3;
-  await Promise.all(FEEDS.map(async ([name, url]) => {
-    try {
-      let items = parseRss(await fetchText(url));
-      items = items.filter((i) => !i.date || i.date >= since);
-      if (!name.startsWith('Google')) items = items.filter((i) => /bitcoin|btc/i.test(i.title));
-      items = items.slice(0, 15);
-      items.forEach((i) => out.push({ ...i, source: name, kind: 'news', tone: tone(i.title), weight: 1 }));
-      status(name, true, items.length);
-    } catch (e) { status(name, false, 0, e.message); }
-  }));
-  return out;
+// Reddit blockiert anonyme Anfragen von GitHub-Servern. Mit einer eigenen Reddit-App
+// (Secrets REDDIT_CLIENT_ID und REDDIT_CLIENT_SECRET) wird die offizielle OAuth-API genutzt.
+async function redditToken() {
+  const id = process.env.REDDIT_CLIENT_ID, secret = process.env.REDDIT_CLIENT_SECRET;
+  if (!id || !secret) return null;
+  const r = await fetch('https://www.reddit.com/api/v1/access_token', {
+    method: 'POST',
+    headers: { Authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString('base64')}`, 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': UA },
+    body: 'grant_type=client_credentials',
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!r.ok) throw new Error(`Token HTTP ${r.status}`);
+  return (await r.json()).access_token;
 }
 
 async function collectReddit() {
   const out = [];
-  await Promise.all(SUBREDDITS.map(async (sub) => {
+  let token = null;
+  try { token = await redditToken(); } catch (e) { status('Reddit (Anmeldung)', false, 0, e.message); }
+  if (!token) {
+    if (!process.env.REDDIT_CLIENT_ID) status('Reddit', false, 0, 'blockiert GitHub-Server; REDDIT_CLIENT_ID/SECRET als Secret hinterlegen');
+    return out;
+  }
+  for (const sub of SUBREDDITS) {
     const name = `Reddit r/${sub}`;
     try {
-      let posts;
-      try {
-        const j = JSON.parse(await fetchText(`https://www.reddit.com/r/${sub}/top.json?t=day&limit=30`));
-        posts = j.data.children.map((c) => c.data).filter((p) => !p.stickied)
-          .map((p) => ({ title: p.title, url: `https://www.reddit.com${p.permalink}`, score: p.score, comments: p.num_comments }));
-      } catch {
-        // Fallback: RSS-Feed (ohne Upvotes)
-        posts = parseRss(await fetchText(`https://www.reddit.com/r/${sub}/top/.rss?t=day`)).map((p) => ({ ...p, score: 1, comments: 0 }));
-      }
-      posts = posts.slice(0, 20);
-      posts.forEach((p) => out.push({ ...p, source: name, kind: 'forum', tone: tone(p.title), weight: 1 + Math.log10(1 + Math.max(0, p.score || 0)) }));
+      const r = await fetch(`https://oauth.reddit.com/r/${sub}/top?t=day&limit=25`, { headers: { Authorization: `Bearer ${token}`, 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const posts = (await r.json()).data.children.map((c) => c.data).filter((p) => !p.stickied).slice(0, 20);
+      posts.forEach((p) => out.push({ title: p.title, url: `https://www.reddit.com${p.permalink}`, score: p.score, comments: p.num_comments, source: name, kind: 'forum', tone: tone(p.title), weight: 1 + Math.log10(1 + Math.max(0, p.score || 0)) }));
       status(name, true, posts.length);
     } catch (e) { status(name, false, 0, e.message); }
-  }));
+    await new Promise((res) => setTimeout(res, 1000));
+  }
   return out;
+}
+
+// Hacker News (Algolia-API): Tech-Community-Diskussionen zu Bitcoin der letzten 48 Stunden.
+async function collectHackerNews() {
+  try {
+    const since = Math.floor(Date.now() / 1000) - 48 * 3600;
+    const j = JSON.parse(await fetchText(`https://hn.algolia.com/api/v1/search?query=bitcoin&tags=story&numericFilters=created_at_i>${since}&hitsPerPage=30`));
+    const posts = j.hits.filter((h) => h.title).sort((a, b) => (b.points || 0) - (a.points || 0)).slice(0, 15);
+    status('Hacker News', true, posts.length);
+    return posts.map((h) => ({ title: h.title, url: `https://news.ycombinator.com/item?id=${h.objectID}`, score: h.points, comments: h.num_comments, source: 'Hacker News', kind: 'forum', tone: tone(h.title), weight: 1 + Math.log10(1 + Math.max(0, h.points || 0)) / 2 }));
+  } catch (e) {
+    status('Hacker News', false, 0, e.message);
+    return [];
+  }
 }
 
 async function collectStocktwits() {
@@ -146,16 +160,33 @@ async function aiStatement(context) {
       system: 'Du bist ein nüchterner Krypto-Marktanalyst. Du schreibst auf Deutsch, knapp und sachlich, ohne Gedankenstriche und ohne Floskeln. Du gibst keine Anlageberatung und erfindest keine Fakten: Du stützt dich ausschließlich auf die gelieferten Daten und Schlagzeilen.',
       messages: [{
         role: 'user',
-        content: `Fasse die aktuelle Stimmung am Bitcoin-Markt in 3 bis 4 Sätzen zusammen. Nenne die dominierenden Themen aus Nachrichten und Foren, ordne ein, ob die Stimmung zu den technischen Indikatoren passt oder ihnen widerspricht, und schließe mit einem Satz, worauf man in den nächsten Tagen achten sollte. Antworte nur mit dem Fließtext.\n\n<daten>\n${JSON.stringify(context, null, 1)}\n</daten>`,
+        content: `Schreibe zwei kurze Abschnitte und beginne jeden mit seiner Markierung in einer eigenen Zeile.\n\n[STIMMUNG]\n3 bis 4 Sätze zur Stimmung am Bitcoin-Markt: dominierende Themen aus Nachrichten und Foren, ob die Stimmung zu den technischen Indikatoren passt oder ihnen widerspricht, und worauf man in den nächsten Tagen achten sollte.\n\n[MAKRO]\n3 bis 5 Sätze zu Makro und Risiken: KI-Sektor (Überhitzung oder Abkühlung), Strategy (MSTR), Kreditmärkte und Verschuldung, Wettmärkte. Nenne die auffälligsten Warnsignale aus dem Risiko-Radar und ordne ein, was das für Bitcoin bedeuten kann. Wenn Daten fehlen, sag das statt zu raten.\n\nAntworte nur mit den beiden Abschnitten.\n\n<daten>\n${JSON.stringify(context, null, 1)}\n</daten>`,
       }],
     });
     if (response.stop_reason === 'refusal') return null;
     const text = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
-    return text ? { model: response.model, statement: text, generated: new Date().toISOString() } : null;
+    if (!text) return null;
+    const part = (tag) => { const m = text.match(new RegExp(`\\[${tag}\\]\\s*([\\s\\S]*?)(?=\\n\\s*\\[[A-Z]+\\]|$)`)); return m ? m[1].trim() : null; };
+    const statement = part('STIMMUNG') || text;
+    return { model: response.model, statement, macro: part('MAKRO'), generated: new Date().toISOString() };
   } catch (e) {
     console.error('Claude-Statement fehlgeschlagen:', e.message);
     return null;
   }
+}
+
+// Kompakte Makro-Zusammenfassung für das KI-Statement
+function macroContext(m) {
+  const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o && o[k] !== undefined).map((k) => [k, o[k]]));
+  return {
+    ki_sektor_ueberhitzung_0_100: m.ai.score,
+    ki_aktien: m.ai.rows.map((r) => ({ symbol: r.symbol, kurs: r.last, abstand_sma200_pct: r.distSma200, perf_1j_pct: r.y1, vom_hoch_pct: r.drawdown })),
+    strategy: { aktie: pick(m.strategy.price, ['last', 'm1', 'y1', 'drawdown']), relativ_zu_btc: m.strategy.vsBtc, bestaende: m.strategy.holdings },
+    risiko_radar: m.radar.items.map((i) => `${i.label}: ${i.display} (${i.level})`),
+    kredit_und_schulden: Object.fromEntries(Object.entries(m.fred).map(([k, v]) => [v.label, `${v.value} ${v.unit} (vor 1 Jahr: ${v.y1 ?? 'k. A.'})`])),
+    wettmaerkte: [...m.predictions.polymarket, ...m.predictions.kalshi].map((e) => ({ titel: e.title, maerkte: e.markets.slice(0, 12).map((x) => `${x.label}: ${x.prob} %`) })),
+    schlagzeilen: Object.fromEntries(Object.entries(m.news).map(([k, v]) => [k, v.slice(0, 6).map((n) => n.title)])),
+  };
 }
 
 // ---------------- Ablauf ----------------
@@ -178,11 +209,14 @@ async function main() {
     try { market = JSON.parse(await readFile(new URL('market.json', DATA), 'utf8')); } catch { /* keine alten Daten */ }
   }
 
-  const [news, reddit, stocktwits] = await Promise.all([collectNews(), collectReddit(), collectStocktwits()]);
+  let macro = null;
+  try { macro = await buildMacro(); } catch (e) { console.error('Makrodaten fehlgeschlagen:', e.message); }
+
+  const [news, reddit, hn, stocktwits] = await Promise.all([collectNews(), collectReddit(), collectHackerNews(), collectStocktwits()]);
 
   // Duplikate (gleicher Titel) entfernen
   const seen = new Set();
-  const items = [...news, ...reddit].filter((i) => {
+  const items = [...news, ...reddit, ...hn].filter((i) => {
     const k = i.title.toLowerCase().slice(0, 80);
     if (seen.has(k)) return false;
     seen.add(k);
@@ -237,6 +271,7 @@ async function main() {
       stocktwits: sentiment.stocktwits,
       schlagzeilen_und_forentitel: sentiment.headlines.slice(0, 30).map((h) => `[${h.source}] ${h.title}`),
       stocktwits_beispiele: stocktwits ? stocktwits.samples : [],
+      makro: macro ? macroContext(macro) : 'nicht verfügbar',
     };
     sentiment.ai = await aiStatement(ctx);
   }

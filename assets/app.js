@@ -17,8 +17,11 @@ const STATE_DE = { overbought: ['Überkauft', 'critical'], oversold: ['Überverk
 const status = [];
 
 async function loadAll() {
-  const cached = getJSON('data/market.json').catch(() => null);
-  const sentimentP = getJSON('data/sentiment.json').catch(() => null);
+  status.length = 0;
+  const bust = `?t=${Date.now()}`;
+  const cached = getJSON(`data/market.json${bust}`).catch(() => null);
+  const sentimentP = getJSON(`data/sentiment.json${bust}`).catch(() => null);
+  const macroP = getJSON(`data/macro.json${bust}`).catch(() => null);
 
   let candleRes = null;
   try {
@@ -59,7 +62,9 @@ async function loadAll() {
       lastC.l = Math.min(lastC.l, lastC.c);
     }
   }
-  return { candles: candleRes.candles, source: candleRes.source, fng, derivs, community, sentiment: sent };
+  const macro = await macroP;
+  status.push(macro ? { name: `Makro-Datei (${dateTime.format(new Date(macro.updated))})`, ok: true } : { name: 'Makro-Datei (data/macro.json)', ok: false, error: 'nicht vorhanden' });
+  return { candles: candleRes.candles, source: candleRes.source, fng, derivs, community, sentiment: sent, macro };
 }
 
 function chip(node, text, tone) {
@@ -210,7 +215,7 @@ function renderHeadlines(d) {
 }
 
 function renderStatus(d) {
-  const all = [...status, ...((d.sentiment && d.sentiment.sources) || []).map((s) => ({ name: s.name, ok: s.ok, error: s.error }))];
+  const all = [...status, ...((d.sentiment && d.sentiment.sources) || []), ...((d.macro && d.macro.sources) || [])].map((s) => ({ name: s.name, ok: s.ok, error: s.error }));
   $('source-status').innerHTML = all.map((s) => `<li class="${s.ok ? 'ok' : 'err'}" title="${escapeHtml(s.error || '')}">${escapeHtml(s.name)}${s.ok ? '' : ' (nicht erreichbar)'}</li>`).join('');
 }
 
@@ -252,20 +257,137 @@ function renderCharts(a, d) {
   }
 }
 
-async function main() {
-  let d;
-  try {
-    d = await loadAll();
-  } catch (e) {
-    $('error').hidden = false;
-    $('error').textContent = `Daten konnten nicht geladen werden: ${e.message}. Bitte später erneut versuchen.`;
-    $('updated').textContent = 'Keine Daten';
+// ---------------- Makro ----------------
+const LVL = { ok: ['OK', 'lvl-ok'], warn: ['Warnung', 'lvl-warn'], alert: ['Alarm', 'lvl-alert'], na: ['k. A.', 'lvl-na'] };
+const pctS = (v, d = 1) => (v === null || v === undefined ? 'k. A.' : `<span class="${cls(v)}">${signed(v, d)}</span>`);
+
+function renderRadar(d) {
+  const m = d.macro;
+  if (!m) {
+    $('radar-list').innerHTML = '<li class="muted">Noch keine Makrodaten. Sie entstehen beim nächsten Lauf der GitHub Action.</li>';
+    chip($('radar-chip'), 'k. A.', 'neutral');
     return;
   }
-  const a = analyze({ candles: d.candles, fng: d.fng, derivs: d.derivs, sentiment: d.sentiment, community: d.community });
+  const r = m.radar;
+  const tone = r.alerts >= 2 ? 'critical' : r.alerts === 1 || r.warnings >= 4 ? 'serious' : r.warnings ? 'warning' : 'good';
+  const label = r.alerts >= 2 ? 'Erhöhtes Risiko' : r.alerts === 1 || r.warnings >= 4 ? 'Angespannt' : r.warnings ? 'Leicht angespannt' : 'Ruhig';
+  chip($('radar-chip'), `${label} · ${r.alerts} Alarm, ${r.warnings} Warnung`, tone);
+  const order = { alert: 0, warn: 1, ok: 2, na: 3 };
+  $('radar-list').innerHTML = [...r.items].sort((a, b) => order[a.level] - order[b.level]).map((i) =>
+    `<li><span class="lvl ${LVL[i.level][1]}">${LVL[i.level][0]}</span><span>${escapeHtml(i.label)}</span><span class="rv">${escapeHtml(String(i.display ?? 'k. A.'))}</span><span class="rn">${escapeHtml(i.note || '')}</span></li>`).join('');
+  const ai = d.sentiment && d.sentiment.ai;
+  $('macro-statement').textContent = ai && ai.macro ? ai.macro : '';
+  $('macro-statement').hidden = !(ai && ai.macro);
+  $('macro-statement-src').textContent = ai && ai.macro ? `KI-Einordnung (${ai.model}) vom ${dateTime.format(new Date(ai.generated))}.` : '';
+  $('macro-updated').textContent = `Makrodaten vom ${dateTime.format(new Date(m.updated))}. Börsenkurse sind Schlusskurse des letzten Handelstags.`;
+}
+
+// Mehrere Reihen [[t,v],...] auf gemeinsame Zeitachse bringen; optional auf 100 indexieren.
+function alignSeries(list, index = false) {
+  const xs = [...new Set(list.flatMap((s) => s.points.map((p) => p[0])))].sort((a, b) => a - b);
+  const series = list.map((s) => {
+    const m = new Map(s.points.map((p) => [p[0], p[1]]));
+    let base = null, lastV = null;
+    const values = xs.map((x) => {
+      const v = m.has(x) ? m.get(x) : lastV;
+      lastV = v;
+      if (v === null || v === undefined) return null;
+      if (index) { if (base === null) base = v; return (v / base) * 100; }
+      return v;
+    });
+    return { ...s, values };
+  });
+  return { x: xs, series };
+}
+
+function renderAi(d) {
+  const m = d.macro;
+  if (!m || !m.ai) { $('ai-table').querySelector('tbody').innerHTML = '<tr><td colspan="4" class="muted">Keine Daten</td></tr>'; return; }
+  const sc = m.ai.score;
+  const z = sc === null ? ['k. A.', 'neutral'] : sc >= 80 ? ['Stark überhitzt', 'critical'] : sc >= 60 ? ['Heiß', 'serious'] : sc >= 40 ? ['Normal', 'neutral'] : sc >= 20 ? ['Abgekühlt', 'good'] : ['Stark abgekühlt', 'good'];
+  chip($('ai-chip'), `${z[0]} · ${sc ?? 'k. A.'}/100`, z[1]);
+  $('ai-table').querySelector('tbody').innerHTML = m.ai.rows.map((r) => `<tr><td>${escapeHtml(r.name)} <span class="tiny muted">${r.symbol}</span></td><td class="num">${pctS(r.y1, 0)}</td><td class="num">${pctS(r.distSma200, 0)}</td><td class="num">${pctS(r.drawdown, 0)}</td></tr>`).join('');
+  const sp = m.ai.rows.filter((r) => r.spark);
+  const colors = { NVDA: 'var(--s1)', SOXX: 'var(--s2)', QQQ: 'var(--s3)' };
+  const { x, series } = alignSeries(sp.map((r) => ({ name: r.name, short: r.symbol, color: colors[r.symbol] || 'var(--s4)', points: r.spark })), true);
+  $('ai-legend').innerHTML = series.map((s) => `<span style="--c:${s.color}">${escapeHtml(s.name)}</span>`).join('') + '<span class="muted" style="--c:transparent">indexiert, Start = 100</span>';
+  if (x.length) lineChart($('ai-chart'), { x, series, endLabels: true, yFormat: (v) => nf(0).format(v), ttFormat: (v) => nf(1).format(v), label: 'KI-Aktien indexiert' });
+}
+
+function renderStrategy(d) {
+  const st = d.macro && d.macro.strategy;
+  if (!st) { $('mstr-tiles').innerHTML = '<p class="muted small">Keine Daten</p>'; return; }
+  const p = st.price || {}, h = st.holdings || {}, vb = st.vsBtc || {};
+  const avgDist = h.avgCost && d.candles.length ? (d.candles[d.candles.length - 1].c / h.avgCost - 1) * 100 : null;
+  $('mstr-tiles').innerHTML = [
+    tile({ label: 'Aktienkurs', value: usd(p.last, 2), note: `1 Monat ${signed(p.m1)} · 1 Jahr ${signed(p.y1, 0)}` }),
+    tile({ label: 'Vom 52-Wochen-Hoch', value: signed(p.drawdown, 0), note: `Hoch ${usd(p.high52, 2)}` }),
+    tile({ label: 'Relativ zu Bitcoin', value: signed(vb.m3, 0), note: `3 Monate · 1 Jahr ${signed(vb.y1, 0)}` }),
+    tile({ label: 'Bitcoin-Bestand', value: h.btc ? `${nf(0).format(h.btc)} BTC` : 'k. A.', note: h.supplyPct ? `${num(h.supplyPct, 2)} % aller BTC` : '' }),
+    tile({ label: 'Ø Einstandspreis', value: usd(h.avgCost), note: avgDist === null ? '' : `BTC aktuell ${signed(avgDist, 1)} dazu` }),
+    tile({ label: 'Buchgewinn/-verlust', value: signed(h.unrealizedPct, 0), note: h.valueUsd ? `Wert ${num(h.valueUsd / 1e9, 1)} Mrd. $` : '' }),
+  ].join('');
+  if (st.spark && st.spark.length) {
+    const { x, series } = alignSeries([{ name: 'MSTR', color: 'var(--s4)', points: st.spark }]);
+    lineChart($('mstr-chart'), { x, series, yFormat: (v) => nf(0).format(v), ttFormat: (v) => usd(v, 2), label: 'Strategy Aktienkurs 1 Jahr' });
+  }
+}
+
+function renderCredit(d) {
+  const f = d.macro && d.macro.fred;
+  if (!f) { $('credit-tiles').innerHTML = '<p class="muted small">Keine Daten</p>'; return; }
+  const fmtVal = (o) => {
+    if (o.unit === 'Mio. $') return `${num(o.value / 1e6, 2)} Bio. $`;
+    if (o.unit === 'Mrd. $') return `${num(o.value / 1000, 2)} Bio. $`;
+    return `${num(o.value, 2)}${o.unit ? ` ${o.unit}` : ''}`;
+  };
+  const yoy = (o) => (o.y1 === null || o.y1 === undefined ? '' : o.unit.startsWith('%') || o.unit === '' ? `vor 1 Jahr ${num(o.y1, 2)}` : `1 Jahr ${signed((o.value / o.y1 - 1) * 100, 1)}`);
+  const keys = ['debt', 'debtGdp', 'interest', 'y10', 'curve', 'jp10', 'de10', 'fedBs', 'stress', 'nfci'];
+  $('credit-tiles').innerHTML = keys.filter((k) => f[k]).map((k) => tile({ label: f[k].label, value: fmtVal(f[k]), note: `${yoy(f[k])} · Stand ${dateOnly.format(new Date(f[k].date))}` })).join('');
+  const mk = (defs, el, legendEl) => {
+    const list = defs.filter(([k]) => f[k]).map(([k, name, color]) => ({ name, color, points: f[k].spark }));
+    if (!list.length) return;
+    const { x, series } = alignSeries(list);
+    $(legendEl).innerHTML = series.map((s) => `<span style="--c:${s.color}">${escapeHtml(s.name)}</span>`).join('');
+    lineChart($(el), { x, series, yFormat: (v) => nf(1).format(v), ttFormat: (v) => `${nf(2).format(v)} %`, label: legendEl });
+  };
+  mk([['hyOas', 'High Yield', 'var(--s2)'], ['bbbOas', 'BBB', 'var(--s1)'], ['igOas', 'Investment Grade', 'var(--s3)']], 'spread-chart', 'spread-legend');
+  mk([['y10', 'USA', 'var(--s1)'], ['de10', 'Deutschland', 'var(--s2)'], ['jp10', 'Japan', 'var(--s3)']], 'yield-chart', 'yield-legend');
+}
+
+function renderPredictions(d) {
+  const p = d.macro && d.macro.predictions;
+  const events = p ? [...p.polymarket.map((e) => ({ ...e, src: 'Polymarket' })), ...p.kalshi.map((e) => ({ ...e, src: 'Kalshi' }))] : [];
+  if (!events.length) { $('pred-grid').innerHTML = '<p class="muted small">Keine Wettmarktdaten verfügbar.</p>'; return; }
+  $('pred-grid').innerHTML = events.map((e) => {
+    const end = e.end ? ` · endet ${dateOnly.format(new Date(e.end))}` : '';
+    const vol = e.volume ? ` · Volumen ${num(e.volume / 1e6, 1)} Mio. $` : '';
+    const rows = e.markets.slice(0, 14).map((m) => `<div class="pbar"><span class="lab" title="${escapeHtml(m.label)}">${escapeHtml(m.label)}</span><span class="track"><span class="fill" style="width:${Math.max(0, Math.min(100, m.prob))}%;display:block"></span></span><span class="pv">${num(m.prob, m.prob < 10 ? 1 : 0)} %</span></div>`).join('');
+    return `<div class="pred"><h3><a href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(e.title)}</a></h3><div class="meta">${e.src}${e.kind ? ` · ${escapeHtml(e.kind)}` : ''}${end}${vol}</div>${rows}</div>`;
+  }).join('');
+}
+
+let newsTopic = 'ai';
+function renderMacroNews(d) {
+  const list = (d.macro && d.macro.news && d.macro.news[newsTopic]) || [];
+  $('mnews').innerHTML = list.length ? list.map((n) => `<li><span>${n.url ? `<a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.title)}</a>` : escapeHtml(n.title)}<span class="meta">${escapeHtml(n.source || '')}${n.date ? ` · ${dateTime.format(new Date(n.date))}` : ''}</span></span></li>`).join('')
+    : '<li class="muted">Keine aktuellen Meldungen zu diesem Thema.</li>';
+}
+
+// ---------------- Ablauf ----------------
+let state = null;
+
+function renderAll() {
+  const { a, d } = state;
   renderHeader(a, d);
   renderHero(a);
   renderMood(a, d);
+  renderRadar(d);
+  renderAi(d);
+  renderStrategy(d);
+  renderCredit(d);
+  renderPredictions(d);
+  renderMacroNews(d);
   renderTiles(a, d);
   renderTables(a, d);
   renderSignals(a);
@@ -273,19 +395,56 @@ async function main() {
   renderHeadlines(d);
   renderStatus(d);
   renderCharts(a, d);
+}
 
+function renderChartsOnly() {
+  if (!state) return;
+  renderCharts(state.a, state.d);
+  renderAi(state.d);
+  renderStrategy(state.d);
+  renderCredit(state.d);
+}
+
+async function load() {
+  const btn = $('refresh-btn');
+  btn.disabled = true;
+  btn.textContent = '↻ Lädt …';
+  try {
+    const d = await loadAll();
+    const a = analyze({ candles: d.candles, fng: d.fng, derivs: d.derivs, sentiment: d.sentiment, community: d.community });
+    state = { a, d };
+    $('error').hidden = true;
+    renderAll();
+  } catch (e) {
+    $('error').hidden = false;
+    $('error').textContent = `Daten konnten nicht geladen werden: ${e.message}. Bitte später erneut versuchen.`;
+    if (!state) $('updated').textContent = 'Keine Daten';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '↻ Jetzt aktualisieren';
+  }
+}
+
+function bindOnce() {
+  $('refresh-btn').addEventListener('click', load);
   document.querySelectorAll('[data-range]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('[data-range]').forEach((x) => x.classList.toggle('active', x === b));
     range = +b.dataset.range;
-    renderCharts(a, d);
+    if (state) renderCharts(state.a, state.d);
   }));
   document.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('[data-kind]').forEach((x) => x.classList.toggle('active', x === b));
     headlineKind = b.dataset.kind;
-    renderHeadlines(d);
+    if (state) renderHeadlines(state.d);
+  }));
+  document.querySelectorAll('[data-topic]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-topic]').forEach((x) => x.classList.toggle('active', x === b));
+    newsTopic = b.dataset.topic;
+    if (state) renderMacroNews(state.d);
   }));
   let t;
-  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => renderCharts(a, d), 150); });
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(renderChartsOnly, 150); });
 }
 
-main();
+bindOnce();
+load();

@@ -204,3 +204,39 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .source-status { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink-2); }
 .source-status .ok::before { content: "● "; color: var(--good); }
 .source-status .err::before { content: "● "; color: var(--critical); }
+
+/* Aktualisieren */
+.refresh { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--chip-bg); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { border-color: var(--ink-2); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn-ghost { background: transparent; color: var(--ink-2); font-weight: 500; }
+@media (max-width: 640px) { .top-inner { align-items: flex-start; } .price-block { text-align: left; } }
+
+/* Risiko-Radar */
+.radar { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 24px; }
+.radar li { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--grid); }
+.radar .lvl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 4px; }
+.lvl-ok { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good-ink); }
+.lvl-warn { background: color-mix(in srgb, var(--warning) 25%, transparent); color: var(--ink); }
+.lvl-alert { background: color-mix(in srgb, var(--critical) 18%, transparent); color: var(--critical-ink); }
+.lvl-na { background: var(--chip-bg); color: var(--ink-2); }
+.radar .rv { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.radar .rn { grid-column: 2 / 4; font-size: 12px; color: var(--ink-2); }
+
+.tiles-compact { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-bottom: 8px; }
+.tiles-compact .tile { padding: 10px 12px; }
+.tiles-compact .tile-value { font-size: 20px; }
+.two-col-inner { margin-top: 8px; }
+.two-col-inner > div { min-width: 0; }
+
+/* Wettmärkte */
+.pred-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.pred { border: 1px solid var(--grid); border-radius: 10px; padding: 12px; min-width: 0; }
+.pred h3 { font-size: 14px; margin: 0 0 2px; }
+.pred .meta { font-size: 12px; color: var(--ink-2); margin-bottom: 8px; }
+.pbar { display: grid; grid-template-columns: minmax(90px, 40%) 1fr 48px; gap: 8px; align-items: center; font-size: 13px; padding: 3px 0; }
+.pbar .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pbar .track { height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+.pbar .fill { height: 100%; background: var(--s1); border-radius: 4px; }
+.pbar .pv { text-align: right; font-variant-numeric: tabular-nums; }
