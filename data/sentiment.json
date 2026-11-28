@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T18:51:53.572Z",
- "score": 48.7,
+ "updated": "2026-11-28T19:04:10.734Z",
+ "score": 45.7,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
    "positive": 11,
-   "negative": 20,
+   "negative": 21,
    "neutral": 28
   },
   "forum": {
@@ -16,7 +16,7 @@
  },
  "stocktwits": {
   "bull": 9,
-  "bear": 5,
+  "bear": 8,
   "total": 30
  },
  "headlines": [
@@ -147,6 +147,15 @@
    "comments": null
   },
   {
+   "title": "More Americans own Bitcoin than ETFs, says Bloomberg’s Eric Balchunas - Crypto Briefing",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBqSDdMN1NyTU9sVkt6NDFOSjV3M2NfRzV0VHdVUE9FMk1YREl6c1BRc0hMSW1XelJfX2dwUjBPenY4VmdpTEFrUnVlZllUZTZhVWU0am9JLUhSY0xkQTQtR3NlZXdFdFk4SVk3YTB2MS1Odw?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Bitcoin price is on pace for its worst month since 2022, down 23% - Opening Bell Daily",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5Ic0NnZ1VTUWwzZWl6RU1UN084MFFhazNGc3pUNXZ4RUZ1NXRySGdKTl9PSDFzOE02clhGREt5OWFXYUl6ZVVIX1hWWTFtM3dKZk1xN3ltUXpZYkNyVW9lcFphcjdVLUs5bWVyMDVILXBaUQ?oc=5",
    "source": "Google News (EN)",
@@ -158,6 +167,15 @@
   {
    "title": "Bitcoin Price Prediction: BTC Risks a Drop to $50K as Whales Capitulated in November - FXEmpire",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUGEwVk45eUpkQjdVeGNMOFpjV2JyRkxaQjg1d2ZtX0tWMUxRMnRENmRNR1ZPejlmUU9oWlhqclN5NXFHSWx5Q3Q4dEIzNXFmd3ZHUW43X1RIYXg3VVhUYkx6cmUxc0JQQzlzSnlNcjJiZFNVLUNfby16d3hIWHZwUWtNaEtsNjJtUG1uV1d1bml6M2l2WW9MbmZSczhkNmtXNXlILXgxR3ZYcTY5bDlseEFzTjVxeEtna2oyQlFnNndyWTY5NVVrV1pPYjRCQQ?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin pares losses near $59,500 after volatile week as ETF outflows persist - Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVG5RbV9WdldtMjdNQUg3YlpJeHNjYmEzeVFyLXVQV1NkSW84TFRKMXQ0LVM3cG42WkZsYWtpRHMxZ0lnQ2RnRFAwc0NuU01FZmdSZ2dhNklrQzNLMkFjM2dzTU94MGlOMnVXczl6SVBsU1hwZmpEZEJlVXk3ZzBDZXVkSFg4cXhLem9lNFBrRWtNR0x3Y3pTRzZGODdxQTFuWWZpVi1peEdGdGhQZy0zNVJOSmRtaGVhS21qNERFTlhESHNMc3lIZWowYw?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": -0.5,
@@ -242,15 +260,6 @@
    "source": "Google News (DE)",
    "kind": "news",
    "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "What Bitcoin Did After Every Death Cross Since 2018 - 24/7 Wall St.",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNGVfV3drcGlfam52alRPNHNaamZLZTUzQUM1NVQ2RzUzVnhhNVozcGFPWnBzTDlrdURlYTBOa0UzM1hCRzNLTktnalo1bUEzNHVnSGY5YUY0dkdtb2JrT1BjNDNJZ2syWnBpeHhiRXJ1NnJ5ZlRKaDhBT0N6M1l3bkFMeDBtb3Z3Tlo3Y0pyd1puOE5TOUlfREMyZFRvVzB0SDhEWFFuWFBQdVdpUkg0?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
    "score": null,
    "comments": null
   },
@@ -370,15 +379,6 @@
    "tone": -0.5,
    "score": null,
    "comments": null
-  },
-  {
-   "title": "Forscher melden Durchbruch bei der Kryptografie hinter Bitcoin - Forschung und Wissen",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMXpyNmtvejQ4TVBzU25IRkJ2akpucUdzekxWVW16SjRKQUxRczFEVUVFTDVlNUNndnlDUGJhNVdPa3lIcGtROEkwbDRKOUt3U2R6cmNZYUFsT1BYYW84WV8tQ1RzSjRaX2Rka0wyWDFCQ1U0cks4VTdNRXRFbE9OdGpfenBmcm41RG9MdTlNRnlYa2FVSlpPUnJwZnp5ZjJjTHRsbTZaa19zSENwU3Q1MnM4cnhBUnZibk51cnRhcm93OGVRRWJJ?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
   }
  ],
  "sources": [
@@ -451,7 +451,7 @@
   {
    "name": "Etablierte Medien (DE)",
    "ok": true,
-   "count": 4,
+   "count": 5,
    "error": null
   },
   {
@@ -500,6 +500,13 @@
  "mediaContrast": {
   "mainstream": {
    "items": [
+    {
+     "title": "Alpiner Ski-Weltcup - Rennabsage: Comeback von Skistar Sarrazin verzögert sich - Sport - SZ.de",
+     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOMlZsQXdkNHBnX29jUy1Vc29wQzBvY2ZKdEtlaWhiRVhZSkcwTkVWT2FoaV9SSDFVbmVSZlAwcVplVHd0LXpaSFRtOXMtcEtpVlJ1Z3E3cE0wXzZsM1Btdkh4S1diMkVodXB0cjgybmZmZHJOVDlxbWMyUUxNOTB4c213WjBOSzBVNkZrUkRWZ29rbnBMcmo2RGxqaDRrR05sMjBnakpDODJBRnd0MHJQcFJsdEU4OFJmZndIazBvdGJ0elZFZW80dWZGd0VNdEQ2YjAyQlpnZ1Y3T1JhaUZLYkhUS2dHdUZKTzAzbFZCNzI?oc=5",
+     "source": "SZ.de",
+     "date": 1795891999000,
+     "tone": 0
+    },
     {
      "title": "Trump-backed World Liberty crypto token falls around 50% overnight",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZzJSS0dlMkZ1ODhVSENNVFU5bUg2a3hqNno0Zmk0RjVpZnIwcGkzU0tVV3h2dHlfR2xaZTZtMzB6R0Y1VGVVSjctYTg3LWhQMm5XNG8wblhOUlNsUWlmc1dxZFRBMzFXbUU1TFpNNlBkQWVvX1ZQRFVhNndpYWl3dzRERWNfLTFKOTNoUkg2NVFaRkY3MExLNl9Nb0J3YUVSRWtZTzNlTmdaTEFFQ2xLemw3ZHd0VEVfc1E?oc=5",
@@ -636,7 +643,7 @@
    ],
    "positive": 4,
    "negative": 4,
-   "neutral": 11,
+   "neutral": 12,
    "score": 53,
    "topics": [
     "KI/Tech",
