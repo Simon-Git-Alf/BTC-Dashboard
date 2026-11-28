@@ -1,0 +1,52 @@
+# Änderungen
+
+Die gleiche Liste steht im Dashboard unter „Was ist neu“. Einträge mit ⚠️ ändern die Kauflogik.
+
+## Version 1.6 (28.11.2026): Was ist neu
+
+* Neuer Bereich „Was ist neu“ mit allen Versionen
+* Hinweis oben, wenn sich seit deinem letzten Besuch etwas geändert hat
+
+## Version 1.5 (28.11.2026): Mindestkauf ⚠️
+
+* Gekauft wird erst ab einem Mindestbetrag (Standard 5 % des Budgets, einstellbar)
+* Die tägliche Rate sammelt sich bis dahin an; Anzeige des voraussichtlich nächsten Kaufs
+* Kleine Reste am Planende wandern in den Nachlauf
+
+## Version 1.4 (28.11.2026): Kaufplan mit Crash-Reserve, KI-Blasen-Risiko ⚠️
+
+* Kaufplan für ein festes Budget bis zu einem Enddatum mit Bodenbildungs-Faktor (0,5 bis 2)
+* Crash-Reserve mit zwei Limits und Freigabe-Regeln
+* Button „Als gekauft eintragen“
+* Historischer Test der Logik im Dashboard
+* KI-Blasen-Monitor neu: Einbruch-Risiko, Phasen, Ansteckung für Bitcoin
+* Simulation mit Phasenwechseln; zahlreiche Fehler nach unabhängiger Prüfung behoben
+
+## Version 1.3 (28.11.2026): Eilmeldungen und Kauf-Forecast
+
+* Eilmeldungen von Watcher Guru (Telegram)
+* Datenupdate alle 2 Stunden, KI-Statement morgens
+* Tiefpunkt-Simulation und Crash-Checkliste
+* Browser lädt nach Updates keine veralteten Dateien mehr
+
+## Version 1.2 (28.11.2026): Kurzfrist-Kompass, Chip-Konflikt, Medien-Kontrast
+
+* Kurzfrist-Kompass auf 4-Stunden-Basis
+* Wettmärkte im Gesamtbild (Vergleich mit Volatilitätsmodell)
+* Chip-Konflikt USA/China, USD/JPY im Radar
+* „Was müsste passieren?“ zu jedem Radar-Signal
+* Medien-Kontrast: etablierte vs. alternative Quellen
+
+## Version 1.1 (28.11.2026): Makro und Risiken
+
+* Makro- und Risiko-Radar
+* KI-Blasen-Monitor, Strategy (MSTR), Kreditmärkte und Verschuldung
+* Wettmärkte (Polymarket, Kalshi), Makro-News
+* Button „Jetzt aktualisieren“, Hacker News als Forenquelle
+
+## Version 1.0 (28.11.2026): Erste Version
+
+* Technische Indikatoren, Fear & Greed, Durchschnitte, Zyklus-Kennzahlen, Derivate
+* Gesamtbild mit Überhitzungs-Score und Einschätzung
+* Sentiment aus News und Foren mit KI-Statement
+* Tägliches Update und Veröffentlichung über GitHub

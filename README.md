@@ -50,3 +50,4 @@ Lokal testen: `python3 -m http.server` im Projektordner und `http://localhost:80
 * CDS-Preise einzelner Konzerne und das mNAV von Strategy sind nicht frei verfügbar und daher nicht enthalten.
 * Reddit und Stocktwits blockieren teilweise Anfragen aus Rechenzentren. Der Status jeder Quelle steht unten im Dashboard.
 * Keine Anlageberatung.
+* Änderungen: siehe `CHANGELOG.md` bzw. „Was ist neu“ im Dashboard (Daten in `assets/changelog.js`).

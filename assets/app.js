@@ -2,6 +2,7 @@ import { getCandles, getCandles4h, getFearGreed, getDerivatives, getCommunity, g
 import { shortTerm, impliedFromAbove, predictionView } from './shortterm.js';
 import { simulate, lowStats, crashChecklist, REGIME_DE } from './forecast.js';
 import { planToday, planBacktest } from './advisor.js';
+import { CHANGELOG, CURRENT_VERSION } from './changelog.js';
 import { analyze, oscillatorState, fngLabelDe } from './analysis.js';
 import { lineChart } from './charts.js';
 
@@ -635,6 +636,30 @@ function renderForecast(a, d) {
   $('fc-crash-text').textContent = `${ck.hits} von ${ck.items.length} Kapitulationsmerkmalen erfüllt.${ck.hits >= 4 ? ' Historisch lagen solche Phasen oft nahe an wichtigen Tiefs; Reserve-Limits stehen lassen.' : ''}` + stabTxt;
 }
 
+// ---------------- Was ist neu ----------------
+const SEEN_KEY = 'btc-dash-seen-version';
+function renderChangelog() {
+  const fmtD = (d) => { const [y, m, dd] = d.split('-').map(Number); return dateOnly.format(new Date(y, m - 1, dd)); };
+  const entry = (e) => `<div class="changelog-entry"><h3>Version ${escapeHtml(e.version)} · ${fmtD(e.date)}: ${escapeHtml(e.title)}${e.important ? '<span class="tag-important">Kauflogik geändert</span>' : ''}</h3><ul>${e.items.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul></div>`;
+  $('changelog-version').textContent = `aktuell: Version ${CURRENT_VERSION}`;
+  $('changelog').innerHTML = CHANGELOG.map(entry).join('');
+  let seen = null;
+  try { seen = localStorage.getItem(SEEN_KEY); } catch { /* kein Speicher */ }
+  if (seen === CURRENT_VERSION) { $('whatsnew').hidden = true; return; }
+  const idx = CHANGELOG.findIndex((e) => e.version === seen);
+  const fresh = idx > 0 ? CHANGELOG.slice(0, idx) : CHANGELOG.slice(0, 1);
+  const important = fresh.some((e) => e.important);
+  const box = $('whatsnew');
+  box.className = `whatsnew${important ? ' important' : ''}`;
+  box.innerHTML = `<h2>Neu seit deinem letzten Besuch${important ? ': Die Kauflogik hat sich geändert' : ''}</h2>${fresh.map(entry).join('')}
+    <div class="actions"><button class="btn" type="button" id="whatsnew-ok">Gelesen</button><a class="btn btn-ghost" href="#h-changelog">Alle Versionen</a></div>`;
+  box.hidden = false;
+  $('whatsnew-ok').addEventListener('click', () => {
+    try { localStorage.setItem(SEEN_KEY, CURRENT_VERSION); } catch { /* kein Speicher */ }
+    box.hidden = true;
+  });
+}
+
 // ---------------- Ablauf ----------------
 let state = null;
 
@@ -732,4 +757,5 @@ function bindOnce() {
 }
 
 bindOnce();
+try { renderChangelog(); } catch (e) { console.error('Was ist neu', e); }
 load();

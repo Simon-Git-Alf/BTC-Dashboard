@@ -1,0 +1,33 @@
+// Versionshistorie des Dashboards (neueste zuerst). Bei jeder Änderung oben einen Eintrag ergänzen.
+// important: true markiert Änderungen an der Kauflogik oder an Empfehlungen.
+export const CHANGELOG = [
+  {
+    version: '1.6', date: '2026-11-28', title: 'Was ist neu',
+    items: ['Neuer Bereich „Was ist neu“ mit allen Versionen', 'Hinweis oben, wenn sich seit deinem letzten Besuch etwas geändert hat'],
+  },
+  {
+    version: '1.5', date: '2026-11-28', title: 'Mindestkauf', important: true,
+    items: ['Gekauft wird erst ab einem Mindestbetrag (Standard 5 % des Budgets, einstellbar)', 'Die tägliche Rate sammelt sich bis dahin an; Anzeige des voraussichtlich nächsten Kaufs', 'Kleine Reste am Planende wandern in den Nachlauf'],
+  },
+  {
+    version: '1.4', date: '2026-11-28', title: 'Kaufplan mit Crash-Reserve, KI-Blasen-Risiko', important: true,
+    items: ['Kaufplan für ein festes Budget bis zu einem Enddatum mit Bodenbildungs-Faktor (0,5 bis 2)', 'Crash-Reserve mit zwei Limits und Freigabe-Regeln', 'Button „Als gekauft eintragen“', 'Historischer Test der Logik im Dashboard', 'KI-Blasen-Monitor neu: Einbruch-Risiko, Phasen, Ansteckung für Bitcoin', 'Simulation mit Phasenwechseln; zahlreiche Fehler nach unabhängiger Prüfung behoben'],
+  },
+  {
+    version: '1.3', date: '2026-11-28', title: 'Eilmeldungen und Kauf-Forecast',
+    items: ['Eilmeldungen von Watcher Guru (Telegram)', 'Datenupdate alle 2 Stunden, KI-Statement morgens', 'Tiefpunkt-Simulation und Crash-Checkliste', 'Browser lädt nach Updates keine veralteten Dateien mehr'],
+  },
+  {
+    version: '1.2', date: '2026-11-28', title: 'Kurzfrist-Kompass, Chip-Konflikt, Medien-Kontrast',
+    items: ['Kurzfrist-Kompass auf 4-Stunden-Basis', 'Wettmärkte im Gesamtbild (Vergleich mit Volatilitätsmodell)', 'Chip-Konflikt USA/China, USD/JPY im Radar', '„Was müsste passieren?“ zu jedem Radar-Signal', 'Medien-Kontrast: etablierte vs. alternative Quellen'],
+  },
+  {
+    version: '1.1', date: '2026-11-28', title: 'Makro und Risiken',
+    items: ['Makro- und Risiko-Radar', 'KI-Blasen-Monitor, Strategy (MSTR), Kreditmärkte und Verschuldung', 'Wettmärkte (Polymarket, Kalshi), Makro-News', 'Button „Jetzt aktualisieren“, Hacker News als Forenquelle'],
+  },
+  {
+    version: '1.0', date: '2026-11-28', title: 'Erste Version',
+    items: ['Technische Indikatoren, Fear & Greed, Durchschnitte, Zyklus-Kennzahlen, Derivate', 'Gesamtbild mit Überhitzungs-Score und Einschätzung', 'Sentiment aus News und Foren mit KI-Statement', 'Tägliches Update und Veröffentlichung über GitHub'],
+  },
+];
+export const CURRENT_VERSION = CHANGELOG[0].version;
