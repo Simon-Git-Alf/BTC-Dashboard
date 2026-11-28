@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T16:48:40.899Z",
- "score": 45.8,
+ "updated": "2026-11-28T16:59:24.049Z",
+ "score": 44.3,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 10,
+   "positive": 12,
    "negative": 20,
-   "neutral": 28
+   "neutral": 26
   },
   "forum": {
    "positive": 0,
@@ -16,7 +16,7 @@
  },
  "stocktwits": {
   "bull": 10,
-  "bear": 9,
+  "bear": 12,
   "total": 30
  },
  "headlines": [
@@ -156,17 +156,8 @@
    "comments": null
   },
   {
-   "title": "Polymarket Odds Today: Ljubljana, Bitcoin $55K, Clemson - RG.org",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVHg5bDNBTUJHd3Q0SmloRkw3U2ctelhqS0x3VmJFaWVxQVd2ekFEOUJtQkhDOTBReFBSMllZbnZGOElpLXh0QkhvTE4tbk40MGFjVnNabTBRR3ZwX0x1RU9NbFJjc0hJVXBuaTFLUEtQd0dhRU5PQlhoS3U0UFN5UTdmQm5USlZSSFFUT2VFS0t0ck1qQ2FYV19HaC02YUk?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Claude AI Responds to Chamath Palihapitiya’s Claim That AI Could Break Bitcoin - 24/7 Wall St.",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPRUVVWUVfb3Qzblpod3VTcE1TVFlGRms1TkVTQ0FNblM3a1A3YXNmTHI1MXdaVjdCdmlsNXR6Rmh4SklHcENvOE0yTXF3RV9uajJ6TWJtVEltcGNVaGVSZ0x6SV9uM1BQNU1TZnZ0R2dJYk12dVcwVXd3cTlLNjh2Qmt2M3FzU0ZvbFJac25aV1NRWmVFVjY1TE5NdVREQ2JwN0JmX2w5S3MyRHd1cXFEbHAxaHBQODlqX3p2NEw0RThwdGZ4S1VwUHJvbVRYOXNBRWc?oc=5",
+   "title": "Claude AI Responds to Chamath Palihapitiya’s Claim That AI Could Break Bitcoin - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeWVQZ2JxOGVVblBJWmx4NFNQMWZwZzROX0Zyb0VFdzhaZmxTR29Dd0tESlJXNm4yT0lhTnFPLXlmbGphdjlnM2ItcUc2bWY4cDd3a0RwQ1VrZUtTdlZBMzdPTGE0VDAyZ09KWkVMMng0cTBralFXUXMtc0xYT1FYWWxuWkFlbzFmWVM1TEZIS2NiR3FfWG5EMlFiSGNMYUttVXg3ZXVVMA?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
@@ -195,6 +186,24 @@
    "title": "SKY legt entgegen der Tagesrichtung von Bitcoin laut CMC-Daten um +10,61 % zu - CoinMarketCap",
    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBWaUJrQkIyN25nQ2F4d0hjaXhnSk40OGlwX1Nnek9pQzdrRTRUYmp0UFFycUV2SlMtMHluLWE5Q3Z2dXNTX3VjbmtzcUtoUi1xSjVVa1hQQWdGZWlIRURMZlBKRFBGdHRHWFZ5Sjl3dnI2ZDY3?oc=5",
    "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin fällt erneut unter 60'000 Dollar: Wie gross ist das nächste Absturzrisiko? - finanzen.ch",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUnhJTmY2dmVCdVd3OFhoR2VKRjRxZGhOMnl5cTFCYUlIQ1BhbGpYdGVRSE5jMHNhdlN5WHNMMG9LYWNpcUVLQkptVEpSdXNrckVJZUEwb2syWlVBb3V1cGZwMWdLOUM4cmoxQ2VuSXg1RDczcHQ1U3R6ZWpVX2xzYU8zWEh1dXVmdnpYc0lNZXlwV1d1MjJKcE45MVlvTEUyRGw0TWNldXcwNHR1TzRXQzZFNmFwWjBlS0dVSE9VQ3JiSEdsX2dUQWdwRGJRVG8?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "What Bitcoin Did After Every Death Cross Since 2018 - 24/7 Wall St.",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNGVfV3drcGlfam52alRPNHNaamZLZTUzQUM1NVQ2RzUzVnhhNVozcGFPWnBzTDlrdURlYTBOa0UzM1hCRzNLTktnalo1bUEzNHVnSGY5YUY0dkdtb2JrT1BjNDNJZ2syWnBpeHhiRXJ1NnJ5ZlRKaDhBT0N6M1l3bkFMeDBtb3Z3Tlo3Y0pyd1puOE5TOUlfREMyZFRvVzB0SDhEWFFuWFBQdVdpUkg0?oc=5",
+   "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -273,15 +282,6 @@
    "comments": null
   },
   {
-   "title": "Monero vs Bitcoin: Which Crypto Is Better? - Phemex",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5nMzJTbkZQTGc3MTBFSmVPUHM3bVZFTFU3QzVYRDBQQ1VWaDhDS00wWjJiN0EySG05U2plX19LZ0twdFE3MVFLWElyZmdxOGFvU0p1VDBqWUJuTHdCNGl0cTNLRkZxSFhRbzg0LUgtUmhOSms?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Bitcoins bullischer Anleger mit 1-Million-USD-Kursziel: KI könnte den Kurs auf null senden - Yahoo Finanzen Deutschland",
    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMGx5R0s2QWtvUWo5cFJZVHhvYXRpNlN0MlZ1Vi0tazNfZjNQRkVJQjA4NVVaQy1ZTlhtTVMyT3ZPLWtta29tVm9OME1BUEkyWlBncU9Henhpems0ekVMWldVS1E0eHBvRVRyZnMwWHFkR3d4Y1pqd0N3ay01ZEJtc2lIc0NscDNzVkVNQTdXWGlTR2RrSkpQWg?oc=5",
    "source": "Google News (DE)",
@@ -291,26 +291,17 @@
    "comments": null
   },
   {
+   "title": "Peter Brandt Says BTC's Four-Year Cycle Is 'Out The Window,' Warns A Slide To The Low $30,000s Would Be 'The Doom Of Bitcoin' - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQmh0N0xreDI0SWNjMkJrTTBUdUEweW9EdF9jbnVjZnJuWGhOYlpqbl9tNGd2eE8yenFrZFVadDhWMHRxRnNuZzVaYzdydUh1VEE2dmVuZ25lWHJNQkhaRHpfbDlBaTlZd3lSbElXVkkyY21GcnVETVV3Y0o1MHdJMnRadmU0akFzY1RfTUxPaTA2bzh2b1JB?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -1,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Aktuelle Kryptokurse: So stehen Bitcoin, Dogecoin & Co. - Finanzen.net",
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZVhQTm1UdzlrWU5MWnlFbXFOWk1YU0JvX25KdENrQ0N2cWdOekNpOExVVk5IVVVZMG1QX0VaOGo1cVdpX2loblRFMDlUU3JvcUpXajhzUGJ0eTBkUzNPVGF4a0FMeEIySUp1UVRPMC1yekVzOU5vdFU4T1dnMktLWEE3emEyZktTZmtCZHZrNmlwWGMtZ0JEZnVDQ3dPZVI3MVJEekpkSG9rTEdvUzBJMHdxTTJFZFFxbnNJUEh1bw?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin fällt erneut unter 60'000 Dollar: Wie gross ist das nächste Absturzrisiko? - finanzen.ch",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUnhJTmY2dmVCdVd3OFhoR2VKRjRxZGhOMnl5cTFCYUlIQ1BhbGpYdGVRSE5jMHNhdlN5WHNMMG9LYWNpcUVLQkptVEpSdXNrckVJZUEwb2syWlVBb3V1cGZwMWdLOUM4cmoxQ2VuSXg1RDczcHQ1U3R6ZWpVX2xzYU8zWEh1dXVmdnpYc0lNZXlwV1d1MjJKcE45MVlvTEUyRGw0TWNldXcwNHR1TzRXQzZFNmFwWjBlS0dVSE9VQ3JiSEdsX2dUQWdwRGJRVG8?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Negativrekord: Bitcoin ist seit 417 Tagen im Bärenmarkt - Ariva",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOdTZuQ1BvSTItNG9PcjZ3Mi1WS2FyMUZubUt1SUFQazZObTh2M1hLU2ZZblBkR0xtYXRSRWFUdFk4dkZ6clVvckNyOFVTVGZrTGVfZ1pJcUlhNHB6YmR3eHF6R0VvcEJpLXFlbXFCT1JVWEZFeUR4WWlMbVVsOEZpRGhLNW50LXNlMVJQQkh0aWsxdVJHT0tFQXhB?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -327,11 +318,11 @@
    "comments": null
   },
   {
-   "title": "Bitcoin forecast: BTC/USD steadies as risk appetite returns for now - StoneX",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMVU5SWs5TlJmbzVqUzFxMEEwTkVjcmREX21INnJBMUlzRFFHRm0tdGpaTkRJNFhxUmJ1dEFrbU9mclJ6aXo1c0k0dlV2N1h2RjZCeUZJOGFnbndMMmZxZzJCTGZJODM0clVrSUxVUWxQRkVHXzB6QUJqcVdNTUF0d29LTDBqWmY2WHVwb3NtcnpXT1pvcjJNR25hQ3kxTkQ0enVINmk1MFhnMlhYY0Y3emxHRnQ?oc=5",
-   "source": "Google News (EN)",
+   "title": "Kein Bitcoin-Rekord ohne Tether? Analysten nennen 3 Signale für die Wende - BTC-ECHO",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNb0hXa25qWUlnTjZxenFVeFJoa0JMcFAyZ3M3R2l0c092STA5a1hfd1RiUzZLc2FDODk1azdJSDJ5UHltQjVweGdvSjZlb2pBLUk0aFZocjVqLS0zX3dkbWFZMzlySDhfU1d6ZG9LazZMdWItcGhFMk5LcGhjRE4yek5xRUgyQXVaTHptOTZ1RXdkRXJHWFZFT0M5dW8?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
-   "tone": -0.5,
+   "tone": 0.5,
    "score": null,
    "comments": null
   },
@@ -341,6 +332,15 @@
    "source": "Google News (DE)",
    "kind": "news",
    "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Learn Why The Bull Case For Strategy (MSTR) Could Change Following Bitcoin Buying ادامه - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTjJYUnBYNUhWTk5NX3FzU0xvRlhQaVZibTU2eHhsd25vaXVpR21udHIwQ0dEOGRaWUlucE9rY2c0QnRrMkg4V1dKN2htZzZRODdCZ2ZheGp4b2lWcFN0aUkxa1ExeHVXZ2NrTDRVdHhBU1lDWGFoQlpITG1LLWNLRTFvdEFIVXk4MkphSWFQSDhjXzJzRUNNMA?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 1,
    "score": null,
    "comments": null
   },
@@ -363,11 +363,11 @@
    "comments": null
   },
   {
-   "title": "Bitcoin Price Forecast: BTC/USD 37% Crash Tests Yearly Low—Breakdown or Bounce? - StoneX",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPV2NXeGFoR3llbmVsT3JvZmR3djFnM3ZLWHJPc1hyWmd5STNONFdRRlVOOVFNOEdwT21Da2NtRy1VdDlIT21hZ1VxUlBLYWlHRWhybGwyRnVheEM0SkpIWVh1NGZ1cFRPcGVnSk1jREhVWmh5VVFQblJVak8wQ3hlZFVmeFhiaVNuSHkwWllGeTY3aHF0QzlPb3hVQng0Q1E4cUMxUGc0dU8tM0FLX0JhVW40TFZ5bXJSb3RYdjNKNzl5SGNHMVE?oc=5",
+   "title": "Bitcoin price forecast: High risk of further declines if $58,105 support fails - Traders Union",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNmhqdll2X05sLW5MNnhaVjlROVlBNkVTQW94SUVNVURIaXMzWHMxdGhndHN6UGN5a3FjRDFVTVJqZlZyYks5bm1fT29DU0N5QzBSLXl0OUZXeUxoNW5DdzRPVkVud0d3d3VTYWxOa19qcWJnaFBkSmVqQ05uRDBSZlI5UkFZRG1TQndtTEhHT1YyZ0JwenNWcTlCMVlkeThJNGhZ?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
-   "tone": -0.5,
+   "tone": -1,
    "score": null,
    "comments": null
   },
@@ -451,7 +451,7 @@
   {
    "name": "Etablierte Medien (DE)",
    "ok": true,
-   "count": 6,
+   "count": 4,
    "error": null
   },
   {
@@ -501,13 +501,6 @@
   "mainstream": {
    "items": [
     {
-     "title": "Wintersport - Weltmeisterlich: Paarlauf-Duo Hase/Volodin siegt in Japan - Sport - SZ.de",
-     "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQZ1BNTDBQYnFTSldFNHhxU0JqSmx1TW1qNlpPYUtTT3cxTjlwRWNqS1l1aldQb3BBcTExcENWdXlJVm5IeWZ4TjV2Z3ItenEtNGtObV9rTms1a3g2ZnRXUVRWV3pfMWhkanp3U3hVaG9mdUxsbFBiU2FINUZhallJUVFtUTJzRGlSa1lTLUVCR1BwMGI0Y2pCU3NRSnhVbWZQNlVhd3NtVHhlQTlTWVdsTHZScEVJXzJjM2NWcHJ5Y0JMQnFOaXlWUUtTTmxEV2sxSjdDTHdHNWJGTDQ3Z1pTdnMtaFBDZw?oc=5",
-     "source": "SZ.de",
-     "date": 1795869817000,
-     "tone": 0
-    },
-    {
      "title": "Bitcoin Bounces as Optimism Returns to Markets After Holiday",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYWFrcmFmLV9SaV9CS3VndG9JeHhjek1zVWpxVFNudkFEVE1sQktUZGo1eXhGQ0xYZVpiVk15TkVmVTV1MDFzUkFqOUg1RUFXeDRRLUdxU1JPTl9PRi1jVndVT2d5SXRwNkhlMTU1WjlOb0xWWFZ5aHpCazRNVUE0MklQbjY4WUlGZjJ6SHM2NjJTWGQ5YVUxYlpLeDV1V0thMnBIQTAwVFBscl91ZzA2Zw?oc=5",
      "source": "Bloomberg.com",
@@ -520,13 +513,6 @@
      "source": "WSJ",
      "date": 1795787545000,
      "tone": 1
-    },
-    {
-     "title": "Außenhandel - Bayerns Handelsdefizit wächst - Problemzone China - Bayern - SZ.de",
-     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOY0ZCUFNrMXlkX1FkWExBWE5BZGhKNUtBMWlDNHdsOXVOdWs5ckZiTEt5NU96T1VBVEhnRXkybFhsOTFHT3hSdG9tTXA0cWNJMmtZRXgzQXJUUGpZSXlya1doQjV1bGJ1ZHJUek5HeTl6YTd4SEJFZVhDYXRDWkZ0N2RVdFhaeXI1LXR2aUs1d1d4SjhqVmpETFpWRFJmUllqUHZUTmVZTk9EMzBaTUZnaUc1TFVKSTJPTjN2enAxQzNXNV8wWTVpWk1KUjlGQktFZWc5RklnLUZCWThxU2c?oc=5",
-     "source": "SZ.de",
-     "date": 1795786600000,
-     "tone": 0
     },
     {
      "title": "Börsen: Chinas Tech-Aktien legen nach Stützungszusage kräftig zu",
@@ -650,13 +636,13 @@
    ],
    "positive": 4,
    "negative": 4,
-   "neutral": 13,
+   "neutral": 11,
    "score": 51,
    "topics": [
     "KI/Tech",
-    "China/Geopolitik",
     "ETF/Institutionelle",
-    "Schulden/Anleihen"
+    "China/Geopolitik",
+    "Crash/Rezession"
    ]
   },
   "alternative": {
