@@ -69,6 +69,11 @@ jobs:
         run: |
           mkdir -p _site
           cp -r index.html assets data _site/
+          # Versionsnummer an alle Skript- und CSS-Adressen hängen, damit Browser nie alte Dateien aus dem Cache mischen
+          V="${GITHUB_SHA::8}-${GITHUB_RUN_NUMBER}"
+          sed -i -E "s#(assets/[a-z]+\.(js|css))\"#\1?v=$V\"#g" _site/index.html
+          sed -i -E "s#(from '\./[a-z]+\.js)'#\1?v=$V'#g" _site/assets/*.js
+          grep -o 'assets/[a-z]*\.[a-z]*?v=[^"]*' _site/index.html
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
