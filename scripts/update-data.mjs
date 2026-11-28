@@ -98,7 +98,6 @@ const MAINSTREAM_QUERIES = [
 const ALT_FEEDS = [
   ['ZeroHedge', 'https://feeds.feedburner.com/zerohedge/feed'],
   ['Wolf Street', 'https://wolfstreet.com/feed/'],
-  ['Mises Institute', 'https://mises.org/rss.xml'],
   ['Lyn Alden', 'https://www.lynalden.com/feed/'],
   ['Arthur Hayes', 'https://cryptohayes.medium.com/feed'],
   ['Blocktrainer', 'https://www.blocktrainer.de/feed/'],
@@ -126,7 +125,7 @@ async function collectMediaContrast() {
   for (const [name, q, lang] of MAINSTREAM_QUERIES) {
     try {
       const loc = lang === 'de' ? 'hl=de&gl=DE&ceid=DE:de' : 'hl=en-US&gl=US&ceid=US:en';
-      const items = parseRss(await fetchText(`https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:3d`)}&${loc}`)).slice(0, 15);
+      const items = parseRss(await fetchText(`https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:3d`)}&${loc}`)).filter((i) => RELEVANT.test(i.title)).slice(0, 15);
       items.forEach((i) => {
         const src = (i.title.match(/ - ([^-]+)$/) || [])[1] || name;
         main.items.push({ title: i.title.replace(/ - [^-]+$/, ''), url: i.url, source: src.trim(), date: i.date });
