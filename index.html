@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitcoin Marktlage</title>
+  <meta name="description" content="Tägliches Bitcoin-Dashboard: technische Indikatoren, Fear & Greed, Durchschnitte, Sentiment und Gesamtbild.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f47230'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>Bitcoin Marktlage</h1>
+        <p class="muted small" id="updated">Lade Daten …</p>
+      </div>
+      <div class="price-block">
+        <div class="price" id="price">…</div>
+        <div class="small" id="price-sub"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="error" class="notice" hidden></div>
+
+    <!-- Gesamtbild -->
+    <section class="card hero" aria-labelledby="h-overall">
+      <h2 id="h-overall">Gesamtbild</h2>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Überhitzungs-Score</div>
+          <div class="hero-number"><span id="heat-value">…</span><span class="hero-unit">/100</span></div>
+          <div id="heat-zone" class="chip">…</div>
+          <div class="gauge" aria-hidden="true">
+            <div class="gauge-seg g1"></div><div class="gauge-seg g2"></div><div class="gauge-seg g3"></div><div class="gauge-seg g4"></div><div class="gauge-seg g5"></div>
+            <div class="gauge-marker" id="heat-marker"></div>
+          </div>
+          <div class="gauge-labels small muted"><span>überverkauft</span><span>neutral</span><span>überkauft</span></div>
+        </div>
+        <div>
+          <div class="eyebrow">Trend</div>
+          <div class="hero-sub" id="trend-label">…</div>
+          <ul class="checklist small" id="trend-list"></ul>
+        </div>
+        <div class="rec">
+          <div class="eyebrow">Einschätzung</div>
+          <div class="hero-sub" id="rec-head">…</div>
+          <p id="rec-text"></p>
+          <p class="muted tiny">Regelbasiert aus Indikatoren abgeleitet. Keine Anlageberatung.</p>
+        </div>
+      </div>
+      <details class="breakdown">
+        <summary>Woraus sich der Score zusammensetzt</summary>
+        <table class="table" id="heat-table">
+          <thead><tr><th>Baustein</th><th class="num">Wert</th><th class="num">Teil-Score</th><th class="num">Gewicht</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
+    </section>
+
+    <!-- Sentiment-Statement -->
+    <section class="card" aria-labelledby="h-mood">
+      <div class="card-head">
+        <h2 id="h-mood">Marktstimmung in Kürze</h2>
+        <span class="chip" id="mood-chip">…</span>
+      </div>
+      <p class="statement" id="mood-statement">…</p>
+      <p class="muted tiny" id="mood-source"></p>
+    </section>
+
+    <!-- Kennzahlen-Kacheln -->
+    <section aria-labelledby="h-osc">
+      <h2 id="h-osc" class="section-title">Oszillatoren &amp; Fear and Greed</h2>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <!-- Chart Kurs + Durchschnitte -->
+    <section class="card" aria-labelledby="h-chart">
+      <div class="card-head">
+        <h2 id="h-chart">Kurs und gleitende Durchschnitte</h2>
+        <div class="seg" role="group" aria-label="Zeitraum">
+          <button data-range="90">3 M</button>
+          <button data-range="365" class="active">1 J</button>
+          <button data-range="1095">3 J</button>
+          <button data-range="99999">Alles</button>
+        </div>
+      </div>
+      <div class="legend" id="price-legend"></div>
+      <div class="chart" id="price-chart"></div>
+    </section>
+
+    <div class="two-col">
+      <section class="card" aria-labelledby="h-rsi">
+        <h2 id="h-rsi">RSI 14 (Tag)</h2>
+        <div class="chart chart-sm" id="rsi-chart"></div>
+      </section>
+      <section class="card" aria-labelledby="h-fngc">
+        <h2 id="h-fngc">Fear &amp; Greed Verlauf</h2>
+        <div class="chart chart-sm" id="fng-chart"></div>
+      </section>
+    </div>
+
+    <div class="two-col">
+      <!-- Durchschnitte -->
+      <section class="card" aria-labelledby="h-ma">
+        <h2 id="h-ma">Durchschnitte</h2>
+        <table class="table" id="ma-table">
+          <thead><tr><th>Linie</th><th class="num">Wert</th><th class="num">Abstand</th><th>Lage</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="small" id="cross-info"></p>
+      </section>
+
+      <!-- Zyklus / Bewertung -->
+      <section class="card" aria-labelledby="h-cycle">
+        <h2 id="h-cycle">Bewertung &amp; Zyklus</h2>
+        <table class="table" id="cycle-table"><tbody></tbody></table>
+      </section>
+    </div>
+
+    <div class="two-col">
+      <!-- Signale -->
+      <section class="card" aria-labelledby="h-signals">
+        <h2 id="h-signals">Kauf- und Verkaufssignale</h2>
+        <ul class="signals" id="signals"></ul>
+      </section>
+
+      <!-- Marken -->
+      <section class="card" aria-labelledby="h-levels">
+        <h2 id="h-levels">Wichtige Marken</h2>
+        <div class="levels">
+          <div><div class="eyebrow">Widerstände</div><ul id="res-list" class="level-list"></ul></div>
+          <div><div class="eyebrow">Unterstützungen</div><ul id="sup-list" class="level-list"></ul></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Derivate -->
+    <section class="card" aria-labelledby="h-deriv">
+      <h2 id="h-deriv">Derivate &amp; Positionierung</h2>
+      <div class="tiles tiles-flat" id="deriv-tiles"></div>
+    </section>
+
+    <!-- Stimmen -->
+    <section class="card" aria-labelledby="h-voices">
+      <div class="card-head">
+        <h2 id="h-voices">Stimmen aus News &amp; Foren</h2>
+        <div class="seg" role="group" aria-label="Filter">
+          <button data-kind="all" class="active">Alle</button>
+          <button data-kind="news">News</button>
+          <button data-kind="forum">Foren</button>
+        </div>
+      </div>
+      <div class="voice-summary small" id="voice-summary"></div>
+      <ul class="headlines" id="headlines"></ul>
+    </section>
+
+    <!-- Methodik -->
+    <section class="card" aria-labelledby="h-method">
+      <h2 id="h-method">Methodik &amp; Quellen</h2>
+      <div class="method small">
+        <p><strong>Überhitzungs-Score:</strong> gewichteter Mittelwert aus RSI (Tag und Woche), Stoch RSI, Bollinger %B, Mayer Multiple (Kurs / SMA 200), Kurs relativ zur 200-Wochen-Linie, Pi-Cycle-Verhältnis (SMA 111 / 2 × SMA 350), Abstand zur SMA 50, Fear &amp; Greed und, wenn verfügbar, Funding Rate. Jeder Baustein wird auf 0 bis 100 skaliert. Unter 40 gilt als überverkauft, über 60 als überkauft.</p>
+        <p><strong>Trend:</strong> Lage des Kurses zu SMA 50, SMA 200 und EMA 21, Golden/Death Cross, MACD und Steigung der SMA 200.</p>
+        <p><strong>Sentiment:</strong> Eine GitHub Action sammelt täglich Schlagzeilen (CoinDesk, Cointelegraph, Bitcoin Magazine, Decrypt, Google News) sowie Reddit- und Stocktwits-Beiträge und bewertet die Tonalität mit einem Wortlexikon. Das ist grob und kann Ironie oder Kontext nicht erkennen. Optional formuliert Claude daraus ein Statement.</p>
+        <p><strong>Wichtig:</strong> Indikatoren beschreiben die Vergangenheit und liefern Wahrscheinlichkeiten, keine Gewissheiten. Schwellenwerte beruhen auf historischen Zyklen, die sich nicht wiederholen müssen. Dies ist keine Anlageberatung.</p>
+      </div>
+      <ul class="source-status small" id="source-status"></ul>
+    </section>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
