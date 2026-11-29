@@ -1,6 +1,12 @@
-# Änderungen
+# Änderungen am Dashboard
 
-Die gleiche Liste steht im Dashboard unter „Was ist neu“. Einträge mit ⚠️ ändern die Kauflogik.
+Technische Änderungen am Tool (im Dashboard eingeklappt unter „Methodik & Quellen“). Einträge mit ⚠️ ändern die Kauflogik.
+
+## Version 1.8 (29.11.2026): Veränderungen an Markt und Kaufplan statt Tool-Neuigkeiten
+
+* Oben: was sich seit dem letzten Besuch an Bitcoin, Markt, Risiken und Kaufplan verändert hat
+* Technische Änderungen am Dashboard eingeklappt unter „Methodik & Quellen“
+* Veröffentlichung mit automatischem zweitem Versuch bei vorübergehenden GitHub-Störungen
 
 ## Version 1.7 (28.11.2026): Hinweis auf neue Versionen
 

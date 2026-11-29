@@ -2,6 +2,10 @@
 // important: true markiert Änderungen an der Kauflogik oder an Empfehlungen.
 export const CHANGELOG = [
   {
+    version: '1.8', date: '2026-11-29', title: 'Veränderungen an Markt und Kaufplan statt Tool-Neuigkeiten',
+    items: ['Oben: was sich seit dem letzten Besuch an Bitcoin, Markt, Risiken und Kaufplan verändert hat', 'Technische Änderungen am Dashboard eingeklappt unter „Methodik & Quellen“', 'Veröffentlichung mit automatischem zweitem Versuch bei vorübergehenden GitHub-Störungen'],
+  },
+  {
     version: '1.7', date: '2026-11-28', title: 'Hinweis auf neue Versionen',
     items: ['Beim Laden und bei „Jetzt aktualisieren“ prüft die Seite, ob eine neuere Version veröffentlicht wurde', 'Wenn ja: Hinweis „Neue Version verfügbar“ mit Button zum Neuladen'],
   },
