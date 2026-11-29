@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T05:34:45.162Z",
- "score": 45.3,
+ "updated": "2026-11-29T07:27:24.201Z",
+ "score": 48.5,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 6,
-   "negative": 15,
-   "neutral": 29
+   "positive": 7,
+   "negative": 13,
+   "neutral": 28
   },
   "forum": {
    "positive": 0,
@@ -15,8 +15,8 @@
   }
  },
  "stocktwits": {
-  "bull": 6,
-  "bear": 5,
+  "bull": 5,
+  "bear": 3,
   "total": 30
  },
  "headlines": [
@@ -147,11 +147,56 @@
    "comments": null
   },
   {
-   "title": "Eurozone Bitcoin CPI falls 8.25% in October as BTC buys more groceries - Crypto Briefing",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9tWk5xT29IVjNMMTRHelp6ckNNSmQ3TUZ6Skg0ZjQ5TWNvZ3FiZGt6QjVod2JLQ1JNa1Y4dWI5VlVnSWpNclRMaWJDR09hbmRFd2N0Q1hidTQ5TDF4U1V3U2dDcnpsbUh4N0I4eEw2bw?oc=5",
+   "title": "Bitcoin Quantum Security at the Heart of a Showdown in Washington - Cointribune",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNejJNMjdPT0Y5SUpQRzFkeVdpMV9oMGRuQ0JiZllOemVTWFA3TlFIR1pJS2R4WEZpTXdYb2s3WHhpOGphdFJKWXlYVWFYWnloNGZxWGo4ZlJ3b3NQR0tUSFYwTGV1cjdIMWVRVjZaOVhUc1ItWWJsMU44cWNjNHVKbFFTT1BlRFlvT1RPdGZkamM1bEhkTVlsdnExVzNvUQ?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Michaël van de Poppe Says Bitcoin's Crash Was a ‘Once-A-Year’ Buying Opportunity, Predicts $72K Rally Before 'Boring' December - TradingView",
+   "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOR0h4VmdQR29LT05fSlRUQlJob2g2RFh0NnpsZVFtQXJkNWdaUzN3Y0ZKRFBSRHlOVVVRN2dadUNlM3dtZWNyWEN4NjJNWXlOR2J1SFRoM2ExSnNTZkx4bWpVYWltbnFOV01sOXpVX2xhOVZmcEx6a01qajRuaWpIczY4N3pyZ1k1UkJYZzdRamtKV3JoOW1VVW5xMmxSNktYT1FzQXJ1X3BtNDFBSDRSRHd3V3BLVkk2U0t4OWY5ZW1WM2hXRm5jQUFsVjZ5a0ZDbUFkOFpMd2pSN1BmWVlPMUtiTUwxT2R1Y2s0TFJIVjJxTjk1bXRlYVlGQkd3U2VQZFJDSENnNmpJZWd5SGc?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin price hovers near $59k as investor losses fuel bottom debate By Investing.com - Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPQWRrb29QNzhYWmlERWZTTzhfN180X09iU0FHX2tnUV9yYm9KcWh4OEhMUkdET0RoNF9QQkdzYWFiNG9udEVrVWNqbW5VMlBVZDVFc0gwXy01Y084a2RQSzE5QUFlZzMzVy1NdEN6eGhteVJyb294SVJQTklOdnNHMHdQbDA2YzVza0M2eU4yajBBd3F1VFdWb0VtcUtZcFNZaWtPSm4wNXBtYlpIRXZyRkJBSEo5NXdqUjFtTVpQX2JhWmVR?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin verharrt nahe 59.000 US-Dollar: Steigende Buchverluste heizen Debatte über Bodenbildung an - Investing.com Deutsch",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNNkJIT3BZTktHeDVOQlZsSFVWVUU1SGNRMlJ4N3VVS1k1M2pVRnBRRTJqVGYzaXBWWllGaUxLOWJtZlk5dTkwX3BtZ0FyTnhnb2U0aUo5YWpTaWVERG0wM0VBS1k3eUtoOGdmd2QtTXVlME56LXRzanBndGg3REJ6MXZkY2o3OUI3Ymgwek9mbkY5aEtVa3ZkX1E3ZEVKQVdqRTJkb2d0NFRPZ0lsUmFqcm5SbUxFcU0tX0ZiSTQwcW5nRXdLZmE5Zjl2eGg4ZGZDRHRGNW9od3FlLUktQ1hlRmwwdE5HT0NDX0JF?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "US Bitcoin CPI falls 5.98% month-on-month in October - Crypto Briefing",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9YZG5CdU83VFVEU2hpSFlYRS1WeTVLVmV5WjR1aHl2OHRmYWpEbzFTY2ltenVkdk5NWE5xVEJnXzczaXBzUVlQU3JiSC1KOTBUaUY4eE5IMERTOUZBY21NMGU5YTMydk0?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Donald Trump’s Crypto Empire Is Suddenly Crashing Down—Adding To Bitcoin Price Crash Panic - Forbes",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxONkQ2bFBwRmw5eHpGWEJVZXR6VWlTR0pRZkxLM3VrRm9kMTVBMFVJVGRlWnJQNXJzYnBrcjV1VW9RelFvUk1BSVJtY3NqNEU0ckpOU2MtMnFGWHB0WmNVaWJudVYtM2tkODhkTnZDelR1b3lGVFJrY1g4Ny1DQnBEaDNrTHVycHR3TUNDRndIYV9mOWIxWHdXd0hZZVA1bFBMQkwxZ3J3V2pKWUNoWjB2UFM4QmQtMUlaNWUxaVhlQThMbGFCcTBnM1V0YjloZmE0QTdaMFk5S284ZGFDZlE?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -1,
    "score": null,
    "comments": null
   },
@@ -237,20 +282,11 @@
    "comments": null
   },
   {
-   "title": "Two Solo Bitcoin Miners Hit $376K in Jackpots as 2026 Tally Reaches 41 - Cryptonews.net",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5mdDV1VVRRR0xVUkxQMkdkdzhaa0hnTEtqRkM3emtQUHV2ZUFsTDlzblVyOXRSaUJpdDdKZFFERF91VlphOTVOeWNuWmdsZlhXcFlIZnppUQ?oc=5",
+   "title": "Bitcoin BTC (BTC-GBP) Live Price, News, Chart and Price History - Yahoo Finance Australia",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBYbkl5VmVtT1VVWjhVajRYbHo0NVBweWoxcWdsM0ZBdXU0SmNUQkVQeGtoSHFqSmZpbmZpQk5kT2ZtQVA0Tmo4Z0ZQenlxVUpLU3pRcUtn?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin Slips Under $60,000 as ETF Outflows Hit $5.8 Billion and Whales Split on Direction - BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE44UjlLa0FOLXVGTDBoWk45N00wd2tRS2hCVXo3QjQyNVI4UFFOYXBBVWpSSjNPOXNCZjFlVkJJWTI1MkNwQ3JBMTRjeWJ4UG15Um1ST3gxNjZiT3pFbk01ai1DWFZZTzVrc19vUGRBX1hreWxWSWc?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -0.5,
    "score": null,
    "comments": null
   },
@@ -273,20 +309,11 @@
    "comments": null
   },
   {
-   "title": "Bitcoin slips back below $60,000 ahead of the Dec. 4 US jobs report - PrimeXBT",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYmRtNS12MGdQd1R1VnBCN2YzaGZSdzY3X0pNMnJmbFVmREFRNkg1M25PcklmRXFGemg5R2lVXzBsd3M1UTU5TW5KcGVieDRDWE5LS2VZWEUxajR1QWdwTTNjcU5FREtMQUpvSFAwVVZKeUlxc3RCV09vNmwxTjNsMUVTcmotWldOWXpRbFpmeW5zSmd4YkE?oc=5",
-   "source": "Google News (EN)",
+   "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
+   "url": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
+   "source": "CoinDesk",
    "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Best Crypto to Buy With $1,000 After Bitcoin’s Worst Month Since 2022 - 24/7 Wall St.",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOU1M2c1NSWDNNblVQRjJSTWlLLTQ0eHVoYmZDM1hjblJVeE9GNkd3RWRxM09hSFZnOGJxbF8yLXVtdDFLYUs2YzlCN3dyQjVUSFlleXlfdmtoVlNwUHpGS19oZERmT2NhM0FVZEtjRGtrMDlFMklIZzlQc3oyMFdNRzl0VTE5ei1GdWZpdGlFNlZXODBDTGFmb0NXNlN2Z25jeHBDNU9nYUJJNVFOeXpqTU8yeW51ZVIyRTNDb0xrUmlVdDA?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
+   "tone": 0.5,
    "score": null,
    "comments": null
   },
@@ -300,20 +327,20 @@
    "comments": null
   },
   {
-   "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
-   "url": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
-   "source": "CoinDesk",
+   "title": "Die Zentralbank Lettlands dämpft Gespräche über eine nationale Bitcoin-Reserve und 2027 tokenisierte Anleihen - CoinDesk",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQWlA0bm5HbVpyX0Nwd1NzMkduMnV5anhUM1VhNzhUNy15dkdZR3JHamE3VkR4MmZla05xZHJuamVRVnJER0FYQmU4ZUp1WmcyanVJOHZ4WGhMeGdUMHFxNE1seFhmU21DMTI4SDRSMlcybkpzSnloQmlYOEV2UlR0aU1WR3I0UzhGanBOVEk4WUZUeS1JWHp4ZmNiODZZSXVJSjZUd1NRX2ZLbDNVRm5FeENueWczUUItei1JVC11dHZIbDBYaUk4NWJzT0VEUzY1am9MTjlTbS15QQ?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
    "tone": 0.5,
    "score": null,
    "comments": null
   },
   {
-   "title": "Die Zentralbank Lettlands dämpft Gespräche über eine nationale Bitcoin-Reserve und 2027 tokenisierte Anleihen - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQWlA0bm5HbVpyX0Nwd1NzMkduMnV5anhUM1VhNzhUNy15dkdZR3JHamE3VkR4MmZla05xZHJuamVRVnJER0FYQmU4ZUp1WmcyanVJOHZ4WGhMeGdUMHFxNE1seFhmU21DMTI4SDRSMlcybkpzSnloQmlYOEV2UlR0aU1WR3I0UzhGanBOVEk4WUZUeS1JWHp4ZmNiODZZSXVJSjZUd1NRX2ZLbDNVRm5FeENueWczUUItei1JVC11dHZIbDBYaUk4NWJzT0VEUzY1am9MTjlTbS15QQ?oc=5",
-   "source": "Google News (DE)",
+   "title": "Bitcoin BTC (BTC-CAD) Live Price, News, Chart & Price History - Yahoo! Finance Canada",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1OTUoxc0R0OEZfLUJzRTRneHdSdV9aVWFWbks0bUtpS2g2YTA2eE5NckxEU0JSOUk5U2NYQXYwX3FFQnRSdkZ0aXJhWk52ci15Y1d1Z0lB?oc=5",
+   "source": "Google News (EN)",
    "kind": "news",
-   "tone": 0.5,
+   "tone": 0,
    "score": null,
    "comments": null
   },
@@ -350,33 +377,6 @@
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin vor neuem Rekordhoch? Experten mit Prognose für 2027 - Börse Online",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUDdWUTNmWHZJclVhaGgzLUVVdFNFZXFnb2pad1lPUnJwaUljc0cwVTlKaWVNeUNHNDJxLUotZEtHLV9NVFRBZ09HYi1VOFBBeWI2dC1HYmxuS0E3ZEZoUmpIcGd3eHZvcjE2eXNYUXJRdFg4SkVVczBTZ0UzZGl3aEpBYi1jMV9ZQTYtd0xjYVMwQUNEQW1uMkJMZ3VaQl85Z0xmNDM3clZXT0trU3NEOWFMZy1HSDVIWmoxSGo0N3hjUGc?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Could Bitcoin Reach Brian Armstrong’s $400,000 Target by 2030? - Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOSVQ2bkY5dEhxWXBfRU9EaG9HNHRHZk45ZEdDdjE2NzJveXZkdGcxRlNVN0hvNGZmNFFCMHgyaGVVdFdyN1Ezd1pWZG5iM3YydHlzdU5CYjM4VEJwR1FpMHlnMnFWVVhvUTVPcENoNkotbHJYTy1jX3FyTVB5UkQzWDIwRFgxb2tXOGM5bDJhaFB6MGp5a1VXeHl4eGUxYXFGRXc?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Donald Trump’s Crypto Empire Is Suddenly Crashing Down—Adding To Bitcoin Price Crash Panic - Forbes",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxONkQ2bFBwRmw5eHpGWEJVZXR6VWlTR0pRZkxLM3VrRm9kMTVBMFVJVGRlWnJQNXJzYnBrcjV1VW9RelFvUk1BSVJtY3NqNEU0ckpOU2MtMnFGWHB0WmNVaWJudVYtM2tkODhkTnZDelR1b3lGVFJrY1g4Ny1DQnBEaDNrTHVycHR3TUNDRndIYV9mOWIxWHdXd0hZZVA1bFBMQkwxZ3J3V2pKWUNoWjB2UFM4QmQtMUlaNWUxaVhlQThMbGFCcTBnM1V0YjloZmE0QTdaMFk5S284ZGFDZlE?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -1,
    "score": null,
    "comments": null
   }
@@ -439,19 +439,19 @@
   {
    "name": "Cointelegraph",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "error": null
   },
   {
    "name": "Decrypt",
    "ok": true,
-   "count": 3,
+   "count": 2,
    "error": null
   },
   {
    "name": "Etablierte Medien (DE)",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": null
   },
   {
@@ -501,9 +501,16 @@
   "mainstream": {
    "items": [
     {
+     "title": "Neuer RKI-Bericht - HIV-Neuinfektionen in Deutschland sind leicht gestiegen - Wissen - SZ.de",
+     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPSHNpZ0xZNWhJRXMwM0xRUExQWjdCdnV1cjVrSkxfOVg4NWt4QW9WRjAyTUUxeEVYWWJDYVBlZzh4SVNraFFseXl5bVZqUklydFdKZmVXLU9QYmdtVndveFJHbW1pSlFBQVNJY2hrNG9YY0xMMlpmWExmaEJkNWkxRHFSTU52Q2tmcWFlNHVJNjgwSXB3WFEybkRjZ3ZOQ1dMalQzODZrOE84aWFXZWYzNGpMLXVLTzdENkloSUF1MzdhRTFSd3RQbTczRnhhbGFaVTEtT1JTUWRjc3cxQllQYXdWajNXbm5CQzdBaS1B?oc=5",
+     "source": "SZ.de",
+     "date": 1795923904000,
+     "tone": 0
+    },
+    {
      "title": "Trumps’ Crypto Token Sinks 50% as Billionaire Ups Attack",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd0hoekpQejZBQm1kR3pDUGRUYVBMZlhjb1EyTnpNWkxNVWpPeVlDQ2Q5VHphSTVrX0IzMzhqMThBTFR0aGd5SjB3X3Z1d1ZJbFpYeGIwRGRzUTdjc1BmU3FBUW9UaEZ0WkYtc09RVENzelJhZTVzTU1aNG15UXh0eEtqX0lNQWVlaHBfRk1QR3ZGVllXZms2R25EV01Mc0J6RDhMYVRaMjJWMlZTdlJGdzluTkw?oc=5",
-     "source": "Bloomberg.com",
+     "source": "Bloomberg",
      "date": 1795897645000,
      "tone": -0.5
     },
@@ -524,7 +531,7 @@
     {
      "title": "Bitcoin Bounces as Optimism Returns to Markets After Holiday",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYWFrcmFmLV9SaV9CS3VndG9JeHhjek1zVWpxVFNudkFEVE1sQktUZGo1eXhGQ0xYZVpiVk15TkVmVTV1MDFzUkFqOUg1RUFXeDRRLUdxU1JPTl9PRi1jVndVT2d5SXRwNkhlMTU1WjlOb0xWWFZ5aHpCazRNVUE0MklQbjY4WUlGZjJ6SHM2NjJTWGQ5YVUxYlpLeDV1V0thMnBIQTAwVFBscl91ZzA2Zw?oc=5",
-     "source": "Bloomberg.com",
+     "source": "Bloomberg",
      "date": 1795805996000,
      "tone": 0.5
     },
@@ -564,18 +571,18 @@
      "tone": 0
     },
     {
+     "title": "China’s Industrial Profit Surged Despite Headwinds",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUjRGd3IxbF9CN3FsRW9xV0RDQ1lGRmItRTJFMGo4cnNvdDZTZ25vLWdzNHEtb1REaHBlRzRBc0stdXJpS1NZWURod09LTURBdk9KZW1oS3lYMEJxek92dUttQTBiS19lUnlhcVZPNXhJOHJlYUhoc29BM0dwdVRXQXRWZ05vQTFjbEFEYXRnQQ?oc=5",
+     "source": "WSJ",
+     "date": 1795746480000,
+     "tone": 0
+    },
+    {
      "title": "Binance says 'withdrawal recovery work' complete after $6.3 billion crypto heist",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWWdsaG9mQnI5WXhaeXN1ZEh2QmVzQnp4UVhhMFQ1U0RnazF0cTZJRWFpN2ZTUHFPeHM1RXBudWhPTjFlbDNGUTcxUFdzcHpKcm5vVG9jNG5nNmdTYzNKZXBJVkpWRkZFUWJ6Smgwcm9iUlpYY2V3dDhaX1BMYTRtXzRtb24wNXlERW4tUHZkcU8xdENRX3ZoR25ob3B6OVBqdERYUFQ4QU8yZ2loRDdFcm5B?oc=5",
      "source": "Reuters",
      "date": 1795719900000,
      "tone": 0.5
-    },
-    {
-     "title": "SAP considers at least 10,000 job cuts in AI restructuring, Bloomberg reports",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUUhZaXItb2lOYVhHRHBoUkpGZFM2Y0ZpQ1dSN3QwUnEyQlBKdmlRVG9fdFM5WS1UNm41dGZnRVhyY1FIbjBvOUNFWEREN1F4S1l1amVSUGFheGl4N1NNbk1ieF9HU3N0azQ1djN1bjA2RWhIc1VhVWVWb0RVbG1HMVlPbFQyb0N5N1ZLTUVZeXlxMDk4d3d0UHh1ajdZeWd3ekx5TU52Z3BDaXdhOU9uN3dtd1lLMXM?oc=5",
-     "source": "Reuters",
-     "date": 1795712205000,
-     "tone": 0
     },
     {
      "title": "Bitcoin Tops $60,000 as Risk Assets Rise in Holiday Trading",
@@ -592,20 +599,6 @@
      "tone": 0
     },
     {
-     "title": "North Korean launderers turn to little-known crypto services to move Binance haul, say researchers",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNYS11cFROVTNKbWhxdzVLY2tjZUdvN3BqUGhWZDR3aF94X0ZscFNnVkV3Y2NyVFAzRFdjWjVzUWxySjNGbXlVYzFpZlFETlZlVGtad0RlUHZoYWtMNEx2VTN0VEhHTUoxZzhiLVJuOE9GNGdWNjNleVhXQlU4WnEtUzlsbksyZTVBT1I3dFZfOWh1emVVVEwwZlVlWTRXa3dFcm9OWFJKS1ZIdV92cWhRNUItUmVPUmxsMDIxc04ybmM1MnRnWkxkd2lVUFg?oc=5",
-     "source": "Reuters",
-     "date": 1795707900000,
-     "tone": 0
-    },
-    {
-     "title": "Spain’s Pablo Hernández de Cos set to lead European Central Bank",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0wbFZhU2RTR2lzYXhWdFpyZmFnSmJ4TW1DYXJiVmJaaE9NVGROMEhEajM2TzNlTjRrbTZFSlpxQ0gxa2FXbk9CV3ZMTTl0SVdOZHNDa3hPMEp2SkRYTzZobGxmOG0wX0tVa3drckwwV29xUUs1bWRIVlhFVXVlQdIBgwFBVV95cUxNYzRrZDU0VWpsdFBpTEt6b1dnd2paU1pSOG5hdTljQi1yZkZBdU5SVTgzeGQxNVFPS3pLUWw0SXUzVEJVSFBzZVZnc09mcEhYbVQ5ZWMzX3NwajRnMERfSTBGR2pkX2s5MzNHdGZXd3VZbTI0MlNieUMwZmd6OEdRSURlTQ?oc=5",
-     "source": "CNBC",
-     "date": 1795702844000,
-     "tone": 0
-    },
-    {
      "title": "Semiconductor chips are the new oil. Here's why",
      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOeWJNUmR4b0VWNEhyVVRaQkNHWmZBMDhHYm9qUjRaMHdTVmgtWHZZOFlNdzN3eklwM29DN2NUWGxMVFdCd1I3TlJ4dGoydVJNRmI4WHJWZlhzNFBmOUp4MUhuVjBiU0l4MjdVNkRVS2lIQjFic3BlRl90enRxQmRqdzhJMnkxbkNMN1HSAY8BQVVfeXFMTTh1ZHNGeGg5dVAtMHlRYkxlYnlfWHI0T1ZleEJZNlByLWl3c0VKODlUekhuRzd0R2F0TzVoTXA1SkFmam1KRXBGS090bHpuVVh5RmFCQmQ2ZjdrV1RETFQzeThQUUg0bDE5dXkyN0dzdTVqLVNtNmVRRWdKQ2JPSmM0azYxT3JFTW1zXzZWNVk?oc=5",
      "source": "CNBC",
@@ -613,9 +606,16 @@
      "tone": 0
     },
     {
+     "title": "U.S. Stock Futures Higher as AI Trade Steadies for Thanksgiving Break",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYVpJLTJSaU9XYTF3eFlMR2RLUl9zblNqVXpYQ2k2MGk4M3dZdGduVzRxWEZHWVJFX052TVIta1lIS2xILVBtdUVRYTRtMUloa21KXzhaUGFBdDdWcVdjNTFwcXRwcUhtaFg5ZUthalFGd0ZzWl9vbjJUX21KSWdLa2ZGdm1pa05HM0VTd0FWNHBtSWdTVVNfYW5mcUtHeDlWd2F3NU00MWxIVzQwNUF4dkJn?oc=5",
+     "source": "WSJ",
+     "date": 1795698060000,
+     "tone": 0.5
+    },
+    {
      "title": "QRT to Merge $2 Billion Hedge Fund With Flagship Qube Strategy",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQc0JSOUkxU0ZqRjlYby04QURWWklrbDdyRE1taTZycUZ4d3dYUTJrYlVCVEplRVZQcUlwcFZlN2NDYUpRQ0pXQlZqd01mVEl4WV9ZMV80TjNTRUR5NVRvT21xZVpKWGZxLVViNDVTVUZHWEs0U0JuM0EyVWpWdzNfMEVxVXgxZ2NiSmtZUzJDa2VON0UxYUZxN0FUR19VbF9KWE5Ma2VRTk92amJMbTVLZ0ZR?oc=5",
-     "source": "Bloomberg.com",
+     "source": "Bloomberg",
      "date": 1795697480000,
      "tone": 0
     },
@@ -625,15 +625,21 @@
      "source": "Reuters",
      "date": 1795697431000,
      "tone": 0
+    },
+    {
+     "title": "VC investors dump old funds at steep discounts to chase AI riches",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQLWo1MnBVZTBOcklpU3hiMWdIYzBXM1JIeEdPNFpWNkdMbDNCX3JtYW5VZ1dVTVhDZ0I2NHM0aTJXMC1Vc0lqMmhEZXZLTmxGQ013WkNwLVRVVnZUOTBKcEl1VEZPR2R2cGJtOWd0UHhHV3dIY1d3d25kSnFra21RejV4TGg?oc=5",
+     "source": "Financial Times",
+     "date": 1795690806000,
+     "tone": -0.5
     }
    ],
-   "positive": 3,
-   "negative": 3,
-   "neutral": 12,
+   "positive": 4,
+   "negative": 4,
+   "neutral": 11,
    "score": 51,
    "topics": [
     "KI/Tech",
-    "Liquidität/Banken",
     "China/Geopolitik",
     "ETF/Institutionelle"
    ]
