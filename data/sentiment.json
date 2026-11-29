@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28T22:55:38.169Z",
- "score": 42.4,
+ "updated": "2026-11-29T01:25:34.787Z",
+ "score": 41.4,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 13,
-   "negative": 17,
-   "neutral": 30
+   "positive": 11,
+   "negative": 16,
+   "neutral": 28
   },
   "forum": {
    "positive": 0,
@@ -15,11 +15,20 @@
   }
  },
  "stocktwits": {
-  "bull": 8,
-  "bear": 16,
+  "bull": 7,
+  "bear": 15,
   "total": 30
  },
  "headlines": [
+  {
+   "title": "Elon Musk's X is testing an \"Undo Refresh\" button to recover posts that disappear after refreshing your feed.",
+   "url": "https://t.me/WatcherGuru/16388",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
   {
    "title": "Trump family crypto projects since launching: $MELANIA: -99.4% $TRUMP: -88.2% $WLFI: -94.0%",
    "url": "https://t.me/WatcherGuru/16385",
@@ -138,17 +147,35 @@
    "comments": null
   },
   {
-   "title": "🇺🇸 $1 trillion added to the US stock market today in the first two hours of trading.",
-   "url": "https://t.me/WatcherGuru/16367",
-   "source": "Watcher Guru (Telegram)",
+   "title": "Bitcoin Price Prediction: BTC Risks Dropping to $50K as Whales Capitulate - FXEmpire",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUGEwVk45eUpkQjdVeGNMOFpjV2JyRkxaQjg1d2ZtX0tWMUxRMnRENmRNR1ZPejlmUU9oWlhqclN5NXFHSWx5Q3Q4dEIzNXFmd3ZHUW43X1RIYXg3VVhUYkx6cmUxc0JQQzlzSnlNcjJiZFNVLUNfby16d3hIWHZwUWtNaEtsNjJtUG1uV1d1bml6M2l2WW9MbmZSczhkNmtXNXlILXgxR3ZYcTY5bDlseEFzTjVxeEtna2oyQlFnNndyWTY5NVVrV1pPYjRCQQ?oc=5",
+   "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
    "score": null,
    "comments": null
   },
   {
-   "title": "Bitcoin Price Prediction: BTC Risks Dropping to $50K as Whales Capitulate - FXEmpire",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUGEwVk45eUpkQjdVeGNMOFpjV2JyRkxaQjg1d2ZtX0tWMUxRMnRENmRNR1ZPejlmUU9oWlhqclN5NXFHSWx5Q3Q4dEIzNXFmd3ZHUW43X1RIYXg3VVhUYkx6cmUxc0JQQzlzSnlNcjJiZFNVLUNfby16d3hIWHZwUWtNaEtsNjJtUG1uV1d1bml6M2l2WW9MbmZSczhkNmtXNXlILXgxR3ZYcTY5bDlseEFzTjVxeEtna2oyQlFnNndyWTY5NVVrV1pPYjRCQQ?oc=5",
+   "title": "Bitcoin Slips Under $60,000 as ETF Outflows Hit $5.8 Billion and Whales Split on Direction - BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE44UjlLa0FOLXVGTDBoWk45N00wd2tRS2hCVXo3QjQyNVI4UFFOYXBBVWpSSjNPOXNCZjFlVkJJWTI1MkNwQ3JBMTRjeWJ4UG15Um1ST3gxNjZiT3pFbk01ai1DWFZZTzVrc19vUGRBX1hreWxWSWc?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin slips back below $60,000 ahead of the Dec. 4 US jobs report - PrimeXBT",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYmRtNS12MGdQd1R1VnBCN2YzaGZSdzY3X0pNMnJmbFVmREFRNkg1M25PcklmRXFGemg5R2lVXzBsd3M1UTU5TW5KcGVieDRDWE5LS2VZWEUxajR1QWdwTTNjcU5FREtMQUpvSFAwVVZKeUlxc3RCV09vNmwxTjNsMUVTcmotWldOWXpRbFpmeW5zSmd4YkE?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Trump Media’s Bitcoin counts for about 53 cents on the dollar under its bond agreement - PrimeXBT",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWDBqemdfSnJsSmVPOWhuZHI3SFFISUQ2M2tyYlhHamdVZzlqNUtMN2ZRY3lhRDg0YURrVXBwRVVnUzY5R2lfZENBNFN3YTM2aFVEMVFTaGNaajQ2NlJFaUFqbnF4dkpyWlU1eWNyNUdQaEhWNzV1aEF5dGRPYUNKSDFkdmJXVUhCZ1YxQVViSTktWDdoQnY5c1RjYkcxTU9XbHZ0UjdxdVN3YzQ?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
@@ -183,24 +210,6 @@
    "comments": null
   },
   {
-   "title": "Bitcoin’s recovery faces a $12.9 billion liquidity problem as Tether supply continues to shrink - CryptoSlate",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNR1FOeTlzY294V3NxMktEZTJ3T3h1S1A0SDdhWER4cW13ZGZUNXlfQW05YTlkN2NyS0RIQUJ5Y2tVSzlfXzQyZVJrZG8tYnREcUpGdlVyZEd6SjJYaVYyM2s3UjJHY1BkZEtPbmQxNldjQmtMNGNnb2E5a3FJTUxTVTlKSmE3ZnJmUU9lWk5wQ0hmTXhRVXBfYU5UdGYxSnJvVm5QQVY0NXc0Z0ZlZXNSY0FYVVVkQjg3U0E?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin is Predicted to Reach $ 71,394 By Dec 03, 2026 - Cryptonews.net",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBrNndzZnFMRUg1UV9Da2pTZkFRMWFhdE0xb3JWZkIybHFZOGQ2X1dGdzhfU0RnYzc5OEU4NVNTY2gyUzNQQXFxLUtCLXJoZ3pzZHRSVnRCbFg?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
    "url": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
    "source": "CoinDesk",
@@ -210,18 +219,18 @@
    "comments": null
   },
   {
-   "title": "Die Zentralbank Lettlands dämpft Gespräche über eine nationale Bitcoin-Reserve und 2027 tokenisierte Anleihen - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQWlA0bm5HbVpyX0Nwd1NzMkduMnV5anhUM1VhNzhUNy15dkdZR3JHamE3VkR4MmZla05xZHJuamVRVnJER0FYQmU4ZUp1WmcyanVJOHZ4WGhMeGdUMHFxNE1seFhmU21DMTI4SDRSMlcybkpzSnloQmlYOEV2UlR0aU1WR3I0UzhGanBOVEk4WUZUeS1JWHp4ZmNiODZZSXVJSjZUd1NRX2ZLbDNVRm5FeENueWczUUItei1JVC11dHZIbDBYaUk4NWJzT0VEUzY1am9MTjlTbS15QQ?oc=5",
-   "source": "Google News (DE)",
+   "title": "Latvia's central bank cools talk of national bitcoin reserve, 2027 tokenized bonds - CoinDesk",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPOEdRbmNKVkU0Mm1WQTR5SEVYaDBfTUR1NDJVd0Vha25tQ1JNY3RyWXlJYnN4M1NsMFhLelliTG9zQURfNmxtejV0b21Dd2d6X09naE4yUk13Q2VVTzdIUTFBOGVXTzF4dUZzVUs0QUtTZkxfMHlsVDl0M3RZYTRxTjJTTGJLX3B2U1cyMzducWVWSHRNc3VPTGt3UjZRYmpjV0hGNTRCNHhaeDVDMHdrbHh4azlzS05MLUxxWHBIQ3prV2JtV18xN0xMbDhMeWM3cUxBZEJR?oc=5",
+   "source": "Google News (EN)",
    "kind": "news",
    "tone": 0.5,
    "score": null,
    "comments": null
   },
   {
-   "title": "Latvia's central bank cools talk of national bitcoin reserve, 2027 tokenized bonds - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPOEdRbmNKVkU0Mm1WQTR5SEVYaDBfTUR1NDJVd0Vha25tQ1JNY3RyWXlJYnN4M1NsMFhLelliTG9zQURfNmxtejV0b21Dd2d6X09naE4yUk13Q2VVTzdIUTFBOGVXTzF4dUZzVUs0QUtTZkxfMHlsVDl0M3RZYTRxTjJTTGJLX3B2U1cyMzducWVWSHRNc3VPTGt3UjZRYmpjV0hGNTRCNHhaeDVDMHdrbHh4azlzS05MLUxxWHBIQ3prV2JtV18xN0xMbDhMeWM3cUxBZEJR?oc=5",
-   "source": "Google News (EN)",
+   "title": "Die Zentralbank Lettlands dämpft Gespräche über eine nationale Bitcoin-Reserve und 2027 tokenisierte Anleihen - CoinDesk",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQWlA0bm5HbVpyX0Nwd1NzMkduMnV5anhUM1VhNzhUNy15dkdZR3JHamE3VkR4MmZla05xZHJuamVRVnJER0FYQmU4ZUp1WmcyanVJOHZ4WGhMeGdUMHFxNE1seFhmU21DMTI4SDRSMlcybkpzSnloQmlYOEV2UlR0aU1WR3I0UzhGanBOVEk4WUZUeS1JWHp4ZmNiODZZSXVJSjZUd1NRX2ZLbDNVRm5FeENueWczUUItei1JVC11dHZIbDBYaUk4NWJzT0VEUzY1am9MTjlTbS15QQ?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
    "tone": 0.5,
    "score": null,
@@ -255,8 +264,8 @@
    "comments": null
   },
   {
-   "title": "Kann sich Bitcoin stabilisieren, während US-Inflation und Zollrisiken die Risikobereitschaft prägen? - Traders Union",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPM29mbTdKNTdLa2J3ZkJYVHdZRlB4aGktcndVeFh2c1lURWt1M2NIVHVXSlY1ekhoUFNEUzRBNXN2MlloaDJBSm8xSmRZVlgxR1YyMU9sMDRRYWFpOXR6MFRpQXllVkNiZ3U0R0V0QS0wMU5pb1ZLdHpJQ2NtSFloVEdGWm8wNi1ic3JfVmN5cVh0RFd4YmJ4SGpaY2FpbmFxVGc?oc=5",
+   "title": "Bitcoin Kurs bei 54.410,00 Euro – 0,61 % gestiegen - tixio - Nachrichten",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPY3JRNlFoUXVkcEVid0gyTXFudDBPdVppV0otWDlOTWhBTlhjS3c4SS1oUG1OLWl6X0ZhZUh4RlJLM056Vnl5SDZMT0wtTzhpbzlISmZ4WHlxOHhpbkNPUVRWaDB2V3BNYkpHTmpoa1pGVlg1NlF6Y296dVFQZjdpY2pGYms?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -370,15 +379,6 @@
    "tone": -1,
    "score": null,
    "comments": null
-  },
-  {
-   "title": "Aktuelle Kryptokurse: So stehen Bitcoin, Dogecoin & Co. - Finanzen.net",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZVhQTm1UdzlrWU5MWnlFbXFOWk1YU0JvX25KdENrQ0N2cWdOekNpOExVVk5IVVVZMG1QX0VaOGo1cVdpX2loblRFMDlUU3JvcUpXajhzUGJ0eTBkUzNPVGF4a0FMeEIySUp1UVRPMC1yekVzOU5vdFU4T1dnMktLWEE3emEyZktTZmtCZHZrNmlwWGMtZ0JEZnVDQ3dPZVI3MVJEekpkSG9rTEdvUzBJMHdxTTJFZFFxbnNJUEh1bw?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
   }
  ],
  "sources": [
@@ -421,7 +421,7 @@
   {
    "name": "Alternativ: ZeroHedge",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": null
   },
   {
@@ -433,13 +433,13 @@
   {
    "name": "CoinDesk",
    "ok": true,
-   "count": 6,
+   "count": 2,
    "error": null
   },
   {
    "name": "Cointelegraph",
    "ok": true,
-   "count": 3,
+   "count": 2,
    "error": null
   },
   {
@@ -501,6 +501,13 @@
   "mainstream": {
    "items": [
     {
+     "title": "Trumps’ Crypto Token Sinks 50% as Billionaire Ups Attack",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd0hoekpQejZBQm1kR3pDUGRUYVBMZlhjb1EyTnpNWkxNVWpPeVlDQ2Q5VHphSTVrX0IzMzhqMThBTFR0aGd5SjB3X3Z1d1ZJbFpYeGIwRGRzUTdjc1BmU3FBUW9UaEZ0WkYtc09RVENzelJhZTVzTU1aNG15UXh0eEtqX0lNQWVlaHBfRk1QR3ZGVllXZms2R25EV01Mc0J6RDhMYVRaMjJWMlZTdlJGdzluTkw?oc=5",
+     "source": "Bloomberg.com",
+     "date": 1795897645000,
+     "tone": -0.5
+    },
+    {
      "title": "Trump-backed World Liberty crypto token falls around 50% overnight",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZzJSS0dlMkZ1ODhVSENNVFU5bUg2a3hqNno0Zmk0RjVpZnIwcGkzU0tVV3h2dHlfR2xaZTZtMzB6R0Y1VGVVSjctYTg3LWhQMm5XNG8wblhOUlNsUWlmc1dxZFRBMzFXbUU1TFpNNlBkQWVvX1ZQRFVhNndpYWl3dzRERWNfLTFKOTNoUkg2NVFaRkY3MExLNl9Nb0J3YUVSRWtZTzNlTmdaTEFFQ2xLemw3ZHd0VEVfc1E?oc=5",
      "source": "Reuters",
@@ -517,7 +524,7 @@
     {
      "title": "Bitcoin Bounces as Optimism Returns to Markets After Holiday",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYWFrcmFmLV9SaV9CS3VndG9JeHhjek1zVWpxVFNudkFEVE1sQktUZGo1eXhGQ0xYZVpiVk15TkVmVTV1MDFzUkFqOUg1RUFXeDRRLUdxU1JPTl9PRi1jVndVT2d5SXRwNkhlMTU1WjlOb0xWWFZ5aHpCazRNVUE0MklQbjY4WUlGZjJ6SHM2NjJTWGQ5YVUxYlpLeDV1V0thMnBIQTAwVFBscl91ZzA2Zw?oc=5",
-     "source": "Bloomberg",
+     "source": "Bloomberg.com",
      "date": 1795805996000,
      "tone": 0.5
     },
@@ -538,7 +545,7 @@
     {
      "title": "Stock Bulls Stir Again After Weeks of AI Anxiety",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZ3VCeHg2b05tdzhRRmprOEUxTWJBQ2VHRWNyT0MzZW1sTVk2RVZBeGoyWVc2QkNBdGstbnlRS3VrOEtMT3hEcE02UjZsYmRLdjJwcTJ6c0t0dUZtbjRmNUotSU9qZ01OODJJLUpaTjN3RzI4cS1xQUhQb1hlN2NBa2tYcFFkMUF3SlExRVMybmZ4Xy0tSXp5am1McGVnOHFGR21xLQ?oc=5",
-     "source": "Bloomberg",
+     "source": "Bloomberg.com",
      "date": 1795766400000,
      "tone": 0
     },
@@ -566,7 +573,7 @@
     {
      "title": "Bitcoin Tops $60,000 as Risk Assets Rise in Holiday Trading",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeHp3TUk5RzlaYnd4NWJVek95LXprcjBaOFJXMVFUbWVQSEh0a0pXdWt0UU5qY1FERzZFWUk4dFZ3WGZBVkpHUXphZjlBZDc1a2I0Vk0wNWtBWk01UFRlem9uVjdiLWJrS284ZUxwZ1pwY3U5M0lrOGxrOUpJT0lhVWg0azFFM2xyUUNRSkFlZDdoQWx3X09QTjUyRE5BSGNzQVBXUjA5ZWs2V2xybkE?oc=5",
-     "source": "Bloomberg",
+     "source": "Bloomberg.com",
      "date": 1795710503000,
      "tone": -0.5
     },
@@ -601,7 +608,7 @@
     {
      "title": "QRT to Merge $2 Billion Hedge Fund With Flagship Qube Strategy",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQc0JSOUkxU0ZqRjlYby04QURWWklrbDdyRE1taTZycUZ4d3dYUTJrYlVCVEplRVZQcUlwcFZlN2NDYUpRQ0pXQlZqd01mVEl4WV9ZMV80TjNTRUR5NVRvT21xZVpKWGZxLVViNDVTVUZHWEs0U0JuM0EyVWpWdzNfMEVxVXgxZ2NiSmtZUzJDa2VON0UxYUZxN0FUR19VbF9KWE5Ma2VRTk92amJMbTVLZ0ZR?oc=5",
-     "source": "Bloomberg",
+     "source": "Bloomberg.com",
      "date": 1795697480000,
      "tone": 0
     },
@@ -613,13 +620,6 @@
      "tone": 0
     },
     {
-     "title": "StanChart’s Crypto Custody Unit Suffers Data Breach",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPelp2M0xxeVgzWWkweXg0OWRHcllEdGluMFZmYjRpVnlvNERpVWNPNGJpc1liMEhOZFBKTldNOGI3b3A5aUdnWHktSTV3cTZiWThKZGJ0c1Z5Sk56amFQZmhEUEc3U041ODI2V2NCT3VmY2ppdFVjUWx2d0RRZHdtOUpIcEpTUzNfZWRLTmdwNUVINDFaUktROW9pRW9DbnVjS3dmUQ?oc=5",
-     "source": "Bloomberg",
-     "date": 1795695878000,
-     "tone": 0
-    },
-    {
      "title": "UK plans strict rules for crypto DeFi sector",
      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOMkZqdm02aEhpZDFEMlJkb3RvTTU3SjNoTmtzNTF3cjZQNTR0TzV6RDhFSlZEQVl3OHk1OU5pTEwzZk50MlV0YzlnS2Z0cVlTMjM3a0NiNEVzRWNMQ1A1WURQQkJ0WVRNQXcxZDlEdlFqUnJWc0RpQ2pDSVBGRjBmdGFodWM?oc=5",
      "source": "Financial Times",
@@ -628,9 +628,9 @@
     }
    ],
    "positive": 4,
-   "negative": 2,
-   "neutral": 12,
-   "score": 54,
+   "negative": 3,
+   "neutral": 11,
+   "score": 53,
    "topics": [
     "KI/Tech",
     "China/Geopolitik",
@@ -659,13 +659,6 @@
      "source": "ZeroHedge",
      "date": 1795885080000,
      "tone": -0.5
-    },
-    {
-     "title": "Anthropic Investor Paid NYT's New AI Columnist As She Covered Anthropic - The Times Didn't Disclose It",
-     "url": "https://www.zerohedge.com/political/anthropic-investor-paid-nyts-new-ai-columnist-she-covered-anthropic-no-disclosure",
-     "source": "ZeroHedge",
-     "date": 1795871700000,
-     "tone": 0
     },
     {
      "title": "Amazon Safety Violations Allegations at Staten Island Warehouse Illustrate Retail Giant’s Lawlessness",
@@ -782,7 +775,7 @@
    ],
    "positive": 1,
    "negative": 5,
-   "neutral": 14,
+   "neutral": 13,
    "score": 45,
    "topics": [
     "KI/Tech",
@@ -793,6 +786,13 @@
   }
  },
  "breaking": [
+  {
+   "title": "Elon Musk's X is testing an \"Undo Refresh\" button to recover posts that disappear after refreshing your feed.",
+   "url": "https://t.me/WatcherGuru/16388",
+   "date": 1795912379000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": 0.5
+  },
   {
    "title": "Trump family crypto projects since launching: $MELANIA: -99.4% $TRUMP: -88.2% $WLFI: -94.0%",
    "url": "https://t.me/WatcherGuru/16385",
@@ -881,13 +881,6 @@
    "title": "🇨🇳 China announces new rules for a government-backed blockchain-powered digital identity system.",
    "url": "https://t.me/WatcherGuru/16369",
    "date": 1795801753000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": 0
-  },
-  {
-   "title": "🇺🇸 $1 trillion added to the US stock market today in the first two hours of trading.",
-   "url": "https://t.me/WatcherGuru/16367",
-   "date": 1795797038000,
    "source": "Watcher Guru (Telegram)",
    "tone": 0
   }
