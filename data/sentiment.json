@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T01:25:34.787Z",
- "score": 41.4,
+ "updated": "2026-11-29T03:00:20.715Z",
+ "score": 49.5,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 11,
-   "negative": 16,
-   "neutral": 28
+   "positive": 7,
+   "negative": 15,
+   "neutral": 30
   },
   "forum": {
    "positive": 0,
@@ -15,8 +15,8 @@
   }
  },
  "stocktwits": {
-  "bull": 7,
-  "bear": 15,
+  "bull": 9,
+  "bear": 4,
   "total": 30
  },
  "headlines": [
@@ -147,6 +147,69 @@
    "comments": null
   },
   {
+   "title": "Bitcoin setzt Aufholjagd fort – doch das könnte es jetzt gewesen sein - wallstreetONLINE",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOE5SakNqYWZqU2xLVHdVNTlrcEVtZE1FRV85WjZBV2ZocnR1Smp2VzZObFM2amZtQVRZd3hNT3RXbUMzQ0pDZXJTanZsX1pRWUtjMVJmTkpQR0kyS00xMDMxX3dqM1RjenBQcWhxQTlkYkJDR2tSdjU4S053UzVFellSM0IzM1hPNUNKRUVjUkcxcXFsbUVLNmlpTXU1RFNLVFlfWEp3?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Die Performance der Kryptowährungen in KW 48: Das hat sich bei Bitcoin, Ether & Co. getan - finanzen.ch",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQN2d6b2dqelFaWTNOWm82TVpBVk9vRDZKZURKbmhRdXRYcG40N2pEanlscTZGR3hBR1BibGZwdGVWckE2MDA5MkE2SzltZ2FjakpFdzh6MGNIMzdEWFpZTmRpRmxuYXZvekM4QXFBYjEwY3BtZ0N3VTRyREMwWFFjRGJmUUpETXNJSDJYUlJ1VWc1c1ZxNDZ4QXluQ1FScDhHMV8tWFc3QXRqMzRwWXpKeGhqUDd1eXVMbTB2Ymp0UHpuLS1kak96bkVnMG51dzBhSWtvU3REZGE?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Scaramucci Claims JPMorgan Is Building a Major Bitcoin Business - JPMorgan Chase (NYSE:JPM) - Benzinga",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMGFHSEs0b2F4RkJQcGtWWWk4YmRvdXVjdTVFcmhNdEQtbUh6Y1M4Y3Z1TUJFV0FvLTl3VTRYa1FBUFZnMlk3UVJkdWtRNEJkM3RVRTZEcndMMHR1VVdjR2VoMmhGOG1hbi1XM0Z6YmxSTGprTFNqaVZaUjB4TzRqVkh0QkdVUlRPZ083NUoxNmhvWGlXSlZURjUtMA?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin slips below its June lows as the Crypto Fear & Greed Index hits 9 - Crypto Briefing",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE0zVnFQSS14VTFsaDgxVERJRUh5dWVWeDlVN3dDMWxENkdJcGdSMTB3N0NzS2ZwTndNWTRVX211WGtJeFBZdlBaSFo4MHJ4azFXV2VSUGFtM1p3bG83OXA0U3ExV2RfOUF3RmxEX1czRWkzUQ?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Peter Schiff: \"Plenty of Reasons to Sell Bitcoin and Ethereum\"... 8-9 Straight Days of ETF Outflows - BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE91ZkVQazJUc08wWWlLdHFyVUwtTHN4UjJpUnhpelNjRjdpOUg2NUc5NE1LUWh1d2xGQ045bVNXN09RMGszTmtvZldSeDBKRERYeWxSREVXS1pYeGdKckNnZVZjRmxTVUszOUpPOUN1aXhYRW1jMkE?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Two Solo Bitcoin Miners Hit $376K in Jackpots as 2026 Tally Reaches 41 - Cryptonews.net",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5mdDV1VVRRR0xVUkxQMkdkdzhaa0hnTEtqRkM3emtQUHV2ZUFsTDlzblVyOXRSaUJpdDdKZFFERF91VlphOTVOeWNuWmdsZlhXcFlIZnppUQ?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Peter Schiff Says There Are Plenty of Reasons to Sell Bitcoin and Ether - bloomingbit",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1Ya0Z3WXVfc1hkclZDamFWVHZZelA1WlctNW5mYzVTZ25vTmJkUzlTSWV0N0NJaVBLZFFVUmJ3MnprT3MzcXZYN1lWLW1mcmdmeTRGRA?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Bitcoin Price Prediction: BTC Risks Dropping to $50K as Whales Capitulate - FXEmpire",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUGEwVk45eUpkQjdVeGNMOFpjV2JyRkxaQjg1d2ZtX0tWMUxRMnRENmRNR1ZPejlmUU9oWlhqclN5NXFHSWx5Q3Q4dEIzNXFmd3ZHUW43X1RIYXg3VVhUYkx6cmUxc0JQQzlzSnlNcjJiZFNVLUNfby16d3hIWHZwUWtNaEtsNjJtUG1uV1d1bml6M2l2WW9MbmZSczhkNmtXNXlILXgxR3ZYcTY5bDlseEFzTjVxeEtna2oyQlFnNndyWTY5NVVrV1pPYjRCQQ?oc=5",
    "source": "Google News (EN)",
@@ -156,27 +219,18 @@
    "comments": null
   },
   {
-   "title": "Bitcoin Slips Under $60,000 as ETF Outflows Hit $5.8 Billion and Whales Split on Direction - BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE44UjlLa0FOLXVGTDBoWk45N00wd2tRS2hCVXo3QjQyNVI4UFFOYXBBVWpSSjNPOXNCZjFlVkJJWTI1MkNwQ3JBMTRjeWJ4UG15Um1ST3gxNjZiT3pFbk01ai1DWFZZTzVrc19vUGRBX1hreWxWSWc?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin slips back below $60,000 ahead of the Dec. 4 US jobs report - PrimeXBT",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYmRtNS12MGdQd1R1VnBCN2YzaGZSdzY3X0pNMnJmbFVmREFRNkg1M25PcklmRXFGemg5R2lVXzBsd3M1UTU5TW5KcGVieDRDWE5LS2VZWEUxajR1QWdwTTNjcU5FREtMQUpvSFAwVVZKeUlxc3RCV09vNmwxTjNsMUVTcmotWldOWXpRbFpmeW5zSmd4YkE?oc=5",
-   "source": "Google News (EN)",
+   "title": "Bitcoin, Ethereum & Co.: Gewinner und Verlierer - Die Top Flop Kryptowährungen in KW 46/26 - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5udkJ1QkZiajhoeS1LVDl3YTg1QkJEUjI5NFBycTVTdU1OSTcza3BZRjJHRmhfNTBfV1ZoYkZUY2ZOQzFoXy1Fd3dtTzhmMDY0cjJN?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
    "score": null,
    "comments": null
   },
   {
-   "title": "Trump Media’s Bitcoin counts for about 53 cents on the dollar under its bond agreement - PrimeXBT",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWDBqemdfSnJsSmVPOWhuZHI3SFFISUQ2M2tyYlhHamdVZzlqNUtMN2ZRY3lhRDg0YURrVXBwRVVnUzY5R2lfZENBNFN3YTM2aFVEMVFTaGNaajQ2NlJFaUFqbnF4dkpyWlU1eWNyNUdQaEhWNzV1aEF5dGRPYUNKSDFkdmJXVUhCZ1YxQVViSTktWDdoQnY5c1RjYkcxTU9XbHZ0UjdxdVN3YzQ?oc=5",
-   "source": "Google News (EN)",
+   "title": "Über Tacit Token - Coinbase",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNdDZzZTFwbDBIcXdqaWNJSjVSY3NSdEhiTUswazBJdWNqeTVLLTRETWhTaGxIN3dnV2Z6dkR0MS0tXzlSN3FLYzVKNmI0MHRzNzRZWnBFbnBNSno1X25laGYtcENIXzVCMkRPTHhaQlo2N2YyTWhmRFgtcUhtZjN4SVp6d1lBZ1NsYjRqZG1uUjNNR2p6anprdEdnUFNrZw?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -246,15 +300,6 @@
    "comments": null
   },
   {
-   "title": "Bitcoin, Ethereum & Co.: Gewinner und Verlierer - Die Top Flop Kryptowährungen in KW 47/26 - Finanzen.net",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5HdjhQWnRLNnBjN2tJcUpidUYtY0Z3Mmh1bk1pS2pOdUk0blE4TW04ckxRX2d4U25rWnNwUmpiUWZfeFIyU3JVaVdZRDA1ZDU4YkdV?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Bitcoin-Fonds verlieren 5,78 Milliarden Dollar, Großanleger kaufen zu - Börse Global",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeGhIQUt1MHJVOWtEbnpkdWxPd0p5d1VMWDBHc1FzcmpqRGFkTW1aUkwxY0UwZ0dHUDlUMm1HNF9pSEVsT0JIcTR1cktwS3hYb2JPNWN4Q05jX2dxcGhRaGRBSDZDcWVHNGFFSUtVUmh3SE1rQUd6Y0I1RzhJUllRNDZvTmRRbWZOdVFGZHZDRVRhTi1KVGJ2NkEyN3dvVnpDNnNhVHJYYw?oc=5",
    "source": "Google News (DE)",
@@ -264,8 +309,8 @@
    "comments": null
   },
   {
-   "title": "Bitcoin Kurs bei 54.410,00 Euro – 0,61 % gestiegen - tixio - Nachrichten",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPY3JRNlFoUXVkcEVid0gyTXFudDBPdVppV0otWDlOTWhBTlhjS3c4SS1oUG1OLWl6X0ZhZUh4RlJLM056Vnl5SDZMT0wtTzhpbzlISmZ4WHlxOHhpbkNPUVRWaDB2V3BNYkpHTmpoa1pGVlg1NlF6Y296dVFQZjdpY2pGYms?oc=5",
+   "title": "Kann sich Bitcoin stabilisieren, während US-Inflation und Zollrisiken die Risikobereitschaft prägen? - Traders Union",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPM29mbTdKNTdLa2J3ZkJYVHdZRlB4aGktcndVeFh2c1lURWt1M2NIVHVXSlY1ekhoUFNEUzRBNXN2MlloaDJBSm8xSmRZVlgxR1YyMU9sMDRRYWFpOXR6MFRpQXllVkNiZ3U0R0V0QS0wMU5pb1ZLdHpJQ2NtSFloVEdGWm8wNi1ic3JfVmN5cVh0RFd4YmJ4SGpaY2FpbmFxVGc?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -278,15 +323,6 @@
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Gemini Neon Names the Year Bitcoin Could Reclaim Its $126,000 All-Time High - 24/7 Wall St.",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZWNiQUVZR3FRZUFmNjlVYWdReVpLbjE3dUlPZng2QnlLZEVDUnFJRnZVdkxacnk5dnF2RERmRnpCVlVNcXJHLVFqS0RFc1o5eE50S0ZGNmJ5QzZMY0M0Mm8tYjJRV2IydGpsTkFMeTZ2c1VaTWJwY3dIakNobmZncEktenJSQ0J1bnBqWl9hdnU4ZHlXMGlyOFZFR2FBTmNST1lPWmVYYnhLR2ZOaTFtUndLY2ttOGlEbm8yT1NYeWdHLUcxYjJickhkQmI?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0.5,
    "score": null,
    "comments": null
   },
@@ -343,42 +379,6 @@
    "tone": 0,
    "score": null,
    "comments": null
-  },
-  {
-   "title": "Bitcoin not delivering: The bear market has digital asset veteran questioning BTC's value",
-   "url": "https://www.coindesk.com/markets/2026/11/28/bitcoin-not-delivering-the-bear-market-has-digital-asset-veteran-questioning-btc-s-value",
-   "source": "CoinDesk",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Crypto Market Today, November 28, 2026: Bitcoin Near $59,500 as Friday’s Rebound Fades - Eurasia Business News",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOT2RpNU1qVUpJWnV5RGFtcGxqbG1mMUxnSE5JZWxOUXBYTld0YjVlTmJJaGhwWjNnclFjenhEUW9INm9MdE1qcGlxWDVyNUhMSHA3SEZSSlk2WjhuM2IyZTdWaDFSbXNDUDJMVnBWNFRoTmsxVnpTRFRDanNZb2NpVG5NMS11QnY3WU9EWW5BbkdZSHdaeUVsU3o4Yy1xMTc1UmNLLU9faGJzWkhlZHVoQWpYb3FPenJfLXhaT2dmclRvQQ?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoins bullischer Anleger mit 1-Million-USD-Kursziel: KI könnte den Kurs auf null senden - Yahoo Finanzen Deutschland",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMGx5R0s2QWtvUWo5cFJZVHhvYXRpNlN0MlZ1Vi0tazNfZjNQRkVJQjA4NVVaQy1ZTlhtTVMyT3ZPLWtta29tVm9OME1BUEkyWlBncU9Henhpems0ekVMWldVS1E0eHBvRVRyZnMwWHFkR3d4Y1pqd0N3ay01ZEJtc2lIc0NscDNzVkVNQTdXWGlTR2RrSkpQWg?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Peter Brandt Says BTC's Four-Year Cycle Is 'Out The Window,' Warns A Slide To The Low $30,000s Would Be 'The Doom Of Bitcoin' - Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQmh0N0xreDI0SWNjMkJrTTBUdUEweW9EdF9jbnVjZnJuWGhOYlpqbl9tNGd2eE8yenFrZFVadDhWMHRxRnNuZzVaYzdydUh1VEE2dmVuZ25lWHJNQkhaRHpfbDlBaTlZd3lSbElXVkkyY21GcnVETVV3Y0o1MHdJMnRadmU0akFzY1RfTUxPaTA2bzh2b1JB?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -1,
-   "score": null,
-   "comments": null
   }
  ],
  "sources": [
@@ -421,13 +421,13 @@
   {
    "name": "Alternativ: ZeroHedge",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": null
   },
   {
    "name": "Bitcoin Magazine",
    "ok": true,
-   "count": 4,
+   "count": 1,
    "error": null
   },
   {
@@ -640,6 +640,13 @@
   "alternative": {
    "items": [
     {
+     "title": "Desperate Netanyahu Offers Eisenkot First Turn As PM, Gets 24 Hours To Prove It's Real",
+     "url": "https://www.zerohedge.com/geopolitical/desperate-netanyahu-offers-eisenkot-first-turn-pm-gets-24-hours-prove-its-real",
+     "source": "ZeroHedge",
+     "date": 1795919700000,
+     "tone": 0
+    },
+    {
      "title": "FDIC Shutters $6BN Indiana Lender In Biggest Bank Failure In Two Years",
      "url": "https://www.zerohedge.com/markets/united-fidelity-bank-biggest-failure-two-years",
      "source": "ZeroHedge",
@@ -775,7 +782,7 @@
    ],
    "positive": 1,
    "negative": 5,
-   "neutral": 13,
+   "neutral": 14,
    "score": 45,
    "topics": [
     "KI/Tech",
