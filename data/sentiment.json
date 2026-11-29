@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T07:27:24.201Z",
- "score": 48.5,
+ "updated": "2026-11-29T09:01:09.053Z",
+ "score": 48.1,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 7,
-   "negative": 13,
-   "neutral": 28
+   "positive": 6,
+   "negative": 12,
+   "neutral": 29
   },
   "forum": {
    "positive": 0,
@@ -15,8 +15,8 @@
   }
  },
  "stocktwits": {
-  "bull": 5,
-  "bear": 3,
+  "bull": 11,
+  "bear": 7,
   "total": 30
  },
  "headlines": [
@@ -147,6 +147,51 @@
    "comments": null
   },
   {
+   "title": "Digitalwährungen im Fokus: So bewegen sich Bitcoin & Co. am Sonntagvormittag - finanzen.ch",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQ0RfVmoxcnVBaTAtcmZPUG9jWElCNXlla0ZGZVMyeFVfS3JqX3VJckVnajJ6bHdramw0SlBPVHJPVjAwVUpSaF91cHVBMmx4dTZpTzFYVFRUQmFlTXRSLTNMZ1Iydlgtc3dtdjRwRmpwY05DbFU3QzZkcDIwek4wLW4yTkRxYUswZzcyTWNnQ1R1MEh6bUk0dlBtRE92NkJfZ0Z6SnpvMUFnejkwVHJ0TXFWSEZRdWZtRmlkN0prakxfZ3hiS0JiRg?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Kryptowährungen: Funktionsweise, Chancen, Risiken und unseriöse Anbieter - Anwalt.de",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORU5WTVQtYml3ZkNoMXh3ZTJkUE9jUF94TmVmd29iaUp1eXNuT1NZQlV4U2lQQW8wM2hHR2FXTDRxNG5VLXBoZjFLcklTVE1VWC1QOUxkODJyZDdOeEVFUWFMRmRPRlZHeFVhY0hsMlpyYTVJOU1md0ZKNHVuU3Vid3VhaXMzV2xoZENaZWVseGZGMnhrVjUtNjBXZ21BTC1YOEFQS1RlYjNOWndMYy1lM3NGT04tdGs5?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "What Is the P Versus NP Problem? AI Claims and Bitcoin Risk - Bitcoin Foundation",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQd282cTNzWHNQbFNiVWFicmRXQjlDTDZES2tLdXRHaHVwcklNU2JpSG9QSDZiSVRfSks3S1B0dEpuRkFJbGxOVEpFV2hWX0pFMVAtckpBbVpzaGNWaWZrWmZ1emRQRGhQUGhMOHMyRjBDVENTcTZaUlhlTnAwQVhvVGFNdmRXZlZQMmFBd0pLM1JYZW8zT1lUdElwUkVGRFd3M0RERFpwUEU?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Has Bitcoin price bottomed as ETF outflows hit a record $5.78B? - Crypto News",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ZVFhhaGFhb2wwTC1semJpZFRoT3dva05pa20xMVdRQVB4Sm5rdlI1aWhfZkdxN3Vzam1nX2gwNXFPbFZFMmpNNW80alVsT2IzVEdsWUVxbXhXT1pOZl9tNjNYMHVtTTE2QWx4cktn?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin notiert nahe 59.000 Dollar: Verluste befeuern Debatte um Markttief - aktien.news",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQalZnbUZFb1BmSnlFcjRMOVNTR1g1dlpiWVFfb0ZmVU9CTUNoYk51a2t1eTdpSGJkaWRHUTFTN2VybVlDbDZRcUFVQjNIcXF0TWdsTkpwdXlqTlp3c2tCcXZmRGFYejRGWTRnTWlmM3BMSUlvQ2FJS1psQ0JQRS0xOUE2eWFMRWFKT2VCYlNVd1BJeS1xVDRjVFNMQVU?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Bitcoin Quantum Security at the Heart of a Showdown in Washington - Cointribune",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNejJNMjdPT0Y5SUpQRzFkeVdpMV9oMGRuQ0JiZllOemVTWFA3TlFIR1pJS2R4WEZpTXdYb2s3WHhpOGphdFJKWXlYVWFYWnloNGZxWGo4ZlJ3b3NQR0tUSFYwTGV1cjdIMWVRVjZaOVhUc1ItWWJsMU44cWNjNHVKbFFTT1BlRFlvT1RPdGZkamM1bEhkTVlsdnExVzNvUQ?oc=5",
    "source": "Google News (EN)",
@@ -174,6 +219,15 @@
    "comments": null
   },
   {
+   "title": "Die Performance der Kryptowährungen in KW 48: Das hat sich bei Bitcoin, Ether & Co. getan - finanzen.ch",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQN2d6b2dqelFaWTNOWm82TVpBVk9vRDZKZURKbmhRdXRYcG40N2pEanlscTZGR3hBR1BibGZwdGVWckE2MDA5MkE2SzltZ2FjakpFdzh6MGNIMzdEWFpZTmRpRmxuYXZvekM4QXFBYjEwY3BtZ0N3VTRyREMwWFFjRGJmUUpETXNJSDJYUlJ1VWc1c1ZxNDZ4QXluQ1FScDhHMV8tWFc3QXRqMzRwWXpKeGhqUDd1eXVMbTB2Ymp0UHpuLS1kak96bkVnMG51dzBhSWtvU3REZGE?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Bitcoin verharrt nahe 59.000 US-Dollar: Steigende Buchverluste heizen Debatte über Bodenbildung an - Investing.com Deutsch",
    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNNkJIT3BZTktHeDVOQlZsSFVWVUU1SGNRMlJ4N3VVS1k1M2pVRnBRRTJqVGYzaXBWWllGaUxLOWJtZlk5dTkwX3BtZ0FyTnhnb2U0aUo5YWpTaWVERG0wM0VBS1k3eUtoOGdmd2QtTXVlME56LXRzanBndGg3REJ6MXZkY2o3OUI3Ymgwek9mbkY5aEtVa3ZkX1E3ZEVKQVdqRTJkb2d0NFRPZ0lsUmFqcm5SbUxFcU0tX0ZiSTQwcW5nRXdLZmE5Zjl2eGg4ZGZDRHRGNW9od3FlLUktQ1hlRmwwdE5HT0NDX0JF?oc=5",
    "source": "Google News (DE)",
@@ -183,20 +237,29 @@
    "comments": null
   },
   {
-   "title": "US Bitcoin CPI falls 5.98% month-on-month in October - Crypto Briefing",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9YZG5CdU83VFVEU2hpSFlYRS1WeTVLVmV5WjR1aHl2OHRmYWpEbzFTY2ltenVkdk5NWE5xVEJnXzczaXBzUVlQU3JiSC1KOTBUaUY4eE5IMERTOUZBY21NMGU5YTMydk0?oc=5",
-   "source": "Google News (EN)",
+   "title": "iShares Bitcoin Trust (bStocks Tokenized ETF) Kurs aktuell: IBITB in EUR & USD live - BTC-ECHO",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5CZXFyM0VEb2hVWF9sZkdLVHM4czNZZkp0eEpYZS1qSmNHOGl3Q0ZzZEtOUTlXcVRwOVlDcW5NTlB3bmRfMTluMjMzcUVBN3hCajF2bGd3amN4Z1BzVVN4ZDlXXzduV2ROWDFDQVZ0ZnVzcHlsNEhubFpyRDl0UQ?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
-   "tone": -0.5,
+   "tone": 0,
    "score": null,
    "comments": null
   },
   {
-   "title": "Donald Trump’s Crypto Empire Is Suddenly Crashing Down—Adding To Bitcoin Price Crash Panic - Forbes",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxONkQ2bFBwRmw5eHpGWEJVZXR6VWlTR0pRZkxLM3VrRm9kMTVBMFVJVGRlWnJQNXJzYnBrcjV1VW9RelFvUk1BSVJtY3NqNEU0ckpOU2MtMnFGWHB0WmNVaWJudVYtM2tkODhkTnZDelR1b3lGVFJrY1g4Ny1DQnBEaDNrTHVycHR3TUNDRndIYV9mOWIxWHdXd0hZZVA1bFBMQkwxZ3J3V2pKWUNoWjB2UFM4QmQtMUlaNWUxaVhlQThMbGFCcTBnM1V0YjloZmE0QTdaMFk5S284ZGFDZlE?oc=5",
+   "title": "Jordi Visser Sees 3 Years Of Deflation Ahead As AI Superintelligence Reshapes Markets, Calls It A Bitcoin ‘Opportunity’ - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZGFMWUhqazZLV181eGtlUUwxZ0ZpdkFsMmVjaUlBeEV6RVBwNGVhWmVBTE11SkRzZnlBcElCVF9ldUZkUHhhc2JEVS01dG9XSkNMeG00MGhzMTFzZ0F6ZTRCd1dER1V3TDUySkI2ZUpRTC1nV0E0a09PYmYtWFZfUDQ4UG5HQ3FaSXNvVVFHV3NyME1j?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
-   "tone": -1,
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "US Bitcoin CPI falls 5.98% month-on-month in October - TradingView",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTk1KRVRyYWx0cHhzREdEVmVaRVNRYkoxRVNRR2NpcWw0WnV2UTJMUzFsQU92MFFSNzNzeHlMVENjc1ZLNmtQTldBb0Q1ZmtKbmF3YzNLN2hxRVNaaWVFUmZ2NmxueTBDYkFWT3NtS0lMeDl3X3Z3RnVJTE9qZndEa0pHaTIxSjJTU3oyWE5WaklTUGNwMk5LSjA5eWtNOWZxUGVUeGQ0TENiU1RINklUcmEzOGxadmc?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
    "score": null,
    "comments": null
   },
@@ -219,26 +282,8 @@
    "comments": null
   },
   {
-   "title": "Bitcoin Cash (BCH) Kurs Prognose bis 2026 2027 2028 - 2040 - Changelly",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBjY19yZWlwZkQtaEtJWUVxZHJEa2lta2o1dExCOWRFamVMWW9jeHZHZzJJUDAzMFFOazQ5dDBNTTE2aGtDVmtXcVE3WU5MYlE1SHJ0UVV6T3MxWUVvbXJ1cU5pT3JiaDNRMW9BSWtB?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Bitcoin setzt Aufholjagd fort – doch das könnte es jetzt gewesen sein - wallstreetONLINE",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOE5SakNqYWZqU2xLVHdVNTlrcEVtZE1FRV85WjZBV2ZocnR1Smp2VzZObFM2amZtQVRZd3hNT3RXbUMzQ0pDZXJTanZsX1pRWUtjMVJmTkpQR0kyS00xMDMxX3dqM1RjenBQcWhxQTlkYkJDR2tSdjU4S053UzVFellSM0IzM1hPNUNKRUVjUkcxcXFsbUVLNmlpTXU1RFNLVFlfWEp3?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Die Performance der Kryptowährungen in KW 48: Das hat sich bei Bitcoin, Ether & Co. getan - finanzen.ch",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQN2d6b2dqelFaWTNOWm82TVpBVk9vRDZKZURKbmhRdXRYcG40N2pEanlscTZGR3hBR1BibGZwdGVWckE2MDA5MkE2SzltZ2FjakpFdzh6MGNIMzdEWFpZTmRpRmxuYXZvekM4QXFBYjEwY3BtZ0N3VTRyREMwWFFjRGJmUUpETXNJSDJYUlJ1VWc1c1ZxNDZ4QXluQ1FScDhHMV8tWFc3QXRqMzRwWXpKeGhqUDd1eXVMbTB2Ymp0UHpuLS1kak96bkVnMG51dzBhSWtvU3REZGE?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -255,45 +300,9 @@
    "comments": null
   },
   {
-   "title": "Bitcoin slips below its June lows as the Crypto Fear & Greed Index hits 9 - TradingView",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOb2pLeG4xa2dSbEdFM1NwRDdrN0V6QlVFazRxVVJyeHYwOVdkNTNBaENMMEVDbTZzOTVGc0MzVExaY3Q0WlprRm1oNDFmSHlsdmdNZkw2aThlOFhQQ1lVNGVHQ0VfeTk2WGg5TDE0d004cWwtS3J5RmZyUTJVRUVQVkRWRE5XZE91anN1YVh5ZVlmRS1vRnhCTlV6VS1MQ2F0SDNEdzhRTU5CLWNsZ0hPZ1BmMFdsTWxxWHpWLVFUby1udjZkUDhLWklHVml4NlRPZkE?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Bitcoin Price Prediction: BTC Risks Dropping to $50K as Whales Capitulate - FXEmpire",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUGEwVk45eUpkQjdVeGNMOFpjV2JyRkxaQjg1d2ZtX0tWMUxRMnRENmRNR1ZPejlmUU9oWlhqclN5NXFHSWx5Q3Q4dEIzNXFmd3ZHUW43X1RIYXg3VVhUYkx6cmUxc0JQQzlzSnlNcjJiZFNVLUNfby16d3hIWHZwUWtNaEtsNjJtUG1uV1d1bml6M2l2WW9MbmZSczhkNmtXNXlILXgxR3ZYcTY5bDlseEFzTjVxeEtna2oyQlFnNndyWTY5NVVrV1pPYjRCQQ?oc=5",
    "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Peter Schiff: \"Plenty of Reasons to Sell Bitcoin and Ethereum\"... 8-9 Straight Days of ETF Outflows - BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE91ZkVQazJUc08wWWlLdHFyVUwtTHN4UjJpUnhpelNjRjdpOUg2NUc5NE1LUWh1d2xGQ045bVNXN09RMGszTmtvZldSeDBKRERYeWxSREVXS1pYeGdKckNnZVZjRmxTVUszOUpPOUN1aXhYRW1jMkE?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin BTC (BTC-GBP) Live Price, News, Chart and Price History - Yahoo Finance Australia",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBYbkl5VmVtT1VVWjhVajRYbHo0NVBweWoxcWdsM0ZBdXU0SmNUQkVQeGtoSHFqSmZpbmZpQk5kT2ZtQVA0Tmo4Z0ZQenlxVUpLU3pRcUtn?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin, Ethereum & Co.: Gewinner und Verlierer - Die Top Flop Kryptowährungen in KW 46/26 - Finanzen.net",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5udkJ1QkZiajhoeS1LVDl3YTg1QkJEUjI5NFBycTVTdU1OSTcza3BZRjJHRmhfNTBfV1ZoYkZUY2ZOQzFoXy1Fd3dtTzhmMDY0cjJN?oc=5",
-   "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -309,18 +318,27 @@
    "comments": null
   },
   {
-   "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
-   "url": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
-   "source": "CoinDesk",
+   "title": "Bitcoin, Ethereum & Co. in KW 48: Gewinner und Verlierer am Kryptomarkt - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNdWF5T2RVdDB5ZmM0TVpvR01YY2ZWbGtRV3VCT1lJZHNiYzlRZmppb2stNWs1WGgtVkpBRk1SWUdOTVJyNXRuZGtJM0tPRFJjclNVRVFmTmxmQU5XRldTbllxYjlqbUJjNXpWcEVjcnc3SFpaLVJmV2ZzQkV6RVNxUXRnY0Qzd2h6VDFuX3E2RkhubGJob3pIcDZmQzdCNlFUTkNBVW13bjFGdm5SaEt6YWFPWDlyWFVyMHBPWFgyZHpjZDRtTDg4ZEVhNktwb1FiblZIRk5jWWFiS0k?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
-   "tone": 0.5,
+   "tone": 0,
    "score": null,
    "comments": null
   },
   {
-   "title": "Latvia's central bank cools talk of national bitcoin reserve, 2027 tokenized bonds - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPOEdRbmNKVkU0Mm1WQTR5SEVYaDBfTUR1NDJVd0Vha25tQ1JNY3RyWXlJYnN4M1NsMFhLelliTG9zQURfNmxtejV0b21Dd2d6X09naE4yUk13Q2VVTzdIUTFBOGVXTzF4dUZzVUs0QUtTZkxfMHlsVDl0M3RZYTRxTjJTTGJLX3B2U1cyMzducWVWSHRNc3VPTGt3UjZRYmpjV0hGNTRCNHhaeDVDMHdrbHh4azlzS05MLUxxWHBIQ3prV2JtV18xN0xMbDhMeWM3cUxBZEJR?oc=5",
+   "title": "Best Crypto to Buy With $1,000 After Bitcoin’s Worst Month Since 2022 - 24/7 Wall St.",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOU1M2c1NSWDNNblVQRjJSTWlLLTQ0eHVoYmZDM1hjblJVeE9GNkd3RWRxM09hSFZnOGJxbF8yLXVtdDFLYUs2YzlCN3dyQjVUSFlleXlfdmtoVlNwUHpGS19oZERmT2NhM0FVZEtjRGtrMDlFMklIZzlQc3oyMFdNRzl0VTE5ei1GdWZpdGlFNlZXODBDTGFmb0NXNlN2Z25jeHBDNU9nYUJJNVFOeXpqTU8yeW51ZVIyRTNDb0xrUmlVdDA?oc=5",
    "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
+   "url": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
+   "source": "CoinDesk",
    "kind": "news",
    "tone": 0.5,
    "score": null,
@@ -336,11 +354,11 @@
    "comments": null
   },
   {
-   "title": "Bitcoin BTC (BTC-CAD) Live Price, News, Chart & Price History - Yahoo! Finance Canada",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1OTUoxc0R0OEZfLUJzRTRneHdSdV9aVWFWbks0bUtpS2g2YTA2eE5NckxEU0JSOUk5U2NYQXYwX3FFQnRSdkZ0aXJhWk52ci15Y1d1Z0lB?oc=5",
+   "title": "Latvia's central bank cools talk of national bitcoin reserve, 2027 tokenized bonds - CoinDesk",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPOEdRbmNKVkU0Mm1WQTR5SEVYaDBfTUR1NDJVd0Vha25tQ1JNY3RyWXlJYnN4M1NsMFhLelliTG9zQURfNmxtejV0b21Dd2d6X09naE4yUk13Q2VVTzdIUTFBOGVXTzF4dUZzVUs0QUtTZkxfMHlsVDl0M3RZYTRxTjJTTGJLX3B2U1cyMzducWVWSHRNc3VPTGt3UjZRYmpjV0hGNTRCNHhaeDVDMHdrbHh4azlzS05MLUxxWHBIQ3prV2JtV18xN0xMbDhMeWM3cUxBZEJR?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
-   "tone": 0,
+   "tone": 0.5,
    "score": null,
    "comments": null
   },
@@ -354,26 +372,8 @@
    "comments": null
   },
   {
-   "title": "Bitcoin-Fonds verlieren 5,78 Milliarden Dollar, Großanleger kaufen zu - Börse Global",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeGhIQUt1MHJVOWtEbnpkdWxPd0p5d1VMWDBHc1FzcmpqRGFkTW1aUkwxY0UwZ0dHUDlUMm1HNF9pSEVsT0JIcTR1cktwS3hYb2JPNWN4Q05jX2dxcGhRaGRBSDZDcWVHNGFFSUtVUmh3SE1rQUd6Y0I1RzhJUllRNDZvTmRRbWZOdVFGZHZDRVRhTi1KVGJ2NkEyN3dvVnpDNnNhVHJYYw?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Kann sich Bitcoin stabilisieren, während US-Inflation und Zollrisiken die Risikobereitschaft prägen? - Traders Union",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPM29mbTdKNTdLa2J3ZkJYVHdZRlB4aGktcndVeFh2c1lURWt1M2NIVHVXSlY1ekhoUFNEUzRBNXN2MlloaDJBSm8xSmRZVlgxR1YyMU9sMDRRYWFpOXR6MFRpQXllVkNiZ3U0R0V0QS0wMU5pb1ZLdHpJQ2NtSFloVEdGWm8wNi1ic3JfVmN5cVh0RFd4YmJ4SGpaY2FpbmFxVGc?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin, Ethereum, Ripple: Kursentwicklungen am Nachmittag - Finanzen.net",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPd3VsTFpSSWZVdk9xSG5hTXFwOUwzeVhHZ3VNNmtKYWw1WkFwaHVGcXhMLWVxOTNPYWJfRGFpM2d3WmxoNWdROGtfVjZaT2dzbjdIQm9va3ZaclVSeGJRdm1Wd3VIUmZaNFdRMXpiSGhtanZNZUIxX1VOdXQtOXBfVlhYeFJlcWNVYXp1RkwzQ3RPTHJJa21oMXFNRlhydWhXS3daQ1pFSUJpNENHenEzRVVKTUgyXzhCeC1pYWxsVmRRNUVt?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -427,7 +427,7 @@
   {
    "name": "Bitcoin Magazine",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null
   },
   {
@@ -445,7 +445,7 @@
   {
    "name": "Decrypt",
    "ok": true,
-   "count": 2,
+   "count": 0,
    "error": null
   },
   {
@@ -550,6 +550,13 @@
      "tone": 1
     },
     {
+     "title": "North Korean launderers turn to little-known crypto services to move Binance haul, say researchers",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNYS11cFROVTNKbWhxdzVLY2tjZUdvN3BqUGhWZDR3aF94X0ZscFNnVkV3Y2NyVFAzRFdjWjVzUWxySjNGbXlVYzFpZlFETlZlVGtad0RlUHZoYWtMNEx2VTN0VEhHTUoxZzhiLVJuOE9GNGdWNjNleVhXQlU4WnEtUzlsbksyZTVBT1I3dFZfOWh1emVVVEwwZlVlWTRXa3dFcm9OWFJKS1ZIdV92cWhRNUItUmVPUmxsMDIxc04ybmM1MnRnWkxkd2lVUFg?oc=5",
+     "source": "Reuters",
+     "date": 1795785892000,
+     "tone": 0
+    },
+    {
      "title": "Börsen: Chinas Tech-Aktien legen nach Stützungszusage kräftig zu",
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxONy1mWkFpLWRaTS01V25nS0tVQ2JfX0c5NW1vLUxTN2E0eHJLSm4xUEVhWDdKRTJPSlR6a01XUjR1VFhZUnNJVWh2dVpDTXV1YXFpMUVlcDhzaGY1Q2dWZjE5WDlRVHJuT1hqeTJfdnB1UWlQQ1dPczJVZUNHaWt5NFhzRDNCbTVWNmNuNXh1RDY4WEptRjVHdXpzU253bkZ3NVF5aWF6LUVINUlnVmtzSVFCRW1Cd0FCUk43WkZvX2ZRNjlYRURCWWNn?oc=5",
      "source": "Handelsblatt",
@@ -559,7 +566,7 @@
     {
      "title": "Stock Bulls Stir Again After Weeks of AI Anxiety",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZ3VCeHg2b05tdzhRRmprOEUxTWJBQ2VHRWNyT0MzZW1sTVk2RVZBeGoyWVc2QkNBdGstbnlRS3VrOEtMT3hEcE02UjZsYmRLdjJwcTJ6c0t0dUZtbjRmNUotSU9qZ01OODJJLUpaTjN3RzI4cS1xQUhQb1hlN2NBa2tYcFFkMUF3SlExRVMybmZ4Xy0tSXp5am1McGVnOHFGR21xLQ?oc=5",
-     "source": "Bloomberg.com",
+     "source": "Bloomberg",
      "date": 1795766400000,
      "tone": 0
     },
@@ -568,13 +575,6 @@
      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcnRDczhFTDhaVXp4YmhscHNzZ3M3Z2JIVkNtdXJoQlJxai1BYnVtczd2Z3B6LThnRUVaWUxtVllXZnZWY0gzWVdTUlJSOFNMVXZfSWEwX2wyUVRnWUVtcVJlY1E4eXdaSk5wNDV2Z0lMSlBuUm13dy1saXp6ZlhLTTdBNHVLT1huOGpjYXNFbWtVdw?oc=5",
      "source": "WSJ",
      "date": 1795758780000,
-     "tone": 0
-    },
-    {
-     "title": "China’s Industrial Profit Surged Despite Headwinds",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUjRGd3IxbF9CN3FsRW9xV0RDQ1lGRmItRTJFMGo4cnNvdDZTZ25vLWdzNHEtb1REaHBlRzRBc0stdXJpS1NZWURod09LTURBdk9KZW1oS3lYMEJxek92dUttQTBiS19lUnlhcVZPNXhJOHJlYUhoc29BM0dwdVRXQXRWZ05vQTFjbEFEYXRnQQ?oc=5",
-     "source": "WSJ",
-     "date": 1795746480000,
      "tone": 0
     },
     {
@@ -587,7 +587,7 @@
     {
      "title": "Bitcoin Tops $60,000 as Risk Assets Rise in Holiday Trading",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeHp3TUk5RzlaYnd4NWJVek95LXprcjBaOFJXMVFUbWVQSEh0a0pXdWt0UU5qY1FERzZFWUk4dFZ3WGZBVkpHUXphZjlBZDc1a2I0Vk0wNWtBWk01UFRlem9uVjdiLWJrS284ZUxwZ1pwY3U5M0lrOGxrOUpJT0lhVWg0azFFM2xyUUNRSkFlZDdoQWx3X09QTjUyRE5BSGNzQVBXUjA5ZWs2V2xybkE?oc=5",
-     "source": "Bloomberg.com",
+     "source": "Bloomberg",
      "date": 1795710503000,
      "tone": -0.5
     },
@@ -596,6 +596,13 @@
      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNNWZmZTRTeThFc3AyM0RtbkpUVlpvWmZvV3ZLUW1wbEloR3BzS3Q1NFFSRmx1aENfNkJ3Rl9fNGdqLW84dVdMZWE1RE5lcnhNa2hhV08yanI5MkpabzA0dmNzWEItbkUxdW5ENWFxUUFod295Vl9uWFZlSE9wY3hjeUljT2R4cTBuaDVkejFTblhQbHpFbzRYa0EwNU5KeGpsb1hNbE1ER3dFOGVoQ3ZnWlRUb1RQRHF4blI5NGVLb3JmdWY3NVhJaWctR1ctLW1LRHVnUXNDXzJNQQ?oc=5",
      "source": "Handelsblatt",
      "date": 1795709221000,
+     "tone": 0
+    },
+    {
+     "title": "Nvidia chip buyers told to rule out Chinese renters to purchase GPUs, sources say",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1ydHdQWUpYRU16SjgyRXBibzZ6UFN4RThEMUV3VkRJV0NCNmk1Nm1wTFlvTnpsLS1VVHdmczlIQjZRN0RKZnlBdm5oSmFUY0lCaWV5dTY2bDBiRHcyV0lfMjk3ZS1TQW1oM3F0TTJFRdIBdEFVX3lxTE1hb0dnX1V6U3RzcVduQUhNcHBONFFMMVVaaThOcEc5dy1EOVMwUXBVM1lSMWljNm12aTJXT0FvMWdkaUdyTEZyZGY0dHJ0R3kxQllKQ2RaMl9MYmxIY2pHcTh6TWVDRkhCSkVqUVUtbVFOam81?oc=5",
+     "source": "CNBC",
+     "date": 1795707248000,
      "tone": 0
     },
     {
@@ -625,19 +632,12 @@
      "source": "Reuters",
      "date": 1795697431000,
      "tone": 0
-    },
-    {
-     "title": "VC investors dump old funds at steep discounts to chase AI riches",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQLWo1MnBVZTBOcklpU3hiMWdIYzBXM1JIeEdPNFpWNkdMbDNCX3JtYW5VZ1dVTVhDZ0I2NHM0aTJXMC1Vc0lqMmhEZXZLTmxGQ013WkNwLVRVVnZUOTBKcEl1VEZPR2R2cGJtOWd0UHhHV3dIY1d3d25kSnFra21RejV4TGg?oc=5",
-     "source": "Financial Times",
-     "date": 1795690806000,
-     "tone": -0.5
     }
    ],
    "positive": 4,
-   "negative": 4,
-   "neutral": 11,
-   "score": 51,
+   "negative": 3,
+   "neutral": 12,
+   "score": 53,
    "topics": [
     "KI/Tech",
     "China/Geopolitik",
