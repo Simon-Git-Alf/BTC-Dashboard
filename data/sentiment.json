@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-29T05:17:54.049Z",
- "score": 42.8,
+ "updated": "2026-11-29T05:34:45.162Z",
+ "score": 45.3,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 7,
-   "negative": 14,
+   "positive": 6,
+   "negative": 15,
    "neutral": 29
   },
   "forum": {
@@ -15,8 +15,8 @@
   }
  },
  "stocktwits": {
-  "bull": 5,
-  "bear": 7,
+  "bull": 6,
+  "bear": 5,
   "total": 30
  },
  "headlines": [
@@ -143,6 +143,15 @@
    "source": "Watcher Guru (Telegram)",
    "kind": "news",
    "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Eurozone Bitcoin CPI falls 8.25% in October as BTC buys more groceries - Crypto Briefing",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9tWk5xT29IVjNMMTRHelp6ckNNSmQ3TUZ6Skg0ZjQ5TWNvZ3FiZGt6QjVod2JLQ1JNa1Y4dWI5VlVnSWpNclRMaWJDR09hbmRFd2N0Q1hidTQ5TDF4U1V3U2dDcnpsbUh4N0I4eEw2bw?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
    "score": null,
    "comments": null
   },
@@ -282,18 +291,18 @@
    "comments": null
   },
   {
-   "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
-   "url": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
-   "source": "CoinDesk",
+   "title": "Latvia's central bank cools talk of national bitcoin reserve, 2027 tokenized bonds - CoinDesk",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPOEdRbmNKVkU0Mm1WQTR5SEVYaDBfTUR1NDJVd0Vha25tQ1JNY3RyWXlJYnN4M1NsMFhLelliTG9zQURfNmxtejV0b21Dd2d6X09naE4yUk13Q2VVTzdIUTFBOGVXTzF4dUZzVUs0QUtTZkxfMHlsVDl0M3RZYTRxTjJTTGJLX3B2U1cyMzducWVWSHRNc3VPTGt3UjZRYmpjV0hGNTRCNHhaeDVDMHdrbHh4azlzS05MLUxxWHBIQ3prV2JtV18xN0xMbDhMeWM3cUxBZEJR?oc=5",
+   "source": "Google News (EN)",
    "kind": "news",
    "tone": 0.5,
    "score": null,
    "comments": null
   },
   {
-   "title": "Latvia's central bank cools talk of national bitcoin reserve, 2027 tokenized bonds - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPOEdRbmNKVkU0Mm1WQTR5SEVYaDBfTUR1NDJVd0Vha25tQ1JNY3RyWXlJYnN4M1NsMFhLelliTG9zQURfNmxtejV0b21Dd2d6X09naE4yUk13Q2VVTzdIUTFBOGVXTzF4dUZzVUs0QUtTZkxfMHlsVDl0M3RZYTRxTjJTTGJLX3B2U1cyMzducWVWSHRNc3VPTGt3UjZRYmpjV0hGNTRCNHhaeDVDMHdrbHh4azlzS05MLUxxWHBIQ3prV2JtV18xN0xMbDhMeWM3cUxBZEJR?oc=5",
-   "source": "Google News (EN)",
+   "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
+   "url": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
+   "source": "CoinDesk",
    "kind": "news",
    "tone": 0.5,
    "score": null,
@@ -341,15 +350,6 @@
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Gemini Neon Names the Year Bitcoin Could Reclaim Its $126,000 All-Time High - 24/7 Wall St.",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZWNiQUVZR3FRZUFmNjlVYWdReVpLbjE3dUlPZng2QnlLZEVDUnFJRnZVdkxacnk5dnF2RERmRnpCVlVNcXJHLVFqS0RFc1o5eE50S0ZGNmJ5QzZMY0M0Mm8tYjJRV2IydGpsTkFMeTZ2c1VaTWJwY3dIakNobmZncEktenJSQ0J1bnBqWl9hdnU4ZHlXMGlyOFZFR2FBTmNST1lPWmVYYnhLR2ZOaTFtUndLY2ttOGlEbm8yT1NYeWdHLUcxYjJickhkQmI?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0.5,
    "score": null,
    "comments": null
   },
@@ -451,7 +451,7 @@
   {
    "name": "Etablierte Medien (DE)",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": null
   },
   {
@@ -500,13 +500,6 @@
  "mediaContrast": {
   "mainstream": {
    "items": [
-    {
-     "title": "Neuer RKI-Bericht - HIV-Neuinfektionen in Deutschland sind leicht gestiegen - Wissen - SZ.de",
-     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPSHNpZ0xZNWhJRXMwM0xRUExQWjdCdnV1cjVrSkxfOVg4NWt4QW9WRjAyTUUxeEVYWWJDYVBlZzh4SVNraFFseXl5bVZqUklydFdKZmVXLU9QYmdtVndveFJHbW1pSlFBQVNJY2hrNG9YY0xMMlpmWExmaEJkNWkxRHFSTU52Q2tmcWFlNHVJNjgwSXB3WFEybkRjZ3ZOQ1dMalQzODZrOE84aWFXZWYzNGpMLXVLTzdENkloSUF1MzdhRTFSd3RQbTczRnhhbGFaVTEtT1JTUWRjc3cxQllQYXdWajNXbm5CQzdBaS1B?oc=5",
-     "source": "SZ.de",
-     "date": 1795923904000,
-     "tone": 0
-    },
     {
      "title": "Trumps’ Crypto Token Sinks 50% as Billionaire Ups Attack",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd0hoekpQejZBQm1kR3pDUGRUYVBMZlhjb1EyTnpNWkxNVWpPeVlDQ2Q5VHphSTVrX0IzMzhqMThBTFR0aGd5SjB3X3Z1d1ZJbFpYeGIwRGRzUTdjc1BmU3FBUW9UaEZ0WkYtc09RVENzelJhZTVzTU1aNG15UXh0eEtqX0lNQWVlaHBfRk1QR3ZGVllXZms2R25EV01Mc0J6RDhMYVRaMjJWMlZTdlJGdzluTkw?oc=5",
@@ -578,6 +571,13 @@
      "tone": 0.5
     },
     {
+     "title": "SAP considers at least 10,000 job cuts in AI restructuring, Bloomberg reports",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUUhZaXItb2lOYVhHRHBoUkpGZFM2Y0ZpQ1dSN3QwUnEyQlBKdmlRVG9fdFM5WS1UNm41dGZnRVhyY1FIbjBvOUNFWEREN1F4S1l1amVSUGFheGl4N1NNbk1ieF9HU3N0azQ1djN1bjA2RWhIc1VhVWVWb0RVbG1HMVlPbFQyb0N5N1ZLTUVZeXlxMDk4d3d0UHh1ajdZeWd3ekx5TU52Z3BDaXdhOU9uN3dtd1lLMXM?oc=5",
+     "source": "Reuters",
+     "date": 1795712205000,
+     "tone": 0
+    },
+    {
      "title": "Bitcoin Tops $60,000 as Risk Assets Rise in Holiday Trading",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeHp3TUk5RzlaYnd4NWJVek95LXprcjBaOFJXMVFUbWVQSEh0a0pXdWt0UU5qY1FERzZFWUk4dFZ3WGZBVkpHUXphZjlBZDc1a2I0Vk0wNWtBWk01UFRlem9uVjdiLWJrS284ZUxwZ1pwY3U5M0lrOGxrOUpJT0lhVWg0azFFM2xyUUNRSkFlZDdoQWx3X09QTjUyRE5BSGNzQVBXUjA5ZWs2V2xybkE?oc=5",
      "source": "Bloomberg.com",
@@ -599,18 +599,18 @@
      "tone": 0
     },
     {
+     "title": "Spain’s Pablo Hernández de Cos set to lead European Central Bank",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0wbFZhU2RTR2lzYXhWdFpyZmFnSmJ4TW1DYXJiVmJaaE9NVGROMEhEajM2TzNlTjRrbTZFSlpxQ0gxa2FXbk9CV3ZMTTl0SVdOZHNDa3hPMEp2SkRYTzZobGxmOG0wX0tVa3drckwwV29xUUs1bWRIVlhFVXVlQdIBgwFBVV95cUxNYzRrZDU0VWpsdFBpTEt6b1dnd2paU1pSOG5hdTljQi1yZkZBdU5SVTgzeGQxNVFPS3pLUWw0SXUzVEJVSFBzZVZnc09mcEhYbVQ5ZWMzX3NwajRnMERfSTBGR2pkX2s5MzNHdGZXd3VZbTI0MlNieUMwZmd6OEdRSURlTQ?oc=5",
+     "source": "CNBC",
+     "date": 1795702844000,
+     "tone": 0
+    },
+    {
      "title": "Semiconductor chips are the new oil. Here's why",
      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOeWJNUmR4b0VWNEhyVVRaQkNHWmZBMDhHYm9qUjRaMHdTVmgtWHZZOFlNdzN3eklwM29DN2NUWGxMVFdCd1I3TlJ4dGoydVJNRmI4WHJWZlhzNFBmOUp4MUhuVjBiU0l4MjdVNkRVS2lIQjFic3BlRl90enRxQmRqdzhJMnkxbkNMN1HSAY8BQVVfeXFMTTh1ZHNGeGg5dVAtMHlRYkxlYnlfWHI0T1ZleEJZNlByLWl3c0VKODlUekhuRzd0R2F0TzVoTXA1SkFmam1KRXBGS090bHpuVVh5RmFCQmQ2ZjdrV1RETFQzeThQUUg0bDE5dXkyN0dzdTVqLVNtNmVRRWdKQ2JPSmM0azYxT3JFTW1zXzZWNVk?oc=5",
      "source": "CNBC",
      "date": 1795699165000,
      "tone": 0
-    },
-    {
-     "title": "U.S. Stock Futures Higher as AI Trade Steadies for Thanksgiving Break",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYVpJLTJSaU9XYTF3eFlMR2RLUl9zblNqVXpYQ2k2MGk4M3dZdGduVzRxWEZHWVJFX052TVIta1lIS2xILVBtdUVRYTRtMUloa21KXzhaUGFBdDdWcVdjNTFwcXRwcUhtaFg5ZUthalFGd0ZzWl9vbjJUX21KSWdLa2ZGdm1pa05HM0VTd0FWNHBtSWdTVVNfYW5mcUtHeDlWd2F3NU00MWxIVzQwNUF4dkJn?oc=5",
-     "source": "WSJ",
-     "date": 1795698060000,
-     "tone": 0.5
     },
     {
      "title": "QRT to Merge $2 Billion Hedge Fund With Flagship Qube Strategy",
@@ -625,21 +625,15 @@
      "source": "Reuters",
      "date": 1795697431000,
      "tone": 0
-    },
-    {
-     "title": "VC investors dump old funds at steep discounts to chase AI riches",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQLWo1MnBVZTBOcklpU3hiMWdIYzBXM1JIeEdPNFpWNkdMbDNCX3JtYW5VZ1dVTVhDZ0I2NHM0aTJXMC1Vc0lqMmhEZXZLTmxGQ013WkNwLVRVVnZUOTBKcEl1VEZPR2R2cGJtOWd0UHhHV3dIY1d3d25kSnFra21RejV4TGg?oc=5",
-     "source": "Financial Times",
-     "date": 1795690806000,
-     "tone": -0.5
     }
    ],
-   "positive": 4,
-   "negative": 4,
-   "neutral": 11,
+   "positive": 3,
+   "negative": 3,
+   "neutral": 12,
    "score": 51,
    "topics": [
     "KI/Tech",
+    "Liquidität/Banken",
     "China/Geopolitik",
     "ETF/Institutionelle"
    ]
@@ -908,9 +902,9 @@
  ],
  "ai": {
   "model": "claude-opus-5-5",
-  "statement": "Die Foren und Eilmeldungen drehen sich um den Absturz des Trump-nahen Tokens WLFI um über 50 %, die Entkopplung des Stablecoins USD1 vom Dollar und Justin Suns Betrugsvorwürfe. Auf Stocktwits richtet sich der Ärger zunehmend gegen Trump persönlich (7 bullische zu 13 bärische Beiträge), daneben kursieren Sorgen, KI könne Bitcoin-Verschlüsselung knacken. Die Stimmung passt zu den Indikatoren: Fear & Greed 10, Tages-RSI 25,6, Mayer Multiple 0,83 und ein Überhitzungs-Score von 10 zeigen eine stark überverkaufte Lage nach dem schwächsten Monat seit 2022 (minus 23 %). Für die nächsten Tage sind entscheidend, ob die Marke von 60.000 $ zurückerobert wird, ob USD1 wieder an den Dollar gebunden wird und ob die ETF-Abflüsse (zuletzt 5,78 Mrd. $) anhalten, während Großanleger laut Schlagzeilen zukaufen.",
-  "macro": "Das KI-Blasen-Modell meldet einen laufenden Ausverkauf mit einem Risiko von 64/100 für einen weiteren Einbruch. Nvidia liegt 37 % unter dem Hoch, Oracle 57 % und CoreWeave 68 %, wobei CoreWeaves Kreditausfallswaps laut Schlagzeile eine Ausfallwahrscheinlichkeit von 68 % einpreisen; bei einer Korrelation von 0,52 zum Nasdaq bleibt Bitcoin für diese Schwäche anfällig. Im Chip-Konflikt dominieren Berichte über verbotene Nvidia-Blackwell-Systeme in China, die Anhörung von Jensen Huang im Kongress und Chinas vorübergehende Lockerung von Exportbeschränkungen für kritische Rohstoffe bis Januar: Der Halbleiter-ETF verlor in einem Monat 22,9 % (Alarm), chinesische Large Caps dagegen nur 1,5 %. Japans zehnjährige Rendite steht bei 2,76 % (Vorjahr 1,66 %, Alarm), der Yen bleibt bei USD/JPY 159,5 aber schwach, sodass akuter Druck durch eine Auflösung von Yen-Carry-Trades aus diesen Daten nicht ablesbar ist. Strategy hält 851.305 BTC zu einem Einstand von 75.446 $ und liegt damit 21,4 % im Minus (Alarm), die Aktie notiert 58 % unter dem Hoch, und JPMorgan sieht darin laut Schlagzeilen ein Kapitulationssignal. Kreditaufschläge und Stressindizes sind noch unauffällig, verschlechtern sich aber gegenüber dem Vorjahr. Hinzu kommen eine US-Rendite von 4,85 %, ein VIX von 23,8 und die Schließung der United Fidelity Bank; Wettmärkte sehen für 2026 zu 59,5 % einen Kurs unter 55.000 $ und zu 32,5 % unter 50.000 $.",
-  "media": "Etablierte Medien wie Bloomberg, WSJ und Reuters betonen eine Erholung nach dem Feiertag mit Bitcoin über 60.000 $ und wieder anziehendem KI-Handel, während das Handelsblatt Bitcoin noch schwierigere Zeiten vorhersagt. Alternative Quellen setzen andere Schwerpunkte: ZeroHedge und Blocktrainer thematisieren mögliche KI-Durchbrüche gegen Verschlüsselung, Naked Capitalism deutet die Nvidia-Affäre als Ausdruck oligarchischer Marktkontrolle, und Wolf Street verweist auf Schulden, Zinslast und heiße Inflation. Der Tonfall ist bei den etablierten Medien neutraler (53 gegenüber 46), bei den alternativen Quellen strukturkritischer und warnender.",
-  "generated": "2026-11-28T20:13:38.870Z"
+  "statement": "Die Nachrichtenlage wird vom Absturz des Trump-nahen Tokens WLFI samt Entkopplung des Stablecoins USD1, dem 6,3-Milliarden-Hack bei Binance, anhaltenden ETF-Abflüssen und der größten US-Bankpleite seit April 2024 bestimmt. Fear & Greed bei 11 passt zu den technischen Daten: Tages-RSI 25,8, Mayer Multiple 0,83 und ein Überhitzungs-Score von 10 zeigen einen stark überverkauften Markt. Text-Sentiment (45,3) und Stocktwits (6 bullisch, 5 bärisch bei 30 Beiträgen) sind dagegen eher ausgeglichen, einzelne Nutzer erwarten bereits einen Boden bei 48.000 bis 52.000 Dollar. In den nächsten Tagen zählen der US-Arbeitsmarktbericht am 4. Dezember, die ETF-Flüsse und mögliche Folgen der USD1-Entkopplung. Laut Wettmarkt liegt die Wahrscheinlichkeit für einen Kurs über 58.000 Dollar am 1. Dezember bei 71,5 %, über 60.000 Dollar nur bei 39 %.",
+  "macro": "Das KI-Blasen-Risiko steht bei 66/100 in der Phase „Ausverkauf läuft“. Nvidia liegt 37 % unter dem Hoch, CoreWeave 68 %, und Schlagzeilen berichten von CDS-Preisen, die bei CoreWeave eine Ausfallwahrscheinlichkeit von 68 % einpreisen. Bei einer Korrelation von 0,52 zum Nasdaq ist eine weitere Ansteckung für Bitcoin plausibel. Der Halbleiter-ETF fiel in einem Monat um 22,9 %, während chinesische Large Caps nur 1,5 % verloren. Die Schlagzeilen zum Chip-Konflikt sind widersprüchlich: Bessent hält keine neuen Exportbeschränkungen für nötig, Senatoren kündigen dagegen ein härteres Vorgehen gegen Chip-Abflüsse nach China an. Ob der Chip-Ausverkauf vorrangig daran liegt, lässt sich aus den Daten nicht ableiten. Die schärfsten Warnsignale im Risiko-Radar sind die japanische 10-Jahres-Rendite von 2,76 % (Vorjahr 1,66 %), die US-Rendite von 4,85 % und Strategy: Der Bitcoin-Kurs liegt 21,3 % unter deren Einstandspreis von 75.446 Dollar für 851.305 BTC, die Aktie hat 58 % vom Hoch verloren. Kreditspreads, Finanzstress-Indizes, USD/JPY (+1,1 % im Monat, kein abrupter Yen-Anstieg) und die Bindung von USDT, USDC und DAI an den Dollar sind dagegen unauffällig. Die Wettmärkte sehen für 2026 mit 61,5 % einen Kurs unter 55.000 Dollar und mit 31,5 % unter 50.000 Dollar.",
+  "media": "Etablierte Medien wie Bloomberg, Reuters und WSJ berichten nüchtern über den WLFI-Absturz und den Binance-Hack und betonen zugleich eine Erholung nach dem Feiertag mit Schlagzeilen wie „Bitcoin Bounces“ und „AI Trade Set for Rebound“ (Tonalität 51). Alternative Quellen schlagen einen düstereren Ton an (48) und rücken andere Themen in den Vordergrund: ZeroHedge spricht von einem KI-„Unkontrollierbarkeitspunkt“, Wolf Street von der Haushaltslage und der Fed-Bilanz, Naked Capitalism von einer „Oligarchie“ hinter der Nvidia-Affäre. Bitcoin-nahe Seiten wie Blocktrainer thematisieren zusätzlich Regulierung, eine mögliche Bitcoin-Reserve und die Frage, ob KI die Sicherheit von Bitcoin gefährden könnte.",
+  "generated": "2026-11-29T05:35:07.620Z"
  }
 }
