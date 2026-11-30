@@ -283,13 +283,22 @@ function renderRadar(d) {
   const label = r.alerts >= 2 ? 'Erhöhtes Risiko' : r.alerts === 1 || r.warnings >= 4 ? 'Angespannt' : r.warnings ? 'Leicht angespannt' : 'Ruhig';
   chip($('radar-chip'), `${label} · ${r.alerts} Alarm, ${r.warnings} Warnung`, tone);
   const order = { alert: 0, warn: 1, ok: 2, na: 3 };
+  const aiN = d.sentiment && d.sentiment.ai;
   $('radar-list').innerHTML = [...r.items].sort((a, b) => order[a.level] - order[b.level]).map((i) =>
-    `<li><span class="lvl ${LVL[i.level][1]}">${LVL[i.level][0]}</span><span>${escapeHtml(i.label)}</span><span class="rv">${escapeHtml(String(i.display ?? 'k. A.'))}</span><span class="rn">${escapeHtml(i.note || '')}</span>${i.scenario ? `<details${i.level === 'alert' ? ' open' : ''}><summary>Was müsste passieren?</summary>${scenarioHtml(i.scenario)}</details>` : ''}</li>`).join('');
+    `<li><span class="lvl ${LVL[i.level][1]}">${LVL[i.level][0]}</span><span>${escapeHtml(i.label)}</span><span class="rv">${escapeHtml(String(i.display ?? 'k. A.'))}</span><span class="rn">${escapeHtml(i.note || '')}${i.narrative ? narrativeHtml(i, aiN) : ''}</span>${i.scenario ? `<details${i.level === 'alert' && !i.narrative ? ' open' : ''}><summary>${i.narrative ? 'Was steckt dahinter, was müsste passieren?' : 'Was müsste passieren?'}</summary>${scenarioHtml(i.scenario)}</details>` : ''}</li>`).join('');
   const ai = d.sentiment && d.sentiment.ai;
   if (ai && ai.macro) diffInto('macro-statement', 'macro', d); else $('macro-statement').textContent = '';
   $('macro-statement').hidden = !(ai && ai.macro);
   $('macro-statement-src').textContent = ai && ai.macro ? `KI-Einordnung (${ai.model}) vom ${dateTime.format(new Date(ai.generated))}.` : '';
   $('macro-updated').textContent = `Makrodaten vom ${dateTime.format(new Date(m.updated))}. Börsenkurse sind Schlusskurse des letzten Handelstags.`;
+}
+
+// Angst-Thema: KI-Einstufung (berechtigt/übertrieben/unklar) und auslösende Schlagzeilen
+function narrativeHtml(i, ai) {
+  const key = i.key.replace(/^nar-/, '');
+  const note = ai && ai.narratives && ai.narratives[key];
+  const head = (i.headlines || []).map((h) => `<li>${h.url ? `<a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(h.title)}</a>` : escapeHtml(h.title)} <span class="muted">(${escapeHtml(h.source)})</span></li>`).join('');
+  return `${note ? `<span class="nar-ai"><b>KI-Einstufung:</b> ${escapeHtml(note)}</span>` : ''}${head ? `<details class="nar-head"><summary>Auslösende Schlagzeilen</summary><ul>${head}</ul></details>` : ''}`;
 }
 
 // Mehrere Reihen [[t,v],...] auf gemeinsame Zeitachse bringen; optional auf 100 indexieren.

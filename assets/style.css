@@ -223,6 +223,10 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .lvl-na { background: var(--chip-bg); color: var(--ink-2); }
 .radar .rv { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
 .radar .rn { grid-column: 2 / 4; font-size: 12px; color: var(--ink-2); }
+.radar .nar-ai { display: block; margin-top: 4px; color: var(--ink); }
+.radar .nar-head { margin-top: 4px; }
+.radar .nar-head ul { margin: 4px 0 0; padding-left: 18px; }
+.radar .nar-head li { margin: 2px 0; }
 
 .tiles-compact { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-bottom: 8px; }
 .tiles-compact .tile { padding: 10px 12px; }

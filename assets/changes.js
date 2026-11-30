@@ -90,9 +90,14 @@ export function timelineEvents(history, since) {
     if (a.bubble !== null && b.bubble !== null && a.bubble !== undefined && b.bubble !== undefined && Math.abs(b.bubble - a.bubble) >= 5) add('markt', `KI-Blasen-Risiko ${a.bubble} → ${b.bubble}/100`, 1);
     for (const [k, cur] of Object.entries(b.radar || {})) {
       const old = (a.radar || {})[k];
+      // Angst-Themen erscheinen nur, solange sie aktiv sind
+      if (!old && k.startsWith('nar-') && a.radar && Object.keys(a.radar).length) { add('markt', `Neues Angst-Thema: ${cur[1].replace(/^Angst-Thema: /, '')} (${LV[cur[0]]}, Aufmerksamkeit ${cur[2]})`, cur[0] === 'alert' ? 3 : 2); continue; }
       if (!old || old[0] === cur[0]) continue;
       const worse = rank[cur[0]] > rank[old[0]];
       add('markt', `${cur[1]}: ${LV[old[0]]} → ${LV[cur[0]]}${cur[2] !== undefined ? ` (${cur[2]})` : ''}`, worse && cur[0] === 'alert' ? 3 : 2);
+    }
+    if (b.radar && Object.keys(b.radar).length) for (const [k, old] of Object.entries(a.radar || {})) {
+      if (k.startsWith('nar-') && !b.radar[k]) add('markt', `Angst-Thema abgeklungen: ${old[1].replace(/^Angst-Thema: /, '')}`, 1);
     }
     if (b.aiAt && a.aiAt !== b.aiAt) add('stimmung', 'Neue KI-Einschätzung der Lage', 1);
   }
