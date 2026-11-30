@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-30T07:48:41.501Z",
- "score": 51.7,
+ "updated": "2026-11-30T09:39:43.355Z",
+ "score": 48.8,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 8,
-   "negative": 4,
-   "neutral": 34
+   "positive": 5,
+   "negative": 7,
+   "neutral": 36
   },
   "forum": {
    "positive": 0,
@@ -15,8 +15,8 @@
   }
  },
  "stocktwits": {
-  "bull": 7,
-  "bear": 7,
+  "bull": 10,
+  "bear": 9,
   "total": 30
  },
  "headlines": [
@@ -165,11 +165,119 @@
    "comments": 0
   },
   {
-   "title": "Bitcoin vor Schicksalsmoment: Wichtige Marken im Blick - Cryptonews.net",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE02aWZOZHdaeGZsekpLaG5KaUJaR0NCS05LNW1Ea0pRLXhtZ3RIM1J3SlZEOWttMDFIaVJqYmFndmttdlI0T1dBOTZsZVhmakt4M09vOTBlWGtwVFBm?oc=5",
+   "title": "Strategy Bitcoin Kauf: 457 BTC für 29,6 Mio. US-Dollar - Cryptonews.net",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE85aHdqVHpiY3JrWlh5MXYzTUhvMjVFUnBWbW5ySEZSQlFyWmRyeVRoQlptMjdqRVBhZnlkWEs3YjZLTm0xOWl1bUwxX1VpalZSQjVtR0U2dDhwY0Jz?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin-ETFs verbuchen im Rekordabflüsse von 5.5 Mrd. USD - Crypto Valley Journal",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQYkJmLXRUU0VmaG9nQ3BYRjdYMEZQbWhQUm5qUzFoVTJINU1SRE83LWpkTlJxSUwtdkJuYmpFX2diWDFDTHVtOG5fem95dzhIRFV2QmxwNTlHT2pBbzhrcXVpc2w3WjNmT1VndWxJSEZHekR0NUZlQS1tV0xZaE5PTHMtR3d4b1VaVkNfcWlhYw?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Schwächster Monat seit 2022 droht: Bitcoin bei 59.400 Dollar, Strategy fliegt heute Abend aus den MSCI-Indizes - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNZUppUk1Kd3dGTXFZZFBlMGJ2TFhrNjU5NWJ0R0ZKV0hrVlVaMGZGVzcwWGRqY0FaOHJESkZfc0Jfd0lkeHVuTkFZRTdfc1ozc191VHRNOXRhWTBnYmxxRV94NjJEWFRGZUEzOElmOUFDdHVUd2NjMVdJakRqNkRybFY2QkIxRS15NTFSUTNNWEZWX2xTeUoyc0RYSVFMaFRNNTVCcl9NaC1yVHpiSFVPQzhMZ0dEdDhJV2d2cVJwUXliMHBycHBZTEdfTEJ3Q2ZKUjE0VjF6LTBfT1M5R20wNENKMEFucXNPajc0TzNEbHhCMVhxTWhJOE94Zkc0dnpEdkRJbXh0QQ?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin ETFs near $6B in outflows before November’s final session",
+   "url": "https://cointelegraph.com/markets/btc-etf-near-6b-outflow-november-last-session?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Bottom Still Not Confirmed as Loss Supply Hits 56%: $47.5K Key Level - Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOWFZuMG1HbWo1SVREMVV0OWNicmVBa2k3TWZibUhLLUp0NC1WeVduRlZzN1l6Vm9JZHhka21TZEJHdEhiVWxzVWRYQzRtc2pSNVdWTktKUlR6UXZGTEdJdnphRVh5bW5yUXRyOHFXUUFiUkRSY3JUak9SZG9sVkpiWjRqOEdabEFZNWZxaS1jNk56YnBWU1BaampXOGRBUVZVXzBN0gGoAUFVX3lxTE9DcHJhc19SSTdlQ1pxNnlzX3JtaTM0dWpNNFZyLWlOeGtkdTJlOHhVclRDcHE5dkxGaUpsV2htaVp4anl3V1RqaTJFVVNzWFQ0YmQ1MXJ4UkxacWYza2EyN0RRdXRsRWRXSU05SXhZWHgwc1gtYjNiU0dUeHp2elA5cEVoU2FPdnh1dEk1MXNaZEFfeGdaejhVcWlkRDNWbjZNU3ZtT0Izag?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "XRP Following Bitcoin Is ‘Frustrating,' Says Ripple Lawyer John Deaton as Ledger Nears Lending Launch - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQalM4VVVrUDh5UFFqTzNWRURudUFKcl9xdXZxd2VqaWF1ZWxORlQ2a3djYjByamNKU0hjTnpLNUMzeWt0ei1CUlI5N3VCZGN0YkZ3dmJvdGx5alUxdV9GRHp0ZHd3N1FmUFMwQnM0RnFhMFlkaEtFTVpMV2RsQWtwd3JvSjJDckZGakFGZzZNbVdyZXZuRTFMaWhCOHhPbXNXMkk3THlB?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Capital B Adds Bitcoin at Half Its Average Cost as Treasury Sinks €117 Million Underwater - BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9PbjZkajlMYTZ5MU80Y0gwS0RyTjV6Zjh0MUF6NHk5dm5SaXV3THN4djlEVUQ3UXR6RloteS1zZXROVUlvV0tLR2trNUxBRUc3dDFUODRUUFgwWS1sNk9jcHBnUjFmT1pwV2MwTm8xNVgtamNlcUE?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Clings to $60K as Jobs Report, Huang Testimony and Fed Decision Loom - BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1KS3pqVGhxakd4amQ4ZDB2WnR6WllNNDJDR0VGMnRiU1RRUkNFV1QwWkFPQzg2VjlpVmtRN2UzNVNWbWhjMEppNGtYYkNvM1ZwUHBBWTBQOEt5MDAyZ3QxeWItSC15U1NZV3J5X0dvQUNkeDlGV1E?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin: Schlechtester Monat seit 2022 - Börse Global",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1aVHNIQUJVd3o4c1k2ckQ5OUlOR19DdWptLXZocnV4VW95bXpwdUFzVnE3eGZKby1sRE9WR0NfcGYtdnVKT09LYWh3Ulpod01ucER0a0RSWlJLOTM3elFsXzh0UG5GMTNISzdpY2RMYmFQYm1BemctMmtZdXlHdw?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Falls 32%, Gold Drops 16%: Why Safe-Haven Assets Are Lagging Behind - Moomoo",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQU2ZyVW1BSGc5NE43bDNHNXZPWUs4YUltY211ckVTbWktVHdGOFg2eHdRUFd6bmlZXzd5U2hNTWxYUl82bmtnLW5TaFRGbWItRVNkbXlxSG5lV0FoOVRCNllJb2VUdG9wdW1kQVFjWmdOa3J1eDVkZlFNWmJJTV9lczl4NV9zLTRmQ01aWkw1RGpNSUVWUFkzSnU3TWI?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -1,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Liquid L-BTC Peg-Outs: Supply Shrinks 43% Amid Redemptions - Bitcoin Foundation",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVHpSNzllY21kaGFJQ3l1ZlhBYTR6OGlSNlIwX3NWckExNXNPaC0zQUlOZy1NUzJzY3NVU0NiM3pjcE9jQW5fanUtak83QmFwS3c4aGNiWXc3dHVMMEM3enpBN2hVME02WUh5QU4wQzNheDd5enVOcHZkU250RGs0cTBCbFdhNk01bzZ4c3Z0N1ZjZmNOcEVNRFNGV29NZ0NhZ0JodHMtV3B4VkE?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin treasury firm Capital B buys more BTC despite €117M in unrealized losses - Crypto News",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE12ZWVkN1JWSTJuZC1JNmxVSTRmbWVwZnhrSVktYmlhVkoySnNsOER0R1BESDJiT2V4WHhLM1NkYkgyd3Z3UUxsQTFjVkR1N19acUtZbkxsNWE0RGNBSVJaRC15TVFfX1NMejNSU2xEcmlCanpMZHI0?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Kurs: Rund 60.200 Dollar am Morgen, Krypto-Marktwert 2,09 Billionen, Angstindex springt von 11 auf 19 – wie belastbar ist die Erholung vor der Fed-Woche? - AktienCheck.de",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObi1FLU40MVVwTzZMUWFGakJwLWdMVDVYTWVWN0JxRGdQN25LY1Y5VFh6akpHMlpkMHlsdFBJZU5ZdFM0YTQ3NHF0TW5GVERfOWVUUEpDd3BKUGdiRWw5dDV1Q1FFTlM3WmNDc3drMnREV0ZqeG5QZXk2NHJHSGhEeFAwUnJUclF2TnRNdk84TzA0ZC1jMjY5ZjYtY2EtemR1d2dwZQ?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0.5,
    "score": null,
    "comments": null
   },
@@ -177,15 +285,6 @@
    "title": "Horror-November für Bitcoin Warum ziehen Anleger jetzt Milliarden ab? - BTC-ECHO",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOenJYQ296YmFmcHRaYzlUWDRsZ0V2Z2piTGpOSGEtZ0NYQ0FpSVVWdnpxVDM3Tl92b2JVakU5TG1HS18tU3RnZG9aTC1xRkxLVGxEWmdrbUs4MXdFS1JObVZtZkFFVjVHRG0xaWVMRldaSjFZT2JGcUNqN2pTMzRCY1JSV0FQVDhtbkZfbFUtbThyMGFRdjluVHhLVzhPeUZnWDEyaWVuTQ?oc=5",
    "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin Price Forecast: Can BTC find direction after eight consecutive weeks of losses? - www.tmgm.com",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPTElXb0cwcF8xREdDSE5MRGV5QzZ1VFhta3hGa3Z3YnFNeU1WbXNwclR3NkMtMlEtU0EwUFRzOTlNZUlyUlY3VS1pM0p2N0pWZ25rTWV5OGpmdU53akgtX2pBeXN0UWVfcV9qN01QWWtEUDlKbnVGX1hjYWtjNUNXWWRhUVhKc1htS2JSclA3OHJ3azZUOWliYTdkWGw3R0pucWpNR3ZheDkzeDlab0ROLW9FTWhMX01BdDUzMjRWbnBqQmQzdl9tcnJWNjhkY2pobHljdkxPQ2hDaVdjNjl2T3hnb29MT3ZpRHc?oc=5",
-   "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -206,6 +305,24 @@
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "BTC, ETH, SOL price news: Bitcoin climbs back above $60,000 - CoinDesk",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZmFPUmtwYVVxQUMwTDdEN2JDYXpGR0d6cjljeEkyZ3BRaEV6Ym1BN2Q4QmFZc19SbXNkR1ZmM2N6bUNEV0FKLWpYQmVmejlqdEhncGw5ZENJeVVob1NENDZPYVhRWFo2eHFCemsxNldyMlZTd21ROVN0SGZSUVhTNzNCYURDbkFHbWI3aG5ydWlEOEhObENLcncyVVN4WHM3VGVrQmE5a2NCZXR1OElCQzJB?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "BTC-, ETH- und SOL-Preisinformationen: Bitcoin steigt zurück über 60.000 $ - CoinDesk",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNa212YnpQMWRvZzExZ2tEa194RExtbFpheUo1eThDTmpqUzBBR3FPYjRVYWZnV3hVZm01S2lCV0F2OVNWWldqSE8xRkZ2ekZfb0JIaUV0RS1oa2FFdTROdnlVMjFZc1REOWJPSjhWaGhjYWVfN1JUc0FUeDlkbVJrcER4eDZTa2tNVUdJN3J5eUFCaDhPMGxkaGNVWDJyZWV0MXNnYkpUZEw2elBLWHdTOXk1dnBQQQ?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0.5,
    "score": null,
    "comments": null
   },
@@ -237,44 +354,8 @@
    "comments": null
   },
   {
-   "title": "Bitcoin Reclaims $60,000 as 56% of Supply Sits Underwater and ETF Outflows Hit Record $5.78 Billion - BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBmc1ZqTnAtczZmZjAxRW1Fa0g1X0l0eElWcnFJazItQzZWbnVaTF81LU54RFltb2trUXlScWc2M3RBRkdJdzNmOGlISndKR05CN3RlWXNpOVVxX0gxNTZfX21MWUZzY0ZFT2JDUWdoc05VNmNoVXc?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin-Kurs im März 2027: Drei Szenarien von ChatGPT - Cryptonews.net",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5XYWVKUWlxS0dKN3N3WVJFSDlKeGRIQVVRWWJWeDRPRVM1Z2xnRElVd2ZTbjlVcnNCU0I0ZjVEWDJFdXc4X242a3ltcEhiRkRnb0I3NFZCU3BRNDdz?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin stabilisiert sich über 60.000 Dollar – steuert jedoch auf herben Monatsverlust zu - Investing.com Deutsch",
+   "title": "Bitcoin hält 60.000 US-Dollar, steuert aber auf schwächsten Monat seit 2022 zu - Investing.com Deutsch",
    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNbUJlX3Zxcnh4ejRpdFlaVEdQUkFoRnpvbnk1TkRIcVg5LVh3MTN5VTY5WkhXdUFvVnlKNDIxak1uXzlTTGVLM1A0QXBXVnNjYmR2VUJzX3hKVi1mVzhDRXg1S0xtVmIwaW5rZi15Z2QyajB4cndTR3F1aDVsbEpiNTJ0NVI4eExTMzg4Yklfbm9xZUFsVXVZLXBNTkItRHowYXhLX2xGZFpaOXAwUFZRblpyYUVERndsUzJaSlktcUVFZERYVEE5b0dscXFXRm1wS1hPb2FMcDVxT2t2eVE?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Wie 2022: Bitcoin droht nach massivem Stablecoin-Abfluss ein weiteres Debakel - FinanzNachrichten.de",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNZ2ZVYUc1V1F6VDdyYTJvVWZwdDBFcHdOTWtwMnByTDkyQVFEM3ZXbnZPT1lDaVZJS1llZ3B2ZVNaczJnc3J5WFNPdzJ3dmFVTkFuUXVWSjlndjBudkt6a1REMzhnRGJfX0FXOVR1Y0VfTmxOdzVjN1RrMHNzY1pNWFdhUmdzeTVNM3RfZHZhdHBiSVE0RHVHT0pCc2NRYU9jek43WHhfemh0dGZSU3Y2WmlVcWtZTGUyYU9fQ212QkZ2NjNZTFdnS0RneVY5aEo5LTQ5SWJjM2t5QVBDMk9r?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Kryptokrise trifft Strategy-Aktie an der NASDAQ Jetzt wirft auch noch MSCI den Bitcoin-Giganten raus - Finanzen.net",
-   "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPdFhaYkg5bXI2Xy1BUWxmMEpPbHBwRVBMWFBESkxtOVBlLW1KUWxmMThqNGQ5Tnd1X0lSXzZCVnRaQy1sREhRb1BXRWlsRlBxMmlOU01ieHowTkNaeVV5eEh4LVZ2Z29KYW1YSldZeHl0S2JFZ3BXTndaQUlpSEtXdkdkdEt5SWNrSVNzc0hheXBYN1FFcjlvUzJSamJpRDc2RkZIRDhRTS0xakVRbGswSXdvaTRNVFpCZVdocU5hOWFmZW5zVDFCZ3hWYlJqZkc5VVQwUEkta0tRWDNaSWxYUzREbnBxQ3ZCU3VGa2tEZEtSQlBoeGNnMXF3NWNLNE5aRmk4UnJTTHdTdmNMY3c?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -296,87 +377,6 @@
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin price reclaims $60K as analyst eyes $72K rally while 56% of supply remains underwater - Crypto News",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBMcFVKQ3BYaXJINlhkZ1prTmZyYzliRThESmc4UTVqcElJMkpTZkIwYVVZazd4bW1iaTd3ci1yRThEaW9XWE5ocDhyYnI5Y29ULUk0ZEFSOXVJUFRTTEZjbE1TY0tYelI3THJPaXRPR0RLZWxJUVB6MDJn?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 1,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin ETFs bleed $1.64 billion in a week as November outflows set a record - TradingView",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOYUhUSHEzM0hhaGN6dXBrX2FxS0QxZkZjTGh1RnhuYUEwUGMyM3ZFV0Q5Uk83SkdYUHYwQUZHWjRsVmxQVE8yQzBidlBOdEp3ZWFpdDVDLUswWFhIRGlVMmRSM0RJZTdyVGxwd1F2S0NiQ2UzdHdEZkY1WnVuY0tGUE1JNmVSVDBsUFlselE2elo3ZFZ0TU5IUlRzZlBraHl5dVBpWHFQLWs1TkhzRUJsNUVqV1RCRFhBRXNyOHBSSDVzcTRDV1IyR2p6Sk1XdGM0OVRWc2xraw?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Trump Media Adds 1,510 BTC as Noteholders Near $1B Repayment Option - Bitcoin Foundation",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRzFWOXhkUXNOMjRJQVpocXZVQzR4ZHhuT0Y4QWJnakZFZk00WTBPSWUwem5FVXhZQ192aGhITDk1TnhnOFBKYXExVmNzS0tTSHBYdXpNWTVuTkp6Z0poWnJBY1lJUWpBSHdoTjBZRGN4MzBkdmtGMGFEVFhhZWRsWGhtb2RaUmtEV19qQkswQWV1Rlp0U3hQS09YMTM4LWtsdkthZmJoeWdlMHFMODdR?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin Kurs: 60.000 Dollar zurückerobert, aber 22 Prozent Minus im Monat – trägt die Short-Abdeckung oder kippt der Montag erneut? - AktienCheck.de",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbmJaSUdpdGh5THZobFRSY2V4TnZBTFI1a1pmUHRXZkZ6T3FTc3hoSHpjajJyTG9OWi1YRHgyVk03WHJCcUpydWhBVXE5cGFLc1picXRuZDdBc3JKckdkZXpWTlFTX25pWFluT3lVRGpvU3FNNko5TjFGTEFlVEJRSmtFNmtYamluU1FxbURvV2d3STNnQ1YtdS1KUEUzQ2RKVzV6M2tlZUs4WWhaUUE?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin climbs back above $60,000 as AI stocks rebound - Crypto Briefing",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE44Nm5vaDI4LU5NcTdpakdSLXNDWk5LWnVTVlMzY0tuV1g4NWctY3FSU3FmS3h3SlRXLXFUaFNpMnNDMXA4OGJSdXoyZnZ0dV8yQTkxV05YbVlXUGxkdHUxX3dPOHVTUFpySjdmN1hSWVVZUUVxRzIwVWp3?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 1,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin climbs back above $60,000 as AI rebound lifts Asian stocks",
-   "url": "https://www.coindesk.com/markets/2026/11/30/bitcoin-climbs-back-above-usd60-000-as-ai-rebound-lifts-asian-stocks",
-   "source": "CoinDesk",
-   "kind": "news",
-   "tone": 1,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "BTC, ETH, SOL price news: Bitcoin climbs back above $60,000 - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZmFPUmtwYVVxQUMwTDdEN2JDYXpGR0d6cjljeEkyZ3BRaEV6Ym1BN2Q4QmFZc19SbXNkR1ZmM2N6bUNEV0FKLWpYQmVmejlqdEhncGw5ZENJeVVob1NENDZPYVhRWFo2eHFCemsxNldyMlZTd21ROVN0SGZSUVhTNzNCYURDbkFHbWI3aG5ydWlEOEhObENLcncyVVN4WHM3VGVrQmE5a2NCZXR1OElCQzJB?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "BTC-, ETH- und SOL-Preisinformationen: Bitcoin steigt zurück über 60.000 $ - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNa212YnpQMWRvZzExZ2tEa194RExtbFpheUo1eThDTmpqUzBBR3FPYjRVYWZnV3hVZm01S2lCV0F2OVNWWldqSE8xRkZ2ekZfb0JIaUV0RS1oa2FFdTROdnlVMjFZc1REOWJPSjhWaGhjYWVfN1JUc0FUeDlkbVJrcER4eDZTa2tNVUdJN3J5eUFCaDhPMGxkaGNVWDJyZWV0MXNnYkpUZEw2elBLWHdTOXk1dnBQQQ?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Top 3 Price Prediction: Bitcoin, Ethereum, Ripple – BTC, ETH and XRP attempt to stabilize as recovery remains fragile - FXStreet",
-   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQQjRDY1NtQmdTNTRkdTV1djZxdUMwc0xMbXdfZThVcTVuOWc3S3AyNmZVVkFvOFA4RFNkLWtQaGhpWk8tVFo5a2QybXRpQkxzNGdpOUJodFRRTXVPdTFHUjZEZUZvZG5aNTRjbHFXQ25UaUp1UWlxQnNoQnFlZkVndHhmU0NyN0wtV1I3R3g2QjJVX2lUY1p6SXluWWtIWnBvMVotaDBvM0hRMEFTOUVBX296UEtEZ2ZUU2duWjZpZzN0VVcxUDZpUVVMUkg3OHhFVmEtbmFYRzZIemRleFo0b3U4VlVzT2hYazQ5bXVPVFhJTmRMYWJrM3UzZGlhX2lm?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0.5,
    "score": null,
    "comments": null
   }
@@ -427,7 +427,7 @@
   {
    "name": "Bitcoin Magazine",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null
   },
   {
@@ -439,7 +439,7 @@
   {
    "name": "Cointelegraph",
    "ok": true,
-   "count": 0,
+   "count": 1,
    "error": null
   },
   {
@@ -451,13 +451,13 @@
   {
    "name": "Etablierte Medien (DE)",
    "ok": true,
-   "count": 5,
+   "count": 3,
    "error": null
   },
   {
    "name": "Etablierte Medien (EN)",
    "ok": true,
-   "count": 12,
+   "count": 15,
    "error": null
   },
   {
@@ -501,6 +501,13 @@
   "mainstream": {
    "items": [
     {
+     "title": "China’s Xi Jinping to host North Korea’s Kim Jong Un in state visit",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVlU0akRKLTNoSzJjTS11RG5EQnhDN3BmTjY5ZE9mRVB3WWg4S0Z4dEdOb1RKRFBERUFGVXVhOU5xNFNmc0F2UE5PZFZnVS1kaWFQUUtXM0M1Vk9odVhmRnpPcVMtaVkwSGVPeldaYnp3VHY1aGk0NzlMb1lnVzVyMkxudnZKR3pubEZLYl9ZTHlzNXJkeFFKOFJsM2NJV281RHc?oc=5",
+     "source": "AP News",
+     "date": 1796025600000,
+     "tone": 0
+    },
+    {
      "title": "Wie ETF-Anleger mit Markowitz den MSCI-World zähmen können",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNMnpvOGxhVE1YTDVTaGR1amFhUkVxREtTNDVGdlBhd1F2MnFBSFdZSnVWRWN3ZHZBVFZvX2R3Q2dVSDQwVFRDRlkwUUdja1ZRSS1wNHFWUG1mV1FaUWUzOEk0WFFNbTBzZWlLdC1Ua1R6Smg3YnlmbWVUZTIyZ0labjBQeTQ1bW9Id194clZRV1FfZFo2Q19INlF5UV9DNGtMTTQ1THdGV3lCenNwYVRhT1h1enBCdlVu?oc=5",
      "source": "FAZ",
@@ -511,7 +518,21 @@
      "title": "Asian Stocks, Nasdaq Futures Rise With AI in Focus: Markets Wrap",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVHNvMndKSWJRSklyMW01NmZlOVVfRkVyR05HS0pvT3VEVzNldmM1dmc3UG5vQV94S2F2SkVDVWZrdHBnZXNFQ3hwNVFEZjZjbTBXOVR0dTdQOXlfVDdXTmFyd2hoRThFVlNkX2tfb3hrV0hGU2Y4TFFFRXNaa1NaZG93TGdybFlvZnl4WHhERjdKdXVV?oc=5",
      "source": "Bloomberg.com",
-     "date": 1796015040000,
+     "date": 1796022000000,
+     "tone": 0
+    },
+    {
+     "title": "China manufacturing contracts as weak domestic spending offsets export demand",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNbG1qUEl0NVcwaTdBNy11cHlTdzE5M2Nyemk1NUhkd0lPc0VheHdoZW9XQnJDVzBVWnJGSGwyM2N1b0QzSE1aV3c2S3hMNFdoYTI5WHFzeUlvRmRCbU1kQndfUHpGM3ZBc2ZsdXZKcU9kTUhfQWhTR0Z1b21iNU8ydVVRX0tMQjM3Mkh4aS0zWjVSSTZvc1dibQ?oc=5",
+     "source": "AP News",
+     "date": 1796019120000,
+     "tone": -0.5
+    },
+    {
+     "title": "Bank of Japan’s Governor Signals Possible December Rate Hike",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdkNuajZBc2cyeUgxS0swNVI2NkpkRVJ5SUNUSFc1cUNuaDdhdUtERjduZjVDMHZpb3BZWXFwZnp0MmlZUnhQalR5a0w5bXJKYTJoaVJVRUhJcUxpTVAtLXVWdXdNS0RVdG40YjcwMlRkZTNmbkN4djNFSGlrc2tESy1yMzhVNEpDUFBkeDdPQ0k1d2diRzJPUi1KQ0hNNlBmY0Uw?oc=5",
+     "source": "WSJ",
+     "date": 1796018220000,
      "tone": 0
     },
     {
@@ -522,11 +543,11 @@
      "tone": 0
     },
     {
-     "title": "China’s Xi Jinping to host North Korea’s Kim Jong Un in state visit",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVlU0akRKLTNoSzJjTS11RG5EQnhDN3BmTjY5ZE9mRVB3WWg4S0Z4dEdOb1RKRFBERUFGVXVhOU5xNFNmc0F2UE5PZFZnVS1kaWFQUUtXM0M1Vk9odVhmRnpPcVMtaVkwSGVPeldaYnp3VHY1aGk0NzlMb1lnVzVyMkxudnZKR3pubEZLYl9ZTHlzNXJkeFFKOFJsM2NJV281RHc?oc=5",
-     "source": "AP News",
-     "date": 1796003113000,
-     "tone": 0
+     "title": "Gold’s Rebound Likely to Remain Uneven",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZGJaOVkxU0lHc2gxT004N2tYSnBaTUJIWU1RUEpPa3ltMVFtM1U0SXVITVl0dWZoSjQwZmREMlFoTksxZlJqdk9vVTYyb1N0T0VGb0JNQ2dsQ0xyWnRmVGV5ZTdYaEhpaV83Q3pteHkwTnNFRXdFUnNsUnhPX0t5VGU3N0J2TVgtTFY4MXV0am1IeGViT1dUTHZn?oc=5",
+     "source": "WSJ",
+     "date": 1796001300000,
+     "tone": 0.5
     },
     {
      "title": "Pakistani and 2 Chinese astronauts return to Earth after China’s first space mission with foreigner",
@@ -550,17 +571,17 @@
      "tone": 0
     },
     {
-     "title": "White House downplays security risk of Jensen Huang's affair as the Nvidia CEO heads to Capitol Hill",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZk92RnVGZkdJRE1sbTZnQUlKRFdXSE1jc19RZGt6VGZZaWEwZ1UzUTdyb3dhOEZUakVNTG5VekluYVowOC16QTd6RzJoV2xkWDRIb3ZydjlZMkgzTFhjWjRxRE1ESllieDJhZU80aUZLZFFnSjdFa0prT0dzOXk5dVVGTVZoQW91eTFka1RDT283RVdPc3g4eUlNelZXdEpyZE8w?oc=5",
-     "source": "AP News",
-     "date": 1795993080000,
-     "tone": -0.5
-    },
-    {
      "title": "Vance joins Trump for a rare round of golf in Florida ahead of a week focused on Nvidia",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNWgwUmEtY29MOHZaUmtUbWZUR28xQVB1UUpPX2dBZ3I2UXdoZndiT05UXzcyWnV5bUlUOEtCU0RtRk9lWVdzQWlLNGlsVzdocTVNT3Z3NDZPX2xKLTY2VjlncUd6UGZmMzRJOWdab3F2NGg1dnh5THViVzFraDhRSjFMZkVWNXZWdGZWcDlxaWtzb2NsZVVjQ1VNeGw2dw?oc=5",
      "source": "AP News",
      "date": 1795989420000,
+     "tone": 0
+    },
+    {
+     "title": "Opinion | Huang 2.0, AI Stocks Yo-Yo, Oh My",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzdlhETXluXzBZV0ttaHUzb0QtTk9SV3IzT1ItMGpha1hwb1c5Nl9kMjBHTmotX2otQ01GeGM0OXRaelBhNFpOakRuNEl1MndaWGlEWGJ5ZkxJNFZod3JmZ3RNaDFLdkZQRl9wUGZsMFlTS0FjQWhz?oc=5",
+     "source": "WSJ",
+     "date": 1795984020000,
      "tone": 0
     },
     {
@@ -571,16 +592,9 @@
      "tone": 0
     },
     {
-     "title": "Zinsen: Was der größte Zinsschock für die Märkte wäre",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQVmZKdml5MjJnVHBnc3FRdE1LdWFqanVNYnVjZ1Z2eVhQRlFRQk1XTkZ1ck9mYzk0MVlwM0tqRUxIcXh3bVNCdjNQWVlOTGItdzBMTlNoQkh5NFE0QXFzNmRSOXFSRkNLNG02UjkxYW5hSUxoVnVMZU9JMHNTX184TFFiVXZQRkZrTUstcUUyeDlVN05CTTUzQUZDZW1MMTZRUXBYQjdKNUZ1Y3RSWkY3bU1BeDJFSUVKYk15d1ZLU3hsRzdlcW13UHBpY0g3M01Y?oc=5",
-     "source": "Handelsblatt",
-     "date": 1795962480000,
-     "tone": 0
-    },
-    {
      "title": "Trumps’ Crypto Token Sinks 50% as Billionaire Ups Attack",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd0hoekpQejZBQm1kR3pDUGRUYVBMZlhjb1EyTnpNWkxNVWpPeVlDQ2Q5VHphSTVrX0IzMzhqMThBTFR0aGd5SjB3X3Z1d1ZJbFpYeGIwRGRzUTdjc1BmU3FBUW9UaEZ0WkYtc09RVENzelJhZTVzTU1aNG15UXh0eEtqX0lNQWVlaHBfRk1QR3ZGVllXZms2R25EV01Mc0J6RDhMYVRaMjJWMlZTdlJGdzluTkw?oc=5",
-     "source": "Bloomberg",
+     "source": "Bloomberg.com",
      "date": 1795897645000,
      "tone": -0.5
     },
@@ -606,29 +620,22 @@
      "tone": 0.5
     },
     {
-     "title": "Börsen: Chinas Tech-Aktien legen nach Stützungszusage kräftig zu",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxONy1mWkFpLWRaTS01V25nS0tVQ2JfX0c5NW1vLUxTN2E0eHJLSm4xUEVhWDdKRTJPSlR6a01XUjR1VFhZUnNJVWh2dVpDTXV1YXFpMUVlcDhzaGY1Q2dWZjE5WDlRVHJuT1hqeTJfdnB1UWlQQ1dPczJVZUNHaWt5NFhzRDNCbTVWNmNuNXh1RDY4WEptRjVHdXpzU253bkZ3NVF5aWF6LUVINUlnVmtzSVFCRW1Cd0FCUk43WkZvX2ZRNjlYRURCWWNn?oc=5",
-     "source": "Handelsblatt",
-     "date": 1795769232000,
-     "tone": 0
-    },
-    {
-     "title": "Stock Bulls Stir Again After Weeks of AI Anxiety",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZ3VCeHg2b05tdzhRRmprOEUxTWJBQ2VHRWNyT0MzZW1sTVk2RVZBeGoyWVc2QkNBdGstbnlRS3VrOEtMT3hEcE02UjZsYmRLdjJwcTJ6c0t0dUZtbjRmNUotSU9qZ01OODJJLUpaTjN3RzI4cS1xQUhQb1hlN2NBa2tYcFFkMUF3SlExRVMybmZ4Xy0tSXp5am1McGVnOHFGR21xLQ?oc=5",
-     "source": "Bloomberg.com",
-     "date": 1795766400000,
-     "tone": 0
+     "title": "Stock Futures Jump as AI Trade Set for Rebound",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNS0hzcmlIem9tcHVGU25zUE1LcVowbGZnWjA4NXgzVkt3Z1hUSDdYR0tUazluNXpjQlA0V3dPX1ZabGdBZ0xRTTBRbE5SUHd2TS1rQW8yTk55U3RCeloxdk1HeXdNMnBVeG5pV2xBTFZOTm9zcEFEdUNuVjNCOENYU29sYkRjc1psS3FFeGlIbEZIbmtQ?oc=5",
+     "source": "WSJ",
+     "date": 1795787160000,
+     "tone": 1
     }
    ],
-   "positive": 1,
+   "positive": 3,
    "negative": 3,
-   "neutral": 13,
-   "score": 47,
+   "neutral": 12,
+   "score": 51,
    "topics": [
     "KI/Tech",
     "China/Geopolitik",
-    "Notenbanken/Zinsen",
-    "Inflation/Geldentwertung"
+    "Liquidität/Banken",
+    "Notenbanken/Zinsen"
    ]
   },
   "alternative": {
