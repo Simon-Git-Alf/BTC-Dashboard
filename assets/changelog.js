@@ -2,6 +2,10 @@
 // important: true markiert Änderungen an der Kauflogik oder an Empfehlungen.
 export const CHANGELOG = [
   {
+    version: '1.10', date: '2026-11-30', title: 'Angst-Themen automatisch erkennen',
+    items: ['Risiko-Radar erkennt selbstständig, wenn ein Sorgen-Thema plötzlich viel Aufmerksamkeit bekommt (Kryptografie/Quantenrechner, Hacks, Verbote, Stablecoins, Zwangsverkäufe, Protokoll-Fehler)', 'Gewichtung nach Aufmerksamkeit: Zahl der Quellen in 24 Stunden im Vergleich zum Normalwert, Reichweite über Watcher Guru und große Wirtschaftsmedien', 'Das Thema erscheint nur, solange es aktiv ist, mit Kursreaktion seit Beginn, auslösenden Schlagzeilen und KI-Einstufung (berechtigt, übertrieben, unklar)', 'Springt ein Thema neu auf Alarm, gibt es sofort eine neue KI-Einschätzung', 'Verlauf zeigt neue und abgeklungene Angst-Themen'],
+  },
+  {
     version: '1.9', date: '2026-11-30', title: 'Veränderungen klar sichtbar',
     items: ['Oben: Kurzfazit der KI, Top 9 Meldungen nach Relevanz (mit „neu“ und Bedeutung für Bitcoin) und Verlauf seit dem letzten Besuch', 'Neue Sätze in den KI-Einschätzungen sind markiert, weggefallene einklappbar', '„geändert“-Markierung an Bereichen mit Veränderungen', 'KI-Einschätzung etwa dreimal täglich statt einmal'],
   },
