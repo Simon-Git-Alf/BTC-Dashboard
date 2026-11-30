@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-30T05:25:26.867Z",
- "score": 61.9,
+ "updated": "2026-11-30T05:51:41.739Z",
+ "score": 59.4,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 9,
+   "positive": 8,
    "negative": 8,
-   "neutral": 29
+   "neutral": 30
   },
   "forum": {
    "positive": 0,
@@ -15,8 +15,8 @@
   }
  },
  "stocktwits": {
-  "bull": 15,
-  "bear": 1,
+  "bull": 13,
+  "bear": 2,
   "total": 30
  },
  "headlines": [
@@ -165,6 +165,24 @@
    "comments": 0
   },
   {
+   "title": "Bitcoin Kurs: 60.000 Dollar zurückerobert, aber 22 Prozent Minus im Monat – trägt die Short-Abdeckung oder kippt der Montag erneut? - AktienCheck.de",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbmJaSUdpdGh5THZobFRSY2V4TnZBTFI1a1pmUHRXZkZ6T3FTc3hoSHpjajJyTG9OWi1YRHgyVk03WHJCcUpydWhBVXE5cGFLc1picXRuZDdBc3JKckdkZXpWTlFTX25pWFluT3lVRGpvU3FNNko5TjFGTEFlVEJRSmtFNmtYamluU1FxbURvV2d3STNnQ1YtdS1KUEUzQ2RKVzV6M2tlZUs4WWhaUUE?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Strategy Aktie: Heute um 22 Uhr fliegt Saylors Bitcoin-Maschine aus dem MSCI USA – wie viel Druck bleibt nach dem Schlussgong? - AktienCheck.de",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZC1IdHpMMlBZLXRfWjk0cUpTZUNxV3hYVV9mVFVKVGJMSmE2VGZHOU96NFFjekRRZGFDaEpRWWFUaUpILUNuUU1sYVVPUmJtMm1IT2tIWXRscnRoTmZIMHFSYWM3ZVFUY1djbzVRNEg4MVpoTUNiWnFzVmI0cnVzSnFxZEM5dmJFRThUMXI1MDVuVTVVMldGejh5Ukc3ekdnZ1p0WHU0d0ZjNUVBZGxv?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Bitcoin climbs back above $60,000 as AI stocks rebound - Crypto Briefing",
    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE44Nm5vaDI4LU5NcTdpakdSLXNDWk5LWnVTVlMzY0tuV1g4NWctY3FSU3FmS3h3SlRXLXFUaFNpMnNDMXA4OGJSdXoyZnZ0dV8yQTkxV05YbVlXUGxkdHUxX3dPOHVTUFpySjdmN1hSWVVZUUVxRzIwVWp3?oc=5",
    "source": "Google News (EN)",
@@ -174,11 +192,11 @@
    "comments": null
   },
   {
-   "title": "Bitcoin climbs back above $60,000 as AI stocks rebound - TradingView",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbHE3RkVfNTI3S2xMdGYzQU12UmFBaUNWVHlBWUxSc2xKeFBuSHBfUHlTS0p5NFBFbVlNRGZ2aUhjZ3ktWElIMXNfOUlyMG1FVWh1VlpUd0V5N1JlODVIVHR3N2RpMkZfQnFsRVJGNEZQQldHVmdxblFYaVBGd2U5cUJSUmZxS3NxckM5MjkzRkF2Y1lxMC1qVmI5SC1Oc3Vzb3NqOWhLdnRfaEhHcFZfRWpSazZWcGl4LUE?oc=5",
+   "title": "SHRINCS Bitcoin Signature: 131 Pages, Zero Activations - shattered.io",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcENidzgtdklXSi01VFQwVnUzREtOZjJ4SXdtaGEteEVuX1JuVmFtRExnRUpjUWJsQnMyRko0SGRtTkJVeU91bnFId21nazFMVE45M19SZDF3R3Nudy1vVU1qZUpSbG41d2RhZHRWMWNTdkkxRHA3N2dKX0JfOFNxTGNtRlpFSUM0WWNTV1Y1SjdOSC1PTkxZVQ?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
-   "tone": 1,
+   "tone": 0,
    "score": null,
    "comments": null
   },
@@ -345,15 +363,6 @@
    "comments": null
   },
   {
-   "title": "Strive-CEO deutet Bitcoin-Kauf mit „Infinity“-Chart-Post an - CoinMarketCap",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNV0ZnOXNCclRpem1IdEVlM1hNVzRSVnJ5ejRZRFN2eXM1bXBuNnpBamk2T0p4bS1vS0VYeFNhMllwLS1QY2dlQVY0cmlySjVjM0ljNkFzV3BycG5USGIzV1dTc1pHV3BSTlFjVGh1bUlXT0w5UlMybDlqUU1BenlFMExiRHE?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Where Will Bitcoin and Cardano Be in 3 Years? - Yahoo Finance",
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNd3ZFTDhDeTI0VDF3NFN3dlY0V1FBRFowS1ItNFRnNjJLdllBTmJIaWpoSlNqS2ZvYXA3VW1yVGlUR0VVR19lb3ZnbFdEU0E5QUtBbHVsQ19tUzJ2VUpJaVh1ZWRhLXl0b0RYUFE5SG9lUERJalFhelZ5N3dTZG9DWG9LbHNubVBPVEFBNWpLMTJHQmZ6UjdHaEdB?oc=5",
    "source": "Google News (EN)",
@@ -366,15 +375,6 @@
    "title": "Where Will Bitcoin and Cardano Be in 3 Years? - 24/7 Wall St.",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQODBmdnVkckctLXVrNHdOSG5PUmNKQWlGUllVLWVuY3BaSklxNThvVUJfY1B2b1p5SHlhNVUxekZGWUFTY2lTT3d5c3pxWlA0UHBBT0J6OXdKUThDa0lXVTR0VmlXc05RTXRjYmdSZUt5NHNnbXhPTWo4RWthQlhpYXFoQTZEaUJncS1aOTBNemExRDNVSGZsTEs4VnVKaWFhYWhFMWRB?oc=5",
    "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bringt der Wahlsieg der spanischen Rechten einen krypto­freundlichen Kurs für Bitcoin? - BeInCrypto",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5uUDlIRU9DNWV6TTVHRmVMVTRfb0ZVVElSeFpSOXFFbnNhTmlnZnczTHUtRUJfTDFnUVRNRldnNi1uS1NNdVJrODRLU2Zxbld3VUotdFUwdk1lamV5U0g4ekNNeGpIa2RYUkp1MjNqcElldm9nMVE?oc=5",
-   "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -451,7 +451,7 @@
   {
    "name": "Etablierte Medien (DE)",
    "ok": true,
-   "count": 4,
+   "count": 2,
    "error": null
   },
   {
@@ -571,13 +571,6 @@
      "tone": 0
     },
     {
-     "title": "Zinsen: Was der größte Zinsschock für die Märkte wäre",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQVmZKdml5MjJnVHBnc3FRdE1LdWFqanVNYnVjZ1Z2eVhQRlFRQk1XTkZ1ck9mYzk0MVlwM0tqRUxIcXh3bVNCdjNQWVlOTGItdzBMTlNoQkh5NFE0QXFzNmRSOXFSRkNLNG02UjkxYW5hSUxoVnVMZU9JMHNTX184TFFiVXZQRkZrTUstcUUyeDlVN05CTTUzQUZDZW1MMTZRUXBYQjdKNUZ1Y3RSWkY3bU1BeDJFSUVKYk15d1ZLU3hsRzdlcW13UHBpY0g3M01Y?oc=5",
-     "source": "Handelsblatt",
-     "date": 1795962480000,
-     "tone": 0
-    },
-    {
      "title": "Trumps’ Crypto Token Sinks 50% as Billionaire Ups Attack",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd0hoekpQejZBQm1kR3pDUGRUYVBMZlhjb1EyTnpNWkxNVWpPeVlDQ2Q5VHphSTVrX0IzMzhqMThBTFR0aGd5SjB3X3Z1d1ZJbFpYeGIwRGRzUTdjc1BmU3FBUW9UaEZ0WkYtc09RVENzelJhZTVzTU1aNG15UXh0eEtqX0lNQWVlaHBfRk1QR3ZGVllXZms2R25EV01Mc0J6RDhMYVRaMjJWMlZTdlJGdzluTkw?oc=5",
      "source": "Bloomberg.com",
@@ -613,13 +606,6 @@
      "tone": 1
     },
     {
-     "title": "Börsen: Chinas Tech-Aktien legen nach Stützungszusage kräftig zu",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxONy1mWkFpLWRaTS01V25nS0tVQ2JfX0c5NW1vLUxTN2E0eHJLSm4xUEVhWDdKRTJPSlR6a01XUjR1VFhZUnNJVWh2dVpDTXV1YXFpMUVlcDhzaGY1Q2dWZjE5WDlRVHJuT1hqeTJfdnB1UWlQQ1dPczJVZUNHaWt5NFhzRDNCbTVWNmNuNXh1RDY4WEptRjVHdXpzU253bkZ3NVF5aWF6LUVINUlnVmtzSVFCRW1Cd0FCUk43WkZvX2ZRNjlYRURCWWNn?oc=5",
-     "source": "Handelsblatt",
-     "date": 1795769232000,
-     "tone": 0
-    },
-    {
      "title": "Meet the rising mayoral candidate in Taiwan who’s also sanctioned by China",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZ0tsMjNfSi1fbVBpV3ZtNmRiYzhNMmZsbUh4dThyNXotSEd6Q0hldlY4bWYyUWdmb055bm83RmF6VFpZYjl5OHh2bnkyNkRmbThDV1lobXY3Qm5NRElfNDRNYXk2Ni1pVDlDZy1zRjdMaFE3c2d4bFh4WkZLMXZWTkRJc2hCci1PMU9vNnVvZjBjREkzRlUtSmx3?oc=5",
      "source": "AP News",
@@ -636,13 +622,13 @@
    ],
    "positive": 3,
    "negative": 2,
-   "neutral": 14,
+   "neutral": 12,
    "score": 53,
    "topics": [
     "KI/Tech",
     "China/Geopolitik",
-    "Notenbanken/Zinsen",
-    "Inflation/Geldentwertung"
+    "Inflation/Geldentwertung",
+    "Gold/Sachwerte"
    ]
   },
   "alternative": {
@@ -888,9 +874,9 @@
  ],
  "ai": {
   "model": "claude-opus-5-5",
-  "statement": "Die Nachrichtenlage wird vom Absturz des Trump-nahen Projekts World Liberty Financial (WLFI über 60 % in einer Woche, Betrugsvorwürfe von Justin Sun, Entkopplung von USD1), dem Rekordabfluss von 5,5 Mrd. $ aus Bitcoin-ETFs im November und dem MSCI-Ausschluss von Strategy dominiert. Der Fear & Greed Index von 11 passt zu den technischen Indikatoren (RSI Tag 31,7, Mayer Multiple 0,85, Score 13, stark überverkauft). Das neutrale Textsentiment von 50,4 und das bullische Übergewicht auf Stocktwits (16 zu 8 bei 30 Beiträgen) widersprechen dieser extremen Angst jedoch. In den nächsten Tagen sind die in Foren genannte Marke von 61.000 $, die Reaktion auf den MSCI-Ausschluss am Montag und weitere ETF-Flüsse entscheidend. Wettmärkte sehen den Kurs am 1. Dezember nur zu 61,5 % über 60.000 $.",
-  "macro": "Das Risiko eines weiteren Einbruchs der KI-Blase steht bei 67 von 100, die Phase lautet „Ausverkauf läuft“ bei einer Fallhöhe von 52,4 %. Bei einer Korrelation von 0,52 zum Nasdaq ist eine Ansteckung für Bitcoin plausibel. Schlagzeilen berichten über mögliche verschärfte US-Exportkontrollen für Nvidia- und AMD-Chips nach China. Halbleiter reagierten deutlich (Halbleiter-ETF minus 22,9 %, Nvidia minus 30,1 % in einem Monat), während chinesische Large Caps nur 1,5 % nachgaben. Die stärksten Warnsignale sind die japanische Zehnjahresrendite von 2,76 % (Alarm, vor einem Jahr 1,66 %), die US-Rendite von 4,85 % und der Bitcoin-Kurs, der 19,6 % unter dem Strategy-Einstand von 75.446 $ liegt (851.305 BTC, Aktie minus 58 % vom Hoch). Der Yen zeigt bei 159,55 je Dollar keinen Aufwertungsschub, breite Kreditspreads und Stressindizes sind unauffällig, allerdings melden Schlagzeilen Anleiherenditen von bis zu 18 % bei CoreWeave. Wettmärkte preisen für 2026 einen Rückgang unter 55.000 $ mit 54,5 % und unter 50.000 $ mit 28,5 % ein, über 100.000 $ dagegen nur mit 1,5 %.",
-  "media": "Etablierte Medien (Tonalität 56) betonen Anleihen, Notenbanken und eine Stabilisierung, etwa mit „Bitcoin Bounces“ oder „Stock Bulls Stir Again“, und berichten über WLFI überwiegend als Kursmeldung. Alternative Quellen (Tonalität 48) setzen auf Geldentwertung, Gold und Regulierung und rahmen KI teils als Kontrollverlust oder Fehlbewertung. Dort stehen außerdem die US-Haushaltslage, Kapitulationssignale bei Bitcoin und Galaxys zurückgezogene bullische Prognose im Vordergrund.",
-  "generated": "2026-11-29T18:49:38.573Z"
+  "statement": "Die Stimmung ist ängstlich: Der Fear-&-Greed-Index steht bei 19, eine Schlagzeile meldet sogar 10, und dominierende Themen sind das Monatsminus von 22 Prozent, Rekordabflüsse aus den ETFs von 5,78 Mrd. USD im November, der Kurssturz der Trump-Kryptoprojekte und eine unbestätigte Aussage von Musk über geknackte RSA-2048-Verschlüsselung. Diese Angst passt zu den technischen Indikatoren (RSI Tag 29,6, Mayer Multiple 0,84, Zone stark überverkauft). Das mittlere Text-Sentiment von 59,4 und das bullische Übergewicht bei Stocktwits (13 zu 2 bei nur 30 Beiträgen) widersprechen ihr jedoch. In den nächsten Tagen sind die Rückeroberung der 60.000 USD, die in Foren genannten Short-Liquidationszonen bei 60.646 und 61.188 USD, die ETF-Flüsse und die Kursreaktion nach dem MSCI-Ausschluss von Strategy entscheidend.",
+  "macro": "Das Modell sieht die KI-Blase in der Phase „Ausverkauf läuft“ mit einem Einbruchsrisiko von 67/100 und einer Fallhöhe von 52,4 Prozent. Bei einer Korrelation zur Nasdaq von 0,52 würde ein weiterer Rückgang der KI-Werte Bitcoin wahrscheinlich mitziehen, die aktuelle Erholung über 60.000 USD wird in den Schlagzeilen ebenfalls dem KI-Rebound zugeschrieben. Im Chip-Konflikt erklärt Trump, China solle keinen Zugang zu Nvidias Blackwell-Chips erhalten, zudem stehen verschärfte Exportkontrollen im Raum. Getroffen wurden vor allem die Chiphersteller (Halbleiter-ETF minus 22,94 Prozent in einem Monat, Nvidia minus 30,13 Prozent), chinesische Aktien dagegen kaum (FXI minus 1,45 Prozent). Der Alarm bei der 10-jährigen Japan-Rendite (2,76 Prozent nach 1,66 Prozent vor einem Jahr) sowie USD/JPY bei 159,49 halten das Risiko eines Abbaus von Yen-Carry-Trades am Leben, ein abrupter Yen-Anstieg ist in den Daten aber nicht zu sehen. Strategy hält 851.305 BTC zu durchschnittlich 75.446 USD und liegt damit rund 20 Prozent im Minus, die Aktie notiert 58 Prozent unter dem Hoch, und der MSCI-Ausschluss bringt laut Schlagzeilen 1 bis 1,6 Mrd. USD Verkaufsdruck, während Saylor weitere Käufe andeutet. Die breiten Kreditindikatoren sind unauffällig, aber im KI-Kreditsegment preisen Swaps laut einer Schlagzeile eine Ausfallwahrscheinlichkeit von 68 Prozent für CoreWeave ein, die Anleiherenditen liegen bei bis zu 18 Prozent. Dazu kommen eine 10-jährige US-Rendite von 4,85 Prozent, ein VIX von 23,81 und Staatsschulden von 121 Prozent des BIP. Die Wettmärkte sehen für den 2. Dezember nur 53 Prozent Wahrscheinlichkeit für einen Kurs über 60.000 USD, für 55.000 USD noch in diesem Jahr 55,5 Prozent und für einen Kurs über 100.000 USD lediglich 1,5 Prozent.",
+  "media": "Etablierte Medien (Tonalität 53) erzählen vor allem eine Geschichte vom KI-Handel und seiner Erholung, von Geopolitik rund um China und von Einzelereignissen wie dem Absturz des Trump-Tokens oder der Bankpleite von United Fidelity. Alternative Quellen (Tonalität 47) setzen dagegen auf Inflation, die Fed-Bilanz und die US-Schuldenlage und behandeln die Bedrohung der Kryptographie durch KI als akutes Thema. Bei Bitcoin selbst berichten sie über Kapitulationssignale und zurückgezogene bullische Prognosen, wo etablierte Medien eher von einem Rebound über 60.000 USD sprechen.",
+  "generated": "2026-11-30T05:52:07.525Z"
  }
 }
