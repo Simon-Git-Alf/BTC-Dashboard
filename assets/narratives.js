@@ -5,7 +5,7 @@
 
 export const NARRATIVES = [
   {
-    key: 'crypto', label: 'Kryptografie/Quantenrechner', base: 4,
+    key: 'crypto', label: 'Kryptografie/Quantenrechner', base: 8,
     query: '(bitcoin OR crypto) (quantum OR encryption OR "RSA-2048" OR ECDSA OR cryptography)',
     re: /quantum|encryption|rsa-?2048|ecdsa|cryptograph|verschlüssel|quanten|post-quant/i,
     scenario: {
