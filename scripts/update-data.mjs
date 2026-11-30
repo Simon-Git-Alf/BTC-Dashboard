@@ -291,7 +291,7 @@ async function aiStatement(context, topNews = [], prevAi = null, themes = []) {
     const narratives = {};
     for (const line of (part('THEMEN') || '').split('\n')) {
       const m = line.match(/^\s*(\d+)\s*[:.)]\s*(.+)$/);
-      if (m && themes[+m[1] - 1]) narratives[themes[+m[1] - 1].key] = m[2].trim();
+      if (m && themes[+m[1] - 1]) narratives[themes[+m[1] - 1].key.replace(/^nar-/, '')] = m[2].trim();
     }
     return { model: response.model, statement, narratives, macro: part('MAKRO'), media: part('MEDIEN'), change: part('VERAENDERUNG'), newsNotes, generated: new Date().toISOString() };
   } catch (e) {
@@ -371,7 +371,7 @@ async function main() {
     r.narratives = narr.map(({ headlines, ...x }) => x);
     await writeFile(new URL('macro.json', DATA), JSON.stringify(macro));
   }
-  console.log(`Angst-Themen: ${narr.map((x) => `${x.key} ${x.p}/${x.base} -> ${x.score} ${x.level}`).join(' | ')}`);
+  console.log(`Angst-Themen: ${narr.map((x) => `${x.key} ${x.p}/${x.raw}/${x.base} -> ${x.score} ${x.level}`).join(' | ')}`);
 
   // Duplikate (gleicher Titel) entfernen
   const seen = new Set();

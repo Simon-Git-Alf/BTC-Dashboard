@@ -19,7 +19,7 @@ jobs:
         run: |
           node -e '
             const m = require("./data/macro.json"), s = require("./data/sentiment.json"), h = require("./data/history.json");
-            for (const n of m.radar.narratives || []) console.log("NARR", n.key, "p", n.p, "artikel", n.articles, "base", n.base, "ratio", n.ratio, "wg", n.wg, "main", n.mainstream.join("+"), "score", n.score, n.level);
+            for (const n of m.radar.narratives || []) console.log("NARR", n.key, "p", n.p, "roh", n.raw, "artikel", n.articles, "base", n.base, "ratio", n.ratio, "wg", n.wg, "main", n.mainstream.join("+"), "score", n.score, n.level);
             for (const i of m.radar.items.filter((x) => x.narrative)) { console.log("ITEM", i.label, i.display, i.level, "|", i.note); i.headlines.forEach((x) => console.log("   -", x.source, "|", x.title.slice(0, 100))); }
             console.log("RADAR", m.radar.score, m.radar.alerts, m.radar.warnings);
             console.log("AI-NARR", JSON.stringify(s.ai && s.ai.narratives));
