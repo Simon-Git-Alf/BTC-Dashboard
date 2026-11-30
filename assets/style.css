@@ -328,3 +328,23 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 .changelog-entry:last-child { border-bottom: 0; }
 .changelog-entry h3 { font-size: 14px; margin: 0; }
 .tag-important { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: color-mix(in srgb, var(--serious) 30%, transparent); margin-left: 6px; }
+
+/* Veränderungen seit dem letzten Besuch */
+.whatsnew .todo { margin: 4px 0 8px; padding-left: 18px; font-weight: 600; }
+.statement-sm { font-size: 15px; margin: 6px 0 2px; max-width: 90ch; }
+.topnews { margin: 4px 0 8px; padding-left: 22px; }
+.topnews li { padding: 6px 0; border-bottom: 1px solid var(--grid); }
+.topnews li:last-child { border-bottom: 0; }
+.topnews li.is-old .tn-title a, .topnews li.is-old .tn-title { color: var(--ink-2); }
+.topnews .meta { display: block; font-size: 12px; color: var(--ink-2); }
+.topnews .tn-note { display: block; font-size: 13px; margin-top: 2px; }
+.badge-new { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: var(--s1); border-radius: 4px; padding: 1px 5px; margin-right: 6px; vertical-align: 1px; }
+.timeline { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13px; }
+.timeline li { display: grid; grid-template-columns: 86px 64px 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--grid); }
+.timeline .when, .timeline .kind { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.timeline li.w3 span:last-child { font-weight: 600; }
+@media (max-width: 520px) { .timeline li { grid-template-columns: 72px 1fr; } .timeline .kind { display: none; } }
+mark.chg { background: color-mix(in srgb, var(--s1) 18%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+details.removed { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+details.removed li { text-decoration: line-through; }
+.chg-dot { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--s1); border: 1px solid var(--s1); border-radius: 999px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; }

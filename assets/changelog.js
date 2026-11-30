@@ -2,6 +2,10 @@
 // important: true markiert Änderungen an der Kauflogik oder an Empfehlungen.
 export const CHANGELOG = [
   {
+    version: '1.9', date: '2026-11-30', title: 'Veränderungen klar sichtbar',
+    items: ['Oben: Kurzfazit der KI, Top 9 Meldungen nach Relevanz (mit „neu“ und Bedeutung für Bitcoin) und Verlauf seit dem letzten Besuch', 'Neue Sätze in den KI-Einschätzungen sind markiert, weggefallene einklappbar', '„geändert“-Markierung an Bereichen mit Veränderungen', 'KI-Einschätzung etwa dreimal täglich statt einmal'],
+  },
+  {
     version: '1.8', date: '2026-11-29', title: 'Veränderungen an Markt und Kaufplan statt Tool-Neuigkeiten',
     items: ['Oben: was sich seit dem letzten Besuch an Bitcoin, Markt, Risiken und Kaufplan verändert hat', 'Technische Änderungen am Dashboard eingeklappt unter „Methodik & Quellen“', 'Veröffentlichung mit automatischem zweitem Versuch bei vorübergehenden GitHub-Störungen'],
   },
