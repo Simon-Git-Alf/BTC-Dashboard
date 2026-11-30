@@ -2,6 +2,14 @@
 
 Technische Änderungen am Tool (im Dashboard eingeklappt unter „Methodik & Quellen“). Einträge mit ⚠️ ändern die Kauflogik.
 
+## Version 1.10 (30.11.2026): Angst-Themen automatisch erkennen
+
+* Risiko-Radar erkennt selbstständig, wenn ein Sorgen-Thema plötzlich viel Aufmerksamkeit bekommt (Kryptografie/Quantenrechner, Hacks, Verbote, Stablecoins, Zwangsverkäufe, Protokoll-Fehler)
+* Gewichtung nach Aufmerksamkeit: Zahl der Quellen in 24 Stunden im Vergleich zum Normalwert, Reichweite über Watcher Guru und große Wirtschaftsmedien
+* Das Thema erscheint nur, solange es aktiv ist, mit Kursreaktion seit Beginn, auslösenden Schlagzeilen und KI-Einstufung (berechtigt, übertrieben, unklar)
+* Springt ein Thema neu auf Alarm, gibt es sofort eine neue KI-Einschätzung
+* Verlauf zeigt neue und abgeklungene Angst-Themen
+
 ## Version 1.9 (30.11.2026): Veränderungen klar sichtbar
 
 * Oben: Kurzfazit der KI, Top 9 Meldungen nach Relevanz (mit „neu“ und Bedeutung für Bitcoin) und Verlauf seit dem letzten Besuch

@@ -19,6 +19,7 @@ Tägliches Dashboard zur Lage am Bitcoin-Markt: technische Indikatoren, Fear & G
 | Eilmeldungen | Watcher Guru (öffentlicher Telegram-Kanal), alle 2 Stunden aktualisiert |
 | Kaufplan & Forecast | Festes Budget bis zu einem Enddatum: Tagesrate = Restbudget ÷ Resttage × Faktor (0,5 bis 2) nach Bodenbildungs-Signal und Bewertung, die sich bis zum Mindestkauf (Standard 5 % des Budgets) ansammelt; Käufe eintragen per Button; Regressionstests (`node scripts/test-plan.mjs`); Crash-Reserve mit Limits und Freigabe-Regeln; historischer Test (`node scripts/backtest-strategies.mjs`); Tiefpunkt-Simulation mit Phasenwechseln; Crash-Checkliste |
 | Makro & Risiko-Radar | Ampel mit Eskalationspfaden (Auslöser, Messgröße, Folgen für BTC) aus USD/JPY, VIX, Anleihe-Risikoaufschlägen, Finanzstress-Indizes, Renditen (USA, Deutschland, Japan), Stablecoin-Bindung, Strategy, Nasdaq, Nvidia |
+| Angst-Themen | Erscheinen im Risiko-Radar nur bei plötzlich hoher Aufmerksamkeit (Quellen in 24 Std. gegenüber dem 7-Tage-Normalwert, Watcher Guru, große Medien): Kryptografie/Quanten, Hacks, Verbote, Stablecoins, Zwangsverkäufe, Protokoll-Fehler; mit Kursreaktion, Schlagzeilen und KI-Einstufung |
 | KI-Blasen-Monitor | Einbruch-Risiko (Fallhöhe, Trendbruch, Kreditstress, Schlagzeilen), Phase, Ansteckung für BTC (Korrelation zum Nasdaq), Abstand vom Hoch der Leitwerte |
 | Strategy (MSTR) | Aktie, Entwicklung relativ zu BTC, Bitcoin-Bestand, Einstandspreis, Buchgewinn |
 | Kredit & Verschuldung | US-Staatsschulden, Schuldenquote, Zinsausgaben, Renditen, Fed-Bilanz, Risikoaufschläge (FRED) |
@@ -30,7 +31,7 @@ Tägliches Dashboard zur Lage am Bitcoin-Markt: technische Indikatoren, Fear & G
 ## Wie es funktioniert
 
 * **Live im Browser:** Kurs (Binance, Fallback Kraken), Fear & Greed (alternative.me), Derivate (Binance Futures) und Community-Daten (CoinGecko) werden beim Öffnen der Seite frisch geladen.
-* **Alle 2 Stunden per GitHub Action** (`.github/workflows/daily.yml`; KI-Statement nur beim Morgenlauf um 04:43 UTC und bei manuellen Läufen): `scripts/update-data.mjs` sammelt Schlagzeilen und Foren-Beiträge, bewertet die Tonalität und speichert `data/sentiment.json`. Zusätzlich wird `data/market.json` als Fallback für die Kursdaten abgelegt. Danach wird die Seite über GitHub Pages veröffentlicht.
+* **Alle 2 Stunden per GitHub Action** (`.github/workflows/daily.yml`; KI-Einschätzung etwa dreimal täglich, bei manuellen Läufen und sofort, wenn ein Angst-Thema neu auf Alarm springt): `scripts/update-data.mjs` sammelt Schlagzeilen und Foren-Beiträge, bewertet die Tonalität und speichert `data/sentiment.json`. Zusätzlich wird `data/market.json` als Fallback für die Kursdaten abgelegt. Danach wird die Seite über GitHub Pages veröffentlicht.
 
 ## Einrichtung
 
