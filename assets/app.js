@@ -3,6 +3,7 @@ import { shortTerm, impliedFromAbove, predictionView } from './shortterm.js';
 import { simulate, lowStats, crashChecklist, REGIME_DE } from './forecast.js';
 import { planToday, planBacktest } from './advisor.js';
 import { CHANGELOG, CURRENT_VERSION } from './changelog.js';
+import { timelineEvents, diffSentences } from './changes.js';
 import { analyze, oscillatorState, fngLabelDe } from './analysis.js';
 import { lineChart } from './charts.js';
 
@@ -26,6 +27,7 @@ async function loadAll() {
   const cached = getJSON(`data/market.json${bust}`).catch(() => null);
   const sentimentP = getJSON(`data/sentiment.json${bust}`).catch(() => null);
   const macroP = getJSON(`data/macro.json${bust}`).catch(() => null);
+  const historyP = getJSON(`data/history.json${bust}`).catch(() => []);
   const c4P = getCandles4h().catch(() => null);
 
   let candleRes = null;
@@ -71,7 +73,8 @@ async function loadAll() {
   status.push(macro ? { name: `Makro-Datei (${dateTime.format(new Date(macro.updated))})`, ok: true } : { name: 'Makro-Datei (data/macro.json)', ok: false, error: 'nicht vorhanden' });
   const c4 = await c4P;
   status.push(c4 ? { name: '4h-Kerzen', ok: true } : { name: '4h-Kerzen (Kurzfrist-Kompass)', ok: false, error: 'nicht erreichbar' });
-  return { candles: candleRes.candles, source: candleRes.source, fng, derivs, community, sentiment: sent, macro, c4 };
+  const history = (await historyP) || [];
+  return { candles: candleRes.candles, source: candleRes.source, fng, derivs, community, sentiment: sent, macro, c4, history };
 }
 
 function chip(node, text, tone) {
@@ -109,7 +112,7 @@ function renderHero(a) {
 function renderMood(a, d) {
   const s = a.sentimentSummary;
   const ai = d.sentiment && d.sentiment.ai;
-  $('mood-statement').textContent = ai ? ai.statement : s.statement || 'Keine Sentimentdaten verfügbar.';
+  if (ai) diffInto('mood-statement', 'statement', d); else $('mood-statement').textContent = s.statement || 'Keine Sentimentdaten verfügbar.';
   const z = s.score === null ? 'neutral' : s.score < 35 ? 'good' : s.score > 70 ? 'critical' : s.score > 55 ? 'serious' : 'neutral';
   chip($('mood-chip'), s.score === null ? 'k. A.' : `${s.label} · ${Math.round(s.score)}/100`, z);
   $('mood-source').textContent = ai
@@ -283,7 +286,7 @@ function renderRadar(d) {
   $('radar-list').innerHTML = [...r.items].sort((a, b) => order[a.level] - order[b.level]).map((i) =>
     `<li><span class="lvl ${LVL[i.level][1]}">${LVL[i.level][0]}</span><span>${escapeHtml(i.label)}</span><span class="rv">${escapeHtml(String(i.display ?? 'k. A.'))}</span><span class="rn">${escapeHtml(i.note || '')}</span>${i.scenario ? `<details${i.level === 'alert' ? ' open' : ''}><summary>Was müsste passieren?</summary>${scenarioHtml(i.scenario)}</details>` : ''}</li>`).join('');
   const ai = d.sentiment && d.sentiment.ai;
-  $('macro-statement').textContent = ai && ai.macro ? ai.macro : '';
+  if (ai && ai.macro) diffInto('macro-statement', 'macro', d); else $('macro-statement').textContent = '';
   $('macro-statement').hidden = !(ai && ai.macro);
   $('macro-statement-src').textContent = ai && ai.macro ? `KI-Einordnung (${ai.model}) vom ${dateTime.format(new Date(ai.generated))}.` : '';
   $('macro-updated').textContent = `Makrodaten vom ${dateTime.format(new Date(m.updated))}. Börsenkurse sind Schlusskurse des letzten Handelstags.`;
@@ -479,7 +482,7 @@ function renderChips(d) {
 function renderMedia(d) {
   const mc = d.sentiment && d.sentiment.mediaContrast;
   const ai = d.sentiment && d.sentiment.ai;
-  $('media-statement').textContent = ai && ai.media ? ai.media : '';
+  if (ai && ai.media) diffInto('media-statement', 'media', d); else $('media-statement').textContent = '';
   $('media-statement').hidden = !(ai && ai.media);
   if (!mc) { $('media-cols').innerHTML = '<p class="muted small">Noch keine Daten. Sie entstehen beim nächsten Lauf der GitHub Action.</p>'; return; }
   const col = (g, title) => {
@@ -646,86 +649,102 @@ function renderChangelog() {
 // ---------------- Seit deinem letzten Besuch: Markt, Bitcoin, Kaufplan ----------------
 const SNAP_KEY = 'btc-dash-market-snapshot';
 function marketSnapshot() {
-  const { a, d } = state;
-  const r = d.macro && d.macro.radar && Array.isArray(d.macro.radar.items) ? d.macro.radar.items : [];
   const p = state.plan;
   return {
-    t: Date.now(), price: a.price, heat: Math.round(a.heat), zone: a.zone.label, trend: a.trendLabel,
-    fng: d.fng.length ? d.fng[d.fng.length - 1].v : null,
-    regime: p && p.reg ? p.reg.raw : null,
-    short: state.st ? state.st.label : null,
-    bubble: d.macro && d.macro.bubble ? d.macro.bubble.risk : null,
-    radar: Object.fromEntries(r.map((i) => [i.key, { level: i.level, label: i.label, display: i.display }])),
-    plan: p ? { m: Math.round(p.m * 100) / 100, buy: p.today > 0.5, today: Math.round(p.today), reserveHit: !!(p.reserveAction && p.reserveAction.type === 'limit'),
+    t: Date.now(), price: state.a.price,
+    plan: p ? { buy: p.today > 0.5, today: Math.round(p.today), reserveHit: !!(p.reserveAction && p.reserveAction.type === 'limit'),
       nearest: p.levels.filter((l) => !l.filled).map((l) => l.dist).sort((x, y) => y - x)[0] ?? null } : null,
-    newest: d.sentiment && d.sentiment.breaking && d.sentiment.breaking[0] ? d.sentiment.breaking[0].date : null,
   };
+}
+function lastVisit() {
+  try { const s = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null'); if (s && s.t) return s; } catch { /* kein Speicher */ }
+  return null;
+}
+// Stand der KI-Einschätzung zum Zeitpunkt des letzten Besuchs (für die Änderungsmarkierung)
+function aiAtVisit(d) {
+  const prev = lastVisit();
+  const ai = d.sentiment && d.sentiment.ai;
+  if (!prev || !ai || !ai.generated || Date.parse(ai.generated) <= prev.t) return null;
+  const hist = (d.sentiment.aiHistory || []).filter((h) => h.generated && Date.parse(h.generated) <= prev.t);
+  return hist.sort((x, y) => Date.parse(y.generated) - Date.parse(x.generated))[0] || null;
+}
+function diffInto(id, field, d) {
+  const ai = d.sentiment.ai;
+  const old = aiAtVisit(d);
+  const el = $(id);
+  if (!old || !old[field]) { el.textContent = ai[field]; return; }
+  const df = diffSentences(old[field], ai[field]);
+  el.innerHTML = df.sentences.map((x) => (x.isNew ? `<mark class="chg" title="neu seit deinem letzten Besuch">${escapeHtml(x.text)}</mark>` : escapeHtml(x.text))).join(' ')
+    + (df.removed.length ? `<details class="removed"><summary>Nicht mehr enthalten (${df.removed.length})</summary><ul>${df.removed.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul></details>` : '');
 }
 
 function renderChanges() {
-  const now = marketSnapshot();
-  let prev = null;
-  try { prev = JSON.parse(localStorage.getItem(SNAP_KEY) || 'null'); } catch { /* kein Speicher */ }
-  const items = []; // { text, important }
-  const add = (text, important = false) => items.push({ text, important });
-  let since;
-  if (!prev) {
-    // Erster Besuch: Vergleich mit gestern aus den Daten
-    since = 'seit gestern';
-    const v = state.a.values;
-    if (v.change24h !== null) add(`Bitcoin ${v.change24h >= 0 ? 'gestiegen' : 'gefallen'}: ${signed(v.change24h, 1)} auf ${usd(now.price)}.`);
-    const f = state.d.fng; if (f.length > 1) add(`Fear & Greed: ${f[f.length - 2].v} → ${f[f.length - 1].v} (${fngLabelDe(f[f.length - 1].v)}).`);
-  } else {
-    const h = (now.t - prev.t) / 3600e3;
-    since = h < 1 ? 'seit deinem letzten Besuch vor weniger als einer Stunde' : h < 48 ? `seit deinem letzten Besuch vor ${Math.round(h)} Stunden` : `seit deinem letzten Besuch vor ${Math.round(h / 24)} Tagen`;
-    // Kaufplan zuerst
-    if (now.plan && prev.plan) {
-      if (now.plan.reserveHit && !prev.plan.reserveHit) add('Ein Reserve-Limit wurde erreicht: Reserve-Tranche kaufen (siehe Kaufplan).', true);
-      if (now.plan.buy && !prev.plan.buy) add(`Kauf fällig: heute ${nf(0).format(now.plan.today)} € laut Kaufplan.`, true);
-      if (Math.abs(now.plan.m - prev.plan.m) >= 0.15) add(`Kauf-Faktor ${num(prev.plan.m, 2)} → ${num(now.plan.m, 2)}: ${now.plan.m > prev.plan.m ? 'Rate steigt (Anzeichen von Bodenbildung)' : 'Rate sinkt (Abverkauf verschärft sich)'}.`, true);
-      if (now.plan.nearest !== null && now.plan.nearest > -5 && (prev.plan.nearest === null || prev.plan.nearest <= -5)) add(`Nächstes Reserve-Limit nur noch ${num(Math.abs(now.plan.nearest), 1)} % entfernt.`, true);
-    }
-    // Bitcoin
-    const dp = (now.price / prev.price - 1) * 100;
-    if (Math.abs(dp) >= 1) add(`Bitcoin ${dp >= 0 ? 'gestiegen' : 'gefallen'}: ${signed(dp, 1)} (${usd(prev.price)} → ${usd(now.price)}).`, Math.abs(dp) >= 8);
-    if (now.zone !== prev.zone) add(`Gesamtbild: „${prev.zone}“ → „${now.zone}“ (Überhitzungs-Score ${prev.heat} → ${now.heat}).`, true);
-    else if (Math.abs(now.heat - prev.heat) >= 8) add(`Überhitzungs-Score ${prev.heat} → ${now.heat}.`);
-    if (now.trend !== prev.trend) add(`Trend: ${prev.trend} → ${now.trend}.`);
-    if (now.regime && prev.regime && now.regime !== prev.regime) add(`Marktphase gewechselt: ${REGIME_DE[prev.regime] || prev.regime} → ${REGIME_DE[now.regime] || now.regime}.`, true);
-    if (now.short && prev.short && now.short !== prev.short) add(`Kurzfrist-Kompass: ${prev.short} → ${now.short}.`);
-    if (now.fng !== null && prev.fng !== null && Math.abs(now.fng - prev.fng) >= 8) add(`Fear & Greed: ${prev.fng} → ${now.fng} (${fngLabelDe(now.fng)}).`);
-    // Markt und Risiken
-    for (const [k, cur] of Object.entries(now.radar)) {
-      const old = prev.radar && prev.radar[k];
-      if (!old || old.level === cur.level) continue;
-      const rank = { ok: 0, warn: 1, alert: 2, na: -1 };
-      const worse = rank[cur.level] > rank[old.level];
-      add(`Risiko-Radar: ${cur.label} ${worse ? 'verschlechtert' : 'entspannt'} (${LVL[old.level][0]} → ${LVL[cur.level][0]}, jetzt ${cur.display}).`, worse && cur.level === 'alert');
-    }
-    if (now.bubble !== null && prev.bubble !== null && Math.abs(now.bubble - prev.bubble) >= 5) add(`KI-Blasen-Risiko ${prev.bubble} → ${now.bubble}/100.`);
-    const br = (state.d.sentiment && state.d.sentiment.breaking) || [];
-    const fresh = prev.newest ? br.filter((m) => m.date && m.date > prev.newest) : [];
-    if (fresh.length) add(`${fresh.length} neue Eilmeldung${fresh.length > 1 ? 'en' : ''}, z. B.: „${fresh[0].title.slice(0, 140)}“`);
-  }
+  const { a, d } = state;
+  const prev = lastVisit();
+  const since = prev ? prev.t : Date.now() - 864e5;
+  const h = (Date.now() - since) / 3600e3;
+  const sinceTxt = !prev ? 'in den letzten 24 Stunden' : h < 1 ? 'seit deinem letzten Besuch vor weniger als einer Stunde' : h < 48 ? `seit deinem letzten Besuch vor ${Math.round(h)} Stunden` : `seit deinem letzten Besuch vor ${Math.round(h / 24)} Tagen`;
+  const ai = d.sentiment && d.sentiment.ai;
+  const tf = new Intl.DateTimeFormat('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+
+  // 1) Kaufplan (aktuell, nur wenn etwas zu tun ist) und Kursveränderung
+  const plan = state.plan, todo = [];
+  if (plan && plan.reserveAction && plan.reserveAction.type === 'limit') todo.push(`Reserve-Limit erreicht: ${nf(0).format(plan.reserveAction.amount)} € aus der Reserve kaufen.`);
+  if (plan && plan.today > 0.5) todo.push(`Kauf fällig: heute ${nf(0).format(plan.today)} € laut Kaufplan.`);
+  const near = plan ? plan.levels.filter((l) => !l.filled && !l.hitNow && l.dist > -5)[0] : null;
+  if (near) todo.push(`Reserve-Limit ${usd(near.level)} nur noch ${num(Math.abs(near.dist), 1)} % entfernt.`);
+  const refPrice = prev ? prev.price : (d.candles.length > 1 ? d.candles[d.candles.length - 2].c : null);
+  const dp = refPrice ? (a.price / refPrice - 1) * 100 : null;
+
+  // 2) Kurzfazit: KI-Einordnung, wenn sie seit dem letzten Besuch neu ist
+  const aiNew = ai && ai.change && Date.parse(ai.generated) > since;
+  const summary = aiNew ? `<p class="statement-sm">${escapeHtml(ai.change)}</p><p class="tiny muted">KI-Einordnung vom ${dateTime.format(new Date(ai.generated))}</p>`
+    : `<p class="small muted">${ai && ai.generated ? `Seit deinem letzten Besuch gibt es noch keine neue KI-Einordnung (nächste etwa alle 8 Stunden; letzte vom ${dateTime.format(new Date(ai.generated))}).` : 'Noch keine KI-Einordnung vorhanden.'}</p>`;
+
+  // 3) Top 9 News
+  const top = ((d.sentiment && d.sentiment.top) || []).slice(0, 9);
+  const notes = (ai && ai.newsNotes) || {};
+  const newsHtml = top.length ? `<ol class="topnews">${top.map((n) => {
+    const isNew = n.firstSeen > since;
+    const src = n.count > 1 ? `${escapeHtml(n.source)} und ${n.count - 1} weitere Quelle${n.count > 2 ? 'n' : ''}` : escapeHtml(n.source);
+    return `<li class="${isNew ? 'is-new' : 'is-old'}">${isNew ? '<span class="badge-new">neu</span>' : ''}<span class="tn-title">${n.url ? `<a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.title)}</a>` : escapeHtml(n.title)}</span>
+      <span class="meta">${escapeHtml(n.topic)} · ${src} · ${n.date ? tf.format(new Date(n.date)) : ''}</span>${notes[n.id] ? `<span class="tn-note">Bedeutung für BTC: ${escapeHtml(notes[n.id])}</span>` : ''}</li>`;
+  }).join('')}</ol>` : '<p class="small muted">Noch keine Top-Meldungen (entstehen beim nächsten Lauf der Action).</p>';
+  const nNew = top.filter((n) => n.firstSeen > since).length;
+
+  // 4) Zeitleiste aus den Momentaufnahmen der Action
+  const ev = timelineEvents(d.history || [], since).slice(0, 25);
+  const KIND = { kauf: 'Kauf', bitcoin: 'Bitcoin', markt: 'Markt', stimmung: 'Stimmung' };
+  const tl = ev.length ? `<ul class="timeline">${ev.map((e) => `<li class="w${e.weight}"><span class="when">${tf.format(new Date(e.t))}</span><span class="kind">${KIND[e.kind] || ''}</span><span>${escapeHtml(e.text)}</span></li>`).join('')}</ul>` : '<p class="small muted">Keine größeren Veränderungen im Verlauf.</p>';
+
   const box = $('whatsnew');
-  const important = items.some((i) => i.important);
-  if (!items.length) {
-    box.className = 'whatsnew';
-    box.innerHTML = `<h2>Seit deinem letzten Besuch</h2><p class="small">Keine nennenswerten Veränderungen an Markt, Bitcoin oder Kaufplan.</p>`;
-  } else {
-    items.sort((x, y) => (y.important ? 1 : 0) - (x.important ? 1 : 0));
-    box.className = `whatsnew${important ? ' important' : ''}`;
-    box.innerHTML = `<h2>Was hat sich verändert, ${escapeHtml(since)}?</h2><ul>${items.map((i) => `<li>${i.important ? '<strong>' : ''}${escapeHtml(i.text)}${i.important ? '</strong>' : ''}</li>`).join('')}</ul>
-      <div class="actions"><button class="btn" type="button" id="whatsnew-ok">Gelesen</button></div>`;
-  }
+  box.className = `whatsnew${todo.length ? ' important' : ''}`;
+  box.innerHTML = `<h2>Was hat sich verändert, ${escapeHtml(sinceTxt)}?</h2>
+    ${todo.length ? `<ul class="todo">${todo.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>` : ''}
+    ${dp !== null ? `<p class="small">Bitcoin: <strong class="${cls(dp)}">${signed(dp, 1)}</strong> auf ${usd(a.price)} · ${ev.length} Veränderung${ev.length === 1 ? '' : 'en'} im Verlauf · ${nNew} neue Top-Meldung${nNew === 1 ? '' : 'en'}</p>` : ''}
+    ${summary}
+    <div class="eyebrow" style="margin-top:10px">Top 9 Meldungen nach Relevanz</div>${newsHtml}
+    <details class="breakdown"${ev.some((e) => e.weight >= 3) ? ' open' : ''}><summary>Verlauf ${escapeHtml(sinceTxt)} (${ev.length})</summary>${tl}</details>
+    <div class="actions"><button class="btn" type="button" id="whatsnew-ok">Gelesen</button><span class="tiny muted">Markiert den aktuellen Stand; danach zählen nur neue Veränderungen.</span></div>`;
   box.hidden = false;
-  if (!prev) { try { localStorage.setItem(SNAP_KEY, JSON.stringify(now)); } catch { /* kein Speicher */ } }
-  const ok = $('whatsnew-ok');
-  if (ok) ok.addEventListener('click', () => {
+  if (!prev) { try { localStorage.setItem(SNAP_KEY, JSON.stringify({ ...marketSnapshot(), t: since })); } catch { /* kein Speicher */ } }
+  $('whatsnew-ok').addEventListener('click', () => {
     try { localStorage.setItem(SNAP_KEY, JSON.stringify(marketSnapshot())); } catch { /* kein Speicher */ }
-    box.innerHTML = `<h2>Seit deinem letzten Besuch</h2><p class="small">Gelesen. Ab jetzt werden neue Veränderungen gegenüber diesem Stand angezeigt.</p>`;
-    box.className = 'whatsnew';
+    renderAll();
   });
+  markSections(ev, aiNew);
+}
+
+// Dezente „geändert“-Markierung an Bereichen, die sich seit dem letzten Besuch verändert haben
+function markSections(ev, aiNew) {
+  document.querySelectorAll('.chg-dot').forEach((x) => x.remove());
+  const mark = (id, title) => { const h = $(id); if (h) h.insertAdjacentHTML('beforeend', ` <span class="chg-dot" title="${escapeHtml(title)}">geändert</span>`); };
+  const has = (re) => ev.some((e) => re.test(e.text));
+  if (has(/Gesamtbild|Trend/)) mark('h-overall', 'Gesamtbild oder Trend hat sich verändert');
+  if (aiNew) { mark('h-mood', 'Neue KI-Einschätzung'); mark('h-media', 'Neue KI-Einschätzung'); }
+  if (ev.some((e) => e.kind === 'markt' && !/KI-Blasen/.test(e.text))) mark('h-radar', 'Signale im Risiko-Radar haben sich verändert');
+  if (has(/KI-Blasen/)) mark('h-ai', 'KI-Blasen-Risiko hat sich verändert');
+  if (has(/Kauf-Faktor|Marktphase/)) mark('h-fc', 'Kaufplan-Faktor oder Marktphase hat sich verändert');
 }
 
 // ---------------- Neue Version verfügbar? ----------------

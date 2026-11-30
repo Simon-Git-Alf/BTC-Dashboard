@@ -1,0 +1,26 @@
+name: Branch-Test Datenskripte (temporär)
+on:
+  push:
+    branches: ['claude/**']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/update-data.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RUN_AI: force
+      - name: Ergebnis anzeigen
+        run: |
+          node -e '
+            const s = require("./data/sentiment.json"), h = require("./data/history.json"), idx = require("./data/news-index.json");
+            console.log("TOP", s.top.length, "| Index", Object.keys(idx).length, "| Verlauf", h.length, JSON.stringify(h[h.length-1]).slice(0, 400));
+            s.top.slice(0, 9).forEach((n, i) => console.log("T" + (i+1), n.score, n.topic, n.count + "x", n.sources.join("+"), "|", n.title.slice(0, 90), "|| " + ((s.ai && s.ai.newsNotes && s.ai.newsNotes[n.id]) || "-")));
+            console.log("CHANGE", s.ai && s.ai.change);
+            console.log("HISTORY-AI", (s.aiHistory || []).length, "| generated", s.ai && s.ai.generated);
+          '

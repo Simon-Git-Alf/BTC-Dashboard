@@ -6,6 +6,9 @@ import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { getCandles, getFearGreed, CANDLE_SOURCES } from '../assets/sources.js';
 import { analyze } from '../assets/analysis.js';
 import { buildMacro } from './update-macro.mjs';
+import { rankNews } from '../assets/changes.js';
+import { bottomSignal, valuationSignal, multiplier } from '../assets/advisor.js';
+import { confirmedRegime } from '../assets/forecast.js';
 
 const UA = 'linux:btc-dashboard:v1.1 (personal market dashboard)';
 const DATA = new URL('../data/', import.meta.url);
@@ -256,7 +259,7 @@ async function collectStocktwits() {
 }
 
 // ---------------- Claude-Statement (optional) ----------------
-async function aiStatement(context) {
+async function aiStatement(context, topNews = [], prevAi = null) {
   if (!process.env.ANTHROPIC_API_KEY) return null;
   try {
     const { default: Anthropic } = await import('@anthropic-ai/sdk');
@@ -270,7 +273,7 @@ async function aiStatement(context) {
       system: 'Du bist ein nüchterner Krypto-Marktanalyst. Du schreibst auf Deutsch, knapp und sachlich, ohne Gedankenstriche und ohne Floskeln. Du gibst keine Anlageberatung und erfindest keine Fakten: Du stützt dich ausschließlich auf die gelieferten Daten und Schlagzeilen.',
       messages: [{
         role: 'user',
-        content: `Schreibe drei kurze Abschnitte und beginne jeden mit seiner Markierung in einer eigenen Zeile.\n\n[STIMMUNG]\n3 bis 4 Sätze zur Stimmung am Bitcoin-Markt: dominierende Themen aus Nachrichten und Foren, ob die Stimmung zu den technischen Indikatoren passt oder ihnen widerspricht, und worauf man in den nächsten Tagen achten sollte.\n\n[MAKRO]\n4 bis 6 Sätze zu Makro und Risiken: KI-Blase (Phase und Risiko eines weiteren Einbruchs, Ansteckung für Bitcoin), Chip-Konflikt USA/China laut Schlagzeilen und Marktreaktion, Yen und Japan-Zinsen, Strategy (MSTR), Kreditmärkte und Verschuldung, Wettmärkte. Nenne die auffälligsten Warnsignale aus dem Risiko-Radar und ordne ein, was das für Bitcoin bedeuten kann. Wenn Daten fehlen, sag das statt zu raten.\n\n[MEDIEN]\n2 bis 3 Sätze: Wo unterscheiden sich etablierte Medien und alternative Quellen in Themen, Erzählung und Tonfall? Benenne konkrete Gegensätze, ohne Partei zu ergreifen und ohne Behauptungen einer Seite als Tatsache darzustellen.\n\nAntworte nur mit den drei Abschnitten.\n\n<daten>\n${JSON.stringify(context, null, 1)}\n</daten>`,
+        content: `Schreibe fünf kurze Abschnitte und beginne jeden mit seiner Markierung in einer eigenen Zeile.\n\n[VERAENDERUNG]\n2 bis 3 Sätze: Was hat sich seit der vorherigen Einschätzung (siehe <vorher>) an der Lage für Bitcoin geändert? Konkret benennen (neue Themen, verschärfte oder entspannte Risiken, Kurs und Stimmung). Wenn sich wenig geändert hat, das klar sagen. Wenn keine vorherige Einschätzung vorliegt, die wichtigsten Punkte der letzten 24 Stunden nennen.\n\n[STIMMUNG]\n3 bis 4 Sätze zur Stimmung am Bitcoin-Markt: dominierende Themen aus Nachrichten und Foren, ob die Stimmung zu den technischen Indikatoren passt oder ihnen widerspricht, und worauf man in den nächsten Tagen achten sollte.\n\n[MAKRO]\n4 bis 6 Sätze zu Makro und Risiken: KI-Blase (Phase und Risiko eines weiteren Einbruchs, Ansteckung für Bitcoin), Chip-Konflikt USA/China laut Schlagzeilen und Marktreaktion, Yen und Japan-Zinsen, Strategy (MSTR), Kreditmärkte und Verschuldung, Wettmärkte. Nenne die auffälligsten Warnsignale aus dem Risiko-Radar und ordne ein, was das für Bitcoin bedeuten kann. Wenn Daten fehlen, sag das statt zu raten.\n\n[MEDIEN]\n2 bis 3 Sätze: Wo unterscheiden sich etablierte Medien und alternative Quellen in Themen, Erzählung und Tonfall? Benenne konkrete Gegensätze, ohne Partei zu ergreifen und ohne Behauptungen einer Seite als Tatsache darzustellen.\n\n[NEWS]\nFür jede der nummerierten Top-Meldungen (siehe <top_meldungen>) genau eine Zeile im Format "Nummer: Satz" mit der Bedeutung für Bitcoin (direkt, indirekt oder kaum relevant, und warum), höchstens 20 Wörter. Ist eine Meldung unbestätigt, das erwähnen.\n\nAntworte nur mit den fünf Abschnitten.\n\n<daten>\n${JSON.stringify(context, null, 1)}\n</daten>\n\n<top_meldungen>\n${topNews.map((n, i) => `${i + 1}: [${n.sources.join(', ')}] ${n.title}`).join('\n')}\n</top_meldungen>\n\n<vorher>\n${prevAi ? JSON.stringify({ zeitpunkt: prevAi.generated, stimmung: prevAi.statement, makro: prevAi.macro }) : 'keine'}\n</vorher>`,
       }],
     });
     if (response.stop_reason === 'refusal') return null;
@@ -278,7 +281,12 @@ async function aiStatement(context) {
     if (!text) return null;
     const part = (tag) => { const m = text.match(new RegExp(`\\[${tag}\\]\\s*([\\s\\S]*?)(?=\\n\\s*\\[[A-Z]+\\]|$)`)); return m ? m[1].trim() : null; };
     const statement = part('STIMMUNG') || text;
-    return { model: response.model, statement, macro: part('MAKRO'), media: part('MEDIEN'), generated: new Date().toISOString() };
+    const newsNotes = {};
+    for (const line of (part('NEWS') || '').split('\n')) {
+      const m = line.match(/^\s*(\d+)\s*[:.)]\s*(.+)$/);
+      if (m && topNews[+m[1] - 1]) newsNotes[topNews[+m[1] - 1].id] = m[2].trim();
+    }
+    return { model: response.model, statement, macro: part('MAKRO'), media: part('MEDIEN'), change: part('VERAENDERUNG'), newsNotes, generated: new Date().toISOString() };
   } catch (e) {
     console.error('Claude-Statement fehlgeschlagen:', e.message);
     return null;
@@ -353,8 +361,25 @@ async function main() {
     neutral: arr.filter((i) => i.tone === 0).length,
   });
 
+  let prevSentiment = null;
+  try { prevSentiment = JSON.parse(await readFile(new URL('sentiment.json', DATA), 'utf8')); } catch { /* erster Lauf */ }
+
+  // Top-Meldungen aus allen Quellen: gebündelt, nach Relevanz bewertet, mit Zeitpunkt des ersten Auftauchens
+  const allNews = [
+    ...telegram.map((x) => ({ ...x })),
+    ...news,
+    ...(media ? [...media.mainstream.items, ...media.alternative.items] : []),
+    ...(macro && macro.news ? Object.values(macro.news).flat() : []),
+  ].map((x) => ({ title: x.title, url: x.url, source: x.source, date: x.date || null, tone: x.tone ?? tone(x.title) }));
+  let newsIndex = {};
+  try { newsIndex = JSON.parse(await readFile(new URL('news-index.json', DATA), 'utf8')); } catch { /* neu */ }
+  const ranked = rankNews(allNews, newsIndex);
+  await writeFile(new URL('news-index.json', DATA), JSON.stringify(ranked.index));
+
   const sentiment = {
     updated: new Date().toISOString(),
+    top: ranked.top,
+    aiHistory: prevSentiment && prevSentiment.aiHistory ? prevSentiment.aiHistory : [],
     score: score === null ? null : Math.round(score * 10) / 10,
     method: 'Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil',
     counts: { news: countTone(items.filter((i) => i.kind === 'news')), forum: countTone(items.filter((i) => i.kind === 'forum')) },
@@ -395,13 +420,37 @@ async function main() {
         alternative_quellen: { tonalitaet: media.alternative.score, themen: media.alternative.topics, schlagzeilen: media.alternative.items.slice(0, 15).map((i) => `[${i.source}] ${i.title}`) },
       } : 'nicht verfügbar',
     };
-    // KI-Statement nur beim Morgenlauf und bei manuellen Läufen; sonst das letzte behalten (spart Kosten)
-    if (process.env.RUN_AI === 'false') {
-      try { sentiment.ai = JSON.parse(await readFile(new URL('sentiment.json', DATA), 'utf8')).ai || null; } catch { sentiment.ai = null; }
-      console.log('KI-Statement: übersprungen (Zwischenlauf), vorheriges übernommen');
+    // KI dreimal täglich: bei manuellen Läufen immer, sonst nur wenn die letzte Einschätzung älter als 7,5 Stunden ist
+    const prevAi = prevSentiment && prevSentiment.ai ? prevSentiment.ai : null;
+    const age = prevAi && prevAi.generated ? (Date.now() - Date.parse(prevAi.generated)) / 3600e3 : Infinity;
+    const runAi = process.env.RUN_AI === 'force' || age >= 7.5;
+    if (runAi) {
+      const ai = await aiStatement(ctx, sentiment.top.slice(0, 9), prevAi);
+      sentiment.ai = ai || prevAi;
+      if (ai && prevAi) sentiment.aiHistory = [{ generated: prevAi.generated, statement: prevAi.statement, macro: prevAi.macro, media: prevAi.media }, ...(prevSentiment.aiHistory || [])].slice(0, 9);
     } else {
-      sentiment.ai = await aiStatement(ctx);
+      sentiment.ai = prevAi;
+      console.log(`KI-Statement: übersprungen (letzte vor ${age.toFixed(1)} Std.)`);
     }
+    // Momentaufnahme für den Verlauf (Zeitleiste im Dashboard)
+    try {
+      const C = candles.map((k) => k.c);
+      const val = valuationSignal(a.mayer, a.values.sma200w ? a.price / a.values.sma200w : null);
+      const snap = {
+        t: Date.now(), price: Math.round(a.price), heat: Math.round(a.heat), zone: a.zone.label, trend: a.trendLabel,
+        fng: a.fngNow, regime: confirmedRegime(C, a.ma.sma200).raw,
+        factor: Math.round(multiplier(bottomSignal(C, a.ma.ema21, C.length - 1).score, val) * 100) / 100,
+        bubble: macro && macro.bubble ? macro.bubble.risk : null,
+        radar: macro && macro.radar ? Object.fromEntries(macro.radar.items.map((i) => [i.key, [i.level, i.label, i.display]])) : {},
+        aiAt: sentiment.ai ? sentiment.ai.generated : null,
+        top: sentiment.top.slice(0, 9).map((x) => x.id),
+      };
+      let hist = [];
+      try { hist = JSON.parse(await readFile(new URL('history.json', DATA), 'utf8')); } catch { /* neu */ }
+      hist = [...hist.filter((h) => Date.now() - h.t < 14 * 864e5), snap];
+      await writeFile(new URL('history.json', DATA), JSON.stringify(hist));
+      console.log(`history.json: ${hist.length} Momentaufnahmen`);
+    } catch (e) { console.error('Verlauf fehlgeschlagen:', e.message); }
   }
 
   await writeFile(new URL('sentiment.json', DATA), JSON.stringify(sentiment, null, 1));

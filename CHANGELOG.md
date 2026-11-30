@@ -2,6 +2,13 @@
 
 Technische Änderungen am Tool (im Dashboard eingeklappt unter „Methodik & Quellen“). Einträge mit ⚠️ ändern die Kauflogik.
 
+## Version 1.9 (30.11.2026): Veränderungen klar sichtbar
+
+* Oben: Kurzfazit der KI, Top 9 Meldungen nach Relevanz (mit „neu“ und Bedeutung für Bitcoin) und Verlauf seit dem letzten Besuch
+* Neue Sätze in den KI-Einschätzungen sind markiert, weggefallene einklappbar
+* „geändert“-Markierung an Bereichen mit Veränderungen
+* KI-Einschätzung etwa dreimal täglich statt einmal
+
 ## Version 1.8 (29.11.2026): Veränderungen an Markt und Kaufplan statt Tool-Neuigkeiten
 
 * Oben: was sich seit dem letzten Besuch an Bitcoin, Markt, Risiken und Kaufplan verändert hat

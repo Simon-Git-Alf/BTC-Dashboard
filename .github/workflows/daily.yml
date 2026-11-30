@@ -2,8 +2,7 @@ name: Tägliches Daten-Update und Veröffentlichung
 
 on:
   schedule:
-    - cron: "43 4 * * *"     # täglich 04:43 UTC: kompletter Lauf mit KI-Statement
-    - cron: "13 */2 * * *"   # alle 2 Stunden: Kurse, News, Telegram, Makro (ohne KI-Statement)
+    - cron: "13 */2 * * *"   # alle 2 Stunden: Kurse, News, Telegram, Makro; KI-Einschätzung etwa 3-mal täglich (wenn die letzte älter als 7,5 Std. ist)
   workflow_dispatch:        # manuell über "Run workflow" startbar
   push:
     branches: [main]
@@ -39,7 +38,7 @@ jobs:
       - name: Kurs-, Sentiment- und Makrodaten sammeln
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          RUN_AI: ${{ github.event_name != 'schedule' || github.event.schedule == '43 4 * * *' }}
+          RUN_AI: ${{ github.event_name == 'schedule' && 'auto' || 'force' }}
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
         run: node scripts/update-data.mjs
