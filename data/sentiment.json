@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T23:55:18.814Z",
+ "updated": "2026-12-02T02:25:20.240Z",
  "top": [
   {
    "id": "1hojlq1",
@@ -14,7 +14,7 @@
    "firstSeen": 1796128047067,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 4.238
+   "score": 3.688
   },
   {
    "id": "brnpun",
@@ -29,7 +29,7 @@
    "firstSeen": 1796169318799,
    "topic": "Notenbanken/Zinsen",
    "tone": 0.5,
-   "score": 4.096
+   "score": 3.564
   },
   {
    "id": "15zyd3u",
@@ -37,9 +37,9 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaV82OXJqTlVrc2EtOEJGMWZnN200cVdJR0JSeXhrbjRBLWs3eV9jZDI2UkNMa2RFZzV3U2w4WnJ2LTNCc1UwTWZIM3JFRk5lOVoxc21vXzkweUtmOFJsSUpUb3VKSHpkY1ptWURhREdvUFkxX18zdFZRdHlEa3JuUDRqRzBMQ0xWN0UydWJRR2xkWXVVMXZQMHAzRVNUdXhjU2Rsajg5STFiMjFCNnJ0OTBFYjc?oc=5",
    "source": "Bloomberg.com",
    "sources": [
-    "Cointelegraph",
     "Decrypt",
     "CoinDesk",
+    "Cointelegraph",
     "Bloomberg.com"
    ],
    "count": 4,
@@ -47,7 +47,7 @@
    "firstSeen": 1796060422990,
    "topic": "ETF/Flüsse",
    "tone": 0,
-   "score": 3.859
+   "score": 3.358
   },
   {
    "id": "1gzea2w",
@@ -63,23 +63,41 @@
    "firstSeen": 1796141717671,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 3.694
+   "score": 3.215
   },
   {
-   "id": "2z2nbd",
-   "title": "Two Trump-Linked Crypto Firms Soar After AI Restructuring Deal",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPV3dBNEpHRS1iQUttX29SX3lDcWotRmNjSmphMjlGMGtGY0U3NHhuMVQxNl9TMTVmMi1LZk03Ymh4cnRCdHU1aWlNb0IybkZoZDAyUzdSQVRUUW5Ob29ySnhOSDFJMFFZb09DTVEtdFdzdnNEVjNvOFJ0RTI3c3dIbWdxYTV5cExVUUdMcWZXRllCMXRDWTUzclZoYkh0YjFadzdpTXlSMTJST0hiWU5kdW52SQ?oc=5",
+   "id": "1b7ncht",
+   "title": "Trump media group dumps bitcoin to fund $1bn debt pay-off",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSkZRQVRhTDFxSXFNTWxKSHM0RFFrWGVQMjc3Tl9aVVd5dUxOUjZJeXRkOHNkdVdjbWktdjM5U2x2anpBQjJDeDh0QkhVdFBTRjJsZi10N1BQMk8wX010SFp4cnIxQTBtWjFNdUowcU95SVhMRTFMZDdneXZKZ2Jsazd2TGg?oc=5",
+   "source": "Financial Times",
+   "sources": [
+    "CoinDesk",
+    "Cointelegraph",
+    "Google News (EN)",
+    "Google News (DE)",
+    "Financial Times"
+   ],
+   "count": 5,
+   "date": 1796130712000,
+   "firstSeen": 1796081063322,
+   "topic": "Makro/Schulden",
+   "tone": -0.5,
+   "score": 3.166
+  },
+  {
+   "id": "uge7hm",
+   "title": "Asian Stocks to Climb on AI Rally, Treasuries Fall: Markets Wrap",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYk9nVkhPY25TZERJT1hiT3JwbENQbUVyS3JfMVVmTXIwdS0yekthVnZ2NGtSS3FFNFdBVm9vQ3MxU3o3VkxNTW9NLTlDeUFCN2MxS2h4aVE3RHJfMGRjY1hldDFJeEVsOTZ1ZjhfSjNOdmVydWJ3TXpNenAyWmRheTZUb1lyaFBqR0hqNmU3X1RsRXZq?oc=5",
    "source": "Bloomberg.com",
    "sources": [
-    "Google News (EN)",
     "Bloomberg.com"
    ],
-   "count": 2,
-   "date": 1796159365000,
-   "firstSeen": 1796169318799,
+   "count": 1,
+   "date": 1796176740000,
+   "firstSeen": 1796178320215,
    "topic": "KI/Chips/China",
    "tone": 0.5,
-   "score": 3.345
+   "score": 2.928
   },
   {
    "id": "11p75q6",
@@ -95,7 +113,37 @@
    "firstSeen": 1796114327208,
    "topic": "KI/Chips/China",
    "tone": 0.5,
-   "score": 3.335
+   "score": 2.902
+  },
+  {
+   "id": "1rre4t0",
+   "title": "JPMorgan CEO Jamie Dimon says he has \"extraordinary\" respect for Warren Buffett following news of his death. \"He taught us so much.\"",
+   "url": "https://t.me/WatcherGuru/16456",
+   "source": "Watcher Guru (Telegram)",
+   "sources": [
+    "Watcher Guru (Telegram)"
+   ],
+   "count": 1,
+   "date": 1796174388000,
+   "firstSeen": 1796178320215,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 2.823
+  },
+  {
+   "id": "nr6xfa",
+   "title": "Jim Cramer compares worries of an 'AI bubble' to past bubbles",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaC1INTRvc1pNVGlWcXNqV0d4VXRoaWV1cFhKMTg2T0xhUUc2N2FaTHZpQXJKSFRnMktPU1c5MXVZWng3ZUFKNWZja1h6WWZrWFMxVjl2QnJ2cTZuTGlQNVJiU1NoREFvQ05oWGdjZGlFcXptTS1XQjhlX3h2ZW83R3p0VmNmNkRjN1Q0clN0M3Q4NmlkazN0eXVIektYa01DVE1YVA?oc=5",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "count": 1,
+   "date": 1796173998000,
+   "firstSeen": 1796178320215,
+   "topic": "KI/Chips/China",
+   "tone": -0.5,
+   "score": 2.806
   },
   {
    "id": "1yuckyc",
@@ -113,42 +161,38 @@
    "firstSeen": 1796060422990,
    "topic": "Strategy/Treasuries",
    "tone": 0,
-   "score": 3.219
+   "score": 2.801
   },
   {
-   "id": "1b7ncht",
-   "title": "Trump media group dumps bitcoin to fund $1bn debt pay-off",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSkZRQVRhTDFxSXFNTWxKSHM0RFFrWGVQMjc3Tl9aVVd5dUxOUjZJeXRkOHNkdVdjbWktdjM5U2x2anpBQjJDeDh0QkhVdFBTRjJsZi10N1BQMk8wX010SFp4cnIxQTBtWjFNdUowcU95SVhMRTFMZDdneXZKZ2Jsazd2TGg?oc=5",
-   "source": "Financial Times",
+   "id": "vjp70x",
+   "title": "Today, Warren Buffett passed away at age 96. Berkshire Hathaway $BRK was worth about $18 million when he took control in 1965. Over 60 years later, it's now worth over $1.2 trillion, a 6,600,000% increase. He pledged to donate 99% of his fortune to charity. Rip legend 💔",
+   "url": "https://t.me/WatcherGuru/16455",
+   "source": "Watcher Guru (Telegram)",
    "sources": [
-    "Cointelegraph",
-    "CoinDesk",
-    "Google News (EN)",
-    "Financial Times"
+    "Watcher Guru (Telegram)"
    ],
-   "count": 4,
-   "date": 1796130712000,
-   "firstSeen": 1796081063322,
-   "topic": "Makro/Schulden",
-   "tone": -0.5,
-   "score": 3.141
-  },
-  {
-   "id": "q233gy",
-   "title": "Bitcoin Price Holds Near $60,500 as Treasury Yields Top 5%",
-   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-60500-treasury-yields",
-   "source": "Bitcoin Magazine",
-   "sources": [
-    "Google News (EN)",
-    "Bitcoin Magazine",
-    "Howl.Link"
-   ],
-   "count": 3,
-   "date": 1796158499000,
-   "firstSeen": 1796060422990,
-   "topic": "Strategy/Treasuries",
+   "count": 1,
+   "date": 1796173080000,
+   "firstSeen": 1796169318799,
+   "topic": "Allgemein",
    "tone": 0,
-   "score": 3.033
+   "score": 2.767
+  },
+  {
+   "id": "1xj7a9x",
+   "title": "Treasury 10-Year Yield Spikes to 5.06% after Labor Market Data: Job Openings Jump, Layoffs & Discharges Plunge",
+   "url": "https://wolfstreet.com/2026/12/01/treasury-10-year-yield-spikes-to-5-06-after-labor-market-data-job-openings-jump-layoffs-discharges-plunge/",
+   "source": "Wolf Street",
+   "sources": [
+    "Wolf Street",
+    "BigGo Finance"
+   ],
+   "count": 2,
+   "date": 1796177100000,
+   "firstSeen": 1796156113257,
+   "topic": "Notenbanken/Zinsen",
+   "tone": 0,
+   "score": 2.654
   },
   {
    "id": "zzhn2w",
@@ -163,22 +207,7 @@
    "firstSeen": 1796169318799,
    "topic": "Crash/Liquidationen",
    "tone": -0.5,
-   "score": 3.017
-  },
-  {
-   "id": "1ucd64y",
-   "title": "BREAKING: Berkshire Hathaway announces Billionaire Warren Buffett has died at 96. 📰 Details",
-   "url": "https://t.me/WatcherGuru/16454",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1796166314000,
-   "firstSeen": 1796169318799,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 2.864
+   "score": 2.626
   },
   {
    "id": "zdvbjo",
@@ -193,7 +222,7 @@
    "firstSeen": 1796169318799,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.825
+   "score": 2.459
   },
   {
    "id": "1tousx7",
@@ -208,7 +237,7 @@
    "firstSeen": 1796141717671,
    "topic": "ETF/Flüsse",
    "tone": 0,
-   "score": 2.822
+   "score": 2.456
   },
   {
    "id": "ns6d8",
@@ -223,7 +252,7 @@
    "firstSeen": 1796156113257,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.787
+   "score": 2.426
   },
   {
    "id": "eyurpu",
@@ -238,7 +267,7 @@
    "firstSeen": 1796128047067,
    "topic": "ETF/Flüsse",
    "tone": 0,
-   "score": 2.75
+   "score": 2.393
   },
   {
    "id": "6m1ko6",
@@ -254,7 +283,54 @@
    "firstSeen": 1796141717671,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.742
+   "score": 2.386
+  },
+  {
+   "id": "q233gy",
+   "title": "Bitcoin Price Holds Near $60,500 as Treasury Yields Top 5%",
+   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-60500-treasury-yields",
+   "source": "Bitcoin Magazine",
+   "sources": [
+    "Bitcoin Magazine",
+    "Google News (EN)",
+    "Howl.Link"
+   ],
+   "count": 3,
+   "date": 1796158499000,
+   "firstSeen": 1796060422990,
+   "topic": "Makro/Schulden",
+   "tone": 0,
+   "score": 2.262
+  },
+  {
+   "id": "2z2nbd",
+   "title": "Two Trump-Linked Crypto Firms Soar After AI Restructuring Deal",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPV3dBNEpHRS1iQUttX29SX3lDcWotRmNjSmphMjlGMGtGY0U3NHhuMVQxNl9TMTVmMi1LZk03Ymh4cnRCdHU1aWlNb0IybkZoZDAyUzdSQVRUUW5Ob29ySnhOSDFJMFFZb09DTVEtdFdzdnNEVjNvOFJ0RTI3c3dIbWdxYTV5cExVUUdMcWZXRllCMXRDWTUzclZoYkh0YjFadzdpTXlSMTJST0hiWU5kdW52SQ?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "count": 1,
+   "date": 1796159365000,
+   "firstSeen": 1796169318799,
+   "topic": "KI/Chips/China",
+   "tone": 0.5,
+   "score": 2.239
+  },
+  {
+   "id": "2eo6vu",
+   "title": "The Trump Family’s Crypto Empire Just Took a $650 Million Hit",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdzd5TGdrNF9qVlJyNDBEZS01M25oNGlyaWJxeUZKQ1pPVFlkWVBCX0Utek5fSG8wOUpyVF93Sk4yRk1ac1RrYnY3R2ZyMHBZT1dndng1eGJKaWFTOWtVZ0Njb0M5Tmd6MVRaMHBPVjJzcTBpSS12NHl3djNYVEhlcFA1cjNhYm9SLTN0N3JVMmFzV216U0Z6MHd3bWlJZE9PeDB5U1hOaldzMVJLV1JpZA?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "count": 1,
+   "date": 1796168086000,
+   "firstSeen": 1796178320215,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 2.135
   },
   {
    "id": "1ccp5so",
@@ -269,7 +345,7 @@
    "firstSeen": 1796156113257,
    "topic": "Sicherheit/Hacks",
    "tone": -0.5,
-   "score": 2.412
+   "score": 2.099
   },
   {
    "id": "e77u83",
@@ -277,8 +353,8 @@
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQ1VNMDBESDZDSmdYZ2hET3FQU0drWnhWdThIckZ1YnRHYm9hampRSWdMc2dtQnJOdmpBdERieXIxQXpwOXlFWkFZa0NqRkVwZzFXSjNkRUhHZ2VBd0xBT0NFNmNxRG1ERzd0c1pQU1FySm9FU1lZVi1qOW5xTEpxNGd1dTBTcElYeFRDUGFJTHkxRGFXVjUxODJzZ0ZXWGZVLXR4aFVFVzNrMXR3?oc=5",
    "source": "Reuters",
    "sources": [
-    "Google News (EN)",
     "Bitcoin Magazine",
+    "Google News (EN)",
     "Reuters"
    ],
    "count": 3,
@@ -286,7 +362,7 @@
    "firstSeen": 1796081063322,
    "topic": "Allgemein",
    "tone": 0.5,
-   "score": 2.359
+   "score": 2.053
   },
   {
    "id": "tq2eu7",
@@ -301,7 +377,22 @@
    "firstSeen": 1796169318799,
    "topic": "ETF/Flüsse",
    "tone": 1,
-   "score": 2.176
+   "score": 1.894
+  },
+  {
+   "id": "1a3hx0s",
+   "title": "Coinbase äußert sich zu Anthropics Quantum-Papieren: Bitcoin und Ethereum bleiben sicher - BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQeGxrWkdOeENOVzFqaGlvSmI3UU9jU3ltSm9fbHAtajFCblJUaFNXTkZ5dEZDU1ByVTNuZjdwdWtsT1B2c1lFclZFRExOMTNxUHVPOXpTSW5va3c0Rjk4enhuR1hZakpZVUUyN0c4Qk1SY1pwVjRIamhYbmgwS1gxMUZGR1A1NDA?oc=5",
+   "source": "Google News (DE)",
+   "sources": [
+    "Google News (DE)"
+   ],
+   "count": 1,
+   "date": 1796174760000,
+   "firstSeen": 1796178320215,
+   "topic": "Kryptografie",
+   "tone": 0,
+   "score": 1.893
   },
   {
    "id": "e7zhmd",
@@ -316,7 +407,7 @@
    "firstSeen": 1796141717671,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.123
+   "score": 1.848
   },
   {
    "id": "1dt7lal",
@@ -331,7 +422,7 @@
    "firstSeen": 1796156113257,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.111
+   "score": 1.837
   },
   {
    "id": "1yionhu",
@@ -347,7 +438,22 @@
    "firstSeen": 1796072338250,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.096
+   "score": 1.824
+  },
+  {
+   "id": "15twygk",
+   "title": "BOJ Explores Wiring Stablecoins Into Central Bank Money As Japan's Megabanks Ready Their Own Tokens",
+   "url": "https://www.zerohedge.com/crypto/boj-explores-wiring-stablecoins-central-bank-money-japans-megabanks-ready-their-own-tokens",
+   "source": "ZeroHedge",
+   "sources": [
+    "ZeroHedge"
+   ],
+   "count": 1,
+   "date": 1796169600000,
+   "firstSeen": 1796178320215,
+   "topic": "Notenbanken/Zinsen",
+   "tone": 0,
+   "score": 1.818
   },
   {
    "id": "1tq5agn",
@@ -362,114 +468,7 @@
    "firstSeen": 1796156113257,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.078
-  },
-  {
-   "id": "y760qv",
-   "title": "Visa says criminals are increasingly using AI to commit fraud and third-party cyberattacks. worldwide.",
-   "url": "https://t.me/WatcherGuru/16436",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1796131948000,
-   "firstSeen": 1796141717671,
-   "topic": "KI/Chips/China",
-   "tone": -0.5,
-   "score": 2.022
-  },
-  {
-   "id": "3f1zaj",
-   "title": "Bitcoin reclaims $61,000, Zcash jumps 10% as Anthropic's encryption scare proves theoretical",
-   "url": "https://www.coindesk.com/tech/2026/12/01/bitcoin-reclaims-usd60-000-zcash-jumps-10-as-anthropic-s-encryption-scare-proves-theoretical",
-   "source": "CoinDesk",
-   "sources": [
-    "CoinDesk",
-    "Google News (EN)"
-   ],
-   "count": 2,
-   "date": 1796121642000,
-   "firstSeen": 1796114327208,
-   "topic": "Kryptografie",
-   "tone": 1,
-   "score": 1.993
-  },
-  {
-   "id": "15lib5v",
-   "title": "🇺🇸 President Trump to sign major trade deal today.",
-   "url": "https://t.me/WatcherGuru/16444",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1796141920000,
-   "firstSeen": 1796156113257,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 1.966
-  },
-  {
-   "id": "r154kn",
-   "title": "🇺🇸 President Donald Trump's cryptocurrency $TRUMP surges 30% in the past 24 hours.",
-   "url": "https://t.me/WatcherGuru/16443",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1796139015000,
-   "firstSeen": 1796141717671,
-   "topic": "Allgemein",
-   "tone": 1,
-   "score": 1.879
-  },
-  {
-   "id": "18h43o4",
-   "title": "French Bank Hack Jumps to 6th-Largest Crypto Theft of 2026",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQM1FHOVpBZ0lER0JmemdHMHlxcGdxa1NFT1pUVlRCTGM0ajlwZUJQdmgyeHZ1b1JWa2dEQ1pwTm1aUjZEMVFqTkxOdlFOb2ZfMk80ekMza08wOTlsVjIzWjBOdkpQcVdxbXIwNHFCQU4yOWctbnhWY3BTS2MwUlRpX3pmQlFIQ21RMHI0ajdkNEoxaDl3OVVPdWdpNzZyUmc?oc=5",
-   "source": "CoinMarketCap",
-   "sources": [
-    "CoinMarketCap",
-    "Cryptonews.net"
-   ],
-   "count": 2,
-   "date": 1796147526000,
-   "firstSeen": 1796128047067,
-   "topic": "Sicherheit/Hacks",
-   "tone": 0,
-   "score": 1.857
-  },
-  {
-   "id": "lcabn7",
-   "title": "🇷🇺 Russian President Putin says \"digital currencies are becoming an important element of the modern financial system.\"",
-   "url": "https://t.me/WatcherGuru/16442",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1796138219000,
-   "firstSeen": 1796141717671,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 1.856
-  },
-  {
-   "id": "v2e8vh",
-   "title": "Dow, S&P 500, Nasdaq: US-Börsen starten fester – Nvidia-Aktie im Fokus",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOamMtM0w2QXQ2cEU5cDNZUWJpUDBFeG16MnJxYjE2MEZwWklKLW1NSHJyZ2l5enJKS3dkdTNaR1hzNlJfdEtYTUF1UHZfWkFjRWUzRmlYYXlJbFpSSXVSUFdubFhmRndxQVh0emFYS3MtajZCWnYzNDFBVl9SRFRZM05rY2p0amUyaHBYcjVvMlJrbjgtZFJETmgzOXhIY2JaNGVXdnMxQWJtWlg0STMyM2s4SDdKdTBBQ0trQ3oya0R0YUM1WnFjLW5wZnFMVEVuckdwMnJhVQ?oc=5",
-   "source": "Handelsblatt",
-   "sources": [
-    "Handelsblatt"
-   ],
-   "count": 1,
-   "date": 1796138074000,
-   "firstSeen": 1796156113257,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 1.852
+   "score": 1.809
   }
  ],
  "aiHistory": [
@@ -498,13 +497,13 @@
    "media": "Etablierte Medien (Tonalität 53) erzählen vor allem eine Geschichte vom KI-Handel und seiner Erholung, von Geopolitik rund um China und von Einzelereignissen wie dem Absturz des Trump-Tokens oder der Bankpleite von United Fidelity. Alternative Quellen (Tonalität 47) setzen dagegen auf Inflation, die Fed-Bilanz und die US-Schuldenlage und behandeln die Bedrohung der Kryptographie durch KI als akutes Thema. Bei Bitcoin selbst berichten sie über Kapitulationssignale und zurückgezogene bullische Prognosen, wo etablierte Medien eher von einem Rebound über 60.000 USD sprechen."
   }
  ],
- "score": 52.4,
+ "score": 65.5,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 16,
-   "negative": 9,
-   "neutral": 55
+   "positive": 14,
+   "negative": 6,
+   "neutral": 56
   },
   "forum": {
    "positive": 0,
@@ -513,8 +512,8 @@
   }
  },
  "stocktwits": {
-  "bull": 8,
-  "bear": 8,
+  "bull": 13,
+  "bear": 0,
   "total": 30
  },
  "headlines": [
@@ -543,7 +542,7 @@
    "kind": "forum",
    "tone": 0,
    "score": 4,
-   "comments": 3
+   "comments": 4
   },
   {
    "title": "Bitcoin not delivering: digital asset veteran questions BTC's value",
@@ -589,6 +588,24 @@
    "tone": 0,
    "score": 2,
    "comments": 0
+  },
+  {
+   "title": "JPMorgan CEO Jamie Dimon says he has \"extraordinary\" respect for Warren Buffett following news of his death. \"He taught us so much.\"",
+   "url": "https://t.me/WatcherGuru/16456",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Today, Warren Buffett passed away at age 96. Berkshire Hathaway $BRK was worth about $18 million when he took control in 1965. Over 60 years later, it's now worth over $1.2 trillion, a 6,600,000% increase. He pledged to donate 99% of his fortune to charity. Rip legend 💔",
+   "url": "https://t.me/WatcherGuru/16455",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
   },
   {
    "title": "BREAKING: Berkshire Hathaway announces Billionaire Warren Buffett has died at 96. 📰 Details",
@@ -717,24 +734,6 @@
    "comments": null
   },
   {
-   "title": "Visa says criminals are increasingly using AI to commit fraud and third-party cyberattacks. worldwide.",
-   "url": "https://t.me/WatcherGuru/16436",
-   "source": "Watcher Guru (Telegram)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "🇷🇺 Russian President Putin says Russia is among the few countries developing a national cryptocurrency.",
-   "url": "https://t.me/WatcherGuru/16435",
-   "source": "Watcher Guru (Telegram)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Advent of Gene – Advent Bioinformatics Puzzles",
    "url": "https://news.ycombinator.com/item?id=50715176",
    "source": "Hacker News",
@@ -753,8 +752,8 @@
    "comments": 0
   },
   {
-   "title": "MH01VS | Turbo Long auf Bitcoin Future von Morgan Stanley | DE000MH01VS1 - Finanzen.net",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ibDgyVWRjbVZhbWdSMlRXMl9iV2lLQmR1WWxFczIzOFIxZktvQkdXNlFucEZqVm9RdTdCOXZ3WTBKdk5rd2hJdjVSOV9rb0xXUl9aSzY2bEFKNHhla04xOEhJNzhlN0V2WTNLVg?oc=5",
+   "title": "Bitcoin-Prognose von Adam Back: Was Anleger über die Million-Marke wissen sollten und welche Hürden bleiben - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOTlo2TjNhcTczQWY1WmJMUHBZRWVqLXd2VWZpLUdYbWtFR0xfRjAtTnFvb29XUnJXYy1ySXFyckROc1dfeXloLWVzV2dvVmVQanhDRllDZ2JiNXRSbUFYckdQMW5vd1Z2Zk9udnBLTzFnRkZsZl9BUnR1azFwUFpOTXZZXzRTclZ5VFhBRUxCdkFwaHk0UXZ2ZFBXcll6T1hWYVN5dm9aSy0tSVFpeW9ORFBCcFdTekU2eWtSSW1wbnRHLTVPWEpvTTgwM1NWTHJTS1pwRGQ5dmFpdjNCczBhOVkxbTRHNE55b2x5cWp3ZnVuZ3NyTXdPaWt0Yw?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -762,11 +761,20 @@
    "comments": null
   },
   {
-   "title": "Bitcoin's Long-Term Holders Show Little Panic Despite 50% Price Decline - TalkMarkets - Howl.Link",
-   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE00N3dVU3BGbUhGY2x5b3hMR2d4MW1vSGZieEFqLWtoaTFzV01ldFBtTmx6RDNpOVZEX3k4?oc=5",
+   "title": "Coinbase äußert sich zu Anthropics Quantum-Papieren: Bitcoin und Ethereum bleiben sicher - BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQeGxrWkdOeENOVzFqaGlvSmI3UU9jU3ltSm9fbHAtajFCblJUaFNXTkZ5dEZDU1ByVTNuZjdwdWtsT1B2c1lFclZFRExOMTNxUHVPOXpTSW5va3c0Rjk4enhuR1hZakpZVUUyN0c4Qk1SY1pwVjRIamhYbmgwS1gxMUZGR1A1NDA?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Current price of Bitcoin for Dec. 1, 2026 - Fortune",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4xS0JJcnVkOEFPRUlXUHlZVFlrZnVoY01PTWttUmFXQTNvRlFMVFV4Z0lDOEtKa3pzWV9aU19qNm15bHZMeXc4NUphUXVSVWxDNEtzN2ctWkduWWM0Q3ZTS3lFTS1BOWc?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
-   "tone": -1,
+   "tone": 0,
    "score": null,
    "comments": null
   },
@@ -780,11 +788,11 @@
    "comments": null
   },
   {
-   "title": "Two Trump-Linked Crypto Firms Soar After AI Restructuring Deal - Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPV3dBNEpHRS1iQUttX29SX3lDcWotRmNjSmphMjlGMGtGY0U3NHhuMVQxNl9TMTVmMi1LZk03Ymh4cnRCdHU1aWlNb0IybkZoZDAyUzdSQVRUUW5Ob29ySnhOSDFJMFFZb09DTVEtdFdzdnNEVjNvOFJ0RTI3c3dIbWdxYTV5cExVUUdMcWZXRllCMXRDWTUzclZoYkh0YjFadzdpTXlSMTJST0hiWU5kdW52SQ?oc=5",
-   "source": "Google News (EN)",
+   "title": "Bitcoin-Comeback beflügelt Kryptoaktien: Strategy-Aktie legt kräftig zu und zieht NASDAQ-Titel Coinbase & Co. mit - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOd0ZPaFFEblJYTjNDN0VhWHJmV2EyclhsNGhoSF9BT1JQLWMxU3U3NmphUmNjM3dHdE5lZnY3U0Z3bEF0aU55c2NPajFjaHBnWkhQUF8ySE85dEs5MFNJREgwMS1rd1lwZUplWGRZTElVV2dTUUxyc3ZYRzU3c0N1Mk5rLTNnNDUwRXhpeThoZmdGT3VrOEw2RnNXbFBWMnRfN2ZYMFFlaTlnWjBWTG50RkdJbTJ2X21HSnNNMHpiT3NtRXJhU0JiRHUyZ2lIVU9XQWdXa3ZmUmpMTWdZTXZyRkZMOFZGUUxYeUtxU1ZwcFNaTjl4VDhmZWtya19SYW1OWkJ5VHZwSl8?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
-   "tone": 0.5,
+   "tone": 0,
    "score": null,
    "comments": null
   },
@@ -807,18 +815,18 @@
    "comments": null
   },
   {
-   "title": "Bitcoin Price Holds Near $60,500 as Treasury Yields Top 5% - Bitcoin Magazine",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5TYmp0N21LMUZWWU9selk3bGo4MHR4MTNaZ3NlVDNoMDVWRnF1UEtxZVpOYmdjQl9mNmw0R0o4VmpuZ3BIWHNQV0VoLVZIblBoN0EtQ1p0V3NrRnlsTzB4TmRvTFJ2LVNHcWZnTXVXb1lQRDZXaVlHYTMxYw?oc=5",
-   "source": "Google News (EN)",
+   "title": "Bitcoin Price Holds Near $60,500 as Treasury Yields Top 5%",
+   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-60500-treasury-yields",
+   "source": "Bitcoin Magazine",
    "kind": "news",
    "tone": 0,
    "score": null,
    "comments": null
   },
   {
-   "title": "Bitcoin Price Holds Near $60,500 as Treasury Yields Top 5%",
-   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-60500-treasury-yields",
-   "source": "Bitcoin Magazine",
+   "title": "Bitcoin Price Holds Near $60,500 as Treasury Yields Top 5% - Bitcoin Magazine",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5TYmp0N21LMUZWWU9selk3bGo4MHR4MTNaZ3NlVDNoMDVWRnF1UEtxZVpOYmdjQl9mNmw0R0o4VmpuZ3BIWHNQV0VoLVZIblBoN0EtQ1p0V3NrRnlsTzB4TmRvTFJ2LVNHcWZnTXVXb1lQRDZXaVlHYTMxYw?oc=5",
+   "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -839,15 +847,6 @@
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin Kurs: Firmen bremsen, ETFs verkaufen, Bitfinex vermisst die Spot-Nachfrage – wer trägt die Erholung über 60.000 Dollar? - AktienCheck.de",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdnlWRVEtem1iSWNJRzhtUkVjUFN1dUVBcVgtV2paVWgtRWxFVXRZd0wzbDU0aE0yUUJzd3UyZk5DVUtrN3o4NmtSa0N4SVhWV3RUVnh3aFRUNWpBTDdITTNSRHBPMFVBSXJDVENqaXdaOGJuZE14ZmZDRVdINnZib0hRNURya19lTnJQTUtOX21fR1M0eGNqZWdOMlpJSGp2anpRbVZOdTlDSUNVUl9r?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0.5,
    "score": null,
    "comments": null
   },
@@ -913,25 +912,25 @@
   {
    "name": "Alternativ: Wolf Street",
    "ok": true,
-   "count": 6,
+   "count": 7,
    "error": null
   },
   {
    "name": "Alternativ: ZeroHedge",
    "ok": true,
-   "count": 4,
+   "count": 5,
    "error": null
   },
   {
    "name": "Angst-Thema: Hack/Börsenpleite",
    "ok": true,
-   "count": "27 Quellen, 40/100, warn",
+   "count": "28 Quellen, 42/100, warn",
    "error": null
   },
   {
    "name": "Angst-Thema: Kryptografie/Quantenrechner",
    "ok": true,
-   "count": "44 Quellen, 70/100, alert",
+   "count": "40 Quellen, 70/100, alert",
    "error": null
   },
   {
@@ -943,19 +942,19 @@
   {
    "name": "Angst-Thema: Stablecoin-Vertrauen",
    "ok": true,
-   "count": "1 Quellen, 1/100, ok",
+   "count": "2 Quellen, 2/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Verbot/harte Regulierung",
    "ok": true,
-   "count": "6 Quellen, 5/100, ok",
+   "count": "11 Quellen, 14/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Zwangsverkäufe großer Halter",
    "ok": true,
-   "count": "5 Quellen, 4/100, ok",
+   "count": "4 Quellen, 3/100, ok",
    "error": null
   },
   {
@@ -973,19 +972,19 @@
   {
    "name": "Cointelegraph",
    "ok": true,
-   "count": 10,
+   "count": 9,
    "error": null
   },
   {
    "name": "Decrypt",
    "ok": true,
-   "count": 8,
+   "count": 6,
    "error": null
   },
   {
    "name": "Etablierte Medien (DE)",
    "ok": true,
-   "count": 15,
+   "count": 14,
    "error": null
   },
   {
@@ -1035,6 +1034,20 @@
   "mainstream": {
    "items": [
     {
+     "title": "Asian Stocks to Climb on AI Rally, Treasuries Fall: Markets Wrap",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYk9nVkhPY25TZERJT1hiT3JwbENQbUVyS3JfMVVmTXIwdS0yekthVnZ2NGtSS3FFNFdBVm9vQ3MxU3o3VkxNTW9NLTlDeUFCN2MxS2h4aVE3RHJfMGRjY1hldDFJeEVsOTZ1ZjhfSjNOdmVydWJ3TXpNenAyWmRheTZUb1lyaFBqR0hqNmU3X1RsRXZq?oc=5",
+     "source": "Bloomberg.com",
+     "date": 1796176740000,
+     "tone": 0.5
+    },
+    {
+     "title": "The Trump Family’s Crypto Empire Just Took a $650 Million Hit",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdzd5TGdrNF9qVlJyNDBEZS01M25oNGlyaWJxeUZKQ1pPVFlkWVBCX0Utek5fSG8wOUpyVF93Sk4yRk1ac1RrYnY3R2ZyMHBZT1dndng1eGJKaWFTOWtVZ0Njb0M5Tmd6MVRaMHBPVjJzcTBpSS12NHl3djNYVEhlcFA1cjNhYm9SLTN0N3JVMmFzV216U0Z6MHd3bWlJZE9PeDB5U1hOaldzMVJLV1JpZA?oc=5",
+     "source": "Bloomberg.com",
+     "date": 1796168086000,
+     "tone": 0
+    },
+    {
      "title": "Two Trump-Linked Crypto Firms Soar After AI Restructuring Deal",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPV3dBNEpHRS1iQUttX29SX3lDcWotRmNjSmphMjlGMGtGY0U3NHhuMVQxNl9TMTVmMi1LZk03Ymh4cnRCdHU1aWlNb0IybkZoZDAyUzdSQVRUUW5Ob29ySnhOSDFJMFFZb09DTVEtdFdzdnNEVjNvOFJ0RTI3c3dIbWdxYTV5cExVUUdMcWZXRllCMXRDWTUzclZoYkh0YjFadzdpTXlSMTJST0hiWU5kdW52SQ?oc=5",
      "source": "Bloomberg.com",
@@ -1074,13 +1087,6 @@
      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQ2xRU1pWQXZEeGRaSmFsRTRBNS1CWm5lYllxck9GbVRuM2lwdzNGR2l3dHJpSmNTYlhsa3ZMbEoycHBRZVJTSERHeGNZbW9IRktQYUNTeHprOXRTbFBhX2MxUHZ6REtZMXQ3MW85OUV1NkhSdXBqSFZxZDAydW1XRVBWQnI0WHd3eFFuOXRmMjdpTzRQRUw2UDNfTzc5bE11ZWNtaVVUbVM4N2xMclNvS3JjTk5nS1JhdkctekhjSk5sUlVicHpGUkdxNGlOWWZqUzNaejJNX1pZZktMOUV5MWxoNnU?oc=5",
      "source": "Handelsblatt",
      "date": 1796140890000,
-     "tone": 0
-    },
-    {
-     "title": "Dow, S&P 500, Nasdaq: US-Börsen starten fester – Nvidia-Aktie im Fokus",
-     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOamMtM0w2QXQ2cEU5cDNZUWJpUDBFeG16MnJxYjE2MEZwWklKLW1NSHJyZ2l5enJKS3dkdTNaR1hzNlJfdEtYTUF1UHZfWkFjRWUzRmlYYXlJbFpSSXVSUFdubFhmRndxQVh0emFYS3MtajZCWnYzNDFBVl9SRFRZM05rY2p0amUyaHBYcjVvMlJrbjgtZFJETmgzOXhIY2JaNGVXdnMxQWJtWlg0STMyM2s4SDdKdTBBQ0trQ3oya0R0YUM1WnFjLW5wZnFMVEVuckdwMnJhVQ?oc=5",
-     "source": "Handelsblatt",
-     "date": 1796138074000,
      "tone": 0
     },
     {
@@ -1126,17 +1132,17 @@
      "tone": 0
     },
     {
+     "title": "Dow, S&P 500, Nasdaq: US-Börsen schließen im Plus – Nvidia-Aktie im Fokus",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPUGUwUTRtamF6RGppSWRyZE1IbFZiZzJkTGVHVVVERk85anFVbk9QdEhDT1JtaWkxMG5US0x2UlJnTUIwakFxeHlLRkxXdEo1Z0lJdFBaOTNIa2NDcVdOUXZTSFhNYUtZVl96RkRsVVVNV2YwaU0tWTVnQ1hmWHBIa1JyQUk0UGNYX0txc2d0ZmY2TlRVaVU3Mk13NVM4a1c1SXVhNWN5My1FVDA0dkhjTnJBNTJfSXJOblo2MFEzeEsxb1BhS1VXa2k1ZndmT2FxR0FRaXU2ZzRObEdW?oc=5",
+     "source": "Handelsblatt",
+     "date": 1796126100000,
+     "tone": 0
+    },
+    {
      "title": "Geldanlage: Das sind die Anlagestrategien der Spitzenverdiener",
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQZlM5cTgwTGRROHNLOFNqRWtBanJCck5qNTExaWJ2YjBOX0Rfam5kcWdlODlhd01ad21ZUFRtM2h1ZEFocWI4a2xRVjd4YWpDVnJzTl9DalNnaUJCUzI5QVUzbWRJR1hpdFFBeGFKR21JMmMzNDF5UU5PS2Fta0JGYVlUWENkRC1wdi1oZkVjZnI4V2R2enlTTDRuR0pBOHpkWVBzOWlYSW5WSEJJNVRRRXFjak80d2lpenRRQV9aU0t5NGg4Q3I5YUN3?oc=5",
      "source": "Handelsblatt",
      "date": 1796121660000,
-     "tone": 0
-    },
-    {
-     "title": "Insurer ASR Nederland Sees AI Helping to Shrink Its Workforce by 15% Over Three Years",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZ3VhVlFTOEdKLTRuMmNkUHlSX3g5Y3BjTGxQeVg4WWkwbi1jWFY3ZTRRN0FRc0ZZNlVvRW5zckFhV2FySzBqOFZJLTgwSjB2QkQzbVRKQVU4VUMyYW53N2hfM0MzVUtDclowSE9mVlVaamhEelVkc3pkTnp1WXRfdjJYVi1sQ3BXYTVlajJXamZrd0VqWmJzTnVHTWxMS0RsbWRvOXVob0pfdnBIYnNreQ?oc=5",
-     "source": "WSJ",
-     "date": 1796116080000,
      "tone": 0
     },
     {
@@ -1151,13 +1157,6 @@
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPS1dleEtwT183emNLUThwYWoxYm5kWDZIRkJ3QWgxU2ZsV05GQ1RtMFQzbHhmTFZTM0tHU3N6YmhiaFhlYnAwOFVoRGNPc0s5M1pRcWtobHMyUU5sa2l5MGVDNUUwdXN2WnNOSTRybURXX0c2S3E1LUkwV2lxMURrOF9tUS1IWVRUWmh4Y0VDVEwwNExiV2VkZ0Rfd3E0Z29MRHpMSmxSRDhCWXk4YXAyUkRLMEpiZTVkNUZCcG5JYXZfdVg3RWZ3QW9B?oc=5",
      "source": "Handelsblatt",
      "date": 1796113147000,
-     "tone": 0
-    },
-    {
-     "title": "Trade Republic zahlt ab sofort 5 Prozent Zinsen – die Bedingungen",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1oQzFlanRkcHVNQmdJWE1WZkdWdzZjalNsOUp2NUZ4WTdlaDNzTEROMDJZS2ZzX0oxWkE5RkZkYkNlT2VhRS0wa3dTY01KQkNJcm44MFZLazN1N2t0V0x0S2I5MnFCNTFOQ2dfcldFV0RYV2NIdThtU1hoNA?oc=5",
-     "source": "Handelsblatt",
-     "date": 1796108280000,
      "tone": 0
     },
     {
@@ -1210,10 +1209,10 @@
      "tone": 0
     }
    ],
-   "positive": 4,
+   "positive": 5,
    "negative": 3,
-   "neutral": 23,
-   "score": 50,
+   "neutral": 21,
+   "score": 51,
    "topics": [
     "KI/Tech",
     "Schulden/Anleihen",
@@ -1223,6 +1222,27 @@
   },
   "alternative": {
    "items": [
+    {
+     "title": "Credit Card Delinquencies, Balances, Debt-to-Income, Payment Volume, Credit Limits in Q3 2026: Americans and their Plastic",
+     "url": "https://wolfstreet.com/2026/12/01/credit-card-delinquencies-balances-debt-to-income-payment-volume-credit-limits-in-q3-2026-americans-and-their-plastic/",
+     "source": "Wolf Street",
+     "date": 1796174025000,
+     "tone": 0
+    },
+    {
+     "title": "BOJ Explores Wiring Stablecoins Into Central Bank Money As Japan's Megabanks Ready Their Own Tokens",
+     "url": "https://www.zerohedge.com/crypto/boj-explores-wiring-stablecoins-central-bank-money-japans-megabanks-ready-their-own-tokens",
+     "source": "ZeroHedge",
+     "date": 1796169600000,
+     "tone": 0
+    },
+    {
+     "title": "Kyber Galaxy: Nvidia & SpaceX Create Liquid Cooled AI Supercomputer For 2027 Space Launch",
+     "url": "https://www.zerohedge.com/ai/kyber-galaxy-nvidia-spacex-create-liquid-cooled-ai-supercomputer-2027-space-launch",
+     "source": "ZeroHedge",
+     "date": 1796167200000,
+     "tone": 0
+    },
     {
      "title": "Elon Musk Makes Unsettling Prediction About The Future Of God In The Age Of AI",
      "url": "https://www.zerohedge.com/ai/elon-musk-makes-unsettling-prediction-about-future-god-age-ai",
@@ -1263,13 +1283,6 @@
      "url": "https://www.blocktrainer.de/blog/anthropics-ki-durchbruch-entpuppt-sich-als-harmlos-viel-aufregung-um-nichts",
      "source": "Blocktrainer",
      "date": 1796138418000,
-     "tone": 0
-    },
-    {
-     "title": "Goldilocks? US Manufacturing Surveys Dip In November - Orders Up, Prices Down",
-     "url": "https://www.zerohedge.com/markets/goldilocks-us-manufacturing-surveys-dip-november-orders-prices-down",
-     "source": "ZeroHedge",
-     "date": 1796137500000,
      "tone": 0
     },
     {
@@ -1366,17 +1379,31 @@
    ],
    "positive": 0,
    "negative": 1,
-   "neutral": 19,
+   "neutral": 21,
    "score": 49,
    "topics": [
     "KI/Tech",
-    "Inflation/Geldentwertung",
     "Schulden/Anleihen",
-    "Gold/Sachwerte"
+    "Inflation/Geldentwertung",
+    "Notenbanken/Zinsen"
    ]
   }
  },
  "breaking": [
+  {
+   "title": "JPMorgan CEO Jamie Dimon says he has \"extraordinary\" respect for Warren Buffett following news of his death. \"He taught us so much.\"",
+   "url": "https://t.me/WatcherGuru/16456",
+   "date": 1796174388000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": 0
+  },
+  {
+   "title": "Today, Warren Buffett passed away at age 96. Berkshire Hathaway $BRK was worth about $18 million when he took control in 1965. Over 60 years later, it's now worth over $1.2 trillion, a 6,600,000% increase. He pledged to donate 99% of his fortune to charity. Rip legend 💔",
+   "url": "https://t.me/WatcherGuru/16455",
+   "date": 1796173080000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": 0
+  },
   {
    "title": "BREAKING: Berkshire Hathaway announces Billionaire Warren Buffett has died at 96. 📰 Details",
    "url": "https://t.me/WatcherGuru/16454",
@@ -1467,20 +1494,6 @@
    "date": 1796134890000,
    "source": "Watcher Guru (Telegram)",
    "tone": 0
-  },
-  {
-   "title": "🇺🇸 Nvidia $NVDA CEO Jensen Huang says winning the global AI race is critical to US national security.",
-   "url": "https://t.me/WatcherGuru/16437",
-   "date": 1796133841000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": 0
-  },
-  {
-   "title": "Visa says criminals are increasingly using AI to commit fraud and third-party cyberattacks. worldwide.",
-   "url": "https://t.me/WatcherGuru/16436",
-   "date": 1796131948000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": -0.5
   }
  ],
  "ai": {
