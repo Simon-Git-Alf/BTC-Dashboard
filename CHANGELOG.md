@@ -2,6 +2,14 @@
 
 Technische Änderungen am Tool (im Dashboard eingeklappt unter „Methodik & Quellen“). Einträge mit ⚠️ ändern die Kauflogik.
 
+## Version 1.11 (03.12.2026): Akkumulation & Börsenbestände
+
+* Neuer Bereich: BTC-Bestand auf Börsen (CoinMetrics) mit Veränderung über 7, 30 und 90 Tage, Netto-Zufluss und Jahresverlauf
+* Einordnung: Abfluss von Börsen spricht für Akkumulation, Zufluss für Verkaufsbereitschaft
+* Meldungen über Akkumulation großer Adressen werden gezählt und mit den Messdaten abgeglichen; Widersprüche werden angezeigt
+* Verlauf meldet, wenn das Signal der Börsenbestände wechselt; die KI berücksichtigt die Daten
+* Workflow: gleichzeitige Läufe führen nicht mehr zu Fehlschlägen
+
 ## Version 1.10 (30.11.2026): Angst-Themen automatisch erkennen
 
 * Risiko-Radar erkennt selbstständig, wenn ein Sorgen-Thema plötzlich viel Aufmerksamkeit bekommt (Kryptografie/Quantenrechner, Hacks, Verbote, Stablecoins, Zwangsverkäufe, Protokoll-Fehler)

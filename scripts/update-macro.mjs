@@ -4,6 +4,7 @@ import { writeFile, readFile, mkdir } from 'node:fs/promises';
 import { fetchJSON, yahooDaily, fredSeries, googleNews, sleep } from './lib/fetch.mjs';
 import { sma, rsi } from '../assets/indicators.js';
 import { scenarioFor } from './lib/scenarios.mjs';
+import { exchangeStats } from '../assets/onchain.js';
 
 const DATA = new URL('../data/', import.meta.url);
 const status = [];
@@ -333,6 +334,20 @@ function radar(m) {
   return { items, score: round(score, 0), alerts: items.filter((i) => i.level === 'alert').length, warnings: items.filter((i) => i.level === 'warn').length };
 }
 
+// ---------------- On-Chain: BTC-Bestand auf Börsen (CoinMetrics Community, ohne Key) ----------------
+async function coinmetrics(metric, days = 400) {
+  const d = await fetchJSON(`https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=${metric}&frequency=1d&page_size=${days}&paging_from=end`);
+  return d.data.map((r) => [Date.parse(r.time), +r[metric]]).filter(([, v]) => Number.isFinite(v)).sort((a, b) => a[0] - b[0]);
+}
+async function onchain() {
+  try {
+    const [sup, inf, outf] = [await coinmetrics('SplyExNtv'), await coinmetrics('FlowInExNtv', 60), await coinmetrics('FlowOutExNtv', 60)];
+    const stats = exchangeStats(sup, inf, outf);
+    ok('CoinMetrics Börsenbestände', `${sup.length} Tage`);
+    return stats ? { ...stats, spark: sup.slice(-365).map(([t, v]) => [t, Math.round(v)]) } : null;
+  } catch (e) { fail('CoinMetrics Börsenbestände', e); return null; }
+}
+
 // ---------------- Ablauf ----------------
 export async function buildMacro() {
   await mkdir(DATA, { recursive: true });
@@ -358,6 +373,7 @@ export async function buildMacro() {
   const stable = await stablecoins();
   const fredData = await fredAll();
   const [poly, kal] = [await polymarket(), await kalshi()];
+  const chain = await onchain();
 
   const newsTopics = {
     ai: [...await news('KI-Blase (EN)', '"AI bubble" OR "AI capex" OR "AI spending"', { limit: 8 }), ...await news('KI-Blase (DE)', 'KI-Blase OR "KI-Investitionen"', { lang: 'de', limit: 4 })],
@@ -386,6 +402,7 @@ export async function buildMacro() {
     usdjpy: jpyR ? { ...stats(jpyR.series), spark: spark(jpyR.series) } : null,
     chips: { rows: chipRows },
     predictions: { polymarket: poly, kalshi: kal },
+    onchain: chain,
     news: newsTopics,
     btcPrice,
   };

@@ -131,3 +131,10 @@ export function narrativeItems(results, hist, price, prev = {}) {
     };
   });
 }
+
+// Gegenstück ohne Radar-Eintrag: Meldungen über Akkumulation großer Adressen (Wale, Treasury-Firmen, Fonds)
+export const ACCUM = {
+  key: 'accum', label: 'Akkumulation großer Adressen', base: 8,
+  query: 'bitcoin (whales OR "accumulation addresses" OR accumulating OR "whale buying" OR "long-term holders")',
+  re: /whale|accumulat|akkumul|long-term holder|hodler|buys? the dip|stacking/i,
+};

@@ -374,6 +374,29 @@ function renderStrategy(d) {
   }
 }
 
+function renderOnchain(d) {
+  const c = d.macro && d.macro.onchain;
+  if (!c) { $('chain-tiles').innerHTML = '<p class="muted small">Noch keine Daten. Sie entstehen beim nächsten Lauf der GitHub Action.</p>'; chip($('chain-chip'), 'k. A.', 'neutral'); return; }
+  const LBL = { accum: 'Akkumulation', distrib: 'Zufluss auf Börsen', neutral: 'Kein klares Signal' };
+  chip($('chain-chip'), LBL[c.signal], c.tone);
+  $('chain-text').textContent = c.text;
+  const btc = (v) => (v === null || v === undefined ? 'k. A.' : `${v > 0 ? '+' : ''}${nf(0).format(v)} BTC`);
+  $('chain-tiles').innerHTML = [
+    tile({ label: 'BTC auf Börsen', value: `${num(c.level / 1e6, 3)} Mio.`, note: `Stand ${dateOnly.format(new Date(c.date))}` }),
+    tile({ label: '7 Tage', value: btc(c.ch7 && c.ch7.btc), note: c.ch7 ? signed(c.ch7.pct, 1) : '' }),
+    tile({ label: '30 Tage', value: btc(c.ch30 && c.ch30.btc), note: `${c.ch30 ? signed(c.ch30.pct, 1) : ''} · ${c.pctile >= 50 ? `höher als ${c.pctile} %` : `niedriger als ${100 - c.pctile} %`} der 30-Tage-Werte im letzten Jahr` }),
+    tile({ label: '90 Tage', value: btc(c.ch90 && c.ch90.btc), note: c.ch90 ? signed(c.ch90.pct, 1) : '' }),
+    tile({ label: 'Netto-Zufluss 7 Tage', value: btc(c.net7), note: 'Zuflüsse minus Abflüsse; positiv = mehr auf die Börsen' }),
+  ].join('');
+  if (c.spark && c.spark.length) {
+    const { x, series } = alignSeries([{ name: 'BTC auf Börsen', color: 'var(--s2)', points: c.spark }]);
+    lineChart($('chain-chart'), { x, series, yFormat: (v) => `${num(v / 1e6, 2)} Mio.`, ttFormat: (v) => `${nf(0).format(v)} BTC`, label: 'BTC-Bestand auf Börsen, 1 Jahr' });
+  }
+  const n = c.news;
+  const head = n && n.headlines && n.headlines.length ? `<details class="breakdown"><summary>Meldungen über Akkumulation (24 Std.: ${n.p} Quellen, normal etwa ${num(n.base, 0)})</summary><ul class="small">${n.headlines.map((h) => `<li>${h.url ? `<a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(h.title)}</a>` : escapeHtml(h.title)} <span class="muted">(${escapeHtml(h.source)})</span></li>`).join('')}</ul></details>` : '';
+  $('chain-news').innerHTML = (c.check ? `<p class="small"><span class="chip ${c.check.tone}">Abgleich</span> ${escapeHtml(c.check.text)}</p>` : '') + head;
+}
+
 function renderCredit(d) {
   const f = d.macro && d.macro.fred;
   if (!f) { $('credit-tiles').innerHTML = '<p class="muted small">Keine Daten</p>'; return; }
@@ -753,6 +776,7 @@ function markSections(ev, aiNew) {
   if (aiNew) { mark('h-mood', 'Neue KI-Einschätzung'); mark('h-media', 'Neue KI-Einschätzung'); }
   if (ev.some((e) => e.kind === 'markt' && !/KI-Blasen/.test(e.text))) mark('h-radar', 'Signale im Risiko-Radar haben sich verändert');
   if (has(/KI-Blasen/)) mark('h-ai', 'KI-Blasen-Risiko hat sich verändert');
+  if (has(/Börsenbestände/)) mark('h-chain', 'Signal der Börsenbestände hat sich verändert');
   if (has(/Kauf-Faktor|Marktphase/)) mark('h-fc', 'Kaufplan-Faktor oder Marktphase hat sich verändert');
 }
 
@@ -781,7 +805,7 @@ function renderAll() {
     ['Kopfzeile', () => renderHeader(a, d)], ['Gesamtbild', () => renderHero(a)], ['Stimmung', () => renderMood(a, d)],
     ['Kurzfrist-Kompass', () => renderShort(a, d)], ['Eilmeldungen', () => renderBreaking(d)], ['Kaufplan', () => renderForecast(a, d)],
     ['Risiko-Radar', () => renderRadar(d)], ['Wettmärkte-Einordnung', () => renderPredContext(a, d)], ['Chip-Konflikt', () => renderChips(d)],
-    ['Medien-Kontrast', () => renderMedia(d)], ['KI-Blase', () => renderAi(d)], ['Strategy', () => renderStrategy(d)], ['Kredit', () => renderCredit(d)],
+    ['Medien-Kontrast', () => renderMedia(d)], ['KI-Blase', () => renderAi(d)], ['Strategy', () => renderStrategy(d)], ['Akkumulation', () => renderOnchain(d)], ['Kredit', () => renderCredit(d)],
     ['Wettmärkte', () => renderPredictions(d)], ['Makro-News', () => renderMacroNews(d)], ['Kacheln', () => renderTiles(a, d)],
     ['Tabellen', () => renderTables(a, d)], ['Signale', () => renderSignals(a)], ['Derivate', () => renderDerivs(a, d)],
     ['Stimmen', () => renderHeadlines(d)], ['Quellen', () => renderStatus(d)], ['Charts', () => renderCharts(a, d)],
@@ -798,6 +822,7 @@ function renderChartsOnly() {
   renderShortChart(state.d, state.st);
   renderAi(state.d);
   renderStrategy(state.d);
+  renderOnchain(state.d);
   renderCredit(state.d);
 }
 

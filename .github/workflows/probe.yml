@@ -1,4 +1,4 @@
-name: Branch-Test On-Chain-Quellen (temporär)
+name: Branch-Test Akkumulation (temporär)
 on:
   push:
     branches: ['claude/**']
@@ -10,4 +10,16 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: node scripts/probe/onchain.mjs
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/update-data.mjs
+      - name: Ergebnis anzeigen
+        run: |
+          node -e '
+            const m = require("./data/macro.json"), h = require("./data/history.json");
+            const c = m.onchain || {}; const { spark, news, ...rest } = c;
+            console.log("CHAIN", JSON.stringify(rest));
+            console.log("SPARK", spark && spark.length, spark && JSON.stringify(spark.slice(-3)));
+            console.log("NEWS", news && JSON.stringify({ p: news.p, base: news.base, ratio: news.ratio, score: news.score }));
+            (news && news.headlines || []).forEach((x) => console.log("   -", x.source, "|", x.title.slice(0, 110)));
+            console.log("SNAP", JSON.stringify({ chain: h[h.length - 1].chain, accum: (h[h.length - 1].narr || {}).accum }));
+          '
