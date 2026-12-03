@@ -10,7 +10,8 @@ import { rankNews } from '../assets/changes.js';
 import { bottomSignal, valuationSignal, multiplier } from '../assets/advisor.js';
 import { confirmedRegime } from '../assets/forecast.js';
 import { googleNews } from './lib/fetch.mjs';
-import { NARRATIVES, scoreNarrative, narrativeItems } from '../assets/narratives.js';
+import { NARRATIVES, ACCUM, scoreNarrative, narrativeItems, relevant } from '../assets/narratives.js';
+import { crossCheck, newsDirection } from '../assets/onchain.js';
 
 const UA = 'linux:btc-dashboard:v1.1 (personal market dashboard)';
 const DATA = new URL('../data/', import.meta.url);
@@ -311,6 +312,7 @@ function macroContext(m) {
     chip_konflikt_maerkte: (m.chips ? m.chips.rows : []).map((r) => `${r.name}: 1 Monat ${r.m1} %, vom Hoch ${r.drawdown} %`),
     usd_jpy: m.usdjpy ? { kurs: m.usdjpy.last, monat_pct: m.usdjpy.m1 } : null,
     kredit_und_schulden: Object.fromEntries(Object.entries(m.fred).map(([k, v]) => [v.label, `${v.value} ${v.unit} (vor 1 Jahr: ${v.y1 ?? 'k. A.'})`])),
+    boersenbestaende_btc: m.onchain ? { bestand: m.onchain.level, veraenderung_30t: m.onchain.ch30, veraenderung_90t: m.onchain.ch90, nettozufluss_7t_btc: m.onchain.net7, einordnung: m.onchain.text, abgleich_mit_meldungen: m.onchain.check && m.onchain.check.text } : null,
     wettmaerkte: [...m.predictions.polymarket, ...m.predictions.kalshi].map((e) => ({ titel: e.title, maerkte: e.markets.slice(0, 12).map((x) => `${x.label}: ${x.prob} %`) })),
     schlagzeilen: Object.fromEntries(Object.entries(m.news).map(([k, v]) => [k, v.slice(0, 6).map((n) => n.title)])),
   };
@@ -355,6 +357,18 @@ async function main() {
       narr.push(r);
       status(`Angst-Thema: ${n.label}`, true, `${r.p} Quellen, ${r.score}/100, ${r.level}`);
     } catch (e) { status(`Angst-Thema: ${n.label}`, false, 0, e.message); }
+  }
+  // Meldungen über Akkumulation großer Adressen, abgeglichen mit den Börsenbeständen
+  let accum = null;
+  try {
+    const arts = await googleNews(ACCUM.query, { days: 1, limit: 100 });
+    accum = scoreNarrative(ACCUM, arts, telegram, hist);
+    accum.dir = newsDirection(arts.filter((x) => (!x.date || Date.now() - x.date < 864e5) && relevant(ACCUM, x.title)).map((x) => x.title));
+    status('Akkumulations-Meldungen', true, `${accum.p} Quellen, ${accum.dir.buy} Kauf, ${accum.dir.sell} Verkauf`);
+  } catch (e) { status('Akkumulations-Meldungen', false, 0, e.message); }
+  if (macro && macro.onchain) {
+    macro.onchain.news = accum ? { p: accum.p, base: accum.base, ratio: accum.ratio, score: accum.score, dir: accum.dir, headlines: accum.headlines } : null;
+    macro.onchain.check = crossCheck(macro.onchain, accum);
   }
   const lastSnap = hist[hist.length - 1] || {};
   const prevNarr = Object.fromEntries(Object.entries(lastSnap.narr || {}).map(([k, v]) => [k, v.s]));
@@ -482,7 +496,8 @@ async function main() {
         radar: macro && macro.radar ? Object.fromEntries(macro.radar.items.map((i) => [i.key, [i.level, i.label, i.display]])) : {},
         aiAt: sentiment.ai ? sentiment.ai.generated : null,
         top: sentiment.top.slice(0, 9).map((x) => x.id),
-        narr: Object.fromEntries(narr.map((x) => [x.key, { p: x.p, s: x.score }])),
+        narr: Object.fromEntries([...narr, ...(accum ? [accum] : [])].map((x) => [x.key, { p: x.p, s: x.score }])),
+        chain: macro && macro.onchain ? macro.onchain.signal : null,
       };
       hist = [...hist.filter((h) => Date.now() - h.t < 14 * 864e5), snap];
       await writeFile(new URL('history.json', DATA), JSON.stringify(hist));

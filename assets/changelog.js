@@ -2,6 +2,10 @@
 // important: true markiert Änderungen an der Kauflogik oder an Empfehlungen.
 export const CHANGELOG = [
   {
+    version: '1.11', date: '2026-12-03', title: 'Akkumulation & Börsenbestände',
+    items: ['Neuer Bereich: BTC-Bestand auf Börsen (CoinMetrics) mit Veränderung über 7, 30 und 90 Tage, Netto-Zufluss und Jahresverlauf', 'Einordnung: Abfluss von Börsen spricht für Akkumulation, Zufluss für Verkaufsbereitschaft', 'Meldungen über Akkumulation großer Adressen werden gezählt und mit den Messdaten abgeglichen; Widersprüche werden angezeigt', 'Verlauf meldet, wenn das Signal der Börsenbestände wechselt; die KI berücksichtigt die Daten', 'Workflow: gleichzeitige Läufe führen nicht mehr zu Fehlschlägen'],
+  },
+  {
     version: '1.10', date: '2026-11-30', title: 'Angst-Themen automatisch erkennen',
     items: ['Risiko-Radar erkennt selbstständig, wenn ein Sorgen-Thema plötzlich viel Aufmerksamkeit bekommt (Kryptografie/Quantenrechner, Hacks, Verbote, Stablecoins, Zwangsverkäufe, Protokoll-Fehler)', 'Gewichtung nach Aufmerksamkeit: Zahl der Quellen in 24 Stunden im Vergleich zum Normalwert, Reichweite über Watcher Guru und große Wirtschaftsmedien', 'Das Thema erscheint nur, solange es aktiv ist, mit Kursreaktion seit Beginn, auslösenden Schlagzeilen und KI-Einstufung (berechtigt, übertrieben, unklar)', 'Springt ein Thema neu auf Alarm, gibt es sofort eine neue KI-Einschätzung', 'Verlauf zeigt neue und abgeklungene Angst-Themen'],
   },

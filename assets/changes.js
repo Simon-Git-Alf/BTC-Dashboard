@@ -99,6 +99,8 @@ export function timelineEvents(history, since) {
     if (b.radar && Object.keys(b.radar).length) for (const [k, old] of Object.entries(a.radar || {})) {
       if (k.startsWith('nar-') && !b.radar[k]) add('markt', `Angst-Thema abgeklungen: ${old[1].replace(/^Angst-Thema: /, '')}`, 1);
     }
+    const CH = { accum: 'Abfluss von Börsen (Akkumulation)', distrib: 'Zufluss auf Börsen (Verkaufsbereitschaft)', neutral: 'kein klares Signal' };
+    if (a.chain && b.chain && a.chain !== b.chain) add('bitcoin', `Börsenbestände: ${CH[a.chain]} → ${CH[b.chain]}`, 2);
     if (b.aiAt && a.aiAt !== b.aiAt) add('stimmung', 'Neue KI-Einschätzung der Lage', 1);
   }
   return ev.sort((x, y) => y.t - x.t);

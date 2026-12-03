@@ -20,7 +20,10 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      # Aktuellen Stand des Branches holen (nicht den Stand beim Auslösen): Wartet der Lauf auf einen anderen, ist main inzwischen weiter
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v7
         with:
@@ -50,7 +53,13 @@ jobs:
           git add data
           if ! git diff --cached --quiet; then
             git commit -m "Daten-Update $(date -u +'%Y-%m-%d %H:%M') UTC"
-            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push
+            # Bei Konflikten in data/ gewinnen die gerade erzeugten, neueren Daten; bei Push-Wettlauf bis zu 3 Versuche
+            for i in 1 2 3; do
+              git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep 10
+            done
+            exit 1
           fi
 
   # Getrennter Job: Schlägt die Veröffentlichung fehl (z. B. privates Repo ohne Pages),

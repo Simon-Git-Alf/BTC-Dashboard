@@ -22,6 +22,7 @@ Tägliches Dashboard zur Lage am Bitcoin-Markt: technische Indikatoren, Fear & G
 | Angst-Themen | Erscheinen im Risiko-Radar nur bei plötzlich hoher Aufmerksamkeit (Quellen in 24 Std. gegenüber dem 7-Tage-Normalwert, Watcher Guru, große Medien): Kryptografie/Quanten, Hacks, Verbote, Stablecoins, Zwangsverkäufe, Protokoll-Fehler; mit Kursreaktion, Schlagzeilen und KI-Einstufung |
 | KI-Blasen-Monitor | Einbruch-Risiko (Fallhöhe, Trendbruch, Kreditstress, Schlagzeilen), Phase, Ansteckung für BTC (Korrelation zum Nasdaq), Abstand vom Hoch der Leitwerte |
 | Strategy (MSTR) | Aktie, Entwicklung relativ zu BTC, Bitcoin-Bestand, Einstandspreis, Buchgewinn |
+| Akkumulation & Börsenbestände | BTC auf Börsen (CoinMetrics Community) über 7/30/90 Tage, Netto-Zufluss, Einordnung im Jahresvergleich; Meldungen über Akkumulation großer Adressen mit Abgleich gegen die Messdaten. Wal-Kennzahlen (Glassnode) sind kostenpflichtig und nicht enthalten |
 | Kredit & Verschuldung | US-Staatsschulden, Schuldenquote, Zinsausgaben, Renditen, Fed-Bilanz, Risikoaufschläge (FRED) |
 | Wettmärkte | Wahrscheinlichkeiten für BTC-Kursmarken (Polymarket, Kalshi), Vergleich mit Volatilitätsmodell und technische Einordnung |
 | Chip-Konflikt USA/China | Halbleiter, ASML, China-Aktien, Meldungen, Eskalationspfad |
