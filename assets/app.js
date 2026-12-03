@@ -393,7 +393,7 @@ function renderOnchain(d) {
     lineChart($('chain-chart'), { x, series, yFormat: (v) => `${num(v / 1e6, 2)} Mio.`, ttFormat: (v) => `${nf(0).format(v)} BTC`, label: 'BTC-Bestand auf Börsen, 1 Jahr' });
   }
   const n = c.news;
-  const head = n && n.headlines && n.headlines.length ? `<details class="breakdown"><summary>Meldungen über Akkumulation (24 Std.: ${n.p} Quellen, normal etwa ${num(n.base, 0)})</summary><ul class="small">${n.headlines.map((h) => `<li>${h.url ? `<a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(h.title)}</a>` : escapeHtml(h.title)} <span class="muted">(${escapeHtml(h.source)})</span></li>`).join('')}</ul></details>` : '';
+  const head = n && n.headlines && n.headlines.length ? `<details class="breakdown"><summary>Meldungen über große Adressen (24 Std.: ${n.p} Quellen, normal etwa ${num(n.base, 0)}${n.dir ? `; ${n.dir.buy} berichten von Käufen, ${n.dir.sell} von Verkäufen` : ''})</summary><ul class="small">${n.headlines.map((h) => `<li>${h.url ? `<a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(h.title)}</a>` : escapeHtml(h.title)} <span class="muted">(${escapeHtml(h.source)})</span></li>`).join('')}</ul></details>` : '';
   $('chain-news').innerHTML = (c.check ? `<p class="small"><span class="chip ${c.check.tone}">Abgleich</span> ${escapeHtml(c.check.text)}</p>` : '') + head;
 }
 

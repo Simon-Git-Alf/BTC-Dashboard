@@ -10,8 +10,8 @@ import { rankNews } from '../assets/changes.js';
 import { bottomSignal, valuationSignal, multiplier } from '../assets/advisor.js';
 import { confirmedRegime } from '../assets/forecast.js';
 import { googleNews } from './lib/fetch.mjs';
-import { NARRATIVES, ACCUM, scoreNarrative, narrativeItems } from '../assets/narratives.js';
-import { crossCheck } from '../assets/onchain.js';
+import { NARRATIVES, ACCUM, scoreNarrative, narrativeItems, relevant } from '../assets/narratives.js';
+import { crossCheck, newsDirection } from '../assets/onchain.js';
 
 const UA = 'linux:btc-dashboard:v1.1 (personal market dashboard)';
 const DATA = new URL('../data/', import.meta.url);
@@ -361,11 +361,13 @@ async function main() {
   // Meldungen über Akkumulation großer Adressen, abgeglichen mit den Börsenbeständen
   let accum = null;
   try {
-    accum = scoreNarrative(ACCUM, await googleNews(ACCUM.query, { days: 1, limit: 100 }), telegram, hist);
-    status('Akkumulations-Meldungen', true, `${accum.p} Quellen`);
+    const arts = await googleNews(ACCUM.query, { days: 1, limit: 100 });
+    accum = scoreNarrative(ACCUM, arts, telegram, hist);
+    accum.dir = newsDirection(arts.filter((x) => (!x.date || Date.now() - x.date < 864e5) && relevant(ACCUM, x.title)).map((x) => x.title));
+    status('Akkumulations-Meldungen', true, `${accum.p} Quellen, ${accum.dir.buy} Kauf, ${accum.dir.sell} Verkauf`);
   } catch (e) { status('Akkumulations-Meldungen', false, 0, e.message); }
   if (macro && macro.onchain) {
-    macro.onchain.news = accum ? { p: accum.p, base: accum.base, ratio: accum.ratio, score: accum.score, headlines: accum.headlines } : null;
+    macro.onchain.news = accum ? { p: accum.p, base: accum.base, ratio: accum.ratio, score: accum.score, dir: accum.dir, headlines: accum.headlines } : null;
     macro.onchain.check = crossCheck(macro.onchain, accum);
   }
   const lastSnap = hist[hist.length - 1] || {};

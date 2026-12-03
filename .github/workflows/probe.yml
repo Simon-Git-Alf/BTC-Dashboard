@@ -19,7 +19,7 @@ jobs:
             const c = m.onchain || {}; const { spark, news, ...rest } = c;
             console.log("CHAIN", JSON.stringify(rest));
             console.log("SPARK", spark && spark.length, spark && JSON.stringify(spark.slice(-3)));
-            console.log("NEWS", news && JSON.stringify({ p: news.p, base: news.base, ratio: news.ratio, score: news.score }));
+            console.log("NEWS", news && JSON.stringify({ p: news.p, base: news.base, ratio: news.ratio, score: news.score, dir: news.dir }));
             (news && news.headlines || []).forEach((x) => console.log("   -", x.source, "|", x.title.slice(0, 110)));
             console.log("SNAP", JSON.stringify({ chain: h[h.length - 1].chain, accum: (h[h.length - 1].narr || {}).accum }));
           '
