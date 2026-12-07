@@ -1,20 +1,51 @@
 {
- "updated": "2026-12-07T15:23:34.905Z",
+ "updated": "2026-12-07T17:17:13.467Z",
  "top": [
   {
-   "id": "133uyte",
-   "title": "BlackRock, Coinbase, Strategy and Fidelity back plan to upgrade Bitcoin's cryptography to protect against quantum computing threats.",
-   "url": "https://t.me/WatcherGuru/16621",
+   "id": "ws92s0",
+   "title": "Elon Musk says claims that Bitcoin has immediate encryption vulnerabilities are \"not accurate.\" 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16625",
    "source": "Watcher Guru (Telegram)",
    "sources": [
     "Watcher Guru (Telegram)"
    ],
    "count": 1,
-   "date": 1796656533000,
+   "date": 1796663404000,
    "firstSeen": 1796657014897,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 5.956
+   "score": 5.96
+  },
+  {
+   "id": "194edwu",
+   "title": "Anthropic $ANT and OpenAI increase efforts to prevent cryptographic attacks. 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16624",
+   "source": "Watcher Guru (Telegram)",
+   "sources": [
+    "Watcher Guru (Telegram)"
+   ],
+   "count": 1,
+   "date": 1796662462000,
+   "firstSeen": 1796663833458,
+   "topic": "Kryptografie",
+   "tone": 0,
+   "score": 5.874
+  },
+  {
+   "id": "111yv72",
+   "title": "Tesla $TSLA crashes 10% to $371 pre-market after ending merger talks with SpaceX $SPCX.",
+   "url": "https://t.me/WatcherGuru/16614",
+   "source": "Watcher Guru (Telegram)",
+   "sources": [
+    "Watcher Guru (Telegram)",
+    "Bitcoin Magazine"
+   ],
+   "count": 2,
+   "date": 1796658600000,
+   "firstSeen": 1796650561184,
+   "topic": "Crash/Liquidationen",
+   "tone": -1,
+   "score": 5.396
   },
   {
    "id": "q5d1cx",
@@ -30,22 +61,23 @@
    "firstSeen": 1796590820951,
    "topic": "Strategy/Treasuries",
    "tone": 0,
-   "score": 4.945
+   "score": 4.451
   },
   {
-   "id": "111yv72",
-   "title": "Tesla $TSLA crashes 10% to $371 pre-market after ending merger talks with SpaceX $SPCX.",
-   "url": "https://t.me/WatcherGuru/16614",
+   "id": "19ggxzd",
+   "title": "FUN FACT: Exactly 9 years ago today, Bitcoin reached an all-time high of $15,000",
+   "url": "https://t.me/WatcherGuru/16610",
    "source": "Watcher Guru (Telegram)",
    "sources": [
-    "Watcher Guru (Telegram)"
+    "Watcher Guru (Telegram)",
+    "Decrypt"
    ],
-   "count": 1,
-   "date": 1796645857000,
-   "firstSeen": 1796650561184,
-   "topic": "Crash/Liquidationen",
-   "tone": -1,
-   "score": 3.788
+   "count": 2,
+   "date": 1796661962000,
+   "firstSeen": 1796629835687,
+   "topic": "Allgemein",
+   "tone": 0.5,
+   "score": 3.789
   },
   {
    "id": "ppkr9e",
@@ -60,7 +92,22 @@
    "firstSeen": 1796657014897,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 3.545
+   "score": 3.191
+  },
+  {
+   "id": "1v3x08c",
+   "title": "BlackRock, Coinbase, Strategy Back Developer Push for Post-Quantum Bitcoin Signatures",
+   "url": "https://bitcoinmagazine.com/news/blackrock-coinbase-strategy-back-quantum",
+   "source": "Bitcoin Magazine",
+   "sources": [
+    "Bitcoin Magazine"
+   ],
+   "count": 1,
+   "date": 1796657016000,
+   "firstSeen": 1796663833458,
+   "topic": "Kryptografie",
+   "tone": 0,
+   "score": 2.88
   },
   {
    "id": "83t2nm",
@@ -72,10 +119,10 @@
    ],
    "count": 1,
    "date": 1796612234000,
-   "firstSeen": 1796590820951,
+   "firstSeen": 1796613165084,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 3.006
+   "score": 2.706
   },
   {
    "id": "u0p32c",
@@ -90,7 +137,38 @@
    "firstSeen": 1796650561184,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.824
+   "score": 2.542
+  },
+  {
+   "id": "g4u4by",
+   "title": "The Fed Committed Many “Policy Errors” Over the Past 20 Years, But Hiking Rates Was Never One of Them",
+   "url": "https://www.nakedcapitalism.com/2026/12/the-fed-committed-many-policy-errors-over-the-past-20-years-but-hiking-rates-was-never-one-of-them.html",
+   "source": "Naked Capitalism",
+   "sources": [
+    "Naked Capitalism",
+    "Wolf Street"
+   ],
+   "count": 2,
+   "date": 1796655789000,
+   "firstSeen": 1796526139787,
+   "topic": "Notenbanken/Zinsen",
+   "tone": 0,
+   "score": 2.388
+  },
+  {
+   "id": "1eloxy5",
+   "title": "Live updates: Bitcoin buoyed by hopes for quantum-resistant plan",
+   "url": "https://www.coindesk.com/tech/2026/12/07/live-news-bitcoin-recovers-from-weekend-rout-as-tech-futures-slip",
+   "source": "CoinDesk",
+   "sources": [
+    "CoinDesk"
+   ],
+   "count": 1,
+   "date": 1796644180000,
+   "firstSeen": 1796663833458,
+   "topic": "Kryptografie",
+   "tone": 0,
+   "score": 2.363
   },
   {
    "id": "1a84lf2",
@@ -105,7 +183,7 @@
    "firstSeen": 1796650561184,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.606
+   "score": 2.346
   },
   {
    "id": "1xbmoxp",
@@ -120,7 +198,22 @@
    "firstSeen": 1796650561184,
    "topic": "Kryptografie",
    "tone": -0.5,
-   "score": 2.598
+   "score": 2.338
+  },
+  {
+   "id": "11olpxs",
+   "title": "Bitcoin selloff triggers biggest liquidations since 2021 as losses hit records",
+   "url": "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records",
+   "source": "CoinDesk",
+   "sources": [
+    "CoinDesk"
+   ],
+   "count": 1,
+   "date": 1796662047000,
+   "firstSeen": 1796663833458,
+   "topic": "Crash/Liquidationen",
+   "tone": -1,
+   "score": 2.335
   },
   {
    "id": "1ggfnex",
@@ -135,7 +228,7 @@
    "firstSeen": 1796590820951,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.555
+   "score": 2.299
   },
   {
    "id": "ci5h74",
@@ -150,7 +243,7 @@
    "firstSeen": 1796657014897,
    "topic": "Crash/Liquidationen",
    "tone": -0.5,
-   "score": 2.381
+   "score": 2.143
   },
   {
    "id": "64vm0b",
@@ -165,7 +258,22 @@
    "firstSeen": 1796642444124,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.345
+   "score": 2.11
+  },
+  {
+   "id": "1x2e0i0",
+   "title": "Americans Stop Fearing Inflation, Start Fearing For Their Own Jobs: NY Fed Survey",
+   "url": "https://www.zerohedge.com/economics/americans-stop-fearing-inflation-start-fearing-their-own-jobs-ny-fed-survey",
+   "source": "ZeroHedge",
+   "sources": [
+    "ZeroHedge"
+   ],
+   "count": 1,
+   "date": 1796661540000,
+   "firstSeen": 1796663833458,
+   "topic": "Notenbanken/Zinsen",
+   "tone": 0,
+   "score": 2.008
   },
   {
    "id": "1v6btx3",
@@ -180,22 +288,22 @@
    "firstSeen": 1796636454980,
    "topic": "Kryptografie",
    "tone": -0.5,
-   "score": 2.203
+   "score": 1.983
   },
   {
-   "id": "4cousg",
-   "title": "Live updates: Modest bounce for bitcoin as markets brace for Fed rate hike",
-   "url": "https://www.coindesk.com/tech/2026/12/07/live-news-bitcoin-recovers-from-weekend-rout-as-tech-futures-slip",
-   "source": "CoinDesk",
+   "id": "1b44bnp",
+   "title": "Key Events This Week: Fed, CPI, China Trade And Central Banks Galore",
+   "url": "https://www.zerohedge.com/markets/key-events-week-fed-cpi-china-trade-and-central-banks-galore",
+   "source": "ZeroHedge",
    "sources": [
-    "CoinDesk"
+    "ZeroHedge"
    ],
    "count": 1,
-   "date": 1796644180000,
-   "firstSeen": 1796650561184,
+   "date": 1796659200000,
+   "firstSeen": 1796663833458,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 2.1
+   "score": 1.936
   },
   {
    "id": "13t3y3q",
@@ -210,22 +318,7 @@
    "firstSeen": 1796657014897,
    "topic": "Strategy/Treasuries",
    "tone": -0.5,
-   "score": 2.057
-  },
-  {
-   "id": "g4u4by",
-   "title": "The Fed Committed Many “Policy Errors” Over the Past 20 Years, But Hiking Rates Was Never One of Them",
-   "url": "https://www.nakedcapitalism.com/2026/12/the-fed-committed-many-policy-errors-over-the-past-20-years-but-hiking-rates-was-never-one-of-them.html",
-   "source": "Naked Capitalism",
-   "sources": [
-    "Naked Capitalism"
-   ],
-   "count": 1,
-   "date": 1796655789000,
-   "firstSeen": 1796526139787,
-   "topic": "Notenbanken/Zinsen",
-   "tone": 0,
-   "score": 2.041
+   "score": 1.852
   },
   {
    "id": "1xveb5g",
@@ -240,7 +333,7 @@
    "firstSeen": 1796650561184,
    "topic": "Crash/Liquidationen",
    "tone": -1,
-   "score": 2.038
+   "score": 1.835
   },
   {
    "id": "1sce30u",
@@ -256,22 +349,7 @@
    "firstSeen": 1796650561184,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.979
-  },
-  {
-   "id": "19ggxzd",
-   "title": "FUN FACT: Exactly 9 years ago today, Bitcoin reached an all-time high of $15,000",
-   "url": "https://t.me/WatcherGuru/16610",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1796625145000,
-   "firstSeen": 1796629835687,
-   "topic": "Allgemein",
-   "tone": 0.5,
-   "score": 1.835
+   "score": 1.782
   },
   {
    "id": "1i5dhc3",
@@ -286,22 +364,37 @@
    "firstSeen": 1796657014897,
    "topic": "Crash/Liquidationen",
    "tone": -0.5,
-   "score": 1.83
+   "score": 1.647
   },
   {
-   "id": "16ct49a",
-   "title": "Ethereum Foundation warns Tornado Cash users to withdraw funds due to cryptographic weaknesses. 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16604",
-   "source": "Watcher Guru (Telegram)",
+   "id": "10ff32",
+   "title": "Bitcoin’s extreme moves probably aren't going away. Here's why it matters",
+   "url": "https://www.coindesk.com/markets/2026/12/07/bitcoin-s-volatility-is-down-but-tail-risk-isn-t-going-away-here-s-why-it-matters",
+   "source": "CoinDesk",
    "sources": [
-    "Watcher Guru (Telegram)"
+    "CoinDesk"
    ],
    "count": 1,
-   "date": 1796577414000,
-   "firstSeen": 1796060422990,
-   "topic": "Kryptografie",
-   "tone": -0.5,
-   "score": 1.757
+   "date": 1796659475000,
+   "firstSeen": 1796663833458,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 1.496
+  },
+  {
+   "id": "1hgihfg",
+   "title": "Outrage Erupts After Anthropic CEO Admits Pushing AI Laws Behind The Scenes, Never Read His Own Federal Bill",
+   "url": "https://www.zerohedge.com/ai/outrage-erupts-after-anthropic-ceo-admits-pushing-ai-laws-behind-scenes-never-read-his-own",
+   "source": "ZeroHedge",
+   "sources": [
+    "ZeroHedge"
+   ],
+   "count": 1,
+   "date": 1796657400000,
+   "firstSeen": 1796663833458,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 1.413
   },
   {
    "id": "1sdmgap",
@@ -316,7 +409,7 @@
    "firstSeen": 1796657014897,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.505
+   "score": 1.355
   },
   {
    "id": "1io3cd2",
@@ -331,7 +424,7 @@
    "firstSeen": 1796657014897,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.474
+   "score": 1.327
   },
   {
    "id": "oaiawp",
@@ -346,7 +439,7 @@
    "firstSeen": 1796060422990,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.426
+   "score": 1.283
   },
   {
    "id": "1dfupmr",
@@ -361,97 +454,7 @@
    "firstSeen": 1796657014897,
    "topic": "KI/Chips/China",
    "tone": -1,
-   "score": 1.404
-  },
-  {
-   "id": "1ivlecl",
-   "title": "Nvidia May Have To Revise Historical Financial Statements Over Megaspeed Dealings, WSJ Writes",
-   "url": "https://www.zerohedge.com/markets/nvidia-may-have-revise-historical-financial-statements-over-megaspeed-dealings-wsj-writes",
-   "source": "ZeroHedge",
-   "sources": [
-    "ZeroHedge"
-   ],
-   "count": 1,
-   "date": 1796644500000,
-   "firstSeen": 1796650561184,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 1.286
-  },
-  {
-   "id": "1ytz3ii",
-   "title": "🇺🇸 President Donald Trump says \"there is no real inflation, there is deflation.\" 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16603",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1796570655000,
-   "firstSeen": 1796576365105,
-   "topic": "Notenbanken/Zinsen",
-   "tone": 0,
-   "score": 1.266
-  },
-  {
-   "id": "vqz9j0",
-   "title": "Bitcoin-Schock: 15,7 Milliarden US-Dollar an realisierten Verlusten innerhalb von drei Tagen",
-   "url": "https://www.blocktrainer.de/blog/bitcoin-schock-157-milliarden-us-dollar-an-realisierten-verlusten-innerhalb-von-drei-tagen",
-   "source": "Blocktrainer",
-   "sources": [
-    "Blocktrainer"
-   ],
-   "count": 1,
-   "date": 1796655071000,
-   "firstSeen": 1796657014897,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 1.262
-  },
-  {
-   "id": "1mc2aak",
-   "title": "BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
-   "url": "https://cointelegraph.com/markets/btc-price-rebounds-low-three-things-know-bitcoin-week?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "sources": [
-    "Cointelegraph"
-   ],
-   "count": 1,
-   "date": 1796639817000,
-   "firstSeen": 1796642444124,
-   "topic": "Allgemein",
-   "tone": 0.5,
-   "score": 1.227
-  },
-  {
-   "id": "4401sv",
-   "title": "Binance moves 248,600 bitcoin, worth $11 billion, to new wallets after AI warnings",
-   "url": "https://www.coindesk.com/markets/2026/12/07/binance-moves-248-600-bitcoin-worth-usd11-billion-to-new-wallets-after-ai-warnings",
-   "source": "CoinDesk",
-   "sources": [
-    "CoinDesk"
-   ],
-   "count": 1,
-   "date": 1796618372000,
-   "firstSeen": 1796621291631,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 1.058
-  },
-  {
-   "id": "vego9n",
-   "title": "Blockade-Proof: Russia's Second Gas Pipeline To China Is Almost Done As Europe Shuts Its Door",
-   "url": "https://www.zerohedge.com/energy/blockade-proof-russias-second-gas-pipeline-china-almost-done-europe-shuts-its-door",
-   "source": "ZeroHedge",
-   "sources": [
-    "ZeroHedge"
-   ],
-   "count": 1,
-   "date": 1796626800000,
-   "firstSeen": 1796636454980,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 0.979
+   "score": 1.264
   }
  ],
  "aiHistory": [
@@ -510,23 +513,23 @@
    "media": "Etablierte Medien (Tonalität 38) stellen den Kurssturz durch die Verschlüsselungswarnung in den Mittelpunkt und fragen, ob ein Crash droht. Alternative Quellen (Tonalität 43) gewichten stärker Arbeitsmarktdaten, Staatsschulden, die Fed-Bilanz und den Umsatzrückstand bei OpenAI. Krypto-nahe Seiten wie Blocktrainer betonen dabei den Quanten-Fahrplan der Entwickler. Im Umfeld von Strategy wird die Quanten-Angst teils als Marketingkampagne von KI-Firmen dargestellt, was sich nicht überprüfen lässt."
   }
  ],
- "score": 49.2,
+ "score": 49.3,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
    "positive": 3,
-   "negative": 10,
-   "neutral": 23
+   "negative": 12,
+   "neutral": 26
   },
   "forum": {
    "positive": 0,
    "negative": 0,
-   "neutral": 14
+   "neutral": 13
   }
  },
  "stocktwits": {
   "bull": 11,
-  "bear": 7,
+  "bear": 6,
   "total": 30
  },
  "headlines": [
@@ -545,17 +548,17 @@
    "source": "Hacker News",
    "kind": "forum",
    "tone": 0,
-   "score": 16,
+   "score": 17,
    "comments": 10
   },
   {
-   "title": "No new Bitcoin puzzle cracked since July 2026",
-   "url": "https://news.ycombinator.com/item?id=50774828",
+   "title": "The Economist ditching ideology for reality",
+   "url": "https://news.ycombinator.com/item?id=50792927",
    "source": "Hacker News",
    "kind": "forum",
    "tone": 0,
-   "score": 14,
-   "comments": 4
+   "score": 17,
+   "comments": 14
   },
   {
    "title": "Musk's Bitcoin bet at Tesla and SpaceX is starting to look like a bad idea",
@@ -565,15 +568,6 @@
    "tone": 0,
    "score": 14,
    "comments": 3
-  },
-  {
-   "title": "The Economist ditching ideology for reality",
-   "url": "https://news.ycombinator.com/item?id=50792927",
-   "source": "Hacker News",
-   "kind": "forum",
-   "tone": 0,
-   "score": 13,
-   "comments": 9
   },
   {
    "title": "Steal My Bitcoin (Again)",
@@ -630,7 +624,43 @@
    "comments": 0
   },
   {
-   "title": "BlackRock, Coinbase, Strategy and Fidelity back plan to upgrade Bitcoin's cryptography to protect against quantum computing threats.",
+   "title": "Elon Musk says claims that Bitcoin has immediate encryption vulnerabilities are \"not accurate.\" 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16625",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Anthropic $ANT and OpenAI increase efforts to prevent cryptographic attacks. 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16624",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Elon Musk says \"Bitcoin will be fine\" after NSA warns of AI and quantum computing threats to cryptography. \"People are panicking… you don't need to worry about Bitcoin.\" 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16623",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "NATO warns AI could crack cryptographic systems protecting the military alliance. 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16622",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "BlackRock, Coinbase, Strategy and Fidelity back plan to upgrade Bitcoin's cryptography to protect against quantum computing threats. 🔴Source: WG News Terminal",
    "url": "https://t.me/WatcherGuru/16621",
    "source": "Watcher Guru (Telegram)",
    "kind": "news",
@@ -738,42 +768,6 @@
    "comments": null
   },
   {
-   "title": "🇺🇸 NSA considers requiring US government security clearance for AI researchers working to break encryption. They also want to be informed of any significant cryptography findings before they are released publicly. 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16605",
-   "source": "Watcher Guru (Telegram)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Ethereum Foundation warns Tornado Cash users to withdraw funds due to cryptographic weaknesses. 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16604",
-   "source": "Watcher Guru (Telegram)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "🇺🇸 President Donald Trump says \"there is no real inflation, there is deflation.\" 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16603",
-   "source": "Watcher Guru (Telegram)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "🇺🇸 President Trump calls for the Fed to make a \"giant\" interest rate cut. 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16602",
-   "source": "Watcher Guru (Telegram)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Am I Worried About Bitcoin's Future?",
    "url": "https://news.ycombinator.com/item?id=50786540",
    "source": "Hacker News",
@@ -799,6 +793,51 @@
    "tone": 0,
    "score": 1,
    "comments": 0
+  },
+  {
+   "title": "Bitcoin selloff triggers biggest liquidations since 2021 as losses hit records",
+   "url": "https://www.coindesk.com/markets/2026/12/07/bitcoin-selloff-triggers-biggest-liquidations-since-2021-as-losses-hit-records",
+   "source": "CoinDesk",
+   "kind": "news",
+   "tone": -1,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Bounces as Crypto Market Fear Hits All-Time High: Is the Worst Over?",
+   "url": "https://decrypt.co/384686/bitcoin-price-bounces-crypto-market-fear-all-time-high",
+   "source": "Decrypt",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin’s extreme moves probably aren't going away. Here's why it matters",
+   "url": "https://www.coindesk.com/markets/2026/12/07/bitcoin-s-volatility-is-down-but-tail-risk-isn-t-going-away-here-s-why-it-matters",
+   "source": "CoinDesk",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Tesla (TSLA) Calls Off SpaceX (SPCX) Merger as Musk Spends Weekend Defending Bitcoin",
+   "url": "https://bitcoinmagazine.com/news/tesla-tsla-calls-off-spacex-spcx-merger",
+   "source": "Bitcoin Magazine",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "BlackRock, Coinbase, Strategy Back Developer Push for Post-Quantum Bitcoin Signatures",
+   "url": "https://bitcoinmagazine.com/news/blackrock-coinbase-strategy-back-quantum",
+   "source": "Bitcoin Magazine",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
   },
   {
    "title": "H100 Loses 92.8 Bitcoin in Deribit Liquidations Days After Launching Active Trading Pool",
@@ -853,42 +892,6 @@
    "tone": 0,
    "score": null,
    "comments": null
-  },
-  {
-   "title": "Bitcoin’s price crash may be nearing bottom as it drops through key Fibonacci level",
-   "url": "https://www.coindesk.com/daybook-us/2026/12/07/bitcoin-s-price-crash-may-be-nearing-bottom-as-it-drops-through-key-fibonacci-level",
-   "source": "CoinDesk",
-   "kind": "news",
-   "tone": -1,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Live updates: Modest bounce for bitcoin as markets brace for Fed rate hike",
-   "url": "https://www.coindesk.com/tech/2026/12/07/live-news-bitcoin-recovers-from-weekend-rout-as-tech-futures-slip",
-   "source": "CoinDesk",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin bounces after hitting two-year low as AI firms play down encryption threat",
-   "url": "https://www.coindesk.com/markets/2026/12/07/bitcoin-bounces-after-hitting-two-year-low-as-ai-firms-play-down-encryption-threat",
-   "source": "CoinDesk",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M",
-   "url": "https://cointelegraph.com/news/quantum-exposed-bitcoin-falls-miner-moves-galaxy?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
   }
  ],
  "sources": [
@@ -930,14 +933,14 @@
   },
   {
    "name": "Alternativ: Wolf Street",
-   "ok": false,
-   "count": 0,
-   "error": "This operation was aborted"
+   "ok": true,
+   "count": 7,
+   "error": null
   },
   {
    "name": "Alternativ: ZeroHedge",
    "ok": true,
-   "count": 7,
+   "count": 8,
    "error": null
   },
   {
@@ -979,13 +982,13 @@
   {
    "name": "Bitcoin Magazine",
    "ok": true,
-   "count": 7,
+   "count": 9,
    "error": null
   },
   {
    "name": "CoinDesk",
    "ok": true,
-   "count": 6,
+   "count": 8,
    "error": null
   },
   {
@@ -997,7 +1000,7 @@
   {
    "name": "Decrypt",
    "ok": true,
-   "count": 3,
+   "count": 4,
    "error": null
   },
   {
@@ -1027,7 +1030,7 @@
   {
    "name": "Hacker News",
    "ok": true,
-   "count": 15,
+   "count": 14,
    "error": null
   },
   {
@@ -1060,6 +1063,27 @@
   },
   "alternative": {
    "items": [
+    {
+     "title": "Americans Stop Fearing Inflation, Start Fearing For Their Own Jobs: NY Fed Survey",
+     "url": "https://www.zerohedge.com/economics/americans-stop-fearing-inflation-start-fearing-their-own-jobs-ny-fed-survey",
+     "source": "ZeroHedge",
+     "date": 1796661540000,
+     "tone": 0
+    },
+    {
+     "title": "Key Events This Week: Fed, CPI, China Trade And Central Banks Galore",
+     "url": "https://www.zerohedge.com/markets/key-events-week-fed-cpi-china-trade-and-central-banks-galore",
+     "source": "ZeroHedge",
+     "date": 1796659200000,
+     "tone": 0
+    },
+    {
+     "title": "Outrage Erupts After Anthropic CEO Admits Pushing AI Laws Behind The Scenes, Never Read His Own Federal Bill",
+     "url": "https://www.zerohedge.com/ai/outrage-erupts-after-anthropic-ceo-admits-pushing-ai-laws-behind-scenes-never-read-his-own",
+     "source": "ZeroHedge",
+     "date": 1796657400000,
+     "tone": 0
+    },
     {
      "title": "The Fed Committed Many “Policy Errors” Over the Past 20 Years, But Hiking Rates Was Never One of Them",
      "url": "https://www.nakedcapitalism.com/2026/12/the-fed-committed-many-policy-errors-over-the-past-20-years-but-hiking-rates-was-never-one-of-them.html",
@@ -1124,20 +1148,6 @@
      "tone": 0
     },
     {
-     "title": "Blockade-Proof: Russia's Second Gas Pipeline To China Is Almost Done As Europe Shuts Its Door",
-     "url": "https://www.zerohedge.com/energy/blockade-proof-russias-second-gas-pipeline-china-almost-done-europe-shuts-its-door",
-     "source": "ZeroHedge",
-     "date": 1796626800000,
-     "tone": 0
-    },
-    {
-     "title": "Buying A Unitree Humanoid Robot Could Get Harder As China Tightens Export Controls",
-     "url": "https://www.zerohedge.com/technology/buying-unitree-humanoid-robot-could-get-harder-china-tightens-export-controls",
-     "source": "ZeroHedge",
-     "date": 1796623200000,
-     "tone": 0.5
-    },
-    {
      "title": "Nicht nur „P = NP“: Diese mathematischen Probleme könnten Bitcoins Kryptografie gefährden",
      "url": "https://www.blocktrainer.de/blog/diese-mathematischen-probleme-koennten-bitcoin-und-die-moderne-kryptografie-gefaehrden",
      "source": "Blocktrainer",
@@ -1149,6 +1159,13 @@
      "url": "https://www.blocktrainer.de/blog/bitcoin-soll-quantensicher-werden-neuer-ansatz-psqb-ueberzeugt-im-praxistest",
      "source": "Blocktrainer",
      "date": 1796556653000,
+     "tone": 0
+    },
+    {
+     "title": "The Fed Committed Many “Policy Errors” over the Past 20 Years, but Hiking Rates Was Never One of Them",
+     "url": "https://wolfstreet.com/2026/12/05/the-fed-committed-many-policy-errors-over-the-past-20-years-but-hiking-rates-was-never-one-of-them/",
+     "source": "Wolf Street",
+     "date": 1796525850000,
      "tone": 0
     },
     {
@@ -1178,23 +1195,93 @@
      "source": "Blocktrainer",
      "date": 1796397600000,
      "tone": 0
+    },
+    {
+     "title": "Warsh Promised Regime Change at the Fed. Here is the Obese Balance Sheet that Needs a Regime Change",
+     "url": "https://wolfstreet.com/2026/12/03/warsh-promised-regime-change-at-the-fed-here-is-the-obese-balance-sheet-that-needs-a-regime-change/",
+     "source": "Wolf Street",
+     "date": 1796359474000,
+     "tone": 0
+    },
+    {
+     "title": "Manufacturing Orders Jump by 12% YoY, Driven by Strong Demand and Hot Inflation",
+     "url": "https://wolfstreet.com/2026/12/03/manufacturing-orders-jump-by-12-yoy-driven-by-strong-demand-and-hot-inflation/",
+     "source": "Wolf Street",
+     "date": 1796330801000,
+     "tone": 1
+    },
+    {
+     "title": "Despite Turmoil in AI Bonds & Stocks, Near-Exponential AI Spending Growth Continues. Why we Watch it Closely",
+     "url": "https://wolfstreet.com/2026/12/02/despite-turmoil-in-ai-bonds-stocks-near-exponential-ai-spending-growth-continues-why-we-watch-it-closely/",
+     "source": "Wolf Street",
+     "date": 1796241286000,
+     "tone": 0
+    },
+    {
+     "title": "Credit Card Delinquencies, Balances, Debt-to-Income, Payment Volume, Credit Limits in Q3 2026: Americans and their Plastic",
+     "url": "https://wolfstreet.com/2026/12/01/credit-card-delinquencies-balances-debt-to-income-payment-volume-credit-limits-in-q3-2026-americans-and-their-plastic/",
+     "source": "Wolf Street",
+     "date": 1796174025000,
+     "tone": 0
+    },
+    {
+     "title": "Treasury 10-Year Yield Spikes to 5.06% after Labor Market Data: Job Openings Jump, Layoffs & Discharges Plunge",
+     "url": "https://wolfstreet.com/2026/12/01/treasury-10-year-yield-spikes-to-5-06-after-labor-market-data-job-openings-jump-layoffs-discharges-plunge/",
+     "source": "Wolf Street",
+     "date": 1796150740000,
+     "tone": 0
+    },
+    {
+     "title": "Where’s the “Dollar Debasement Trade” Now? Hype Works until it Doesn’t. But Long-Term, there Are Real Issues",
+     "url": "https://wolfstreet.com/2026/11/30/wheres-the-dollar-debasement-trade-now-hype-works-until-it-doesnt-but-long-term-there-are-real-issues/",
+     "source": "Wolf Street",
+     "date": 1796072405000,
+     "tone": 0
     }
    ],
    "positive": 1,
    "negative": 3,
-   "neutral": 13,
-   "score": 46,
+   "neutral": 21,
+   "score": 48,
    "topics": [
+    "Notenbanken/Zinsen",
     "KI/Tech",
-    "China/Geopolitik",
-    "Gold/Sachwerte",
-    "Notenbanken/Zinsen"
+    "Inflation/Geldentwertung",
+    "Schulden/Anleihen"
    ]
   }
  },
  "breaking": [
   {
-   "title": "BlackRock, Coinbase, Strategy and Fidelity back plan to upgrade Bitcoin's cryptography to protect against quantum computing threats.",
+   "title": "Elon Musk says claims that Bitcoin has immediate encryption vulnerabilities are \"not accurate.\" 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16625",
+   "date": 1796663404000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": 0
+  },
+  {
+   "title": "Anthropic $ANT and OpenAI increase efforts to prevent cryptographic attacks. 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16624",
+   "date": 1796662462000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": 0
+  },
+  {
+   "title": "Elon Musk says \"Bitcoin will be fine\" after NSA warns of AI and quantum computing threats to cryptography. \"People are panicking… you don't need to worry about Bitcoin.\" 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16623",
+   "date": 1796661201000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": -0.5
+  },
+  {
+   "title": "NATO warns AI could crack cryptographic systems protecting the military alliance. 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16622",
+   "date": 1796659784000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": -0.5
+  },
+  {
+   "title": "BlackRock, Coinbase, Strategy and Fidelity back plan to upgrade Bitcoin's cryptography to protect against quantum computing threats. 🔴Source: WG News Terminal",
    "url": "https://t.me/WatcherGuru/16621",
    "date": 1796656533000,
    "source": "Watcher Guru (Telegram)",
@@ -1267,34 +1354,6 @@
    "title": "🇺🇸 US stock exchanges Nasdaq and NYSE Arca officially begin trading 23 hours a day, 5 days a week. 🔴Source: WG News Terminal",
    "url": "https://t.me/WatcherGuru/16608",
    "date": 1796608805000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": 0
-  },
-  {
-   "title": "🇺🇸 Rep. Thomas Massie says the NSA is trying to restrict AI cryptography research due to government backdoors in encryption and operating systems.",
-   "url": "https://t.me/WatcherGuru/16606",
-   "date": 1796601684000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": 0
-  },
-  {
-   "title": "🇺🇸 NSA considers requiring US government security clearance for AI researchers working to break encryption. They also want to be informed of any significant cryptography findings before they are released publicly. 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16605",
-   "date": 1796588499000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": 0
-  },
-  {
-   "title": "Ethereum Foundation warns Tornado Cash users to withdraw funds due to cryptographic weaknesses. 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16604",
-   "date": 1796577414000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": -0.5
-  },
-  {
-   "title": "🇺🇸 President Donald Trump says \"there is no real inflation, there is deflation.\" 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16603",
-   "date": 1796570655000,
    "source": "Watcher Guru (Telegram)",
    "tone": 0
   }
