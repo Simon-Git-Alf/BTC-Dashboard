@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T23:18:24.050Z",
+ "updated": "2026-12-08T01:29:52.849Z",
  "top": [
   {
    "id": "q5d1cx",
@@ -17,7 +17,7 @@
    "firstSeen": 1796590820951,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 9.891
+   "score": 8.758
   },
   {
    "id": "111yv72",
@@ -35,7 +35,7 @@
    "firstSeen": 1796650561184,
    "topic": "Crash/Liquidationen",
    "tone": -1,
-   "score": 6.462
+   "score": 5.722
   },
   {
    "id": "1xhdqrj",
@@ -50,7 +50,7 @@
    "firstSeen": 1796685504031,
    "topic": "Sicherheit/Hacks",
    "tone": -0.5,
-   "score": 5.759
+   "score": 5.099
   },
   {
    "id": "z9lcp4",
@@ -65,23 +65,7 @@
    "firstSeen": 1796685504031,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 5.606
-  },
-  {
-   "id": "1gs1bme",
-   "title": "Coinbase, BlackRock Back Push to Fortify Bitcoin’s Tech Defense",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOT3d2c01saVAwOTY0SzVGdnhfSnVTVE1YY3d4emNFT01Qa2ZoSTZtWXJtT3psVGlheXJtbTlkZGFCeFBRcEdHby1jYnhmbTBUUlBaZVlJVGRsS3U4UDZiQzNKQlF1WEV1bnFNbTJyZ09Hd0otLVNfWGZycWVZVUdmMGRwZ01FVHdIS21LVEMtM1BDTTlNZlBQMWNGZXVuaW9COC1tYXlFbFRvS3gzanU4blJwWQ?oc=5",
-   "source": "Bloomberg.com",
-   "sources": [
-    "Google News (EN)",
-    "Bloomberg.com"
-   ],
-   "count": 2,
-   "date": 1796678504000,
-   "firstSeen": 1796663833458,
-   "topic": "ETF/Flüsse",
-   "tone": 0,
-   "score": 4.668
+   "score": 4.963
   },
   {
    "id": "1pbu7xd",
@@ -98,7 +82,7 @@
    "firstSeen": 1796672278832,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 4.451
+   "score": 3.941
   },
   {
    "id": "1q50rbo",
@@ -113,24 +97,24 @@
    "firstSeen": 1796657014897,
    "topic": "Kryptografie",
    "tone": 0.5,
-   "score": 4.408
+   "score": 3.903
   },
   {
-   "id": "noxe1w",
-   "title": "Binance Moves $15 Billion in Bitcoin to New Wallets Amid AI, Quantum Security Fears",
-   "url": "https://decrypt.co/384764/binance-moves-15-billion-bitcoin-wallets-ai-quantum-security-fears",
-   "source": "Decrypt",
+   "id": "4401sv",
+   "title": "Binance moves 248,600 bitcoin, worth $11 billion, to new wallets after AI warnings",
+   "url": "https://www.coindesk.com/markets/2026/12/07/binance-moves-248-600-bitcoin-worth-usd11-billion-to-new-wallets-after-ai-warnings",
+   "source": "CoinDesk",
    "sources": [
-    "Decrypt",
     "CoinDesk",
+    "Decrypt",
     "Bitcoin Magazine"
    ],
    "count": 3,
    "date": 1796675621000,
    "firstSeen": 1796621291631,
    "topic": "Kryptografie",
-   "tone": -0.5,
-   "score": 4.396
+   "tone": 0,
+   "score": 3.892
   },
   {
    "id": "bkdr4i",
@@ -147,7 +131,7 @@
    "firstSeen": 1796576365105,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 4.246
+   "score": 3.759
   },
   {
    "id": "194edwu",
@@ -162,7 +146,37 @@
    "firstSeen": 1796663833458,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 4.205
+   "score": 3.723
+  },
+  {
+   "id": "k31beu",
+   "title": "Bitcoin developers propose new security upgrade as cryptography fears rock markets",
+   "url": "https://www.coindesk.com/business/2026/12/07/bitcoin-developers-propose-new-security-upgrade-as-cryptography-fears-rock-markets",
+   "source": "CoinDesk",
+   "sources": [
+    "CoinDesk"
+   ],
+   "count": 1,
+   "date": 1796693228000,
+   "firstSeen": 1796693392838,
+   "topic": "Kryptografie",
+   "tone": -0.5,
+   "score": 3.192
+  },
+  {
+   "id": "1gs1bme",
+   "title": "Coinbase, BlackRock Back Push to Fortify Bitcoin’s Tech Defense",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOT3d2c01saVAwOTY0SzVGdnhfSnVTVE1YY3d4emNFT01Qa2ZoSTZtWXJtT3psVGlheXJtbTlkZGFCeFBRcEdHby1jYnhmbTBUUlBaZVlJVGRsS3U4UDZiQzNKQlF1WEV1bnFNbTJyZ09Hd0otLVNfWGZycWVZVUdmMGRwZ01FVHdIS21LVEMtM1BDTTlNZlBQMWNGZXVuaW9COC1tYXlFbFRvS3gzanU4blJwWQ?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "count": 1,
+   "date": 1796678504000,
+   "firstSeen": 1796663833458,
+   "topic": "ETF/Flüsse",
+   "tone": 0,
+   "score": 3.179
   },
   {
    "id": "3hcg9",
@@ -178,7 +192,37 @@
    "firstSeen": 1796650561184,
    "topic": "Kryptografie",
    "tone": -0.5,
-   "score": 3.41
+   "score": 3.02
+  },
+  {
+   "id": "mfzcfn",
+   "title": "Have we already seen peak AI capex? Stonepeak CEO says not yet",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcHZOaDZiNGtiWVI3eGRGLThndTlmOFV4ZXZxVkVRZFZoemlTcF9ncmx2cVE2RFJtalhIU20xQWtpUTdaYnN6UThMVEVGeGZ6TUJIN1hCZjFNMGdlVDNfam93ZzlFdDJOeVBBdm1JN3Mza0RsVWR6SEdyaEdoejhYeGN4UDl2dF93VE93WXNnOGZSdjBmaFpraTl4Tzk3Z0lXcm14dm1SRQ?oc=5",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "count": 1,
+   "date": 1796691868000,
+   "firstSeen": 1796693392838,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 2.93
+  },
+  {
+   "id": "15djumn",
+   "title": "Asian Stocks to Drop as Nvidia Woes Roil AI Trade: Markets Wrap",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeW5uWnRZUzBwRzc4Ni1sYkZkdUVZS0lUX0hrTlp2eXJCWU5GMUJKQ3hVOHpUUlYzM3ZyZV81UTZMOUYxdWE4X2xiQkhyWnl1NmRSQW9zQzhDVzdFNjdCLWh1Q2VtSHQwTEhRa2pBREV0ajRzdmx2c1ZaNDFfVllTa3drdndvN0dpVnZ3ajRfZWxDOUF0U1o4NTNGQmhIRGlzVHEyU0xCaU5jbk56azFuclN5SQ?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "count": 1,
+   "date": 1796691780000,
+   "firstSeen": 1796693392838,
+   "topic": "KI/Chips/China",
+   "tone": -0.5,
+   "score": 2.926
   },
   {
    "id": "ntsees",
@@ -186,15 +230,15 @@
    "url": "https://www.coindesk.com/tech/2026/12/07/quantum-safe-bitcoin-payments-now-cost-about-usd1-down-from-as-much-as-usd200",
    "source": "CoinDesk",
    "sources": [
-    "CoinDesk",
-    "Google News (EN)"
+    "Google News (EN)",
+    "CoinDesk"
    ],
    "count": 2,
    "date": 1796667791000,
    "firstSeen": 1796672278832,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 3.165
+   "score": 2.802
   },
   {
    "id": "10rbhah",
@@ -209,7 +253,7 @@
    "firstSeen": 1796672278832,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 3.161
+   "score": 2.799
   },
   {
    "id": "1ygwe9n",
@@ -224,7 +268,7 @@
    "firstSeen": 1796672278832,
    "topic": "Strategy/Treasuries",
    "tone": 0,
-   "score": 3.099
+   "score": 2.744
   },
   {
    "id": "1qqqdr5",
@@ -239,7 +283,22 @@
    "firstSeen": 1796685504031,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 3.061
+   "score": 2.711
+  },
+  {
+   "id": "1azg7ym",
+   "title": "The Bond Market Is Flashing a New Warning on AI",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQa0JYZmhXaFpRODJVMTV5TUJBQlVXeTAxMGlIRGlzM2RKY0dfUkt2UlhZSVNzd1ZPYWdPVmR6UGhLdnlDa25CNm00dEtqN0hvN0R4Mmo5MFE1U1VFdUtOTi1QXzhOaWJFZm1RNXRnYTF2SFZqUGoxelJmZFZrcW0zcnZtcUNWc3hWdUFqelVIblFRYzNOa2x4NTFB?oc=5",
+   "source": "WSJ",
+   "sources": [
+    "WSJ"
+   ],
+   "count": 1,
+   "date": 1796686067000,
+   "firstSeen": 1796128047067,
+   "topic": "KI/Chips/China",
+   "tone": -0.5,
+   "score": 2.679
   },
   {
    "id": "8cmji9",
@@ -254,7 +313,22 @@
    "firstSeen": 1796685504031,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.873
+   "score": 2.543
+  },
+  {
+   "id": "hikzzs",
+   "title": "Watch AI Capex Slowdown Could Drag on US GDP, Says Morgan Stanley’s Caron",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUy1LMEZsWUlYUGJGWGt5amhTZDB4Y3E2NXo2NEVyOWxLYVBLbXE3SXlOWnd0NHRxV0ZhREFQZko1VkRBLUNodlM3d2taY1Y4N256cjZJel9NN2tsaWg5b3dQODBnaDk0aFNuajVsSnVnZFhyU09RVkdsY1Z3cTl1MjFpbS1HYjNMYktUbDVXaTF0SGZTSmY0TGlwRmxIazlJTmtFZUM4XzIxQjJ4S0dv?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "count": 1,
+   "date": 1796682602000,
+   "firstSeen": 1796693392838,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 2.54
   },
   {
    "id": "1do91jq",
@@ -269,7 +343,7 @@
    "firstSeen": 1796677832409,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.842
+   "score": 2.516
   },
   {
    "id": "138rrqt",
@@ -284,7 +358,7 @@
    "firstSeen": 1796672278832,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.839
+   "score": 2.514
   },
   {
    "id": "bedcmf",
@@ -300,7 +374,7 @@
    "firstSeen": 1796677832409,
    "topic": "Allgemein",
    "tone": -0.5,
-   "score": 2.688
+   "score": 2.38
   },
   {
    "id": "elehju",
@@ -316,7 +390,7 @@
    "firstSeen": 1796677832409,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.667
+   "score": 2.361
   },
   {
    "id": "pxcay3",
@@ -331,7 +405,7 @@
    "firstSeen": 1796672278832,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 2.599
+   "score": 2.301
   },
   {
    "id": "11l613n",
@@ -346,7 +420,23 @@
    "firstSeen": 1796677832409,
    "topic": "Makro/Schulden",
    "tone": 0,
-   "score": 2.421
+   "score": 2.144
+  },
+  {
+   "id": "6uku2q",
+   "title": "Rendite 30-jähriger japanischer Staatsanleihen fällt vor Auktion stark",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOU2ZrSFU1UzhJckdra2hIdmtnN1djUzZab2ZYRTV3U2N6UUU5T0VhNFVsS00yVThJeGs5OG5XY3FBQlExY1pwSVVXVk5yYzlqRXp6RGU2dDNOeXRNcnFCVGVDLVF6M1pqY19rbGZEOFN4S0NGd1h4VWZsakszZEVSNk1tV1F6Wm1sLUhwc3VvYlhHczkwaTB3enNqb1kxTXZfZEg3NjBOS2c5d0o4YWowZW1LWDh5QjI1R2xoV2stT0R3WXRiVmRWRllNejRlbWpTS0IwTQ?oc=5",
+   "source": "MarketScreener Schweiz",
+   "sources": [
+    "MarketScreener Schweiz",
+    "AktienCheck.de"
+   ],
+   "count": 2,
+   "date": 1796691853000,
+   "firstSeen": 1796677832409,
+   "topic": "Notenbanken/Zinsen",
+   "tone": -0.5,
+   "score": 2.031
   },
   {
    "id": "ppkr9e",
@@ -361,7 +451,7 @@
    "firstSeen": 1796657014897,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.284
+   "score": 2.022
   },
   {
    "id": "16cyb4g",
@@ -376,99 +466,7 @@
    "firstSeen": 1796650561184,
    "topic": "Kryptografie",
    "tone": -1,
-   "score": 2.247
-  },
-  {
-   "id": "7n9mns",
-   "title": "AMD is under scrutiny over China, but analysts say it’s not another Nvidia",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE00TnFLRlh4ZnY5c2o2VFBiNzgyeFRSMmk2ckNENUgwdzA2YnN4RWlpTC1aS0UycFF1X2JmYXJsc245MjVnSTA2VFVSQ2RHdnc3MW9uUFY1NkxaSjk2MEE1WF9nbWlmbGxKV3A4RTdhV0JhMkY5clNIcdIBfkFVX3lxTE53UG5VUnktMjB4dDhuaUQ3VUozMXRpVFNOcl9Ram9ZNDRNUkJyN3p0Y3hDNmwxU0duSEZxVmZtYnVpQ184ejhBMTc0UkFYTThnUXB6NEhBb2owaWk5VG12RTN6TERLdkJTWC1mbmxzMmNHWG4wbjlSN0dyQ25qUQ?oc=5",
-   "source": "CNBC",
-   "sources": [
-    "CNBC"
-   ],
-   "count": 1,
-   "date": 1796666355000,
-   "firstSeen": 1796672278832,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 2.232
-  },
-  {
-   "id": "eu4mrw",
-   "title": "Bitcoin steadies above near-3-year low, but worries over AI risks persist",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNM1dYQlJkOVNtblhNVUxuT1FaTDU2NVBIaUpKRnFfUUtRbWgzeFZIZGlMMDVKVE5zeTdaS3VoVVdJajVVTzJ1aTJWR0p3V25wbXZteEx1WEFvQy1XQkFlNkJZeDlvdmNDbjNuSXRyRzlGV1YySEF1Yy1IZWNORlZWcXotRzBIbGdJVi1YQWFsS1g0SXhYN1RkcWNaTV9GcEJJMXM1V1FtZUFrSWtLMno3NXRGWQ?oc=5",
-   "source": "Reuters",
-   "sources": [
-    "Google News (EN)",
-    "Reuters"
-   ],
-   "count": 2,
-   "date": 1796647502000,
-   "firstSeen": 1796636454980,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 2.17
-  },
-  {
-   "id": "1hakkuf",
-   "title": "Bitcoin treasury firms split on strategy amid market downturn",
-   "url": "https://cointelegraph.com/news/bitcoin-treasury-firms-split-strategy-market-downturn?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "sources": [
-    "Cointelegraph"
-   ],
-   "count": 1,
-   "date": 1796681901000,
-   "firstSeen": 1796685504031,
-   "topic": "Strategy/Treasuries",
-   "tone": 0,
-   "score": 2.119
-  },
-  {
-   "id": "viflbq",
-   "title": "Bitcoin Bust Is a Sideshow to Wall Street’s New Casino Economy",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZ0ZTV0RjSGpaRzh1SlRNYkdNM1VOMnNfNEhwXzROZVBJMlBvMVlyU2h4cE9RcGMyUEpBa1BXQ3R6ajZmeE05dXFYSHhlRmpBWUNZZUtvMDhGVndNbXp4ZnMydGx3bURETmFkS1BVX29zOG5kQ0lYTy1JZ2lCa2hQal9TZWpPaWZ3cXVDeXNnN0RnX3FZUzI0RGloc2tRc0lvVXktUWc1NTFNQXc1UUozNW5DWQ?oc=5",
-   "source": "Bloomberg.com",
-   "sources": [
-    "Bloomberg.com"
-   ],
-   "count": 1,
-   "date": 1796674732000,
-   "firstSeen": 1796677832409,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 2.117
-  },
-  {
-   "id": "6h4zcd",
-   "title": "Der Bitcoin-Crash und die wichtigsten Folgen für Anleger",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE40YTdFcXotdkQ0RG1uYzYtR0luSVFEMFdSSmpPUmlOYUlMUnpnMVpoMHBJQ3NOTVhoMkVnTkRrOWQ2MGRETURxNWI3Q0txMThNWThlTnU2dHI5TXZBbl82UWljUQ?oc=5",
-   "source": "Handelsblatt",
-   "sources": [
-    "Handelsblatt"
-   ],
-   "count": 1,
-   "date": 1796645340000,
-   "firstSeen": 1796650561184,
-   "topic": "Crash/Liquidationen",
-   "tone": -0.5,
-   "score": 2.018
-  },
-  {
-   "id": "1j7lbfw",
-   "title": "Börse 06:45 Uhr: DAX-Ausblick, Fed-Zinsentscheid, Bitcoin",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9vMkg4Y0Jic21reWNld2hvX05ybXpmbmt4RFlJblNqV19uNnVPODNLMzJVVGxoYllFR1djSWYwamo0S2xuVW1aVGhJVG9TeTFLR09NeE5md05iRkRGYm9PS0REYWZHa3pfUXI4blV3?oc=5",
-   "source": "tagesschau.de",
-   "sources": [
-    "Google News (DE)",
-    "tagesschau.de"
-   ],
-   "count": 2,
-   "date": 1796621854000,
-   "firstSeen": 1796629835687,
-   "topic": "Notenbanken/Zinsen",
-   "tone": 0,
-   "score": 1.947
+   "score": 1.989
   }
  ],
  "aiHistory": [
@@ -527,22 +525,22 @@
    "media": "Etablierte Medien (Tonalität 38) stellen die KI-Verschlüsselungsangst als Hauptursache des Absturzes dar und rücken Gold als sicheren Hafen, Short-Bitcoin-Trades und den Kredit von Trump Media in den Vordergrund. Alternative Quellen (Tonalität 48) berichten ebenfalls über den Kursrutsch, betonen bei Blocktrainer aber stärker den Post-Quanten-Fahrplan der Entwickler, Metaplanet und Mining-Regulierung. ZeroHedge und Wolf Street konzentrieren sich eher auf Staatsschulden, die Fed-Bilanz und Kontrollprobleme bei Nvidia als auf Bitcoin selbst."
   }
  ],
- "score": 45.3,
+ "score": 47.7,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 4,
-   "negative": 23,
-   "neutral": 53
+   "positive": 5,
+   "negative": 25,
+   "neutral": 50
   },
   "forum": {
    "positive": 0,
    "negative": 0,
-   "neutral": 14
+   "neutral": 15
   }
  },
  "stocktwits": {
-  "bull": 6,
+  "bull": 9,
   "bear": 6,
   "total": 30
  },
@@ -553,8 +551,8 @@
    "source": "Hacker News",
    "kind": "forum",
    "tone": 0,
-   "score": 48,
-   "comments": 45
+   "score": 49,
+   "comments": 46
   },
   {
    "title": "Bitcoin hovers at lowest in almost 3 years, hurt by AI threat to encryption",
@@ -582,15 +580,6 @@
    "tone": 0,
    "score": 14,
    "comments": 3
-  },
-  {
-   "title": "Steal My Bitcoin (Again)",
-   "url": "https://news.ycombinator.com/item?id=50779180",
-   "source": "Hacker News",
-   "kind": "forum",
-   "tone": 0,
-   "score": 11,
-   "comments": 1
   },
   {
    "title": "Prompt caching made my AI agents 3x cheaper, then the tests started biting",
@@ -625,8 +614,17 @@
    "source": "Hacker News",
    "kind": "forum",
    "tone": 0,
-   "score": 2,
+   "score": 3,
    "comments": 2
+  },
+  {
+   "title": "Bitcoin steadies above near-3-year low, but worries over AI risks persist",
+   "url": "https://news.ycombinator.com/item?id=50802158",
+   "source": "Hacker News",
+   "kind": "forum",
+   "tone": 0,
+   "score": 3,
+   "comments": 1
   },
   {
    "title": "Jameson Lopp on PQC in Bitcoin",
@@ -800,6 +798,15 @@
    "comments": 1
   },
   {
+   "title": "Design for a Bitcoin Cryptography Upgrade",
+   "url": "https://news.ycombinator.com/item?id=50802856",
+   "source": "Hacker News",
+   "kind": "forum",
+   "tone": 0,
+   "score": 1,
+   "comments": 0
+  },
+  {
    "title": "Bitcoin's next big fight was flagged in a 2011 forum post",
    "url": "https://news.ycombinator.com/item?id=50784061",
    "source": "Hacker News",
@@ -827,9 +834,63 @@
    "comments": 0
   },
   {
+   "title": "Bitcoin developers propose new security upgrade as cryptography fears rock markets",
+   "url": "https://www.coindesk.com/business/2026/12/07/bitcoin-developers-propose-new-security-upgrade-as-cryptography-fears-rock-markets",
+   "source": "CoinDesk",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Price (BTC - USD) price chart - Business Insider",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBHQWRxTlBFa2I4ek8tWVkzZGN4bFk0TDBuVEQ4VG83clNuWkJkVFBCaFMwTUhlRDZPMEZxamtkNzhGc2t2d1BvZWszaUhmNjV0MVJCenhLaFBMcElUUUtpR1phWFQ?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "The Race to Save Bitcoin From AI: Evening Briefing Americas - Bloomberg.com",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTW83c3ltODZ0SHBSVDc5YzREYWo3YmRoU1ctWFUyVWt5WmRjQXA5TXpxVnhJbjJ2MENaVnFSbk9kdGFBVFU5ZzZiOFJVMEhSLWh0MkU1Q0dsanRHcDRVeVkwM2J6UFYxdTJJTVhTWEp0bWxFUHlqd21wNGFKNWJGdDc3ZVg0SlVEU2tIRVJubDJmUWF0djlHV1FNQ05uRkZ6a1ZLc2o2bXY1NHY5dUZ0Z2xn?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Binance-Chef: Bitcoin-Quantum-Panik sind unbegründete Gerüchte - Yahoo! Finanzen Deutschland",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaFZPRDkwUGl3cVRiWUROUVpqZ3g2WVZZUkV1SHlYTmFrcVpUdnk4S3VKb2xtWnRYc0R0ejQ1dkNkSHF1QlZDWkRNTWRhaGhYekZ5WjlHZDJmQ0NGTnBnc09rTklDbGR6VmhDcHZzaXNHUlotNUduVjVveGltMDFDRHh2SWdDcG9XaURrTWEzYTI2X2xY?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Why is bitcoin plunging? Experts explain - ABC News - Breaking News, Latest News and Videos",
    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeTU5Ym1sSXNmNm5xM1Z4VnZqRXhKcm9Ga3I1WC1OQ2hDM3pSSG1ZRDJSbnNGZmpZaVdkVURWaWhSUUVLU1JjRG44RGNMYXcxelNjcDVUcDJEUGRmbkgzcnc5RWtFWi0tR0U5SlJsWUV5MkxoczhkenFfYzNnLVhWX1RDUWFUYVHSAYwBQVVfeXFMUEdxMVlwT2RnR21uUDJhUmJXUkd0MU5UTGNTcFV2N3F0MzlMblhWV2F1TFBzbmFqS2l5UmVvWExQdXZYNEF4Z3hzaEtBdUo2OUd3MjRlR1BYVE05d0FQMm11dzNFdG5zdmU2Z3F4V01fbDRQaTVRcTJPQ1FoZy05SGpzWnY1NUJ1dGs3NnI?oc=5",
    "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Drops on NSA Encryption Warning - WSJ",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUHRrLXR5M1pYVG1FNkFKZ3VZMmFzU2tzLUV5cjI1UkhQREd4Sldfd0VTbDhFTnFWTFdhenBIQ255YlNPQWd3c1RNaFExV1JHRHpEUVVjTTJhRWVYWUFzOUVaVm5vbkJwVzItVDJ6R2xpMmV4WnpiWDlZaU5HV2RvZWZrdXZBalJEZ3Zqa19rQ19XQTNDMkVXZnBreGpyMDhRaVE?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -1,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Der „Q-Day“ rückt näher – sollten Sie jetzt Ihre Bitcoins verkaufen? - WELT",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdGtudmdhRGlGTEJnMmxUUk52ZkZrcUVtQ2wtakdyWU1rZ3JVVm1pLTluTUJaNml4WEdGUXBycV9UelVhMXdENjZCVGhBUm9uV2VHandRSGxlUXVNVnp0R0NPd05Xbm9VQ1pNV2pEanIwQmx4MHZ3a3pRM3k1OXdobWMzOHkzZVJmSmk2Slgzdk5rZDE5TW1sTldnM2N2S0lxYVpTNHQzbmwwWkNBUHhZYnNKVmZPc3gtaVNSXzJmM0xkS2F1a1Rtek1jQ1doZw?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -843,76 +904,13 @@
    "tone": -0.5,
    "score": null,
    "comments": null
-  },
-  {
-   "title": "Satoshi’s Fortune & Bitcoin’s Post-Quantum Debate",
-   "url": "https://bitcoinmagazine.com/videos/satoshis-fortune-bitcoins-post-quantum-debate",
-   "source": "Bitcoin Magazine",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin könnte vor einer Bodenbildung die Marke von 36.000 US-Dollar testen — Bitfinex - www.tmgm.com",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPSVltZ2IyZmZnMldHcGdTWjdESjlEMGtjdkM2UzJvUEJkTTlVaHdPNVJuclotd25nZWRoVEpwRkhOVUZxQVpDNlJ3aUNKZm5pUk5oSTJYdnhIOWhGVlpQOEZ2ajQ1cmY2ZmRqbDQ1c0Z6c1BtaE5obG1BOVNKOFFGV3FSVHhrN0FqdV80YjA2OXU5ZDhsaHJMbTdKOHlwSzRCZUtvelNpcXpHeFRGRC1QODlVOW1naDZVcTJCTHhn?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin, Ethereum, and XRP Prices Rise. 3 Reasons Crypto Pain Isn’t Over Yet. - Barron's",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBZbTYwajA0aDJ4MWdXRXlsZXBJbTlySGpiazhfM0VmTWRQVzFRd29LM1ZUT0dWQm8zTVdLMm0xSmZlVnZxOW4ycTdhdjNYWlI5U2NrNUVHQ3FIbi1mbFR2dkx0WkNONUNySDdfTXJlWUhYc0g4UWFmVWRibw?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin treasury firms split on strategy amid market downturn",
-   "url": "https://cointelegraph.com/news/bitcoin-treasury-firms-split-strategy-market-downturn?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin’s doomsday clock is ticking again. Is the AI encryption scare just a blip, or something worse? - MarketWatch",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPUVFyb0pwMDZmaWoxQWktOElxTGhQN1k1Z0lsdGlBZDlhNk5ZekxSRjM5cHhsMjhuSVI2NGtwVnB0cGt5OXdSaWFZZ0ZfcmdDMXNSYlBJRF9ERks2VXJOOVkzQ2stVjBKRDUybGZlSV9IZWZGNW1tZXlYeVBSdWd4U1JGVWF6WjRqYkVQbXJyUUJYRE5URkxJS0NUZ0VjWk9ab3BoSnVtRG9IYmtwWlFrRElMNG9GM3V1MVZYNkdGWDF6RU5JMnNmRnJSODFtRTBjYWhKb0kwejA?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Strategy Aktie: Nasdaq100 Gewinner am Abend – Bitcoin-Vehikel hält sich knapp im Plus - AktienCheck.de",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPOFk1V1A5ekZldHFFNG9WRFlKMmlzWjJSd1dzeGpITlZzbGtUWVNPT2lzS2c4R1BFZzJZWlpjTzlmT1c2ekhZaTRBX29aZUFqanhzTWFteUp6dWZjN0hkdzB0QlRkVDRxM0lFZHU5RXJaWUxMS1QyRGJIX3dXUkJLZjVvaVZCZGcwLVVHYg?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Strategy’s bitcoin holdings fall $32B in value since September - Virginia Business",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPV2I2cXRRMV9nWHRQWFpsUDRRRERQa2hOUHFtYWUwREFfTTNVZWswX0kzM29Mb2pNSm1RcHJZWmp2RDI4SlhtRkFJZkFmeXd4TF95eXA0bVd4YjlJSFpUcXpGWm12SC16cU5HTGc3SGpUQ2dGZTNOZTRxS0VnaURjbk9tSU5YbG12VEY1NmppMUZsSG1B?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
   }
  ],
  "sources": [
   {
    "name": "Akkumulations-Meldungen",
    "ok": true,
-   "count": "17 Quellen, 5 Kauf, 3 Verkauf",
+   "count": "15 Quellen, 5 Kauf, 4 Verkauf",
    "error": null
   },
   {
@@ -954,19 +952,19 @@
   {
    "name": "Alternativ: ZeroHedge",
    "ok": true,
-   "count": 5,
+   "count": 2,
    "error": null
   },
   {
    "name": "Angst-Thema: Hack/Börsenpleite",
    "ok": true,
-   "count": "15 Quellen, 28/100, ok",
+   "count": "16 Quellen, 28/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Kryptografie/Quantenrechner",
    "ok": true,
-   "count": "48 Quellen, 57/100, ok",
+   "count": "41 Quellen, 55/100, ok",
    "error": null
   },
   {
@@ -984,25 +982,25 @@
   {
    "name": "Angst-Thema: Verbot/harte Regulierung",
    "ok": true,
-   "count": "3 Quellen, 3/100, ok",
+   "count": "4 Quellen, 7/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Zwangsverkäufe großer Halter",
    "ok": true,
-   "count": "20 Quellen, 39/100, ok",
+   "count": "21 Quellen, 39/100, ok",
    "error": null
   },
   {
    "name": "Bitcoin Magazine",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": null
   },
   {
    "name": "CoinDesk",
    "ok": true,
-   "count": 9,
+   "count": 10,
    "error": null
   },
   {
@@ -1044,7 +1042,7 @@
   {
    "name": "Hacker News",
    "ok": true,
-   "count": 14,
+   "count": 15,
    "error": null
   },
   {
@@ -1069,6 +1067,13 @@
  "mediaContrast": {
   "mainstream": {
    "items": [
+    {
+     "title": "Asian Stocks to Drop as Nvidia Woes Roil AI Trade: Markets Wrap",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeW5uWnRZUzBwRzc4Ni1sYkZkdUVZS0lUX0hrTlp2eXJCWU5GMUJKQ3hVOHpUUlYzM3ZyZV81UTZMOUYxdWE4X2xiQkhyWnl1NmRSQW9zQzhDVzdFNjdCLWh1Q2VtSHQwTEhRa2pBREV0ajRzdmx2c1ZaNDFfVllTa3drdndvN0dpVnZ3ajRfZWxDOUF0U1o4NTNGQmhIRGlzVHEyU0xCaU5jbk56azFuclN5SQ?oc=5",
+     "source": "Bloomberg.com",
+     "date": 1796691780000,
+     "tone": -0.5
+    },
     {
      "title": "Coinbase, BlackRock Back Push to Fortify Bitcoin’s Tech Defense",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOT3d2c01saVAwOTY0SzVGdnhfSnVTVE1YY3d4emNFT01Qa2ZoSTZtWXJtT3psVGlheXJtbTlkZGFCeFBRcEdHby1jYnhmbTBUUlBaZVlJVGRsS3U4UDZiQzNKQlF1WEV1bnFNbTJyZ09Hd0otLVNfWGZycWVZVUdmMGRwZ01FVHdIS21LVEMtM1BDTTlNZlBQMWNGZXVuaW9COC1tYXlFbFRvS3gzanU4blJwWQ?oc=5",
@@ -1190,7 +1195,7 @@
     },
     {
      "title": "Bitcoin briefly tops $48,000 as AI labs calm encryption panic, but choppy trading ahead",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0wYjZ1d1FtZzg4UGtMb1VUT2dNVERQM0QyeE1JMUlFdW5CY3VBZjBONkg0LVpudHNXN21zTDlROTJmZ0h0TmF2akhBVXp2MHdEY0ZCanY3RzBSN1plUXJxbkFGRXFQcGoyUzFvRHFDX21RVFIwTkE?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0wYjZ1d1FtZzg4UGtMb1VUT2dNVERQM0QyeE1JMUlFdW5CY3VBZjBONkg0LVpudHNXN21zTDlROTJmZ0h0TmF2akhBVXp2MHdEY0ZCanY3RzBSN1plUXJxbkFGRXFQcGoyUzFvRHFDX21RVFIwTkHSAXtBVV95cUxPSVhyeFNKZUZ5a19Fbm90RWFkTS1CT04zcDBvTjh5YzZYZmdNNF81MHRnLWlic1M5NHpHVDdyV2JGRHJWSC1BOVFVYlpPQ1FuN0thaXVmSUhnX2ZvQkp2bGhfUDZ4MWtVOFZhbXJjXzRXeGpFLVhIdlQ3OWs?oc=5",
      "source": "CNBC",
      "date": 1796610600000,
      "tone": -0.5
@@ -1210,6 +1215,13 @@
      "tone": 0
     },
     {
+     "title": "Kryptografie-Sorgen: KI-Firmen finden Schwächen bei Internet-Verschlüsselung",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQa01HNTlsajVqNC1hOUtEMFdCb0pMUmd1WHhUTTdBLThnYW1sVC0wZzJ6YTNMQUk1blktbXp2VXVmcnoxRTBQN01NNDVPZFQ0QVlXeUF4TVZoTGJlOEZpS3lXZ3Bob0hnRVAwMXNKZFRDSXNHai1oWC1FR1dWREgzNUF0U2ZXRzJIWmdfQlJNampjRHdVWU45VERsSElxbi1zbmk4bHQ1ZmYxbHFKLURJVkRTWE1DSG01SmtMY1lLX05oYm9qbFZNUDBJV2ltV3JJQlNlci1YdVc?oc=5",
+     "source": "Handelsblatt",
+     "date": 1796551746000,
+     "tone": 0
+    },
+    {
      "title": "Anthropic und OpenAI warnen vor Verschlüsselung – Bitcoin bricht ein",
      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQRlBuZVNFT2M5a0t5VVFQY242NTZLaEpMMEVfaDh1amt3RXVORUUzeHpZMjZDNG9CQ1NIemJpODVvX3lkV01ubkhpbXNrV0MwRVF4ajc5N0JNUjdNQzRCY2dsdEdqWF9qaWdKa3RWWTVBbnRVOWEyNVhSNVpzNkdhWHRFZkZ0eUMzcGZTTGY5SU5ScmYtUzk4NW1UX01jZk9iNlphc1UwY2VYTWtYN21QZmwtVzJJVm1yN2tQajlPWE9kcEtCRFhidG45eTFiR2pzcE53cw?oc=5",
      "source": "FAZ",
@@ -1224,25 +1236,11 @@
      "tone": 0
     },
     {
-     "title": "Old Bitcoin Wallets Move $1.2 Billion, Rattling Crypto Market",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZkxsWFBGV3dTNDdDQXI4YTZDZ293ZnlEOFp0TTBnenc1Qkx5SlZwZ2VFc21LSkxpbV85YU4yaVFIN0VqSkRGbjY5QXFQdVlvWWNITWc0RDJ4X182VVpBeUVUajdkczFkNWJIWEs1YjlhWk1USWtmdTd4cWNmdGI5ZGZFLUNMazFLc2VldFFhVmxIUm1mRlFpblZGTVQ1SWNXd0FlN1hfdnNJVU1uYW1j?oc=5",
-     "source": "Bloomberg.com",
-     "date": 1796486406000,
-     "tone": 0
-    },
-    {
      "title": "Kryptowährung: War’s das jetzt für den Bitcoin?",
      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8wajd2eVpyUjc3RnMwOWRVZGJyajJDSkpoQ3prMW52VUpKbE1EWnNhV2lyeGxJazBvOV9hT0xnOG52d0Jsc0pQYzhoMzJtZkZIWlZ3Nk5ObWNEMWFwLVlqQ2JpNmF1VWp5WTVacFBKZHg1U1dyT2w4dFJ6RjNRQQ?oc=5",
      "source": "DIE ZEIT",
      "date": 1796486251000,
      "tone": 0
-    },
-    {
-     "title": "Bitcoin trades below $41,000, cut in half in one month from AI encryption fears",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1UdWFqbmFPVkRVOEtpcmhjX3pQNFB4Vy1CdkpqX3JzSW9adVhLSVNPR1p5MUpnZzFpYVgxUjh6UkhKQjF2d0p5OXJRbG1WSmJrbVdMVVZmN2FJYVhrTFVqaVU5NW8tVVBMdnNFdGFNUGNmQkxDVVhfQUhaRdIBgAFBVV95cUxNdm5vanVHSHNJZmJoWTdBZXdqZllTdDF0Qy11V0VYN0prTDdCQ090MXk0RkVaWEU2cThLNTdhQ2U5VHQ1Qzllelkyb2JndW9RV0tBTTJ4WTRKNkRaVzBXbThEUnBjQXJONDBIQzRkRXRIazZ0SlpUQnJpc041MDVCcA?oc=5",
-     "source": "CNBC",
-     "date": 1796484215000,
-     "tone": -0.5
     }
    ],
    "positive": 1,
@@ -1259,24 +1257,24 @@
   "alternative": {
    "items": [
     {
+     "title": "Bitcoin-Entwickler liefern: Erster konkreter Entwurf für ein umfassendes Kryptografie-Upgrade!",
+     "url": "https://www.blocktrainer.de/blog/erster-konkreter-entwurf-fuer-ein-umfassendes-kryptografie-upgrade",
+     "source": "Blocktrainer",
+     "date": 1796688847000,
+     "tone": 0
+    },
+    {
+     "title": "\"Random Dude\" With AI Just Outdid All Of Hollywood Studios",
+     "url": "https://www.zerohedge.com/technology/random-dude-ai-just-outdid-all-hollywood-studios",
+     "source": "ZeroHedge",
+     "date": 1796682000000,
+     "tone": 0
+    },
+    {
      "title": "Outrage Erupts After Anthropic CEO Admits Pushing AI Laws Behind The Scenes, Never Read His Own Federal Bill",
      "url": "https://www.zerohedge.com/ai/outrage-erupts-after-anthropic-ceo-admits-pushing-ai-laws-behind-scenes-never-read-his-own",
      "source": "ZeroHedge",
      "date": 1796673600000,
-     "tone": 0
-    },
-    {
-     "title": "Americans Stop Fearing Inflation, Start Fearing For Their Own Jobs: NY Fed Survey",
-     "url": "https://www.zerohedge.com/economics/americans-stop-fearing-inflation-start-fearing-their-own-jobs-ny-fed-survey",
-     "source": "ZeroHedge",
-     "date": 1796661540000,
-     "tone": 0
-    },
-    {
-     "title": "Key Events This Week: Fed, CPI, China Trade And Central Banks Galore",
-     "url": "https://www.zerohedge.com/markets/key-events-week-fed-cpi-china-trade-and-central-banks-galore",
-     "source": "ZeroHedge",
-     "date": 1796659200000,
      "tone": 0
     },
     {
@@ -1292,20 +1290,6 @@
      "source": "Blocktrainer",
      "date": 1796655071000,
      "tone": 0
-    },
-    {
-     "title": "Hedge Fund CIO: \"My Test For People Is To Ask Whether They Could Live Without AI\"",
-     "url": "https://www.zerohedge.com/markets/hedge-fund-cio-my-test-people-ask-whether-they-could-live-without-ai",
-     "source": "ZeroHedge",
-     "date": 1796654700000,
-     "tone": 0
-    },
-    {
-     "title": "Micron, SanDisk Plunge As Bernstein Calls The Memory Peak Just Days After Goldman Said \"Buy\"",
-     "url": "https://www.zerohedge.com/markets/memory-stocks-plunge-samsung-merely-meets-expectations-bernstein-sees-dram-nand-prices",
-     "source": "ZeroHedge",
-     "date": 1796652900000,
-     "tone": -0.5
     },
     {
      "title": "Profit-Seeking E-Book Companies Are Squeezing Public Libraries With Rising Rates",
@@ -1355,24 +1339,15 @@
      "source": "Blocktrainer",
      "date": 1796418553000,
      "tone": -0.5
-    },
-    {
-     "title": "Neues US-Gesetz: Bitcoin-Mining-Unternehmen müssen künftig selbst für erforderlichen Netzausbau aufkommen",
-     "url": "https://www.blocktrainer.de/blog/bitcoin-mining-unternehmen-muessen-kuenftig-selbst-fuer-erforderlichen-netzausbau-aufkommen",
-     "source": "Blocktrainer",
-     "date": 1796397600000,
-     "tone": 0
     }
    ],
    "positive": 0,
-   "negative": 2,
-   "neutral": 13,
-   "score": 47,
+   "negative": 1,
+   "neutral": 11,
+   "score": 48,
    "topics": [
-    "Notenbanken/Zinsen",
     "KI/Tech",
-    "Inflation/Geldentwertung",
-    "China/Geopolitik"
+    "Notenbanken/Zinsen"
    ]
   }
  },
