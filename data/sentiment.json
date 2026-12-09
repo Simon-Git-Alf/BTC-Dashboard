@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T03:30:31.323Z",
+ "updated": "2026-12-09T05:49:48.697Z",
  "top": [
   {
    "id": "1ls4ll9",
@@ -8,14 +8,34 @@
    "source": "Watcher Guru (Telegram)",
    "sources": [
     "Watcher Guru (Telegram)",
-    "Bitcoin Magazine"
+    "Bitcoin Magazine",
+    "Google News (EN)"
    ],
-   "count": 2,
-   "date": 1796772875000,
+   "count": 3,
+   "date": 1796793300000,
    "firstSeen": 1796657014897,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 6.269
+   "score": 9.296
+  },
+  {
+   "id": "aylv06",
+   "title": "🇺🇸🇨🇳 US indicts Chinese executive working on behalf of Megaspeed for diverting Nvidia $NVDA AI chips to China.",
+   "url": "https://t.me/WatcherGuru/16640",
+   "source": "Watcher Guru (Telegram)",
+   "sources": [
+    "Watcher Guru (Telegram)",
+    "Reuters",
+    "Al Jazeera",
+    "PBS",
+    "WZTV"
+   ],
+   "count": 5,
+   "date": 1796787193000,
+   "firstSeen": 1796672278832,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 6.979
   },
   {
    "id": "1b4nkm8",
@@ -25,15 +45,14 @@
    "sources": [
     "Reuters",
     "Forbes",
-    "Startup Fortune",
-    "Durham Herald Sun"
+    "Startup Fortune"
    ],
-   "count": 4,
+   "count": 3,
    "date": 1796778768000,
    "firstSeen": 1796750500868,
    "topic": "KI/Chips/China",
    "tone": 0.5,
-   "score": 5.018
+   "score": 3.714
   },
   {
    "id": "1kd4l4o",
@@ -48,7 +67,7 @@
    "firstSeen": 1796657014897,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 4.121
+   "score": 3.622
   },
   {
    "id": "qqim6",
@@ -64,7 +83,7 @@
    "firstSeen": 1796771543778,
    "topic": "Notenbanken/Zinsen",
    "tone": -0.5,
-   "score": 3.804
+   "score": 3.344
   },
   {
    "id": "3z8g0q",
@@ -79,7 +98,7 @@
    "firstSeen": 1796763770399,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 3.272
+   "score": 2.876
   },
   {
    "id": "1gztnfu",
@@ -94,23 +113,23 @@
    "firstSeen": 1796780016569,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.991
+   "score": 2.629
   },
   {
-   "id": "ynha3c",
-   "title": "Bitcoin Developers Have a Plan B if AI or Quantum Computers Break Its Future Security",
-   "url": "https://decrypt.co/384846/bitcoin-developers-plan-b-quantum-computers-break-future-security",
-   "source": "Decrypt",
+   "id": "49478f",
+   "title": "Inside Bitcoin developers' new plan to protect BTC if its signatures are broken",
+   "url": "https://www.coindesk.com/tech/2026/12/08/inside-bitcoin-developers-new-plan-to-protect-btc-if-its-signatures-are-broken",
+   "source": "CoinDesk",
    "sources": [
-    "Decrypt",
-    "CoinDesk"
+    "CoinDesk",
+    "Decrypt"
    ],
    "count": 2,
    "date": 1796762162000,
    "firstSeen": 1796736726958,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.834
+   "score": 2.491
   },
   {
    "id": "1gneed",
@@ -125,7 +144,22 @@
    "firstSeen": 1796750500868,
    "topic": "Allgemein",
    "tone": -0.5,
-   "score": 2.791
+   "score": 2.453
+  },
+  {
+   "id": "1lvfile",
+   "title": "Trump media group’s $2.5bn bitcoin bet unravels as crypto prices plummet",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNHl6YWdnSFBGS0xSQVI2NndDZl9kbEZIVkxpbzZVQjdNMzltZlM0NE45SXg5Q1JjLXdIRmd0NUU1eFFNT2hjR1hOYUhRa19ZMFpkTjROY1I0dW1aM093T0NkT0VKczVZNHQxRDhKV3BVbW5WN2lfM0V0NXVxSlRlWldtNHo?oc=5",
+   "source": "Financial Times",
+   "sources": [
+    "Financial Times"
+   ],
+   "count": 1,
+   "date": 1796792907000,
+   "firstSeen": 1796795388673,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 2.406
   },
   {
    "id": "x89ssq",
@@ -141,7 +175,7 @@
    "firstSeen": 1796750500868,
    "topic": "Regulierung",
    "tone": 0,
-   "score": 2.733
+   "score": 2.402
   },
   {
    "id": "1rxuyz4",
@@ -156,7 +190,7 @@
    "firstSeen": 1796787031308,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.73
+   "score": 2.399
   },
   {
    "id": "1na24ez",
@@ -172,7 +206,23 @@
    "firstSeen": 1796757297837,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.654
+   "score": 2.333
+  },
+  {
+   "id": "ae5m9m",
+   "title": "Märkte Insight: Bitcoin-Absturz ist unlogisch, richtet aber trotzdem Schaden an",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNVENCWC1YMmphd3NGaG50SS0tR0tfRGFPSFhfaWlLT2w4Qk5ybVJMRi1ZUG10SFM4LUNxcGFZMlRNMm8yT1lrUy10N0RrTWpnSHZHWkVEbnRXS2kwUWZBOTMySXVsRWh4N2UyV25iVmZmV18xNzY2QV9tU2pBTnpQTTFqY0NRVDJ4Y3RWWWJMZC1talhTMHFiR19iTHVXY2VCcXMzbVRfbXFQM2Y4QmNfckNIZUh3YVVPR2pnVzRDcUR0MEpxSTBfSWdkaFZQRVFtSFpsNEhndjloSE9YMFBIb29QdFMxS0NVVnZpNg?oc=5",
+   "source": "Handelsblatt",
+   "sources": [
+    "Google News (DE)",
+    "Handelsblatt"
+   ],
+   "count": 2,
+   "date": 1796746017000,
+   "firstSeen": 1796750500868,
+   "topic": "Crash/Liquidationen",
+   "tone": -0.5,
+   "score": 2.276
   },
   {
    "id": "1kjmffz",
@@ -187,7 +237,7 @@
    "firstSeen": 1796750500868,
    "topic": "Regulierung",
    "tone": 0,
-   "score": 2.587
+   "score": 2.274
   },
   {
    "id": "9xpikn",
@@ -202,7 +252,54 @@
    "firstSeen": 1796750500868,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 2.538
+   "score": 2.231
+  },
+  {
+   "id": "12y9ugu",
+   "title": "US Export Curbs on Nvidia Chips, ASML Tools Set to Pass Congress",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeU1ZdFlCQ3NzUFItd3lVRkdSdk8xVURaWVlEMUxoQ2JmZWx2RjhzZzB6cXNJV0dwaDFHd1pqbDJTZW5Td2xWeWZMcXVMb3pwRjAtMVd6MmZFZ0RFUkJQZVpqS3h4Z0dURmgyVS16Q3I5QklKRHEzd3JmN0xPSGo5RjlRUERPWW9lUWtGTHhzY04wVlBwaThSTFpWZm42QkNaSjQ0S1ZHNFFKYm9tT3J1OEJSZG5iZw?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "count": 1,
+   "date": 1796775120000,
+   "firstSeen": 1796795388673,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 2.194
+  },
+  {
+   "id": "1rn1q1h",
+   "title": "Stop Trying to Call the Bitcoin Bottom, Benjamin Cowen Says: Here Is His Plan - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWGVTMjEtQmk1ZVpJeFE5QTQzNXBBNy0zQWg1NEVEa0dzcjdGcnFxN20xQzZpQ0E5Rm5scFdHU3N5ekZKc1prWWVOOVU3WmlBSjg4N19uS3JvS0poTlpFd2NqM2FHZ1NZcmQyd1JRczlYOVA5ZnFlTmppUUFxcHU1SjhvTlloVHYyVlZzWXpndDFXMDcyTE5XcGItamw?oc=5",
+   "source": "Google News (EN)",
+   "sources": [
+    "Google News (EN)",
+    "Google News (DE)"
+   ],
+   "count": 2,
+   "date": 1796783400000,
+   "firstSeen": 1796629835687,
+   "topic": "Kryptografie",
+   "tone": -0.5,
+   "score": 2.161
+  },
+  {
+   "id": "1bfcm2e",
+   "title": "Bitcoin Pares Losses on Anthropic Move as $35,000 Puts Draw Bids",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSS0wZjlobEtqQkxZTkhSR1N1dE1ETzlCWWQ4Uy1HdlZsM042N3lOWnl6RDlDRlk1ZzhUb3Y1NkhFRmRJSUJHUTY2dndvVXNLaGNLajM5Z3FBSTlmbGk1RnpQWHlxUWFDQ3ZJNFNWSW1aaTNXWW5janZOeUhIUjhmZUtPSXBib2RVZFp2WV9TVVM5RzRyUFRGbVd0bGNsYmdndmcwU0Y4TXVmOVhjNGlqQnNoY3A?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Google News (EN)",
+    "Bloomberg.com"
+   ],
+   "count": 2,
+   "date": 1796766372000,
+   "firstSeen": 1796763770399,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 2.077
   },
   {
    "id": "1s6s4vp",
@@ -217,7 +314,22 @@
    "firstSeen": 1796771543778,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.292
+   "score": 2.015
+  },
+  {
+   "id": "1cbxd57",
+   "title": "Meag-Chef Hummel: „Wachsende Staatsverschuldung ist ein relevantes Risiko“",
+   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNYXJHanhTS3o4eGtLdG51UWZ2TDV1cU1uZzJ4REpIZUJZWVozLTRqV0VNclFOaHFmSXg1OWd2aGlxeGZUUlZ4WDNlV3R5ZEpVRmVGRHlSQWR4dGxpVTJTajQzN183SjlJd0U4QnBHWTAySEJHNjlGVlZHMGVjcmRaTGp1YVVUTEJmaU5hMlA3cjJFN2djbVFvSnVpeGIzb1o0ZnB6aFh1Q0xUVFJiOEhSNzgwR3NQV1VGa3BvdWpLV2tnZk9PYzRoUHJBbXEyZVp5MjI0RlRZWklvc3NZTHNvX1ZvdjUycVIzbFhmUm1xV0lyR2c?oc=5",
+   "source": "Handelsblatt",
+   "sources": [
+    "Handelsblatt"
+   ],
+   "count": 1,
+   "date": 1796779521000,
+   "firstSeen": 1796795388673,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 1.957
   },
   {
    "id": "1e5zw24",
@@ -232,23 +344,54 @@
    "firstSeen": 1796763770399,
    "topic": "Kryptografie",
    "tone": -0.5,
-   "score": 2.201
+   "score": 1.935
   },
   {
-   "id": "on42r7",
-   "title": "Bitcoin Bounces as Crypto Market Fear Hits All-Time High: Is the Worst Over?",
-   "url": "https://decrypt.co/384686/bitcoin-price-bounces-crypto-market-fear-all-time-high",
-   "source": "Decrypt",
+   "id": "5oymc6",
+   "title": "AI Hacks Show Banks Are Way Safer Than Bitcoin and Crypto",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVHotQzdQUHhfRnVFMlRMZHcxSTVvRkJsbUlmdENZTXpQTEQ5MFJRelhGeXBnUUpMZ2VQUDVvUWpwQldNQklPbmx1TXpFRWpUVUdDamJ1czRsV2pVZWN2Y2NSaUNOYl9jMmxzWnJibFc4SGoySGNLNUhPOXhfN212QWxoalFodVhJV2Vkd2lrTE85OExQQktWMkZVSlRnaFdZOHdyb09zYzZTTm56VTd0bw?oc=5",
+   "source": "Bloomberg.com",
    "sources": [
-    "Decrypt",
-    "PrimeXBT"
+    "Bloomberg.com"
+   ],
+   "count": 1,
+   "date": 1796733441000,
+   "firstSeen": 1796795388673,
+   "topic": "Sicherheit/Hacks",
+   "tone": 0,
+   "score": 1.922
+  },
+  {
+   "id": "x0rbqd",
+   "title": "How a 50 BTC transfer sparked a dispute over Polymarket's $21 million 'Satoshi moves bitcoin' bet",
+   "url": "https://www.coindesk.com/markets/2026/12/09/how-a-50-btc-transfer-sparked-a-dispute-over-polymarket-s-usd21-million-satoshi-moves-bitcoin-bet",
+   "source": "CoinDesk",
+   "sources": [
+    "CoinDesk",
+    "Decrypt"
    ],
    "count": 2,
-   "date": 1796760133000,
-   "firstSeen": 1796629835687,
-   "topic": "ETF/Flüsse",
+   "date": 1796789643000,
+   "firstSeen": 1796685504031,
+   "topic": "Allgemein",
    "tone": 0,
-   "score": 2.197
+   "score": 1.904
+  },
+  {
+   "id": "eu4mrw",
+   "title": "Bitcoin steadies above near-3-year low, but worries over AI risks persist",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNM1dYQlJkOVNtblhNVUxuT1FaTDU2NVBIaUpKRnFfUUtRbWgzeFZIZGlMMDVKVE5zeTdaS3VoVVdJajVVTzJ1aTJWR0p3V25wbXZteEx1WEFvQy1XQkFlNkJZeDlvdmNDbjNuSXRyRzlGV1YySEF1Yy1IZWNORlZWcXotRzBIbGdJVi1YQWFsS1g0SXhYN1RkcWNaTV9GcEJJMXM1V1FtZUFrSWtLMno3NXRGWQ?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Google News (EN)",
+    "Reuters"
+   ],
+   "count": 2,
+   "date": 1796748350000,
+   "firstSeen": 1796636454980,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 1.887
   },
   {
    "id": "zbblvl",
@@ -263,7 +406,22 @@
    "firstSeen": 1796763770399,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.079
+   "score": 1.827
+  },
+  {
+   "id": "11ned21",
+   "title": "Morgan Stanley sieht Potenzial für Bitcoin-Kurs, doch das Unternehmen, das den Absturz 2022 vorhersagte, widerspricht - Yahoo! Finanzen Deutschland",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTjJTZnhrYjBrZG9PLVl1am0xNmhZRzRNMjVpb3J3Mnp5cnNmMlFJdWphYUxNTVBoSUF6bWFYYVJSdDVfUVZkeDVHOGNpZ3drb3FSQTNsZEY1cjVpNjhQVG5raVVqMUFjR0hiTDZHbUtfLURFTzBzVEFraC0zX2tiVzJMdDFJYk5ZNGN6M2RkZGFCNGRpV3Q4WWZ5WQ?oc=5",
+   "source": "Google News (DE)",
+   "sources": [
+    "Google News (DE)"
+   ],
+   "count": 1,
+   "date": 1796788980000,
+   "firstSeen": 1796629835687,
+   "topic": "Kryptografie",
+   "tone": -0.5,
+   "score": 1.812
   },
   {
    "id": "16fartw",
@@ -278,22 +436,23 @@
    "firstSeen": 1796780016569,
    "topic": "Sicherheit/Hacks",
    "tone": -0.5,
-   "score": 2.062
+   "score": 1.812
   },
   {
-   "id": "ae5m9m",
-   "title": "Märkte Insight: Bitcoin-Absturz ist unlogisch, richtet aber trotzdem Schaden an",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNVENCWC1YMmphd3NGaG50SS0tR0tfRGFPSFhfaWlLT2w4Qk5ybVJMRi1ZUG10SFM4LUNxcGFZMlRNMm8yT1lrUy10N0RrTWpnSHZHWkVEbnRXS2kwUWZBOTMySXVsRWh4N2UyV25iVmZmV18xNzY2QV9tU2pBTnpQTTFqY0NRVDJ4Y3RWWWJMZC1talhTMHFiR19iTHVXY2VCcXMzbVRfbXFQM2Y4QmNfckNIZUh3YVVPR2pnVzRDcUR0MEpxSTBfSWdkaFZQRVFtSFpsNEhndjloSE9YMFBIb29QdFMxS0NVVnZpNg?oc=5",
-   "source": "Handelsblatt",
+   "id": "11qcx1d",
+   "title": "Bitcoin’s Descent Is Now Longest on Record as AI Fears Linger",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTklFQWx4MS1ySzZhUldvM2RBNGFwT0FMeDNXeDFmYURoeW9NZE5FWmhlUlEzaHYtOUtDa29aM1JKUVFPM09BRlZGVnU4RTVxdzVVNmM4RHhuV0EtVURKaUtLeUcySlExekR4VzlFcVFrZ0MxdFVUVlVuV3dsVUhJTXQ2andweGRiUDgzcHR3R0RIN1piSWxPQ0NPMDI1d0w5NkptSHA3X2s5UWdnc3duVzVR?oc=5",
+   "source": "Bloomberg.com",
    "sources": [
-    "Handelsblatt"
+    "Google News (EN)",
+    "Bloomberg.com"
    ],
-   "count": 1,
-   "date": 1796746017000,
-   "firstSeen": 1796750500868,
-   "topic": "Crash/Liquidationen",
-   "tone": -0.5,
-   "score": 1.991
+   "count": 2,
+   "date": 1796742364000,
+   "firstSeen": 1796743180886,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 1.721
   },
   {
    "id": "1i23g0j",
@@ -308,160 +467,7 @@
    "firstSeen": 1796763770399,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.936
-  },
-  {
-   "id": "aylv06",
-   "title": "🇺🇸🇨🇳 US indicts Chinese executive working on behalf of Megaspeed for diverting Nvidia $NVDA AI chips to China.",
-   "url": "https://t.me/WatcherGuru/16640",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1796746710000,
-   "firstSeen": 1796672278832,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 1.932
-  },
-  {
-   "id": "11ned21",
-   "title": "Morgan Stanley sieht Potenzial für Bitcoin-Kurs, doch das Unternehmen, das den Absturz 2022 vorhersagte, widerspricht - Yahoo! Finanzen Deutschland",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTjJTZnhrYjBrZG9PLVl1am0xNmhZRzRNMjVpb3J3Mnp5cnNmMlFJdWphYUxNTVBoSUF6bWFYYVJSdDVfUVZkeDVHOGNpZ3drb3FSQTNsZEY1cjVpNjhQVG5raVVqMUFjR0hiTDZHbUtfLURFTzBzVEFraC0zX2tiVzJMdDFJYk5ZNGN6M2RkZGFCNGRpV3Q4WWZ5WQ?oc=5",
-   "source": "Google News (DE)",
-   "sources": [
-    "Google News (DE)"
-   ],
-   "count": 1,
-   "date": 1796783400000,
-   "firstSeen": 1796629835687,
-   "topic": "Kryptografie",
-   "tone": -0.5,
-   "score": 1.891
-  },
-  {
-   "id": "7ck847",
-   "title": "Hören Sie auf, das Bitcoin-Tief vorhersagen zu wollen: Benjamin Cowen erklärt seine Strategie - BeInCrypto",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9XaU1rRmtNQ3ctejA1TDA2NHNiYTBjRzdSQkVuZjNYTGhESV9rVTNsc3BHT2tKU2F4ZlRwd1B4TldWbHJiUlJ2aGpHeHdHQUxLWm1rcG5rS3BzTjRUeEd4ZmNLMWhOejlEMVE?oc=5",
-   "source": "Google News (DE)",
-   "sources": [
-    "Google News (DE)"
-   ],
-   "count": 1,
-   "date": 1796783400000,
-   "firstSeen": 1796787031308,
-   "topic": "Kryptografie",
-   "tone": 0,
-   "score": 1.891
-  },
-  {
-   "id": "bkdr4i",
-   "title": "BlackRock, Fidelity back plan to shield Bitcoin from quantum attacks",
-   "url": "https://cointelegraph.com/news/blackrock-fidelity-back-plan-bitcoin-quantum-attack?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "sources": [
-    "Cointelegraph",
-    "Decrypt"
-   ],
-   "count": 2,
-   "date": 1796735880000,
-   "firstSeen": 1796576365105,
-   "topic": "Kryptografie",
-   "tone": 0,
-   "score": 1.889
-  },
-  {
-   "id": "122pxml",
-   "title": "Michael Saylor’s Strategy Is Now Mostly Buying Back Preferred Stock as Bitcoin Tumbles",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUHh6SHlOcVlSdE5SeGt0RVhwX1BFbmsxd1k1REtpVUF0Q2JfN3M0Q1pxSFFCRXRUdGdlVDhkOWlyTnE5T2JxMVFMRGluLVRKM3kxcTRQbEJVcFN3WE5EQU9Yck4zRHFZYnplZTFwR1BXZ1VUSVNNN1BKMVBYQWRrN09VaXVGektZQWZTUzZYRl93bVIwUVZQdktkZGxPMlA0?oc=5",
-   "source": "Yahoo Finance",
-   "sources": [
-    "Yahoo Finance",
-    "The Wealth Advisor",
-    "Cryptonews.net"
-   ],
-   "count": 3,
-   "date": 1796773991000,
-   "firstSeen": 1796750500868,
-   "topic": "Strategy/Treasuries",
-   "tone": 0,
-   "score": 1.832
-  },
-  {
-   "id": "1bfcm2e",
-   "title": "Bitcoin Pares Losses on Anthropic Move as $35,000 Puts Draw Bids",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSS0wZjlobEtqQkxZTkhSR1N1dE1ETzlCWWQ4Uy1HdlZsM042N3lOWnl6RDlDRlk1ZzhUb3Y1NkhFRmRJSUJHUTY2dndvVXNLaGNLajM5Z3FBSTlmbGk1RnpQWHlxUWFDQ3ZJNFNWSW1aaTNXWW5janZOeUhIUjhmZUtPSXBib2RVZFp2WV9TVVM5RzRyUFRGbVd0bGNsYmdndmcwU0Y4TXVmOVhjNGlqQnNoY3A?oc=5",
-   "source": "Bloomberg.com",
-   "sources": [
-    "Bloomberg.com"
-   ],
-   "count": 1,
-   "date": 1796766372000,
-   "firstSeen": 1796763770399,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 1.818
-  },
-  {
-   "id": "102fm6x",
-   "title": "Wall Street Joins Race to Save Crypto From Existential AI Threat",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTDFVT0E0enBlMlpSLXM1Um11TmV2ZkpsRWFYT2NsT3ZDSE94b3pSNmwxNmRpbkdmZmFIZ0lrN0Itb2lRRlFkVjdpdFh4bnJZUnh6dXZnVksydXdXNm1WQXNIU1hTekJ6OWRGNmctYmlFX2otWVl6dU9IQjZ4UDNDbnA5Y0prMXA2ajRlYmpfbndxWUwyTV9uY1RfSm9jUWVfSGxMVUg2b0IzX216WXdoVG5rR3loUQ?oc=5",
-   "source": "Bloomberg.com",
-   "sources": [
-    "Bloomberg.com"
-   ],
-   "count": 1,
-   "date": 1796754260000,
-   "firstSeen": 1796771543778,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 1.809
-  },
-  {
-   "id": "4j3sji",
-   "title": "Morning Call Sheet: AI spending, Tesla-SpaceX merger fallout and Fed outlook",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNk9zTndEQ0k3d3N5RHgtWU1OdVl5ZmZCVloyN0ZCMm9ZWkdDWHctZ2NRTml5ZUVhM0hWOHVvSDluemljZGZJVjFJOTlNZ20wa2RfUldaQmtzaG00ZFBBR3RyNDNZSzZ4UnBtdVhQRU1QZ1owSjRCbXFlNjJFWkZHd3oyYW9SakxBQnhzWXhsbUhpY29WWERCWmV0aUhiWHlwTEZLWTlEeTY0U29obnZRUW9QcEpPbzE1?oc=5",
-   "source": "CNBC",
-   "sources": [
-    "CNBC"
-   ],
-   "count": 1,
-   "date": 1796732463000,
-   "firstSeen": 1796736726958,
-   "topic": "Notenbanken/Zinsen",
-   "tone": 0,
-   "score": 1.723
-  },
-  {
-   "id": "194j8nr",
-   "title": "Bitcoin could be poised for a year-end rebound after a brutal sell-off, says Katie Stockton",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMlJfSFhkNmJFRFUycUxqaDFKdDJmdGtqei1telBzVnBkaXhVdmgyLVdjbWxCTExMai1HTXd6amE3WXl0ZzAxb3dWQlB4ZFp5SG9sUWgxaFc2TVY3RzZaWW11em5JdjQ1by1GaXFPbUhWZjh3T2taemwwd2lwYWgwZERkSDlwQVRxaTZMeWhReVFndTBpVmdJSWtsbjNrR2tqX3FkZXQ5OG5pMV80aFdYek5nV3F5OTZ5aWhieFN6QWtQWFRWVUE?oc=5",
-   "source": "CNBC",
-   "sources": [
-    "CNBC"
-   ],
-   "count": 1,
-   "date": 1796736499000,
-   "firstSeen": 1796743180886,
-   "topic": "Crash/Liquidationen",
-   "tone": 0,
-   "score": 1.719
-  },
-  {
-   "id": "1t8hhuf",
-   "title": "Anlagestrategie: Wie Anleger teure Fehler beim ETF-Sparen vermeiden",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQYlU1QUlNWldoazRRZVRmWER0aGN1T00ybW9mSWl6NVROVUhqcTNyMzVPZm1GWDBibTVGWHFOVldUZURjTG9QbmU3UUZhTlRaNlFQMVlQSWZWWWY5cnF6NXpjc2s4TTZtT1ZNMkdqaERqcE5ad29VQTQ4TjhqSnFLb2xHbjhRYkRSZDdlWFZmc0h5Zi1FZmIzTDU3aFoxVHZRUnZwMWtKWHJhTXprRnpaNENTZlp3ZUV0RnVhTFdkX01ZSlRzNjgyUXk1QnNTNnNvcDNGRm9IendNcUxYWVE?oc=5",
-   "source": "Handelsblatt",
-   "sources": [
-    "Handelsblatt"
-   ],
-   "count": 1,
-   "date": 1796731260000,
-   "firstSeen": 1796743180886,
-   "topic": "ETF/Flüsse",
-   "tone": 0,
-   "score": 1.692
+   "score": 1.701
   }
  ],
  "aiHistory": [
@@ -520,23 +526,23 @@
    "media": "Etablierte Medien berichten im Ton deutlich negativer (36) und rahmen das Geschehen als Crash mit Fragen wie „War's das jetzt für den Bitcoin?“ sowie mit Chartsignalen für weitere Verluste. Alternative Quellen sind etwas gelassener (45). Blocktrainer ordnet technisch ein und verweist auf einen Fahrplan der Entwickler gegen Quantenrisiken, ZeroHedge rückt mutmaßliche chinesische Hackerangriffe und Geopolitik in den Vordergrund. Gemeinsam ist beiden Seiten das KI-Thema, die Deutung reicht jedoch von Existenzfrage bis Stresstest."
   }
  ],
- "score": 45.7,
+ "score": 56.2,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 2,
-   "negative": 15,
-   "neutral": 56
+   "positive": 4,
+   "negative": 17,
+   "neutral": 64
   },
   "forum": {
    "positive": 0,
    "negative": 0,
-   "neutral": 14
+   "neutral": 15
   }
  },
  "stocktwits": {
-  "bull": 7,
-  "bear": 9,
+  "bull": 11,
+  "bear": 2,
   "total": 30
  },
  "headlines": [
@@ -546,8 +552,8 @@
    "source": "Hacker News",
    "kind": "forum",
    "tone": 0,
-   "score": 154,
-   "comments": 81
+   "score": 208,
+   "comments": 119
   },
   {
    "title": "The Economist ditching ideology for reality",
@@ -559,21 +565,21 @@
    "comments": 24
   },
   {
+   "title": "Bitcoin is down 67%, right on cycle. Is the halving/price relation still there?",
+   "url": "https://news.ycombinator.com/item?id=50817075",
+   "source": "Hacker News",
+   "kind": "forum",
+   "tone": 0,
+   "score": 7,
+   "comments": 1
+  },
+  {
    "title": "Is Bitcoin dead, for real this time?",
    "url": "https://news.ycombinator.com/item?id=50813466",
    "source": "Hacker News",
    "kind": "forum",
    "tone": 0,
    "score": 6,
-   "comments": 1
-  },
-  {
-   "title": "Bitcoin is down 67%, right on cycle. Is the halving/price relation still there?",
-   "url": "https://news.ycombinator.com/item?id=50817075",
-   "source": "Hacker News",
-   "kind": "forum",
-   "tone": 0,
-   "score": 5,
    "comments": 1
   },
   {
@@ -613,17 +619,26 @@
    "comments": 1
   },
   {
-   "title": "Binance moves $15B in Bitcoin, early miner shifts $714M",
-   "url": "https://news.ycombinator.com/item?id=50807977",
+   "title": "Design for a Bitcoin Cryptography Upgrade",
+   "url": "https://news.ycombinator.com/item?id=50802856",
+   "source": "Hacker News",
+   "kind": "forum",
+   "tone": 0,
+   "score": 4,
+   "comments": 0
+  },
+  {
+   "title": "Bitcoin developers pledge quantum-resistant signatures by January",
+   "url": "https://news.ycombinator.com/item?id=50818480",
    "source": "Hacker News",
    "kind": "forum",
    "tone": 0,
    "score": 3,
-   "comments": 0
+   "comments": 1
   },
   {
-   "title": "Design for a Bitcoin Cryptography Upgrade",
-   "url": "https://news.ycombinator.com/item?id=50802856",
+   "title": "Binance moves $15B in Bitcoin, early miner shifts $714M",
+   "url": "https://news.ycombinator.com/item?id=50807977",
    "source": "Hacker News",
    "kind": "forum",
    "tone": 0,
@@ -820,8 +835,8 @@
    "comments": 0
   },
   {
-   "title": "“Inverse Schaaf Index”: Markiert dieser EZB-Berater erneut den Bitcoin-Boden? - BTC-ECHO",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOT3NkM3dRRVdJbVJYYXp3elNxYXJ2d0ZKRlNxN2JiUE4wLTlTeDlGTHptWXJzVWRmMFFuTGlVWkRmdlVId0h3ZDJjU1NpZ3hLQk9FSE1UelpaYnpHSUlTU2ltMk12cjAxbFlQUDl4TWJnOTFBU3hueWUxcGhERnVxcjNBWlhkRGxNaHctWVpfZXlIU2M?oc=5",
+   "title": "Bitcoin-Treasury nach der Kryptokrise: Trägt das Modell von Strategy und Metaplanet noch? - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPb3F4cXdUdkZoV2drbEItZnU3ZUlOR2RDLUloTGd6T19mSVhiZXlMcElUcm1OZG5YWXZPdFB5NC1FY2ZYc29EMFU0R3NLbFI4akxZcnZlNzFkaXl0ZEFYdXJiNE4yVm5oQ1hSam9HVzdfN3ZuZzZvX1BCSHdPY3Fvcm9XY0pwUkdvZmltZTQxV1FyRTJaYnVMUksxMGsxNnFYZm1obWZNZ0NUcEE0XzQ5MVRKV0VTaF93V0swMWc1TUJDOUJnOXd3dDBSUUlSUFQ5UTlOdWVMVnNIcjRhTTRxbnlOVzhrTFVXMTZXNEQ0WWZaWVhCdEM5aHBwUm9YOFBEMXQ0?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -829,35 +844,17 @@
    "comments": null
   },
   {
-   "title": "Hören Sie auf, das Bitcoin-Tief vorhersagen zu wollen: Benjamin Cowen erklärt seine Strategie - Yahoo! Finanzen Deutschland",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQN1RKcERGYWRPdFQzZElpM0hqMVBMdFQ5Snc5NHZhUHJxdDkzUk1ubmhJZlg4Q2dIRUhXU3JTdEpuOXQ5bVJIYURCWGVob3hMMHpDRlVGazItZi1HdXlJWHkwcmttZTE4eF8yYll4R0NKdHpqME95QWlCM3ZWWVpLN1RyZks3Q2lRMHJUeThuUW5LQmh5N28tdVhadlhtNEk?oc=5",
-   "source": "Google News (DE)",
+   "title": "GameStop Dumps 3,858 BTC, Exiting Bitcoin Below Its Buy Price - Bitbo",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9INEdRXzMtdk1vTFJwU1NRUXdUSW9VQ24yTmRjNXFoM3J3UnlqVVpJcUUtTl9JUV9TcEFsd3g5NVdRNUhBblkyR2R1NmtDdk0xUDZCSjBSZWN0cjBXeFVHMmlycXQ?oc=5",
+   "source": "Google News (EN)",
    "kind": "news",
-   "tone": 0,
+   "tone": -0.5,
    "score": null,
    "comments": null
   },
   {
-   "title": "GameStop (GME) Sells 3,858 Bitcoin, Exits Treasury Strategy at 20% Below Cost",
-   "url": "https://bitcoinmagazine.com/news/gamestop-gme-sells-3858-bitcoin",
-   "source": "Bitcoin Magazine",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin: The Whales Have Arrived",
-   "url": "https://bitcoinmagazine.com/videos/bitcoin-the-whales-have-arrived",
-   "source": "Bitcoin Magazine",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "GameStop exits its entire bitcoin position at nearly 20% below purchase price",
-   "url": "https://www.coindesk.com/business/2026/12/08/gamestop-exits-all-of-its-bitcoin-position-at-nearly-20-below-purchase-price",
+   "title": "How a 50 BTC transfer sparked a dispute over Polymarket's $21 million 'Satoshi moves bitcoin' bet",
+   "url": "https://www.coindesk.com/markets/2026/12/09/how-a-50-btc-transfer-sparked-a-dispute-over-polymarket-s-usd21-million-satoshi-moves-bitcoin-bet",
    "source": "CoinDesk",
    "kind": "news",
    "tone": 0,
@@ -865,8 +862,35 @@
    "comments": null
   },
   {
-   "title": "Nach Kauf zu deutlich höheren Kursen: GameStop stößt Bitcoin im Wert von 329 Millionen US-Dollar ab - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQnZwS2FMVjdsSzktUlhSbG0zN1FoeXhQV3d3UlB2VHozd3NkUnBFQ1BSeXhKVTREajFBYXI4aE9tQy1TNHNBVUx6LU1lMFc2OC1FSXlUa2tNYVlrc08ycWkteFB3Q2o3cHVhSEdLNlUzY2ptM2ZlVVBIcGVqODB3bXlpbE1qY3psUVpuYUk1UHozZG1zWVNGWTNLX29mSzd5dzBsUlpYMUhEbzJYSi0wMXg3cExiLVZWTGwyQ2RMV3Aydw?oc=5",
+   "title": "GameStop empties bitcoin treasury, selling 3,858 BTC at $85,200 per coin - The Block",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUi1TN2FhdXRxc2hDU0hiMEV0ZFA1MjlnZWZiWTJkUkFfbS1wTG1pc3N1WVRDNXp0Q0FNR0xnLXJJLUFubXZSZC1mV0s5N0tqd0U5WTMxUFpBSEFBYWxtSU14YWxfYWdRMlVBMHZiRW5XTzZZbndRSW5DazZ2cEt3X0toRk5Mc3hINElCUThRLTg?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Befinden wir uns in einer Bitcoin-Akkumulationsphase? Wale kaufen verstärkt ein, während Bitcoin die 48.000-USD-Marke testet - Yahoo! Finanzen Deutschland",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPa090UlVpeEFDQm56b2ZvUkgySFVESWF6cHNIRHN5LTJLbEpxYnEtaHM0U2VzOVNnTjFlcUN2c1ZpRURyWTRNb3BqTTRvNmVIcXRSbDd0eEg5YzZQcFJReFpQaWZoRjNlYmZlLWJYRUYwalZ3VWVubjg1Tk1RbUhHZEhIYzEybG5pLTR6Ym1laVN4c2toUEcwZFc0NDdzZ2x2OGc?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin steadies at $47k with Fed rate hike in focus; GameStop dumps all its coins - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONF9aamFwT0ZobmJuOXNDTHkwV3k3LXJuTWd4TlVrVXFicmFSYnpFeXdzWmtQYlFHajFiMUlrMjhBcUpKVXRmY3hBV21fMG9YeTlucThrcFhSaTZVVF9ibXBQU3hUYW5MMzA0R2RyT0tOOVExVG1xX01Bc1NFU2I0UVRRQTQxcW9Sb3dXaG5LUDdDSnp3UWJZTmRn?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Krypto für 90 Millionen Sparer? Was die neue US-Regel wirklich ändert - BTC-ECHO",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUXJneFRyMGJMMWZ2Z3R3NDM4cUlHbGZfd1V2QVdnTTVMRjkxaDU2QzlOZGJvVW5TWUVPYVVrUmtTX296bU1RU2hGSEJJcGg5Z2s5M2RXWV9lNGpqWGplRC1HZGlTU1NkQjZNTnpQV2RDY2JtdWhMQXZvVURTUVBHcENpOF9jZzlweDYtNVhxNDFUaWo4R0ZQTG9ZNEZPLXpJ?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -874,29 +898,11 @@
    "comments": null
   },
   {
-   "title": "'Can You Shut Up Already?': Crypto World Turns on Cloudflare's 'Serial Vagueposter' Over Another Bitcoin Warning",
-   "url": "https://decrypt.co/384853/cloudflare-ceo-bitcoin-quantum-warning-backlash",
-   "source": "Decrypt",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "TD Cowen’s Lance Vitanza: Bitcoin is BETTER Off After Quantum Test",
-   "url": "https://bitcoinmagazine.com/videos/td-cowens-lance-vitanza-bitcoin-is-better-off-after-quantum-test",
-   "source": "Bitcoin Magazine",
+   "title": "“Inverse Schaaf Index”: Markiert dieser EZB-Berater erneut den Bitcoin-Boden? - BTC-ECHO",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOT3NkM3dRRVdJbVJYYXp3elNxYXJ2d0ZKRlNxN2JiUE4wLTlTeDlGTHptWXJzVWRmMFFuTGlVWkRmdlVId0h3ZDJjU1NpZ3hLQk9FSE1UelpaYnpHSUlTU2ltMk12cjAxbFlQUDl4TWJnOTFBU3hueWUxcGhERnVxcjNBWlhkRGxNaHctWVpfZXlIU2M?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Jordi Visser: Bitcoin Isn’t Going to Zero, but Quantum Fear Will Hit Banks",
-   "url": "https://bitcoinmagazine.com/news/jordi-visser-bitcoin-isnt-going-to-zero",
-   "source": "Bitcoin Magazine",
-   "kind": "news",
-   "tone": -0.5,
    "score": null,
    "comments": null
   }
@@ -905,7 +911,7 @@
   {
    "name": "Akkumulations-Meldungen",
    "ok": true,
-   "count": "19 Quellen, 8 Kauf, 7 Verkauf",
+   "count": "21 Quellen, 9 Kauf, 9 Verkauf",
    "error": null
   },
   {
@@ -959,7 +965,7 @@
   {
    "name": "Angst-Thema: Kryptografie/Quantenrechner",
    "ok": true,
-   "count": "36 Quellen, 55/100, ok",
+   "count": "34 Quellen, 40/100, ok",
    "error": null
   },
   {
@@ -983,7 +989,7 @@
   {
    "name": "Angst-Thema: Zwangsverkäufe großer Halter",
    "ok": true,
-   "count": "9 Quellen, 8/100, ok",
+   "count": "11 Quellen, 9/100, ok",
    "error": null
   },
   {
@@ -995,19 +1001,19 @@
   {
    "name": "CoinDesk",
    "ok": true,
-   "count": 9,
+   "count": 8,
    "error": null
   },
   {
    "name": "Cointelegraph",
    "ok": true,
-   "count": 12,
+   "count": 11,
    "error": null
   },
   {
    "name": "Decrypt",
    "ok": true,
-   "count": 12,
+   "count": 10,
    "error": null
   },
   {
@@ -1030,14 +1036,14 @@
   },
   {
    "name": "Google News (EN)",
-   "ok": false,
-   "count": 0,
-   "error": "HTTP 429"
+   "ok": true,
+   "count": 15,
+   "error": null
   },
   {
    "name": "Hacker News",
    "ok": true,
-   "count": 14,
+   "count": 15,
    "error": null
   },
   {
@@ -1062,6 +1068,13 @@
  "mediaContrast": {
   "mainstream": {
    "items": [
+    {
+     "title": "Trump media group’s $2.5bn bitcoin bet unravels as crypto prices plummet",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNHl6YWdnSFBGS0xSQVI2NndDZl9kbEZIVkxpbzZVQjdNMzltZlM0NE45SXg5Q1JjLXdIRmd0NUU1eFFNT2hjR1hOYUhRa19ZMFpkTjROY1I0dW1aM093T0NkT0VKczVZNHQxRDhKV3BVbW5WN2lfM0V0NXVxSlRlWldtNHo?oc=5",
+     "source": "Financial Times",
+     "date": 1796792907000,
+     "tone": 0
+    },
     {
      "title": "Bitcoin Pares Losses on Anthropic Move as $35,000 Puts Draw Bids",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSS0wZjlobEtqQkxZTkhSR1N1dE1ETzlCWWQ4Uy1HdlZsM042N3lOWnl6RDlDRlk1ZzhUb3Y1NkhFRmRJSUJHUTY2dndvVXNLaGNLajM5Z3FBSTlmbGk1RnpQWHlxUWFDQ3ZJNFNWSW1aaTNXWW5janZOeUhIUjhmZUtPSXBib2RVZFp2WV9TVVM5RzRyUFRGbVd0bGNsYmdndmcwU0Y4TXVmOVhjNGlqQnNoY3A?oc=5",
@@ -1119,6 +1132,13 @@
      "tone": 0
     },
     {
+     "title": "AI Hacks Show Banks Are Way Safer Than Bitcoin and Crypto",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVHotQzdQUHhfRnVFMlRMZHcxSTVvRkJsbUlmdENZTXpQTEQ5MFJRelhGeXBnUUpMZ2VQUDVvUWpwQldNQklPbmx1TXpFRWpUVUdDamJ1czRsV2pVZWN2Y2NSaUNOYl9jMmxzWnJibFc4SGoySGNLNUhPOXhfN212QWxoalFodVhJV2Vkd2lrTE85OExQQktWMkZVSlRnaFdZOHdyb09zYzZTTm56VTd0bw?oc=5",
+     "source": "Bloomberg.com",
+     "date": 1796733441000,
+     "tone": 0
+    },
+    {
      "title": "Anlagestrategie: Wie Anleger teure Fehler beim ETF-Sparen vermeiden",
      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQYlU1QUlNWldoazRRZVRmWER0aGN1T00ybW9mSWl6NVROVUhqcTNyMzVPZm1GWDBibTVGWHFOVldUZURjTG9QbmU3UUZhTlRaNlFQMVlQSWZWWWY5cnF6NXpjc2s4TTZtT1ZNMkdqaERqcE5ad29VQTQ4TjhqSnFLb2xHbjhRYkRSZDdlWFZmc0h5Zi1FZmIzTDU3aFoxVHZRUnZwMWtKWHJhTXprRnpaNENTZlp3ZUV0RnVhTFdkX01ZSlRzNjgyUXk1QnNTNnNvcDNGRm9IendNcUxYWVE?oc=5",
      "source": "Handelsblatt",
@@ -1138,13 +1158,6 @@
      "source": "CNBC",
      "date": 1796696040000,
      "tone": -0.5
-    },
-    {
-     "title": "Coinbase, BlackRock Back Push to Fortify Bitcoin’s Tech Defense",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOT3d2c01saVAwOTY0SzVGdnhfSnVTVE1YY3d4emNFT01Qa2ZoSTZtWXJtT3psVGlheXJtbTlkZGFCeFBRcEdHby1jYnhmbTBUUlBaZVlJVGRsS3U4UDZiQzNKQlF1WEV1bnFNbTJyZ09Hd0otLVNfWGZycWVZVUdmMGRwZ01FVHdIS21LVEMtM1BDTTlNZlBQMWNGZXVuaW9COC1tYXlFbFRvS3gzanU4blJwWQ?oc=5",
-     "source": "Bloomberg.com",
-     "date": 1796678504000,
-     "tone": 0
     },
     {
      "title": "Bitcoin Bust Is a Sideshow to Wall Street’s New Casino Economy",
@@ -1210,13 +1223,6 @@
      "tone": 0
     },
     {
-     "title": "Bitcoin briefly tops $48,000 as AI labs calm encryption panic, but choppy trading ahead",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0wYjZ1d1FtZzg4UGtMb1VUT2dNVERQM0QyeE1JMUlFdW5CY3VBZjBONkg0LVpudHNXN21zTDlROTJmZ0h0TmF2akhBVXp2MHdEY0ZCanY3RzBSN1plUXJxbkFGRXFQcGoyUzFvRHFDX21RVFIwTkHSAXtBVV95cUxPSVhyeFNKZUZ5a19Fbm90RWFkTS1CT04zcDBvTjh5YzZYZmdNNF81MHRnLWlic1M5NHpHVDdyV2JGRHJWSC1BOVFVYlpPQ1FuN0thaXVmSUhnX2ZvQkp2bGhfUDZ4MWtVOFZhbXJjXzRXeGpFLVhIdlQ3OWs?oc=5",
-     "source": "CNBC",
-     "date": 1796610600000,
-     "tone": -0.5
-    },
-    {
      "title": "Hackerangriffe: Cyberangriff verzögert IPO des japanischen Unternehmens WHI",
      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOd3hIWHdxUXp1bkttcjNORjBQcG5GN0ZDZjRCQWhfZXJMLUcza29xLWo4UVBUWV80MVN6Wmx0cmQ3RUpwNzZrNmd3UGZwY3lpZ3F4ME1kaWh0X0VQMVB5Q0RtZEhYdE5pUl9vcENIVWZ4SG40YktWMnRsS3c2VmNQNjRKWVJ4Y21nN3NwZlpLWFozdFgtZmoyUUpsS21feWhrZ2VYV3ktSjI5Nk1XMDlQUk95X3BERVZBQ2tDZFFRMUtKWFllZU1qNXNha0pGRTQzSm02SDJQU3pmWnc?oc=5",
      "source": "Handelsblatt",
@@ -1239,18 +1245,25 @@
     }
    ],
    "positive": 0,
-   "negative": 8,
-   "neutral": 22,
-   "score": 43,
+   "negative": 7,
+   "neutral": 23,
+   "score": 44,
    "topics": [
     "KI/Tech",
     "Crash/Rezession",
     "Notenbanken/Zinsen",
-    "ETF/Institutionelle"
+    "Liquidität/Banken"
    ]
   },
   "alternative": {
    "items": [
+    {
+     "title": "Canada's First Economic Espionage Case Collapses As Hydro-Québec Researcher Is Acquitted Of Spying For China",
+     "url": "https://www.zerohedge.com/geopolitical/canadas-first-economic-espionage-case-collapses-hydro-quebec-researcher-acquitted",
+     "source": "ZeroHedge",
+     "date": 1796787600000,
+     "tone": 0
+    },
     {
      "title": "'The Veil Has Been Removed': China Fired A Weapon From Orbit, And America's Top Pacific Admiral Is Stunned",
      "url": "https://www.zerohedge.com/technology/veil-has-been-removed-china-fired-weapon-orbit-and-americas-top-pacific-admiral-stunned",
@@ -1270,13 +1283,6 @@
      "url": "https://wolfstreet.com/2026/12/08/bad-breath-of-the-ai-infrastructure-boom-imports-of-computers-peripherals-and-semiconductors-explode/",
      "source": "Wolf Street",
      "date": 1796766409000,
-     "tone": 0
-    },
-    {
-     "title": "The Big Lie: America Has Defaulted On Its Debt Five Times... And A Sixth May Be Imminent",
-     "url": "https://www.zerohedge.com/political/big-lie-america-has-defaulted-its-debt-five-times-and-sixth-may-be-imminent",
-     "source": "ZeroHedge",
-     "date": 1796753700000,
      "tone": 0
     },
     {
@@ -1385,8 +1391,8 @@
    "topics": [
     "Notenbanken/Zinsen",
     "KI/Tech",
-    "Schulden/Anleihen",
-    "China/Geopolitik"
+    "China/Geopolitik",
+    "Inflation/Geldentwertung"
    ]
   }
  },
