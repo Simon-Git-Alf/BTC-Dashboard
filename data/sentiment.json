@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T01:51:56.506Z",
+ "updated": "2026-12-12T03:40:51.388Z",
  "top": [
   {
    "id": "9uvv6w",
@@ -14,7 +14,7 @@
    "firstSeen": 1796851168640,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 4.64
+   "score": 4.195
   },
   {
    "id": "1n540ui",
@@ -26,15 +26,14 @@
     "Decrypt",
     "Bitcoin Magazine",
     "Google News (EN)",
-    "Crypto Briefing",
     "Cryptonews.net"
    ],
-   "count": 6,
+   "count": 5,
    "date": 1796999219000,
    "firstSeen": 1796968434430,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 4.243
+   "score": 3.375
   },
   {
    "id": "1op4w5a",
@@ -49,24 +48,7 @@
    "firstSeen": 1797017968298,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 3.375
-  },
-  {
-   "id": "xhddvr",
-   "title": "Gold rebounds as dollar, Treasury yields retreat; on track for weekly loss",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT3J5LWhXT01JekxvZlpHNC02VkpuS1pTTXBJbXR4Q0JnbDJyaVhiMk00X3Q3UGt4R3BpVmVaY3h6a2JrWUNnTG1MeFNkdzJSV0hucFVhM3Fhd1dHaEUydHRTajlRRVBfX0lGcTJUNWdCUkUxSkRiMUQzc0M3U0pqZU03QVV0ZUo2WHZzNEt3MnBFZnlGc1dNT2dNbnRsSXJoT3ZjaWdZQnI?oc=5",
-   "source": "Reuters",
-   "sources": [
-    "Reuters",
-    "Kitco",
-    "TradingView"
-   ],
-   "count": 3,
-   "date": 1797016323000,
-   "firstSeen": 1797004105907,
-   "topic": "Makro/Schulden",
-   "tone": 0.5,
-   "score": 3.315
+   "score": 3.051
   },
   {
    "id": "1r9zr2g",
@@ -82,7 +64,7 @@
    "firstSeen": 1796997265229,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 3.181
+   "score": 2.875
   },
   {
    "id": "1aele17",
@@ -98,7 +80,7 @@
    "firstSeen": 1796851168640,
    "topic": "KI/Chips/China",
    "tone": 0.5,
-   "score": 3.009
+   "score": 2.721
   },
   {
    "id": "1b0g1iz",
@@ -114,7 +96,7 @@
    "firstSeen": 1796831631765,
    "topic": "Kryptografie",
    "tone": 0.5,
-   "score": 2.853
+   "score": 2.579
   },
   {
    "id": "169we4p",
@@ -129,7 +111,23 @@
    "firstSeen": 1797040316491,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.783
+   "score": 2.516
+  },
+  {
+   "id": "xhddvr",
+   "title": "Gold rebounds as dollar, Treasury yields retreat; on track for weekly loss",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT3J5LWhXT01JekxvZlpHNC02VkpuS1pTTXBJbXR4Q0JnbDJyaVhiMk00X3Q3UGt4R3BpVmVaY3h6a2JrWUNnTG1MeFNkdzJSV0hucFVhM3Fhd1dHaEUydHRTajlRRVBfX0lGcTJUNWdCUkUxSkRiMUQzc0M3U0pqZU03QVV0ZUo2WHZzNEt3MnBFZnlGc1dNT2dNbnRsSXJoT3ZjaWdZQnI?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters",
+    "Kitco"
+   ],
+   "count": 2,
+   "date": 1797016323000,
+   "firstSeen": 1797004105907,
+   "topic": "Makro/Schulden",
+   "tone": 0.5,
+   "score": 2.435
   },
   {
    "id": "8yq139",
@@ -146,7 +144,7 @@
    "firstSeen": 1797004105907,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 2.568
+   "score": 2.322
   },
   {
    "id": "1cjv92l",
@@ -162,7 +160,7 @@
    "firstSeen": 1797031343628,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.544
+   "score": 2.3
   },
   {
    "id": "1p8mpqe",
@@ -177,7 +175,7 @@
    "firstSeen": 1797017968298,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.464
+   "score": 2.228
   },
   {
    "id": "9hfwi1",
@@ -192,7 +190,7 @@
    "firstSeen": 1797040316491,
    "topic": "Makro/Schulden",
    "tone": 0.5,
-   "score": 2.376
+   "score": 2.148
   },
   {
    "id": "1bg8py3",
@@ -208,7 +206,22 @@
    "firstSeen": 1796976062803,
    "topic": "ETF/Flüsse",
    "tone": 0,
-   "score": 2.062
+   "score": 1.864
+  },
+  {
+   "id": "ww9k7b",
+   "title": "Users reportedly exploit XBT Bitcoin fork via Coinbase, claiming $2 million in coins",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1SRXFUdzU1VnNhZFBOTVVoTnJaem84UktPakZFRnJ1TXRZMHp0UVlTanU3TGI4ZHJPSkJ2a2h2d2Nqa3VrNW82M05qNHFNcEg3Znl4RU9RNTc4M2tJT05CcmtpQVdaSkM3d3ppSkJMWHZ4cEhBRGc?oc=5",
+   "source": "Crypto Briefing",
+   "sources": [
+    "Crypto Briefing"
+   ],
+   "count": 1,
+   "date": 1797041793000,
+   "firstSeen": 1797046851372,
+   "topic": "Sicherheit/Hacks",
+   "tone": 0,
+   "score": 1.85
   },
   {
    "id": "dgfu43",
@@ -223,7 +236,7 @@
    "firstSeen": 1797017968298,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.011
+   "score": 1.818
   },
   {
    "id": "lwe1s",
@@ -238,22 +251,7 @@
    "firstSeen": 1796983191360,
    "topic": "Allgemein",
    "tone": 0.5,
-   "score": 1.921
-  },
-  {
-   "id": "11l613n",
-   "title": "U.S. Treasury Yields Steady",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMXdabV9fcWZYV1ViekY4b0JzU0NobGVkSVNSNEJWTG5EX0RUaEo2ZFFQcHFVNmh3NDYweFJEUUY0T28wTlNTXzhQLXRDa2dsSGNNYWlJUG1WNlVQbnF6NnVjT3k2UTNQcVd2enZsYnpHbzVSOTVranBiODdOa2IwWVI0YzFQcnlUakNwcVFMTDVUVEpLN1VjejlVM0Zrczk0ODRFTVY0QUZJOGlkUGc?oc=5",
-   "source": "WSJ",
-   "sources": [
-    "WSJ"
-   ],
-   "count": 1,
-   "date": 1797011355000,
-   "firstSeen": 1796677832409,
-   "topic": "Makro/Schulden",
-   "tone": 0,
-   "score": 1.919
+   "score": 1.737
   },
   {
    "id": "er1hj6",
@@ -268,7 +266,7 @@
    "firstSeen": 1796750500868,
    "topic": "Kryptografie",
    "tone": -0.5,
-   "score": 1.876
+   "score": 1.696
   },
   {
    "id": "pwuvz",
@@ -283,7 +281,7 @@
    "firstSeen": 1797004105907,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 1.742
+   "score": 1.575
   },
   {
    "id": "1ew0bbx",
@@ -298,7 +296,7 @@
    "firstSeen": 1796989537719,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 1.735
+   "score": 1.569
   },
   {
    "id": "qdnak4",
@@ -313,7 +311,7 @@
    "firstSeen": 1796925001260,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.69
+   "score": 1.528
   },
   {
    "id": "1rnum6z",
@@ -328,7 +326,7 @@
    "firstSeen": 1796989537719,
    "topic": "Crash/Liquidationen",
    "tone": -1,
-   "score": 1.613
+   "score": 1.458
   },
   {
    "id": "swzxxb",
@@ -343,7 +341,7 @@
    "firstSeen": 1797004105907,
    "topic": "Allgemein",
    "tone": -0.5,
-   "score": 1.596
+   "score": 1.443
   },
   {
    "id": "1d6dgsj",
@@ -358,7 +356,22 @@
    "firstSeen": 1797031343628,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 1.552
+   "score": 1.403
+  },
+  {
+   "id": "1acbfpq",
+   "title": "Maryland Declares State Of Emergency Over AI Cyberattacks On Unemployment System",
+   "url": "https://www.zerohedge.com/political/maryland-declares-state-emergency-over-ai-cyberattacks-unemployment-system",
+   "source": "ZeroHedge",
+   "sources": [
+    "ZeroHedge"
+   ],
+   "count": 1,
+   "date": 1797039000000,
+   "firstSeen": 1797046851372,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 1.382
   },
   {
    "id": "12g64d3",
@@ -373,7 +386,7 @@
    "firstSeen": 1796925001260,
    "topic": "Notenbanken/Zinsen",
    "tone": -0.5,
-   "score": 1.505
+   "score": 1.36
   },
   {
    "id": "11kxspp",
@@ -388,7 +401,7 @@
    "firstSeen": 1797040316491,
    "topic": "ETF/Flüsse",
    "tone": 0,
-   "score": 1.486
+   "score": 1.343
   },
   {
    "id": "w4nfvd",
@@ -405,7 +418,7 @@
    "firstSeen": 1797040316491,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.454
+   "score": 1.315
   },
   {
    "id": "12ylwku",
@@ -420,7 +433,7 @@
    "firstSeen": 1796983191360,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.451
+   "score": 1.312
   },
   {
    "id": "19730to",
@@ -436,7 +449,7 @@
    "firstSeen": 1797011131906,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.436
+   "score": 1.298
   },
   {
    "id": "14vk1ls",
@@ -447,26 +460,11 @@
     "TIKR.com"
    ],
    "count": 1,
-   "date": 1797030225000,
+   "date": 1797030300000,
    "firstSeen": 1797031343628,
    "topic": "Notenbanken/Zinsen",
    "tone": -1,
-   "score": 1.369
-  },
-  {
-   "id": "23g1co",
-   "title": "Live updates: Bitcoin remains under pressure as interest rate and cryptography fears grow",
-   "url": "https://www.coindesk.com/markets/2026/12/11/live-news-oil-slides-4-as-bitcoin-trades-around-usd48-000",
-   "source": "CoinDesk",
-   "sources": [
-    "CoinDesk"
-   ],
-   "count": 1,
-   "date": 1796984854000,
-   "firstSeen": 1797004105907,
-   "topic": "Kryptografie",
-   "tone": -0.5,
-   "score": 1.36
+   "score": 1.239
   }
  ],
  "aiHistory": [
@@ -525,22 +523,22 @@
    "media": "Etablierte Medien rahmen die KI-Bedrohung als existenzielle Frage, die Wall Street, Coinbase und BlackRock lösen wollen, und betonen Rekordvolatilität und den längsten Abschwung der Geschichte, bringen aber auch Erholungsszenarien. Alternative Quellen wie Blocktrainer gehen tiefer in technische Details, etwa elliptische Kurven, Upgrade-Entwürfe und Gerüchte um bewegte Satoshi-Coins. ZeroHedge, Wolf Street und Naked Capitalism legen den Schwerpunkt auf Staatsschulden, die Fed-Bilanz und Vorwürfe gegen Nvidia, die dort als Behauptungen erscheinen."
   }
  ],
- "score": 56.6,
+ "score": 55.7,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
    "positive": 5,
-   "negative": 15,
-   "neutral": 51
+   "negative": 16,
+   "neutral": 48
   },
   "forum": {
    "positive": 0,
    "negative": 1,
-   "neutral": 8
+   "neutral": 7
   }
  },
  "stocktwits": {
-  "bull": 20,
+  "bull": 18,
   "bear": 3,
   "total": 30
  },
@@ -562,15 +560,6 @@
    "tone": 0,
    "score": 5,
    "comments": 0
-  },
-  {
-   "title": "America needs more Buffett, less Bitcoin",
-   "url": "https://news.ycombinator.com/item?id=50832401",
-   "source": "Hacker News",
-   "kind": "forum",
-   "tone": 0,
-   "score": 4,
-   "comments": 3
   },
   {
    "title": "Ledger security update: Bitcoin Taproot",
@@ -771,6 +760,24 @@
    "comments": 0
   },
   {
+   "title": "Bitcoin, Ethereum & Co. in KW 50: Gewinner und Verlierer am Kryptomarkt - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPSFZiaU91bzlHeG1mXzBueHB5TERFZm43bUxtNDdJQVJHeGxteDhuYl95LUpOQ0t3UE5YcDh2OUhJTTRIMV9JQllCZHpZS0lGQWxuQ3RXdHJBWmVsYmtIMDhsb2x3eWxKRkg3WGFUeTJ4cUx5amZVRVlZb3o5WUFMdy1QRFA5WEVwakZVQmZFcTBvdXZ4RUNaZVJHckJ0ZmNkOFFWRkNXQnJfTEpjRFl5WE5TaU9POUNwMGVjMjM4bGY1d3dxeDVWZTZfUnBlYUJOYzQ0bXNILTBqUnc?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Breaking Bitcoin requires computing power that doesn’t exist yet - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ0w2WGJkaTZ6c2JnOVVzX0xRT3V4TkI2NkpSQ3ZqdzZEX2J4VzhldmxaYU55UGtDSmE3cklOTTRqWmp0QjJkcVZhelVYa2V5V05ibzhRX1JfVnJsTGRIWmZodWs3WEFYa3NwajV5X1BMa2syZ0h4cUtxbnJOaDJWdVNRWHZ6aWJReEhtWTE3VWZMNXlCOFIteDRkeVdwMExqbnE5cThyYWI1QQ?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Goldman Sachs Scraps Bitcoin ETF - PYMNTS.com",
    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPc25kTWdha3BvdFA4RnRVdXQtM0ROWDl6T2ptajZfemVMejBxamlFTmRjT3RiR2xNSno5MFNpLUxfV3ZOLXZidXA4azNkUjNYaUFfckNGenpQZjZNVTIzSFAyM2Nza3FUOGY1RHE1NlFCYk91ZEk1TGhjQm9mNjY2Y3dhVGhNR0k?oc=5",
    "source": "Google News (EN)",
@@ -780,9 +787,27 @@
    "comments": null
   },
   {
+   "title": "Bitcoin Price Drops Below $46K as Analysts Warn of Another Move Lower - Bitcoin News",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbDhfWTZDV1FwQjVTLV92ZVFQMTFLb0hCSXd5YXlvV0lhUVdHLXFmTkdUYVk1MC1OQlJkZExhbC1rT0xDNGZCWE5DM0RqNzZVMGVEU0QyLVAtYVNEODN5OTdYOXJLd3k3UFQyQUdaQXQ4eTBaVzNEQkh0RHd1RktQelZEaXJxR1l1Y2ZFdzZfalZGMzd4UzVlWTcwLWFRcEwxaC1pMDd3?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -1,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Scaramucci Says Bitcoin Rout May Deepen Into the Low $30,000s - Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOWNrRW1EWm8zejdwaERLbVFxeHlueVdWb2dWb1dOLVdCUjZ3WGVoMzNnZENOdS1WV1FMdU1nWW9qN24tZk1OWXk5WGwyRmhfUnExMkRHcURlNzhHa05XN0ZoMUs0NGFMYjh4SGZTdWVhTUZScks3dDRBSzRFbGh4R2dkeGRLY29iS05ETjVNcHl2NENaUkktdzdPbGpWMXRTeFBkRjlvNUVBQTJ5ajlWYg?oc=5",
    "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin: Ledger warnt vor Taproot-Lücke – Galaxy schätzt 1.211 Bitcoin gefährdet, 22 Adressen sind schon leer – was ist über die Lücke bekannt? - AktienCheck.de",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOS2x3X3RscUhmb3BMNy15VF8xdXM5WXRZLXdROExack9tQ1VvR1FNM29wM0JVSzFoa2RuWGVxYngtSW5kS20zY0lXaUIySlc4cHlTX3BoemdqcWtuWExVelkzQVBrWUhhOVZ4YTFNQWxDZ19sbWFVRmI0cld0T1RWdG5DaGpaMHpLM3FxY2x4OUJlRTdGSFhBNGZFeVQyUmNaZFhUUG91Wi10WHNtQnk4?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -852,15 +877,6 @@
    "comments": null
   },
   {
-   "title": "Are Investors Starting to Pull Their Money Out of Bitcoin and XRP ETFs? - Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZlRGWmhkaUY4RzVzVUZGODlNQ2dkT2RzVFJhaVdCUjVkUnhaTldSV2doeVpYdHdaQlBWM2lRQkRkaUpTejlHcnhOSGotR2FNSU1NNEVteUItMXZyNTZyUGxqRzlRbnF5YTFyX2VRWFdHZkxEX1pmTHVrY18ya1Axd24tbHJqWUt3Q1hhaTVQWVRPMXhWNHJ3YUJkeEJzTjVyTGM5Tw?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Bitcoin’s Quantum Fix Could Be Coded in Weeks. Consensus Will Take Longer",
    "url": "https://bitcoinmagazine.com/videos/bitcoins-quantum-fix-could-be-coded-in-weeks-consensus-will-take-longer",
    "source": "Bitcoin Magazine",
@@ -882,24 +898,6 @@
    "title": "Bitcoin ETF: +723 Millionen Dollar von Montag bis Donnerstag, nach 1,8 Milliarden Abfluss in der Vorwoche – kehrt die Wall Street zurück? - AktienCheck.de",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPcXN2UE1vVGE1dFhDMzF6MTlvYlR3NWxyX2lfTDR2eVRwZ29rZDg4T3Q3Ty0wSkdXNC1GOFFmMkRCaDM1RGNmMFBlMzFneDFjTWhJVVRVeHBFd183NTFDRjZxRjFJUGxqN3lmWjk0bUVxcGpHb0FoYmFPNm96OGRRa1NVNlpvVVItLUJDaV9ZMmx6Q1FaWkRGV0twcGNXNWJnOEc1dmRHT0haWVZi?oc=5",
    "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Goldman Sachs Withdraws Planned Bitcoin Premium Income ETF Before Launch",
-   "url": "https://bitcoinmagazine.com/news/goldman-sachs-gs-withdraws-planned-bitcoin",
-   "source": "Bitcoin Magazine",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "This Billionaire Says Bitcoin Goes to Zero, but Its Past Says Otherwise - Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOczc2eTVRRUNSc1lHalRJN2RoNmNkenlnSFowbndLNzBlT3ZkUGNycjRod3ZaMkRZTnpjOXFXczhxeG1ua2hCVHVIeV9GOHFLQm9UZ2tkQWpHNjBlRm0tZlpESE1LUm04Znpmb2NDd21idnNGNjNRRWF4aFk1Mm9iZUQ3TFdUMXlIUC1wMlBCS1ZNR280?oc=5",
-   "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -958,13 +956,13 @@
   {
    "name": "Angst-Thema: Hack/Börsenpleite",
    "ok": true,
-   "count": "17 Quellen, 14/100, ok",
+   "count": "16 Quellen, 13/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Kryptografie/Quantenrechner",
    "ok": true,
-   "count": "34 Quellen, 55/100, ok",
+   "count": "36 Quellen, 55/100, ok",
    "error": null
   },
   {
@@ -1012,7 +1010,7 @@
   {
    "name": "Decrypt",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": null
   },
   {
@@ -1042,7 +1040,7 @@
   {
    "name": "Hacker News",
    "ok": true,
-   "count": 9,
+   "count": 8,
    "error": null
   },
   {
@@ -1257,6 +1255,13 @@
   "alternative": {
    "items": [
     {
+     "title": "Maryland Declares State Of Emergency Over AI Cyberattacks On Unemployment System",
+     "url": "https://www.zerohedge.com/political/maryland-declares-state-emergency-over-ai-cyberattacks-unemployment-system",
+     "source": "ZeroHedge",
+     "date": 1797039000000,
+     "tone": 0
+    },
+    {
      "title": "Two Days After Hiking, Warsh's Fed Restarts \"Not QE\" With $10 Billion In Bill Purchases",
      "url": "https://www.zerohedge.com/markets/two-days-after-hiking-warshs-fed-restarts-not-qe-10-billion-bill-purchases",
      "source": "ZeroHedge",
@@ -1297,13 +1302,6 @@
      "source": "Wolf Street",
      "date": 1797009802000,
      "tone": 0.5
-    },
-    {
-     "title": "Watch: Jeffries Admits Dems Are Blocking The Trillion-Dollar Defense Bill Over Trump's Iran War",
-     "url": "https://www.zerohedge.com/political/watch-jeffries-admits-dems-are-blocking-trillion-dollar-defense-bill-over-trumps-iran-war",
-     "source": "ZeroHedge",
-     "date": 1797006300000,
-     "tone": 0
     },
     {
      "title": "Sicherheitslücke bei Ledger: Bitcoin-Nutzer mit Taproot-Adressen sollten handeln",
@@ -1395,8 +1393,8 @@
    "neutral": 17,
    "score": 53,
    "topics": [
-    "Notenbanken/Zinsen",
     "KI/Tech",
+    "Notenbanken/Zinsen",
     "Inflation/Geldentwertung",
     "ETF/Institutionelle"
    ]
