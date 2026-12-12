@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:26:54.425Z",
+ "updated": "2026-12-12T21:19:52.002Z",
  "top": [
   {
    "id": "184xqnq",
@@ -16,7 +16,7 @@
    "firstSeen": 1796931740268,
    "topic": "Crash/Liquidationen",
    "tone": -0.5,
-   "score": 5.999
+   "score": 5.403
   },
   {
    "id": "11yiuud",
@@ -31,7 +31,7 @@
    "firstSeen": 1797095939868,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 5.281
+   "score": 4.756
   },
   {
    "id": "i2y8ao",
@@ -46,23 +46,23 @@
    "firstSeen": 1796851168640,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 4.615
+   "score": 4.157
   },
   {
-   "id": "1ixvnty",
-   "title": "Bitcoin staking pioneer Babylon sees deposits plunge 92% in 17 days as Kraken exits",
-   "url": "https://www.coindesk.com/business/2026/12/12/bitcoin-staking-pioneer-babylon-sees-deposits-plunge-92-in-17-days-as-kraken-exits",
-   "source": "CoinDesk",
+   "id": "er1hj6",
+   "title": "TD Cowen Cuts 2027 Bitcoin Target to $104,000 After Quantum Selloff",
+   "url": "https://bitcoinmagazine.com/news/td-cowen-cuts-2027-bitcoin-target",
+   "source": "Bitcoin Magazine",
    "sources": [
-    "Google News (EN)",
-    "CoinDesk"
+    "Bitcoin Magazine",
+    "Google News (EN)"
    ],
    "count": 2,
-   "date": 1797101727000,
-   "firstSeen": 1797103614410,
-   "topic": "Crash/Liquidationen",
+   "date": 1797103800000,
+   "firstSeen": 1796750500868,
+   "topic": "Kryptografie",
    "tone": -0.5,
-   "score": 3.03
+   "score": 3.758
   },
   {
    "id": "d7db8a",
@@ -77,7 +77,7 @@
    "firstSeen": 1797103614410,
    "topic": "Sicherheit/Hacks",
    "tone": -0.5,
-   "score": 2.836
+   "score": 2.555
   },
   {
    "id": "ykrfbp",
@@ -92,7 +92,7 @@
    "firstSeen": 1797004105907,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.5
+   "score": 2.252
   },
   {
    "id": "17tfwdh",
@@ -108,7 +108,7 @@
    "firstSeen": 1796795388673,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.439
+   "score": 2.197
   },
   {
    "id": "hznzpm",
@@ -123,40 +123,37 @@
    "firstSeen": 1797088632158,
    "topic": "Allgemein",
    "tone": -1,
-   "score": 2.356
+   "score": 2.122
   },
   {
-   "id": "ddndqt",
-   "title": "A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer error",
-   "url": "https://www.coindesk.com/business/2026/12/12/a-bitcoin-miner-scoops-up-usd1-1-million-in-misplaced-btc-after-apparent-transfer-error",
+   "id": "1ixvnty",
+   "title": "Bitcoin staking pioneer Babylon sees deposits plunge 92% in 17 days as Kraken exits",
+   "url": "https://www.coindesk.com/business/2026/12/12/bitcoin-staking-pioneer-babylon-sees-deposits-plunge-92-in-17-days-as-kraken-exits",
    "source": "CoinDesk",
    "sources": [
-    "Google News (EN)",
-    "CoinDesk",
-    "Google News (DE)"
+    "CoinDesk"
    ],
-   "count": 3,
-   "date": 1797097718000,
+   "count": 1,
+   "date": 1797101727000,
    "firstSeen": 1797103614410,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 2.337
+   "topic": "Crash/Liquidationen",
+   "tone": -0.5,
+   "score": 2.1
   },
   {
-   "id": "tz7756",
-   "title": "Solana’s Hylo Protocol Hit by $5.19M Flash-Loan Exploit",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPR2R3ZHJibHozNzFtUmJ6R0Y5M2pDNG1aVGZCZW03ZElzajdXVlUyVEJzZXhFTU8wRnZOMDZBQV9HN1AxSnJ6M01Rd1FtUG9PREpUcmZxUlFFSXhmQTk2M01Mb3kyUFdHS25WWWdHendPOHpaTTZmRUJrX2lhQklpQWsyR19TREtBaXpSOEE4MGdnUQ?oc=5",
-   "source": "Bitcoin News",
+   "id": "1rnpxgi",
+   "title": "Encryption fears: Is bitcoin facing an existential threat? - Japan Today",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMFBMakZ1RXZXeUdta21hUVFKalEtZkZjY1NfMjBKb3E4eFhfZ1pjUTRRTENoMk1wQ2tBMHRvSnVfLXBrbGw1d0FFS0I3Y2M1b0tDRGJmVHEtVzNHczJ0bTFPcXRha2JTVldORk1lV3NmeC1uYTVvU3FMaXM2WHR1ZXZuNnBnTWNxUnpubTFTUUtPTFh6TU1QYQ?oc=5",
+   "source": "Google News (EN)",
    "sources": [
-    "Bitcoin News",
-    "CoinGape"
+    "Google News (EN)"
    ],
-   "count": 2,
-   "date": 1797095395000,
-   "firstSeen": 1797074369387,
-   "topic": "Sicherheit/Hacks",
-   "tone": 0,
-   "score": 2.29
+   "count": 1,
+   "date": 1797106920000,
+   "firstSeen": 1797110391987,
+   "topic": "Kryptografie",
+   "tone": -0.5,
+   "score": 1.896
   },
   {
    "id": "1f6wqqo",
@@ -171,7 +168,7 @@
    "firstSeen": 1797088632158,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.097
+   "score": 1.888
   },
   {
    "id": "a3nldf",
@@ -186,22 +183,38 @@
    "firstSeen": 1797082293541,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.064
+   "score": 1.859
+  },
+  {
+   "id": "ddndqt",
+   "title": "A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer error",
+   "url": "https://www.coindesk.com/business/2026/12/12/a-bitcoin-miner-scoops-up-usd1-1-million-in-misplaced-btc-after-apparent-transfer-error",
+   "source": "CoinDesk",
+   "sources": [
+    "CoinDesk",
+    "Google News (EN)"
+   ],
+   "count": 2,
+   "date": 1797097428000,
+   "firstSeen": 1797103614410,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 1.703
   },
   {
    "id": "1dw9h1y",
    "title": "The Bitcoin Faithful Are Losing Their Religion and Cashing Out",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbXBNVS1zdzFCalRsTm8xUHRxTFRtQ0RNbjJzM3A2UmRjR3c3MFR5QVpVYnVtQmdwWDNxQzRNZmhNYVNFNUlEYTdIWkRIYWlaSjlENE1QRkJkMnFyaWVIX3N1Y05HNEFtcGVVRmViOUZqdmVsaDBjeWlmWTBpX3FpT19PM2Q2WDNKcGd6WHQ1RHpUTU4xajRfUlhmZFJNMWM0VWszS21iMVlPd2twUjE2VjFZOA?oc=5",
-   "source": "Bloomberg.com",
+   "source": "Bloomberg",
    "sources": [
-    "Bloomberg.com"
+    "Bloomberg"
    ],
    "count": 1,
    "date": 1797084000000,
    "firstSeen": 1797088632158,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.847
+   "score": 1.664
   },
   {
    "id": "1cjv92l",
@@ -217,7 +230,7 @@
    "firstSeen": 1797031343628,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.841
+   "score": 1.658
   },
   {
    "id": "7m7i2d",
@@ -225,15 +238,15 @@
    "url": "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide",
    "source": "CoinDesk",
    "sources": [
-    "Google News (EN)",
-    "CoinDesk"
+    "CoinDesk",
+    "Google News (EN)"
    ],
    "count": 2,
    "date": 1797091412000,
    "firstSeen": 1797088632158,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.723
+   "score": 1.552
   },
   {
    "id": "951nh4",
@@ -248,22 +261,7 @@
    "firstSeen": 1797074369387,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.701
-  },
-  {
-   "id": "1b0cv8c",
-   "title": "Bill Gates Says AI Can Break Bitcoin’s Encryption. Is He Right? - 24/7 Wall St.",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQWmlSTHRNVm5GNEVvczk0UFItYzRUcGFOR2FfQnUwNUdOLXJtVVp6dUh6V3U0bThVSnpiSUpHWXluMGFEd3lLTk9uQkRDWVlXR2piTHd4Y1RNcWg0VUJPd0laMm85LUFXc0JpZUs1dlhFQkhlSTZPUXJGTDZGV3I1NlhvRndMVy1tZkJDMmg4bWd2OGV0VUV3dGF2QWVCc0tRd1lSU0lqWi12WUN4dXVSMnpLRnRmcEQwMHRn?oc=5",
-   "source": "Google News (EN)",
-   "sources": [
-    "Google News (EN)"
-   ],
-   "count": 1,
-   "date": 1797093060000,
-   "firstSeen": 1797095939868,
-   "topic": "Kryptografie",
-   "tone": 0,
-   "score": 1.699
+   "score": 1.532
   },
   {
    "id": "1qy7yer",
@@ -279,22 +277,22 @@
    "firstSeen": 1797061751024,
    "topic": "Allgemein",
    "tone": -0.5,
-   "score": 1.607
+   "score": 1.448
   },
   {
-   "id": "1omkl4i",
-   "title": "Bitcoin $45,000 Dip Odds Hit 64% on Polymarket After a Near Miss and a Cryptography Scare - shattered.io",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdkgzdGJYOHNQdlJVTnV1eDVmZmdVYkhPdjQ4Nl9qdEhiZG1zZFVMYmNJeHdRaTFnaVBrYVBYbTNpcTJsM2RDOVNPOHo0eHljSTlvWXQ1YWx5aUh2cFowTE9RYVR0Q29reXkyWHRaS3pHT2IxZ096UkxkbXZVM3RaNG1SR0E?oc=5",
+   "id": "1m1mg18",
+   "title": "Is Wall Street Losing Confidence in Bitcoin After the Latest Crash? - 24/7 Wall St.",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTzZCbVNHZjhtZjJscnVha0dtMVNZV2JiX0RLSU9Mc0F2Nkg4Sm5zOGQtazM2czI3YjFCaE1xaXdWeXVsUHJrbWNjTVloNlZBZ093M0VNckFTbDZNdTAtb0x2cENYbTFBcWR6VHJBSW5wVlFIZWJsVFpzQlZZbjJrSVJ5XzloZnNzTHgtLVVncEtqVXBUY29rb2tmR0FYcXMzYWJZMDdHNUNjTVdxcWVoMFVURUZaLUhPa3o2Z0pLaDdDOVk?oc=5",
    "source": "Google News (EN)",
    "sources": [
     "Google News (EN)"
    ],
    "count": 1,
-   "date": 1797089121000,
-   "firstSeen": 1797103614410,
-   "topic": "Kryptografie",
-   "tone": 0,
-   "score": 1.599
+   "date": 1797105540000,
+   "firstSeen": 1797110391987,
+   "topic": "Crash/Liquidationen",
+   "tone": -0.5,
+   "score": 1.392
   },
   {
    "id": "ylinfy",
@@ -309,23 +307,7 @@
    "firstSeen": 1797061751024,
    "topic": "KI/Chips/China",
    "tone": -1,
-   "score": 1.484
-  },
-  {
-   "id": "gtaqo9",
-   "title": "Outlook 2027, Teil 9: Bitcoin und Digital Assets – nach dem Absturz die grosse Frage | Investments | Aktuell - investrends.ch",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQREgyX2I0VWphckMxU3RUTHlGbTB3UDJUcHdpeTNCMG5mZGNCSVFOaUVBN0pYTkROLUNidy1OZTJpTGIwV1pKLURzQjJNaXhSX0xiWmo3Y0l3cUZrV0tXZ3Bwa3FKMlYzOVlsSDlNcUd2OVNteDdYdzFybm9LQWt0S2hja0dlN2ZfNjA1emRjTQ?oc=5",
-   "source": "Google News (DE)",
-   "sources": [
-    "Google News (DE)",
-    "investrends.ch"
-   ],
-   "count": 2,
-   "date": 1797085018000,
-   "firstSeen": 1797088632158,
-   "topic": "Crash/Liquidationen",
-   "tone": -0.5,
-   "score": 1.464
+   "score": 1.337
   },
   {
    "id": "1dpadeo",
@@ -341,7 +323,7 @@
    "firstSeen": 1797095939868,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.441
+   "score": 1.298
   },
   {
    "id": "e01507",
@@ -356,7 +338,7 @@
    "firstSeen": 1797095939868,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 1.414
+   "score": 1.273
   },
   {
    "id": "12z6o83",
@@ -371,7 +353,7 @@
    "firstSeen": 1797054222156,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.394
+   "score": 1.256
   },
   {
    "id": "1sx45tc",
@@ -387,7 +369,38 @@
    "firstSeen": 1796976062803,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.346
+   "score": 1.212
+  },
+  {
+   "id": "155gyn2",
+   "title": "Is Bitcoin Mining Still Profitable? Miner Pay Just Hit an All-Time Low - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPaGJwY2ktSjhzUDJqejVQV3dLNTBtRXFpVm80dHdoWVpTT2ktVWxBbU1rc1daNnQyV2lkQzNPMEZmYUQ0d2MzcE1xMXB3cXRnN3l2aHRNdUh0MVF3U1lucEhCYXhoZElLd1RudkxtZUc0d2g3dmE0Q3BfbzBQTXhFMmFGbEpRQW5yQ2tRcEJXWnhHZnBmSE1MMlZOa0ZGcWRGVTRTSQ?oc=5",
+   "source": "Google News (EN)",
+   "sources": [
+    "Google News (EN)",
+    "Google News (DE)"
+   ],
+   "count": 2,
+   "date": 1797105600000,
+   "firstSeen": 1797110391987,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 1.207
+  },
+  {
+   "id": "1u91gjp",
+   "title": "Bitcoin at $50,000: Is AI a Real Threat to Its Encryption? - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUHpZb09kUGFzeFJzYjBQWUZicGxCbElNUnp0UHN6V0ZLQjdxODRxeEZ3LUgyMHZfWlJwYXhSQXRrSkwzZFNuMTZlQlJXUXUxWnIxZEZjUGFiQzJCMzVyZTlQdHNwSlpIajVuRklZdFhQRXowdTc2akZacm1PWHE1Z25sQWNRT1FSdXNSRWZ0T1E?oc=5",
+   "source": "Google News (EN)",
+   "sources": [
+    "Google News (EN)"
+   ],
+   "count": 1,
+   "date": 1797077222000,
+   "firstSeen": 1797082293541,
+   "topic": "Kryptografie",
+   "tone": 0,
+   "score": 1.199
   },
   {
    "id": "j12ne7",
@@ -402,7 +415,7 @@
    "firstSeen": 1796831631765,
    "topic": "Kryptografie",
    "tone": -0.5,
-   "score": 1.324
+   "score": 1.193
   },
   {
    "id": "8cl9af",
@@ -417,22 +430,7 @@
    "firstSeen": 1797082293541,
    "topic": "ETF/Flüsse",
    "tone": 1,
-   "score": 1.314
-  },
-  {
-   "id": "19a2k5e",
-   "title": "Bitcoin at $50,000: Is AI a Real Threat to Its Encryption? - The Motley Fool",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWDktNHc0Yzc1ajVldkc1SUJkelpvdHFlQXlSQmJwV2gwbElGNGk1VHVOMkktckc5cUhESlN1NjhYV3BhVG05NTRLYnkxa2RldEFXcFRXLU8zblc5NGxfSUVVWGZZRFVlNDNjZWJLZUswdGFCbTJUeWV3T2xzamwwNlpxNU5lV0FJWVI5bnpBS0lNdFY3ekZCUEh5QktmT2lNYUtB?oc=5",
-   "source": "Google News (EN)",
-   "sources": [
-    "Google News (EN)"
-   ],
-   "count": 1,
-   "date": 1797076022000,
-   "firstSeen": 1797082293541,
-   "topic": "Kryptografie",
-   "tone": 0,
-   "score": 1.306
+   "score": 1.183
   },
   {
    "id": "88th0f",
@@ -448,7 +446,7 @@
    "firstSeen": 1797061751024,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 1.304
+   "score": 1.175
   },
   {
    "id": "1op4w5a",
@@ -463,7 +461,7 @@
    "firstSeen": 1797017968298,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 1.271
+   "score": 1.144
   }
  ],
  "aiHistory": [
@@ -522,13 +520,13 @@
    "media": "Etablierte Medien (Tonalität 45) betonen Verluste und Rekorde der Schwäche, etwa Trump Medias zerfallende Bitcoin-Wette, den längsten Rückgang laut Bloomberg und Put-Nachfrage bei 35.000 USD, erwähnen aber auch Erholungschancen. Alternative Quellen (Tonalität 49) gewichten anders: Blocktrainer berichtet überwiegend über technische Fortschritte beim Quanten-Upgrade und über realisierte Verluste, ZeroHedge und Naked Capitalism stellen Nvidias Offenlegungsprobleme und die CIA-China-Verbindung in den Vordergrund. Wolf Street verteidigt Zinserhöhungen, während etablierte Medien die Zinsfrage eher nüchtern als Marktfaktor behandeln."
   }
  ],
- "score": 44.1,
+ "score": 47.1,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 2,
-   "negative": 16,
-   "neutral": 45
+   "positive": 3,
+   "negative": 18,
+   "neutral": 42
   },
   "forum": {
    "positive": 0,
@@ -537,7 +535,7 @@
   }
  },
  "stocktwits": {
-  "bull": 6,
+  "bull": 10,
   "bear": 8,
   "total": 30
  },
@@ -558,6 +556,15 @@
    "kind": "forum",
    "tone": 0,
    "score": 5,
+   "comments": 0
+  },
+  {
+   "title": "What Happens If AI Breaks the Math Behind Bitcoin? [video]",
+   "url": "https://news.ycombinator.com/item?id=50867665",
+   "source": "Hacker News",
+   "kind": "forum",
+   "tone": 0,
+   "score": 2,
    "comments": 0
   },
   {
@@ -696,15 +703,6 @@
    "comments": 1
   },
   {
-   "title": "What Happens If AI Breaks the Math Behind Bitcoin? [video]",
-   "url": "https://news.ycombinator.com/item?id=50867665",
-   "source": "Hacker News",
-   "kind": "forum",
-   "tone": 0,
-   "score": 1,
-   "comments": 0
-  },
-  {
    "title": "Does Breaking Bitcoin Really Require a Quantum Computer?",
    "url": "https://news.ycombinator.com/item?id=50864143",
    "source": "Hacker News",
@@ -741,8 +739,17 @@
    "comments": 0
   },
   {
-   "title": "Bitcoin staking pioneer Babylon sees deposits plunge 92% in 17 days as Kraken exits - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSDEyLTZWajdtX2ZNc2pMYU9OV1dkMG5reWJsa3hLdmlzYXZLYkVLWFp2OWZjZGdMb3h5MHp1d0dua3psMXdvY0R5MWhORDVSQzMtN0ZwTV9hbC0zVGhfRFd5QTgwcnJnRFBuS0M5NnU2emhMUGNodU5jVkRyRTloc0QtclBGRU1YS1lnVjB4dW5pWkx4ekx2SFlMcFFvaERqNGJQaWNxb3ZXTy11czktZUtDQ1c1NHN2NlkxVWljOXVjN3pYWkE?oc=5",
+   "title": "Could XRP Ever Be as Big as Bitcoin? - 24/7 Wall St.",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbHJ0d2RWYXFQc0c0cVRVMU9BNlFLS3p3STZaZUtnN1dvc0xtdFB5d3pRbmQwS1QzX214TjdKWGhabEp6bGlLZFpzYllwLU1Ga3MzT3dHOHZxUFFpZGJ1cURIc29fWXh1eGhzbmEzOGJfTlZGY1N6VjF0ai1BNzNzTFMtLWYzWDA5TmgxWU9yd2NNNzZ4c3NiOGttdVI?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Encryption fears: Is bitcoin facing an existential threat? - Japan Today",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMFBMakZ1RXZXeUdta21hUVFKalEtZkZjY1NfMjBKb3E4eFhfZ1pjUTRRTENoMk1wQ2tBMHRvSnVfLXBrbGw1d0FFS0I3Y2M1b0tDRGJmVHEtVzNHczJ0bTFPcXRha2JTVldORk1lV3NmeC1uYTVvU3FMaXM2WHR1ZXZuNnBnTWNxUnpubTFTUUtPTFh6TU1QYQ?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": -0.5,
@@ -750,11 +757,47 @@
    "comments": null
   },
   {
-   "title": "A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer error - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQcVViekViNUhraUtFTHBqQUt3R29GVTJZeWI5Mlpjbm9QQ0VsaUhPR2VQcGlNekxjTFFwRDZfR1c3LUVSX3Vwcm12dXF2V0VoRlppMlJpYzNEdS1Ra0lneU5TWUVWNGpnUmpnbGJqSHlIT2RhaDd0c2hranhXazJ0MGl2alBQRndjSmk0b3FONndYNFJDOVgxbmtoYzJMYmxRU0xnM1plNTVPVEI1dGRCV2FILTFSRWN5U3BkRTNpdjVYa09lMjlCanZqX3c?oc=5",
+   "title": "Is Bitcoin Mining Still Profitable? Miner Pay Just Hit an All-Time Low - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPaGJwY2ktSjhzUDJqejVQV3dLNTBtRXFpVm80dHdoWVpTT2ktVWxBbU1rc1daNnQyV2lkQzNPMEZmYUQ0d2MzcE1xMXB3cXRnN3l2aHRNdUh0MVF3U1lucEhCYXhoZElLd1RudkxtZUc0d2g3dmE0Q3BfbzBQTXhFMmFGbEpRQW5yQ2tRcEJXWnhHZnBmSE1MMlZOa0ZGcWRGVTRTSQ?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Ist Bitcoin-Mining noch profitabel? Miner-Vergütung erreicht neues Allzeittief - Yahoo! Finanzen Deutschland",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNTVJdDJvYlNuSldiODBUNlhnNFdYODl6TUxGLVJuN3dnQ2o3clJ3Sjd6MHRJWnVoS0RzbjEzdjltR3Nhc21Fc1dLMlNSTzN3d242ZWxMalozSFpyeFdQUEVPNXM2cE8xVmFzd1gyUGc5Sk5vX2ptUlQ3WG9SWkIzd2kwdE5KU29sRU1LZFR5SlJKNWJ4bWdR?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Is Wall Street Losing Confidence in Bitcoin After the Latest Crash? - 24/7 Wall St.",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTzZCbVNHZjhtZjJscnVha0dtMVNZV2JiX0RLSU9Mc0F2Nkg4Sm5zOGQtazM2czI3YjFCaE1xaXdWeXVsUHJrbWNjTVloNlZBZ093M0VNckFTbDZNdTAtb0x2cENYbTFBcWR6VHJBSW5wVlFIZWJsVFpzQlZZbjJrSVJ5XzloZnNzTHgtLVVncEtqVXBUY29rb2tmR0FYcXMzYWJZMDdHNUNjTVdxcWVoMFVURUZaLUhPa3o2Z0pLaDdDOVk?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "TD Cowen Cuts Bitcoin 2027 Forecast to $104,038 on Quantum Fears - Bitbo",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1YOFA1d19WNFlCaGZQTTdCdjhmR05xUS01OXBCMTdTaWNYNFNSRXFLb3YxeVN3bEkzWkUzT04wSWRGMlBSRWpENkJEdUZpTE5LTV9FS1Q0RlptVXZwcGl1OFUwZw?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin staking pioneer Babylon sees deposits plunge 92% in 17 days as Kraken exits",
+   "url": "https://www.coindesk.com/business/2026/12/12/bitcoin-staking-pioneer-babylon-sees-deposits-plunge-92-in-17-days-as-kraken-exits",
+   "source": "CoinDesk",
+   "kind": "news",
+   "tone": -0.5,
    "score": null,
    "comments": null
   },
@@ -768,18 +811,9 @@
    "comments": null
   },
   {
-   "title": "Bitcoin Has Fallen 9 Weeks in a Row. Can BTC Avoid a Record 10? - 24/7 Wall St.",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMVJRWm92blpWSXBZNUJ4ZVdpVk9iakRTWlFQVmc4TWNzSnU4VEJpU2RaS2gxQjFfMlZxZG9Hbkk2UDBLQ0FpX1FlSTFNMVhKVkVaLUI2SjBMLTl6R25IWjhzeHgzR3JucjAwVENvRXctZUlFdzh1UWtHRWhtM0ZXOXFuM2ZZWWFlNEtacVA0Tlpxakl5VHFlZFZrd05ySFNPWm50bUo5UEVoQkRieFFLYzY3MXFIeThzdm12Ug?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "What Happens to Satoshi Nakamoto's $52B Bitcoin Stash? There Are 3 Options - Benzinga",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONVZOZmFEM0NsdmJOc1lEVkF5NUhoWENyWU5wWUJPYndLaWgzc0VIQVd5TjNuU3FpUmctSC1ZVndvODNCZ3dxWU5Dblc1dTJGSXVPZjc4dWI0WVZuVFNvSURSaE9TYzB2WnZnZ2pRRjJaSldvUXgzb3BnX3AtS3kxbks1V053TnhJN3NaTTdBeThONnRFY2pPTmtpZzdCZy1QYVJYdHFOWTVRY3RoU1RMcC16emdoeDY2eUhxREFuUVFVUVR6ZDJrMVdIa0UtQQ?oc=5",
-   "source": "Google News (EN)",
+   "title": "A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer error",
+   "url": "https://www.coindesk.com/business/2026/12/12/a-bitcoin-miner-scoops-up-usd1-1-million-in-misplaced-btc-after-apparent-transfer-error",
+   "source": "CoinDesk",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -789,15 +823,6 @@
    "title": "Wie gefährdet ist Bitcoin wirklich? Neue Erkenntnisse und mehrere konkrete Upgrade-Vorschläge - Blocktrainer",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMXBjRDVmSmczOU94c3Noc3JsTTJ2UjVuVW5SdHQwRVExM0hZMjJ0WG9EaEhNcVFzT0tSQmxCbXVPLWMwbEtiNjlKUWZnRkRlUXJiZE90a2xZQWFESVZnYXNMMWdzM0tvZmZxM3FvbFJyVjBsQ05RUDhBcDFqNXNsRTlUVnlrZ2wzOW1Qa24xTnBfenJZZ1dJa25aZ01hRW8tZUoyXzRzVUwwMzdXZi10QjBSVFhhYjcwSjJhTmdrLWFQS0NYbmc?oc=5",
    "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bill Gates Says AI Can Break Bitcoin’s Encryption. Is He Right? - 24/7 Wall St.",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQWmlSTHRNVm5GNEVvczk0UFItYzRUcGFOR2FfQnUwNUdOLXJtVVp6dUh6V3U0bThVSnpiSUpHWXluMGFEd3lLTk9uQkRDWVlXR2piTHd4Y1RNcWg0VUJPd0laMm85LUFXc0JpZUs1dlhFQkhlSTZPUXJGTDZGV3I1NlhvRndMVy1tZkJDMmg4bWd2OGV0VUV3dGF2QWVCc0tRd1lSU0lqWi12WUN4dXVSMnpLRnRmcEQwMHRn?oc=5",
-   "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -822,20 +847,20 @@
    "comments": null
   },
   {
+   "title": "Bitcoin steigt wieder in Richtung 48.000 US-Dollar – Ende der neunwöchigen Talfahrt in Sicht - CoinDesk",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQaGpyZll0T093Q0NsVE53dDRaV2RBbmsxRTktT0YtZzhReHBrVWRyN3V1elNDVXRfMEhkSFpjMlF4T2J3ckQzcFFicDNUZDZOTUNWbU0zSF80aTI2N3hEMUVXQTc5bTFJcDlqem5oRDBZaFM3TmxuRE9MQm1aZWpSZnVabDA0V1pXSEJhbzcxYVVPdFNNbDhfX2NOZDV6eExCeXhwTDdkS3p1TXNtbWlnNWZzNkJIbzl2VktoVERucTQwQQ?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive - FXEmpire",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOUzYxTWtrRzJUOEpPcjEycExCeEFSdnhfVnBLS0dlZ284S20xNG5lZHVkMGtrdmFuMFNCV09iM2t6VGVyUURGZWE4WE1UbU1DN09SOGhPYzE4dGlzSlM4bkVLTkNzR2duTFRqWkxfamhHZzlRRFlzZjd0YVFmNVNxclY3Yk9MQ195c0Roa09UWDdzUmNCb3FkVHBkSEM5T0FWRTlUNXNjTTdTemNRZHRhQ1FnYlpjazZHeVFQLUkwc2RKR3B6Y2c?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 1,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin $45,000 Dip Odds Hit 64% on Polymarket After a Near Miss and a Cryptography Scare - shattered.io",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdkgzdGJYOHNQdlJVTnV1eDVmZmdVYkhPdjQ4Nl9qdEhiZG1zZFVMYmNJeHdRaTFnaVBrYVBYbTNpcTJsM2RDOVNPOHo0eHljSTlvWXQ1YWx5aUh2cFowTE9RYVR0Q29reXkyWHRaS3pHT2IxZ096UkxkbXZVM3RaNG1SR0E?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
    "score": null,
    "comments": null
   },
@@ -872,33 +897,6 @@
    "source": "Google News (DE)",
    "kind": "news",
    "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Strategy Inc Aktie: Sackte im Bitcoin-Ausverkauf kräftig ab - Finanztrends",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWjkyeHU4ZF9aSERIMVF3bWlWOURWeTc1SWp5TlpVWW1aT0paSmN5b2pwaDlFRmxTYVFVblRxMFhzb2tCUUVGWVpYRl9sa1N0cXZEM3E4QkFMellNTElmOF9MVWlRYWtIcmlLczhTUS1OSjRtRDQ1MlM2UklTOGNBdHN6MmM5U1lCb0kyelBVX1lhQ2l4R0ZwOA?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide",
-   "url": "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide",
-   "source": "CoinDesk",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Trump Media Bet The House On Bitcoin Just Before 'Holy Grail' Nuke Merger Closes - Investor's Business Daily",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZWlWUE5iclVDV0VYaV9mOHdMc0EzanJIQU5Hakl3T3ppZk5qN3Q4OHc4UnowSTBxUmR4VGpMLUl3U1BkaTZqMnJNcHQtLTZxTnFHR05KTkpQbWNtZXctLXZEb012bXRBNENXckoyNjlXR3pqMGtEM1k5dUdDOFJoUjFXMHpMdWhNcnRVMHhHbw?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
    "score": null,
    "comments": null
   }
@@ -949,13 +947,13 @@
   {
    "name": "Alternativ: ZeroHedge",
    "ok": true,
-   "count": 3,
+   "count": 2,
    "error": null
   },
   {
    "name": "Angst-Thema: Hack/Börsenpleite",
    "ok": true,
-   "count": "10 Quellen, 23/100, ok",
+   "count": "9 Quellen, 23/100, ok",
    "error": null
   },
   {
@@ -985,7 +983,7 @@
   {
    "name": "Angst-Thema: Zwangsverkäufe großer Halter",
    "ok": true,
-   "count": "4 Quellen, 3/100, ok",
+   "count": "5 Quellen, 4/100, ok",
    "error": null
   },
   {
@@ -1003,7 +1001,7 @@
   {
    "name": "Cointelegraph",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": null
   },
   {
@@ -1067,7 +1065,7 @@
     {
      "title": "The Bitcoin Faithful Are Losing Their Religion and Cashing Out",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbXBNVS1zdzFCalRsTm8xUHRxTFRtQ0RNbjJzM3A2UmRjR3c3MFR5QVpVYnVtQmdwWDNxQzRNZmhNYVNFNUlEYTdIWkRIYWlaSjlENE1QRkJkMnFyaWVIX3N1Y05HNEFtcGVVRmViOUZqdmVsaDBjeWlmWTBpX3FpT19PM2Q2WDNKcGd6WHQ1RHpUTU4xajRfUlhmZFJNMWM0VWszS21iMVlPd2twUjE2VjFZOA?oc=5",
-     "source": "Bloomberg.com",
+     "source": "Bloomberg",
      "date": 1797084000000,
      "tone": 0
     },
@@ -1156,6 +1154,13 @@
      "tone": 0
     },
     {
+     "title": "What ETF Investors Are Buying and Selling This Year",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSGdabFRJTjZHRUVmLVpLTVJXWnExOTN6WGFLbVRjRm11b3dydFJkMWhNUVVlQXIyUjRkQk5QRkd1cXRoY0RSdzFfVDhyMTVMM2JMVU1OclE3SmZ5OHVfbHhMOWVpVEhkd1IyX19YVzN4dUcyaGNVampBQ1Nvc3pqSHh6ajlkazVFaEk0ZC1lYVZOOXY2Z2RBLWVwRDh5WThFLVYtanI0NjhIeUxReGZ3UE9kY1Q2bzlL?oc=5",
+     "source": "Bloomberg.com",
+     "date": 1796921124000,
+     "tone": 0.5
+    },
+    {
      "title": "Podcast: What the Quantum Threat Really Means for Bitcoin",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc3c3eDBzMnk4U0tWMW83eWpUVHJwb19YdzQ3RzhtTkxyNlp5ZzA1aUF3SW5pckZ2Y3RUUzdsdWtXcDFuTlBHdFByeVRVNjBpOHlfS3lLTWdBNmY3c01Nak5WYzVCeklULU9EOWYwOE1Ra0t6NW9nTzI2OUpkdmYyeUZrTTNXMXFjZDdGNENOTVFwS1Mwenh5OHdzS1JSemJKbmkxSm1ScjBnMlk?oc=5",
      "source": "Bloomberg",
@@ -1231,24 +1236,17 @@
      "source": "Handelsblatt",
      "date": 1796890484000,
      "tone": 0
-    },
-    {
-     "title": "Bitcoin unter Druck: Droht ein globaler Absturz?",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOOG8yS3g1Q3h3ckVZVWlhNnRtNk14UDlWTlc5V2NnakdOVS1nZkNvdUJxZ2JnNjhBVVp0YjZOeFJka21WZnRJbzNUaHpENmtrYVVPX1lLTHBjOEtYYWxZLVB4TTQ1NnhFVnNseWtPcnFLeXF3WkR6VWZOT29WbGktcFlneHdQdGhhLW8zOURlcmNraExwckhDRlJQQTJhNWN3NUVmb1FwdHdpVHptUnpROWJhSzE5QW10TVRWYQ?oc=5",
-     "source": "FAZ",
-     "date": 1796881560000,
-     "tone": -0.5
     }
    ],
-   "positive": 4,
+   "positive": 5,
    "negative": 5,
-   "neutral": 21,
-   "score": 49,
+   "neutral": 20,
+   "score": 50,
    "topics": [
     "Notenbanken/Zinsen",
     "KI/Tech",
-    "Liquidität/Banken",
-    "Inflation/Geldentwertung"
+    "ETF/Institutionelle",
+    "Liquidität/Banken"
    ]
   },
   "alternative": {
@@ -1279,13 +1277,6 @@
      "url": "https://www.nakedcapitalism.com/2026/12/why-is-christmas-celebrated-on-dec-25.html",
      "source": "Naked Capitalism",
      "date": 1797067366000,
-     "tone": 0
-    },
-    {
-     "title": "\"We Won't Stop Every Attack\": Australia Under Siege As Hacks Spread To Banking, Retail, And Government",
-     "url": "https://www.zerohedge.com/technology/we-wont-stop-every-attack-australia-under-siege-hacks-spread-banking-retail-and",
-     "source": "ZeroHedge",
-     "date": 1797049800000,
      "tone": 0
     },
     {
@@ -1375,7 +1366,7 @@
    ],
    "positive": 2,
    "negative": 0,
-   "neutral": 15,
+   "neutral": 14,
    "score": 53,
    "topics": [
     "Notenbanken/Zinsen",
