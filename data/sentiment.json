@@ -1,23 +1,24 @@
 {
- "updated": "2026-12-16T04:54:33.801Z",
+ "updated": "2026-12-16T07:09:31.924Z",
  "top": [
   {
-   "id": "rjum2z",
-   "title": "Crypto Hacks Hit Record Near $9 Billion in AI Threat, TRM Says",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMXF6YTVFSVBDMzdJYVpDUGRzQmlxN0F6MEo4U0UwWGk2ZndOVWpGQ25QNGZhSGhoekV0ZVZOR2dvVkJZdFVSTHRwODRWTEpLNXRraUJFT3BNd0o2Q2RfZVMyaVMyS3VrN19LSkJfQUtrSnJxaWtVRTRIY0l0cUpEQk9uQWFBdU9uMnRRdF9ZVGFkMm1hMzUzZVQxdWRQT0hvOEpuOU54TlZlWS0xV1FIbA?oc=5",
-   "source": "Bloomberg",
+   "id": "88vbhj",
+   "title": "Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZjR1bDNwYUhjcGtxanlNZWhNRzVpUTJYSzF2ZkNpNzFHaVpEeEpiY3NJYzlWV25vSlhWRm4xa2dKRnkydGZGU0JfZVYxQm5iZmVsZlhEVVpSQ2QyRU56QTZTemRDZXV3Y0c2OG9LYWdWd1k2eGdGc0lCLVRmam54TFV5VkpXbmhjaE9EOVNFUXk4TENJdjBZZUwySWpEMzczYzlwbA?oc=5",
+   "source": "Decrypt",
    "sources": [
-    "Bloomberg",
+    "shattered.io",
     "Bitcoin News",
+    "unchainedcrypto.com",
     "Decrypt",
-    "TRM Labs"
+    "CryptoPotato"
    ],
-   "count": 4,
-   "date": 1797387300000,
+   "count": 5,
+   "date": 1797397310000,
    "firstSeen": 1797264052955,
    "topic": "Sicherheit/Hacks",
-   "tone": 0.5,
-   "score": 8.195
+   "tone": 0,
+   "score": 6.255
   },
   {
    "id": "azbvfj",
@@ -27,15 +28,14 @@
    "sources": [
     "Reuters",
     "The American Bazaar",
-    "The SOFX Report",
-    "CNBC"
+    "The SOFX Report"
    ],
-   "count": 4,
+   "count": 3,
    "date": 1797395497000,
    "firstSeen": 1797283342696,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 5.58
+   "score": 4.147
   },
   {
    "id": "1f0gikt",
@@ -46,11 +46,26 @@
     "Bloomberg"
    ],
    "count": 1,
-   "date": 1797387840000,
+   "date": 1797397920000,
    "firstSeen": 1797384290821,
    "topic": "Notenbanken/Zinsen",
    "tone": -0.5,
-   "score": 3.479
+   "score": 3.588
+  },
+  {
+   "id": "siev9c",
+   "title": "🇨🇳 Bank of America warns of potential recession in China. 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16805",
+   "source": "Watcher Guru (Telegram)",
+   "sources": [
+    "Watcher Guru (Telegram)"
+   ],
+   "count": 1,
+   "date": 1797401181000,
+   "firstSeen": 1797335675958,
+   "topic": "KI/Chips/China",
+   "tone": -1,
+   "score": 3.395
   },
   {
    "id": "xh18nl",
@@ -65,7 +80,37 @@
    "firstSeen": 1797384290821,
    "topic": "Crash/Liquidationen",
    "tone": -0.5,
-   "score": 3.378
+   "score": 2.982
+  },
+  {
+   "id": "er40i5",
+   "title": "Trump tells Xi U.S. is willing to export more chips to China, Xinhua says",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1TNmpfYXR4d0hFeHdPS2lXSVZxM2FlcDE0WmRrUGRfRWJwVXcwVDZrdEJNbnFwY0N2dVF3TThzRFBPaTlTdUFXVXF5OERjQ21NblhId3BEV2JsdFF4UTVmUy1pQ2RhSF9aczFqX2U4aUPSAXZBVV95cUxNNFNlSk5MVzVlTkFyT2c0dVRLQkVLbE83ZnJxLWc1RnRQbmZaLTY0ZFBvb3NYNGMweDloOWZJQnV0dFhIcnpqeUtwSl84LTlWZEpIUHp2MzBLc0JXSGtHTFFsWXpTWTBkeGRSd1RiY0pOQndPeWxR?oc=5",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "count": 1,
+   "date": 1797404486000,
+   "firstSeen": 1797404971904,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 2.978
+  },
+  {
+   "id": "fc4hnv",
+   "title": "China Says Trump Vowed to ‘Cooperate’ on Chips At Xi Dinner",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSllPV1oxRzhsbU9FS29kY3NLbDdZaGowNXhUNi1lVlZ0UXdFYmMtanZ5ZndRbDBrb2RvMDBtR2JoUE1VM1J5RkRmV3RTTnN5eXFyakNQVjNGdEdiVnZjVDY0aGlCckE3NkJlbmpWYTdLN2hlRFRVSmJ5a29wQTlkTlJjRU9KWEZYMWt5VGRtUnBwTF9xMGU4blRZNk94RjNQdTVpeWhJR19ZdjNCWlJlR213?oc=5",
+   "source": "Bloomberg",
+   "sources": [
+    "Bloomberg"
+   ],
+   "count": 1,
+   "date": 1797400740000,
+   "firstSeen": 1797404971904,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 2.81
   },
   {
    "id": "1ixra6b",
@@ -81,7 +126,7 @@
    "firstSeen": 1796851168640,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 3.015
+   "score": 2.661
   },
   {
    "id": "1rwqrm1",
@@ -96,7 +141,7 @@
    "firstSeen": 1797335675958,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.784
+   "score": 2.457
   },
   {
    "id": "380rqf",
@@ -111,22 +156,7 @@
    "firstSeen": 1796851168640,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.777
-  },
-  {
-   "id": "17ghpgz",
-   "title": "🇨🇦 Canada urges citizens to prepare for potential digital disruptions to banking, internet, phone and utility services. The Canadian federal government published a preparedness checklist advising households to keep emergency cash, maintain printed copies of important documents and establish backup communication plans. The guidance is precautionary and does not indicate an imminent disruption. 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16804",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1797391419000,
-   "firstSeen": 1797384290821,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 2.758
+   "score": 2.451
   },
   {
    "id": "1a01di5",
@@ -142,7 +172,38 @@
    "firstSeen": 1797396873782,
    "topic": "Strategy/Treasuries",
    "tone": -0.5,
-   "score": 2.668
+   "score": 2.354
+  },
+  {
+   "id": "1pnzc6a",
+   "title": "IMF approves release of $900 million for Argentina, urges global debt market return",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNR21KN0lDS2lKTmFwXzRQWjFIUmluVTJFbUs2NE1JOFpRR2pPTEZJcUxtWEV0VzMxa0kwVVVLMEs5SGd2ZEdobjI3RGFTTDhXRm9yOFQyaGRhZmVEQnFBY3lNVlFyTUFHU29hcEs0X3FVb05Va1NxeVlaaTZoWGxHZ2stM3pHU3pJcGpF?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "count": 1,
+   "date": 1797385473000,
+   "firstSeen": 1797389559215,
+   "topic": "Makro/Schulden",
+   "tone": 0.5,
+   "score": 2.22
+  },
+  {
+   "id": "1k4yqlb",
+   "title": "Bitcoin slips below $44,000 as the dollar 'wrecking-ball' rally continues. China adds to bad news",
+   "url": "https://www.coindesk.com/markets/2026/12/15/bitcoin-slips-below-usd45-000-as-the-dollar-wrecking-ball-rally-continues-china-adds-to-bad-news",
+   "source": "CoinDesk",
+   "sources": [
+    "CoinDesk",
+    "Google News (DE)"
+   ],
+   "count": 2,
+   "date": 1797396300000,
+   "firstSeen": 1797314156606,
+   "topic": "KI/Chips/China",
+   "tone": 0.5,
+   "score": 2.183
   },
   {
    "id": "qiwp8",
@@ -159,7 +220,7 @@
    "firstSeen": 1797363521658,
    "topic": "Strategy/Treasuries",
    "tone": 0.5,
-   "score": 2.373
+   "score": 2.094
   },
   {
    "id": "138nyvt",
@@ -174,7 +235,7 @@
    "firstSeen": 1797377368795,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.306
+   "score": 2.035
   },
   {
    "id": "15tg3q7",
@@ -189,7 +250,22 @@
    "firstSeen": 1797356425015,
    "topic": "Regulierung",
    "tone": 0,
-   "score": 2.287
+   "score": 2.018
+  },
+  {
+   "id": "1b1ley7",
+   "title": "U.S. Treasury Yields Decline Following Mixed Wholesale Price Data",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOV3lGU1JPY1JHd3JVc2Q4dDM0RXJ1UUR5WmYxS0VkNWlJaVVscXpCUy1ZTXFQczJEZnBkTEhtUF9Yc2R4S3VaRWFocFhBcDI3ZE9OSTByVUl5TmcydVRKcXdGUUFIdU9fOXRPRUtDdlN3aEtIY3ctNjMyem1MWXhtSGFNUlRFVTdCc0JUeUhHU3VoSHA3c25MTjV1TXlJa0pwOE1tbjVvWjBDb3lYN2hiUEV6NUg?oc=5",
+   "source": "WSJ",
+   "sources": [
+    "WSJ"
+   ],
+   "count": 1,
+   "date": 1797378404000,
+   "firstSeen": 1797384290821,
+   "topic": "Makro/Schulden",
+   "tone": -0.5,
+   "score": 1.991
   },
   {
    "id": "19m11nz",
@@ -204,7 +280,7 @@
    "firstSeen": 1797384290821,
    "topic": "Makro/Schulden",
    "tone": -0.5,
-   "score": 2.222
+   "score": 1.961
   },
   {
    "id": "1lkwlw9",
@@ -220,7 +296,22 @@
    "firstSeen": 1797335675958,
    "topic": "Allgemein",
    "tone": -1,
-   "score": 2.19
+   "score": 1.933
+  },
+  {
+   "id": "rac1i",
+   "title": "OpenAI's GPT-6.3 Astra can reconstruct shredded documents using a single scan of the pieces. 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16798",
+   "source": "Watcher Guru (Telegram)",
+   "sources": [
+    "Watcher Guru (Telegram)"
+   ],
+   "count": 1,
+   "date": 1797372495000,
+   "firstSeen": 1797384290821,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 1.817
   },
   {
    "id": "1ktraxs",
@@ -235,7 +326,7 @@
    "firstSeen": 1797363521658,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.042
+   "score": 1.802
   },
   {
    "id": "n6xxid",
@@ -250,39 +341,7 @@
    "firstSeen": 1797369807206,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 1.952
-  },
-  {
-   "id": "1b1ley7",
-   "title": "U.S. Treasury Yields Decline Following Mixed Wholesale Price Data",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOV3lGU1JPY1JHd3JVc2Q4dDM0RXJ1UUR5WmYxS0VkNWlJaVVscXpCUy1ZTXFQczJEZnBkTEhtUF9Yc2R4S3VaRWFocFhBcDI3ZE9OSTByVUl5TmcydVRKcXdGUUFIdU9fOXRPRUtDdlN3aEtIY3ctNjMyem1MWXhtSGFNUlRFVTdCc0JUeUhHU3VoSHA3c25MTjV1TXlJa0pwOE1tbjVvWjBDb3lYN2hiUEV6NUg?oc=5",
-   "source": "WSJ",
-   "sources": [
-    "WSJ"
-   ],
-   "count": 1,
-   "date": 1797368940000,
-   "firstSeen": 1797384290821,
-   "topic": "Makro/Schulden",
-   "tone": -0.5,
-   "score": 1.949
-  },
-  {
-   "id": "hrtp81",
-   "title": "CertiK Puts 2026 Crypto Hack Losses at $9.62 Billion, Two-Thirds From the Binance Hack",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNc1QwQ1hBS0pMMlBGT2N3S1Nnd2k5dFZGdi1TTWgyaFlwd3VfVVlrblFMdmQ2d3pDeGxwMF9sZWdzT1hHZ0wwclgzXzRRaWhsa3Z5blFPa0ZHeWY0bmxmT0RhcndaZDBEbE1tWHNRUmpxaW0yZll0Y2wtTFQxYU5ndldkcU9sTzVxZFBjV3h4eXhFNWFjdmwwazFOQTZ0dUlkdzR0WjlZSjF5NWo2OU05MjVuTQ?oc=5",
-   "source": "unchainedcrypto.com",
-   "sources": [
-    "unchainedcrypto.com",
-    "CryptoPotato",
-    "Crypto News"
-   ],
-   "count": 3,
-   "date": 1797364200000,
-   "firstSeen": 1797356425015,
-   "topic": "Sicherheit/Hacks",
-   "tone": -0.5,
-   "score": 1.933
+   "score": 1.723
   },
   {
    "id": "wrnb9d",
@@ -298,7 +357,7 @@
    "firstSeen": 1797329539734,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.918
+   "score": 1.693
   },
   {
    "id": "a82ir1",
@@ -314,24 +373,23 @@
    "firstSeen": 1797299611396,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.911
+   "score": 1.687
   },
   {
-   "id": "1q29lix",
-   "title": "Strategy’s Michael Saylor Says ‘Bitcoin Is On Sale’",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOcmhTT2lUT0FBWFFVbS1maUZBM2hmNUlKaDFncDVKZUF4WkJBVFkteWtMb0dUZTFXMHZLQ0ZRejdPSlVISkFhTFpUVDg4bkduYjZwNjRUNl9vSVdaMllWY1Zxb0pDN2tZMzRmal9QVTZGQW9MRlBmbUtrdVY0M19SN3BieFJINHU4LVV6djlsVFA3Ti1nYUJMRVpIZlZyYnprT3JJ?oc=5",
-   "source": "Yahoo Finance",
+   "id": "ro6f2h",
+   "title": "Strategy’s Bitcoin floor price risks and what could trigger forced selling - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNmdaWGlyaHlXSUUwVGlvYkZ4QmJGTG9Va2tQVkdqOXlHS0N3OTZBUm9FR0NYYWJmOXVzX0w4cnM1eGVvWVRUdGZlWENyaGFZMjZ0Sko3Ui1YQzRRRnRmSHIwSGFrOHhMUDJ1NEtmdnRleDB6ZGVYMnVfRlFFRjNNMzRQNl9pN1ZmVmdOYkRXTExScGxWLUdHVGRGZ1lQZGoz?oc=5",
+   "source": "Google News (EN)",
    "sources": [
-    "Yahoo Finance",
-    "The Globe and Mail",
-    "Crypto News"
+    "Google News (EN)",
+    "Yahoo Finance"
    ],
-   "count": 3,
-   "date": 1797380231000,
-   "firstSeen": 1797349793701,
-   "topic": "Crash/Liquidationen",
+   "count": 2,
+   "date": 1797397500000,
+   "firstSeen": 1797404971904,
+   "topic": "Strategy/Treasuries",
    "tone": 0,
-   "score": 1.856
+   "score": 1.622
   },
   {
    "id": "qgaz1p",
@@ -346,7 +404,7 @@
    "firstSeen": 1797369807206,
    "topic": "Makro/Schulden",
    "tone": 0.5,
-   "score": 1.74
+   "score": 1.535
   },
   {
    "id": "gx0kve",
@@ -361,7 +419,22 @@
    "firstSeen": 1797356425015,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 1.707
+   "score": 1.507
+  },
+  {
+   "id": "1g3nkfm",
+   "title": "Euro-Staatsanleihen: Griechenland rentiert 15 Basispunkte unter Italien, Portugal nur 44 über dem Bund – wer ist vor der EZB-Entscheidung der Musterschüler?",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQcTZNVDduM1hEcHhFaGJvc1pnWTYyOTA2M1NFRTVmbWtPbDFTT05DYXRvQTYwLU5ralZNb1ZHaGpuYkpDLUNFc0s4X0RDMmEtR3FFUzlvMmt5ZGxVX092N2tjc280V2ZPZkhxajllYWdvaVotbWZERFZXaGhLS0c0NmI1VmNqamNjS3hBLWJtZnh5cG5UamQ2aXNxSXBaZlpyMmRDQjFBRnFpLW8yTVNz?oc=5",
+   "source": "AktienCheck.de",
+   "sources": [
+    "AktienCheck.de"
+   ],
+   "count": 1,
+   "date": 1797398140000,
+   "firstSeen": 1797404971904,
+   "topic": "Notenbanken/Zinsen",
+   "tone": 0,
+   "score": 1.44
   },
   {
    "id": "8dvpga",
@@ -376,97 +449,23 @@
    "firstSeen": 1797377368795,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 1.608
-  },
-  {
-   "id": "px53d6",
-   "title": "The AI Spending Spree Is Biting Back",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0wOVNJWnpBSGdGZk9jQ1ZwUHlzRkRaSHFFZnJnRkJEcHJmTGJSc0dmclBVVi1MQTIwZFhBZ1lTcVIzWVNWN2VUbFFoMEhQb3pzQ3ktc2ZlREx0S2FlUW5GOEl3QVFBVjZ4SFktVFcySnptSVJ6bzJJSDR4QmtlZw?oc=5",
-   "source": "WSJ",
-   "sources": [
-    "WSJ"
-   ],
-   "count": 1,
-   "date": 1797354000000,
-   "firstSeen": 1797356425015,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 1.548
-  },
-  {
-   "id": "4761uy",
-   "title": "Ein Wal setzt erneut auf einen Bitcoin-Long im Wert von 68 Millionen USD, trotz 34 Millionen USD Verlust - Yahoo! Finanzen Deutschland",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUUFvSzQxSC1rNTkyUzFEM1FvZUFNcFJXSF9nRGZKa1BPUkFmSnNpOTdxZjNaQXpCRnk2dWtCWDJ3RjdESmlDcE5Dcm40OEFaZjhOSWZTblRUVDNNa1NPdFd0UVhBcTVOeE5NN2cxMjlHeTFITjIxa3VmRzE2LUlKQmlfb1RnLXpwQUVCVnVR?oc=5",
-   "source": "Google News (DE)",
-   "sources": [
-    "Google News (DE)"
-   ],
-   "count": 1,
-   "date": 1797389100000,
-   "firstSeen": 1797389559215,
-   "topic": "ETF/Flüsse",
-   "tone": 0,
    "score": 1.419
   },
   {
-   "id": "swjpv8",
-   "title": "Opinion | Bitcoin’s plunge shows why the ‘digital Fort Knox’ was always absurd - The Washington Post",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRlB6Vy02VzFrcmUzcHpTcFhaU2l3MVFCSENCUkVRblZCX0RGeURMOFZZcDFBeHh1T042bEluYXFhV0VDSlQxdjV3TjR5S25XVjFPU3lKMG9nXzdDWGVWYXZzVTktQkJ1al9Xb1hERGJJSTVSX0lDMUY2Wkk2cGlHbzZPQ1hyX1NPcHFMQlNkTTJhZGVXZUN5ZFNTZjFCMG1qdUlhcU9QWU56Z25CRmFOQ0RESlR2TmM5V2c?oc=5",
-   "source": "Google News (EN)",
+   "id": "1ugvpzn",
+   "title": "Boom or bust? Oracle is the canary in the AI coal mine",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeTRsMC16NWFhTGZtS19lWVhOOUhqcHJFT29weDBnbzFkUHB0dlp4RnF6ZXNtelJDT28xWkl5Y3NfNzQzYzNsWFVjNGxadFN6OUdQRlBibk9TZmxhbGRaTjdwTlA2RGlpT0VPVEFnT241YkhFQVlEYU41aG1SVG9qWFVkRGRkNzhhamY4YzhpcFY3YmJtTV9GdTlTZVdpdUxjcVpUWGIzSEZjbWJGQTBZenBSWXI?oc=5",
+   "source": "The Age",
    "sources": [
-    "Google News (EN)"
+    "The Age",
+    "شبكة تواصل الإخبارية"
    ],
-   "count": 1,
-   "date": 1797392549000,
-   "firstSeen": 1797369807206,
-   "topic": "Crash/Liquidationen",
-   "tone": -0.5,
-   "score": 1.403
-  },
-  {
-   "id": "bcraan",
-   "title": "UK's second-largest supermarket chain Sainsbury confirms a cyberattack on its food-to-order website.",
-   "url": "https://t.me/WatcherGuru/16786",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1797347074000,
-   "firstSeen": 1797349793701,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 1.391
-  },
-  {
-   "id": "vc4gir",
-   "title": "Australians Are Second-Heaviest Claude Users In The World, As Anthropic Warns AI Could Erode Young Minds",
-   "url": "https://www.zerohedge.com/ai/australians-are-second-heaviest-claude-users-world-anthropic-warns-ai-could-erode-young-minds",
-   "source": "ZeroHedge",
-   "sources": [
-    "ZeroHedge"
-   ],
-   "count": 1,
-   "date": 1797388800000,
-   "firstSeen": 1797396873782,
-   "topic": "KI/Chips/China",
-   "tone": -0.5,
-   "score": 1.377
-  },
-  {
-   "id": "87ryd7",
-   "title": "Dow, S&P 500, Nasdaq: Wall Street erholt sich nach positiven KI-Zahlen",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQRlJoUVZiTEdHTlJBdEplMUN0djIyTVh6R1h3ZGl4STBPSzhxLTE4N25NZUN3VHVrZHRwdXhsajRtMzU4bndsSnVOaFAzMFVHNGtQVmNaX0xMNXlrZEMyNlpQWS1PYUpLdE55cG5TZFZJZ05uLTJ4OFhBanVHRGdZMDBydlJLQS1nbTFmUjB5VnpWU0xKYnBlZnJ5R2VvamxjRHJWNGMyQ0U4eHZZVG5JMXpfQUpUQTN6TG9YMjVZWlZ5UDVqdFFDajFVcjMyLVJia2JDZVBPekQ?oc=5",
-   "source": "Handelsblatt",
-   "sources": [
-    "Handelsblatt"
-   ],
-   "count": 1,
-   "date": 1797345646000,
-   "firstSeen": 1797356425015,
+   "count": 2,
+   "date": 1797397155000,
+   "firstSeen": 1797389559215,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.361
+   "score": 1.383
   }
  ],
  "aiHistory": [
@@ -525,23 +524,23 @@
    "media": "Etablierte Medien wie Bloomberg, WSJ und CNBC erzählen von Kapitulation, dünner Liquidität und der Fed als Auslöser, Bloomberg zitiert Scaramucci mit möglichen Tiefs bei niedrigen 30.000 USD. Alternative Quellen setzen andere Schwerpunkte: Blocktrainer behandelt die Quantenfrage mit konkreten Upgrade-Vorschlägen und Regulierung wie dem HOLD Act, Wolf Street betont Inflation und Geldentwertung, ZeroHedge zitiert den KI-Ausverkauf als Chance. Der Ton ist bei beiden ähnlich verhalten (49 gegenüber 53)."
   }
  ],
- "score": 49.1,
+ "score": 37.6,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
    "positive": 6,
-   "negative": 15,
-   "neutral": 45
+   "negative": 16,
+   "neutral": 43
   },
   "forum": {
    "positive": 0,
    "negative": 0,
-   "neutral": 7
+   "neutral": 8
   }
  },
  "stocktwits": {
-  "bull": 10,
-  "bear": 7,
+  "bull": 3,
+  "bear": 17,
   "total": 30
  },
  "headlines": [
@@ -573,6 +572,15 @@
    "comments": 0
   },
   {
+   "title": "Discord is ditching Electron for a new Rust-based client",
+   "url": "https://news.ycombinator.com/item?id=50915604",
+   "source": "Hacker News",
+   "kind": "forum",
+   "tone": 0,
+   "score": 3,
+   "comments": 0
+  },
+  {
    "title": "Is Bitcoin Going to Zero?",
    "url": "https://news.ycombinator.com/item?id=50898562",
    "source": "Hacker News",
@@ -589,6 +597,15 @@
    "tone": 0,
    "score": 2,
    "comments": 0
+  },
+  {
+   "title": "🇨🇳 Bank of America warns of potential recession in China. 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16805",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": -1,
+   "score": null,
+   "comments": null
   },
   {
    "title": "🇨🇦 Canada urges citizens to prepare for potential digital disruptions to banking, internet, phone and utility services. The Canadian federal government published a preparedness checklist advising households to keep emergency cash, maintain printed copies of important documents and establish backup communication plans. The guidance is precautionary and does not indicate an imminent disruption. 🔴Source: WG News Terminal",
@@ -744,8 +761,62 @@
    "comments": 0
   },
   {
+   "title": "Bitcoin minus 37 %, Deutsche Börse plus 44 %: Warum ich lieber die Börse besitze als die Coins - Aktienwelt360",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZ2x0V0w5SXZqVXlVMURsRXpNaTBVOGxLX3ZWSThqOGdTRFluNHlDNldQWXRjS3VRNm5GQlZBMzMyMUF2c3RBVjQwTFdXSGZDWkhDNEF3T1AtejliUHlZeXlnSTVrbGp4WkYwLUtWQ0hoTnJiRW9sbW9ZX0FSTG9wU3VzdERMb2ZDQWJCdlp4ZUZTWDF0b1BQVFVrczZxOW9DNEhOUTI4UlFxMnpBNzlLR3VLT1M5YmtVNnhkaUUtLVY2MHhKQ193Yko0Zw?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Untergang oder Jahrhundertchance? Die neue Rechnung hinter der Bitcoin-Wette - WELT",
    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQWE5QYmFpSU1RTmh4ZEphTHdTWHlNcTdseEZEU2RDR3B5ei05QkE1ZE00ZGUtSklVRDMxOVNYcE9yaWl0R3lsbzljWVg3UGZlLUxQVVJDQUQ3anFJN1YxOVZpRkpUUXJ6RmNkX19WNnhVTm5vM1ZkaEF5c1E0OVVkMlA0ajg0aUQ1MXlCOW9fZ2ZRNjZZM25NNWI4bXY3NnY1WWd1T0hocl9jWVFWTjljSkJCS3JyZ1UwNzgtX3kwQTEzUFlEOWNxWUp0MU9SRkRaMUZlUA?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin’s 50% Rout in 2026 Deals Blow to Its Hedging Credentials - Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQS0VmY29YYUZmYWdRTHQ5UkZlcFEzRXktZUFlYnQzWTFGS2tsdkpENG80dGdVcUlNdUVnTGw1Nm5CcnBQZ0Fxck9hU2tJcXU1ZmRLOUw4anZjOGUtUVRMTUdvaWRPeWxtTXEzMTJoTkUyNHNYemQtSGtPU3U5bkpjaWFoSWVaM1FWaGxvNHFXNWJ4NE1PX3g2RUN4U3hCZGNlenZZdV9rM2paVS1VYWU2TGFDYTM?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Ist Bitcoin tot? Was für und was gegen die Warnung des Economist spricht - Finanzen.net",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQWmNJM1JLZHZUZ0Z0cm5zcU9HbEZlOFcxTjNITG93bmJ1dDl3U3ZjVUJrYTFycG82c3Q4NGhmOFVkWVE5cEw5SnRXTU9od1NrYURBQndOeFZsMHNITHpzZFRjWWtieFJEQkh4REFXQ1BoQmpxaFpwZlNhUnUzR3JHeXM2cXNhcmN4WnFXcDl6TW1LMHpxTi1SdVRjakZrLUlmMGlkR3lObGZad2Q2bmxWU1RKTWdJbXJkdGFwaUp1SWNBY3NJRHJIakJScm9DRkJnQy01M05aVmhlUm1F?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": -0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Strategy’s Bitcoin floor price risks and what could trigger forced selling - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNmdaWGlyaHlXSUUwVGlvYkZ4QmJGTG9Va2tQVkdqOXlHS0N3OTZBUm9FR0NYYWJmOXVzX0w4cnM1eGVvWVRUdGZlWENyaGFZMjZ0Sko3Ui1YQzRRRnRmSHIwSGFrOHhMUDJ1NEtmdnRleDB6ZGVYMnVfRlFFRjNNMzRQNl9pN1ZmVmdOYkRXTExScGxWLUdHVGRGZ1lQZGoz?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bloomberg: Einige langjährige Bitcoin-Anleger ziehen sich zurück - Yahoo! Finanzen Deutschland",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcWgtbjhHMl9OSjgwajQ0aEVOT1VTNThMZHBVZl9MUlNQTENCRzV2X2M2TGtHeFNPWjlrTEtJNGlvTy1rQzdGQnhTejBhZW94dTFudC1ISnQ0UjAxZnBMcV95Y0pwTzJLQ3RuMHJtVzVPWlZnb3BLQ0xsXzMxcnozeFllM1R0cE9WV05LWkQtZTNxakRyRnFlWUdHMTk1WUNuLXVhYWh3Y3Q?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin unter 46'000 Dollar: Hängt Krypto am Tropf der KI-Aktien? | News | Aktuell - investrends.ch",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdGRDdTlfZDgtOVYyb2pITGtJN0Iwcjg2aXB6TjU2Z1dyNnlCQUxVWjlUdHhHcFVsLXZqWGhMLW5oUVpkbDlFYTB4WUlheF9ULTVHR1hPVHpwSGFwM1VxTmIxYlF0MGtEYVhjdEZIQ21UamRFVUdTVUZYNHh3alEwY2h2UTlRSW5Dc0s0Zm9Mcjd5UVAwdll3VXVReWJXdDFl?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -780,44 +851,8 @@
    "comments": null
   },
   {
-   "title": "Ein Wal setzt erneut auf einen Bitcoin-Long im Wert von 68 Millionen USD, trotz 34 Millionen USD Verlust - Yahoo! Finanzen Deutschland",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUUFvSzQxSC1rNTkyUzFEM1FvZUFNcFJXSF9nRGZKa1BPUkFmSnNpOTdxZjNaQXpCRnk2dWtCWDJ3RjdESmlDcE5Dcm40OEFaZjhOSWZTblRUVDNNa1NPdFd0UVhBcTVOeE5NN2cxMjlHeTFITjIxa3VmRzE2LUlKQmlfb1RnLXpwQUVCVnVR?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Ist Bitcoin diesmal wirklich tot? Was für und was gegen den Abgesang spricht - Finanzen.net",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQWmNJM1JLZHZUZ0Z0cm5zcU9HbEZlOFcxTjNITG93bmJ1dDl3U3ZjVUJrYTFycG82c3Q4NGhmOFVkWVE5cEw5SnRXTU9od1NrYURBQndOeFZsMHNITHpzZFRjWWtieFJEQkh4REFXQ1BoQmpxaFpwZlNhUnUzR3JHeXM2cXNhcmN4WnFXcDl6TW1LMHpxTi1SdVRjakZrLUlmMGlkR3lObGZad2Q2bmxWU1RKTWdJbXJkdGFwaUp1SWNBY3NJRHJIakJScm9DRkJnQy01M05aVmhlUm1F?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Dayton feature to Bitcoin King - U.S. Trotting News",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1rU2xpMzNsZWJmN2ExRU5RazRxV0xiQWdpTzlXdXFUN3lQemIzUzBRd2I0Ml9PV0VsN2doVGc5aFFER0V4Nm5iX0N3THkwbVYzRGd0X1FrTVNlWXh3OUl6d0Izd0R3QjZ2U3c?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Steuerfrei nach einem Jahr? Warum die Haltefrist vorerst bleibt - BTC-ECHO",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNanNNTnEyUHoxTXF1Y2t5eW5tQjJ4Vkw3d204Z1RJZHhVMUVJWjQ0NE1tZTVCNTVLY3NQV1JkYy1Fc3dCTGRzTlVBU2pfMzFUYzlwNUZOWjUwa1o0T29zLWtOaTlRekxYTFFzbjd2ckJDN3BjYU5IRkJRUEtxeVFvQV9RWEpFRkN2VE05blBVTW52OFZPd2Z6RjUteXkteDd1TGxTX3ZYU3FfT1lTM0hhTmdB?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin-ETFs verzeichnen trotz 65%-Kursschwäche weiterhin 50 Milliarden USD Nettozuflüsse - Yahoo! Finanzen Deutschland",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQb3k4MTUzWWZOMGh1VDVockZGU28za2F4SWcwdDE5MFVRTk84bmJpUFlnNklZMHJQMnhfczBHeE8wS0kyckg4Zm0zRVhETU1PUDVPZDJ3NkRuS2p3UUFKLTJabzZ5ejJENnpXcVl3NGpGMEtoRk9Qc3NtRmlDcnhseGExUlVLMV9iNXMzeExBOHNwWGc?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -868,49 +903,13 @@
    "tone": 0,
    "score": null,
    "comments": null
-  },
-  {
-   "title": "Bitcoin Price Battles to Hold $45K as Bulls Suffer $349 Million Liquidation Blow - Bitcoin News",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcVo2Zjh0YnJwY2NBS0pmQUs0R2ZmbWFON0ZsS2xqRXdQRktDR09OSXYyVkNxMnNLd19zVGNtWnhocmVwd1B6OTVkVFlJNFNXanVvNlY1YnpMZ0VpUlVPZTQ5RnFaOE9pS01JbkNOc3FDNEdfbEt1QUludDV1bWpjOFRhYVRFNzgyR2tjZjQzME8tc0ZNV1RZaE14VElROEgtNVNWZEFEMVpQTW9LYjBvMlBuZw?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin dormant for 15 years moves at record pace: Galaxy",
-   "url": "https://cointelegraph.com/news/record-23100-btc-dormant-15-years-moves-galaxy?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Crypto Prices Today, Dec. 15: Bitcoin Slides Toward $45,000 as Sticky Inflation Fuels Rate Hike Fears and a Stronger Dollar - Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPLThaaHhDUDZaLVIwX1BlWmdwNDdwMUJmZVJGSmk1Umx5SzBEQVhKNk83OUtDYzZENVBVNG13ckl3SE4wYnJ6ZERNZW9fS2FBNEk3cFlrMHBrU0VqWVZRUTlvV0tHeFh2UUhabDIxZkkzQTdNOFhsZXF2NzRLbXVUOEFpbDlqZW9BTXA0bjhUS29iUllSUkRaNXVqQU0xeXZjeU5pN002WXE0WGhHdlF5TzJZSHl6ZWVJYkN3?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin Falls Back Below $45,000 as Risk Appetite Falters - Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQU8yVFNJUVpkeWRlZmhsWDNMZ2toUm5ITi1takt4SDMtZjQ2X0U5c29FUzNiQ2RPU29lOVJibWhicklGaEp2WHJLT0pUbzY4S1dXR1pjY1NUU1lvR0VqZExQZHk3OTBUbFJMZTF0Z0xTcXlRUTB3UUd4bEpGTUpzcjE5ak1iVnVwSENMNnhTcGtiNFlpVHZCTDNmYW1LeERGeVdSOVBuc3lxSHZaTmo1V053?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -1,
-   "score": null,
-   "comments": null
   }
  ],
  "sources": [
   {
    "name": "Akkumulations-Meldungen",
    "ok": true,
-   "count": "4 Quellen, 0 Kauf, 1 Verkauf",
+   "count": "8 Quellen, 2 Kauf, 1 Verkauf",
    "error": null
   },
   {
@@ -958,13 +957,13 @@
   {
    "name": "Angst-Thema: Hack/Börsenpleite",
    "ok": true,
-   "count": "38 Quellen, 39/100, ok",
+   "count": "36 Quellen, 38/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Kryptografie/Quantenrechner",
    "ok": true,
-   "count": "30 Quellen, 25/100, ok",
+   "count": "36 Quellen, 40/100, ok",
    "error": null
   },
   {
@@ -982,13 +981,13 @@
   {
    "name": "Angst-Thema: Verbot/harte Regulierung",
    "ok": true,
-   "count": "8 Quellen, 7/100, ok",
+   "count": "6 Quellen, 5/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Zwangsverkäufe großer Halter",
    "ok": true,
-   "count": "0 Quellen, 0/100, ok",
+   "count": "1 Quellen, 1/100, ok",
    "error": null
   },
   {
@@ -1006,19 +1005,19 @@
   {
    "name": "Cointelegraph",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": null
   },
   {
    "name": "Decrypt",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": null
   },
   {
    "name": "Etablierte Medien (DE)",
    "ok": true,
-   "count": 9,
+   "count": 10,
    "error": null
   },
   {
@@ -1042,7 +1041,7 @@
   {
    "name": "Hacker News",
    "ok": true,
-   "count": 7,
+   "count": 8,
    "error": null
   },
   {
@@ -1060,7 +1059,7 @@
   {
    "name": "Watcher Guru (Telegram)",
    "ok": true,
-   "count": 15,
+   "count": 16,
    "error": null
   }
  ],
@@ -1071,7 +1070,7 @@
      "title": "Asian Stocks Set to Drop as Fed Hike Bets Firm: Markets Wrap",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcnNRWUg2aEx6OU5RRFdCR0RISDl1bU5RS3hETzRWUkYxUmlXdjczWVVPWU5CX1UwdFpiYzRJZWdrQm1CY1gtZUxOclh0cVVIbnpGNFZEV0NWdHd4UWVHZ3dRcmZ3LWVScDJRSjE3TXVoQzFwdmEtdVY5ZEg3RjRneHZ5NC1EaGhuYW1CTzB2RFRvalJU?oc=5",
      "source": "Bloomberg",
-     "date": 1797387840000,
+     "date": 1797397920000,
      "tone": -0.5
     },
     {
@@ -1152,6 +1151,13 @@
      "tone": 0
     },
     {
+     "title": "Australia Axes Crypto ATM Provider’s Registration Amid Crackdown",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNX3Bzb3dpNTNpUXBaOHlsbUpmLVhNMkh6b1d6UnFmTUk4RmVxTVExV0xLOGp1aG1aT0lKemRBekl3alRvNTFLZTJoRFdpS2U1bWJidmR5bV85TVFFZzFUYUZDa1c5dnBpMXVMdEFYSmZvNndMVTQ2VjNEUnEteUptU3hvT0RGdjRtOVA0SDVKWUtQSF9kQTlvOW8tdEc0c1hpcUV5SE5VZUVQcWVnbkdFaE9VbW1yUQ?oc=5",
+     "source": "Bloomberg",
+     "date": 1797298140000,
+     "tone": 0
+    },
+    {
      "title": "US Futures Rise After Oracle Beat, Bitcoin Falls: Markets Wrap",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOOEVNcDZxRU5hQnFRMHBiWUI4Q0poQThjNW45UVV2UWJGX2hNTnNSQXpXMHFyT3Q4bHBVRndWTHJnTDhPNkVSazlXQXJrYmVYeWlpeTVGNTU1WWhEaXB5SUVLMk5HMnh3SjlkMkxaNmttM09KSlVNd1BCNzBPdmVxYVBzRzRUTEhITWRiRGpmVnFjWkRT?oc=5",
      "source": "Bloomberg",
@@ -1201,13 +1207,6 @@
      "tone": 0
     },
     {
-     "title": "Crypto Hacks Hit Record Near $9 Billion in AI Threat, TRM Says",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMXF6YTVFSVBDMzdJYVpDUGRzQmlxN0F6MEo4U0UwWGk2ZndOVWpGQ25QNGZhSGhoekV0ZVZOR2dvVkJZdFVSTHRwODRWTEpLNXRraUJFT3BNd0o2Q2RfZVMyaVMyS3VrN19LSkJfQUtrSnJxaWtVRTRIY0l0cUpEQk9uQWFBdU9uMnRRdF9ZVGFkMm1hMzUzZVQxdWRQT0hvOEpuOU54TlZlWS0xV1FIbA?oc=5",
-     "source": "Bloomberg",
-     "date": 1797256800000,
-     "tone": 0.5
-    },
-    {
      "title": "Mapping the Market: Bitcoin on the verge of bigger losses",
      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOanpxRUFLUHBMZjhTWWZjYmtfbUloRUhqQWIwWXhqYXVPTTJTeG5UeDUxNUhVdEt3YVY5WkVfSy02Wks1Ni1OZUp2bzA4SVVFQlRGQW5oUEo1TmZuMmtSZXNNekxRRWlWV21VWUUyWXRsU3dxWjREaXdzbEJXTDZxemZaaw?oc=5",
      "source": "Reuters",
@@ -1218,7 +1217,7 @@
      "title": "Xi Arrives for G20 as US Shrugs Off China’s Chip Threats",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRlZlamNfZ2l2clFHWEhrQXg2NDI0SHBudFhZbHE3TW5DWFl3MDN5U1d2QUxJek1HeGEwU0lpQldjYnlUc1VBMXp1enhYQlc1b0ZBWW1YUEYybU4zY2luNGNGaVRkRXpXYmM1VXlpMlhSQ3ZNWF9TdjZZVEZKSm9BbkdLazJZalVTdVJmeFltTFcxY1pqSjNsOUhJZVJPR1ZjVTdITU5mUFFpdElHOXV3?oc=5",
      "source": "Bloomberg",
-     "date": 1797240975000,
+     "date": 1797197664000,
      "tone": 0
     },
     {
@@ -1229,6 +1228,13 @@
      "tone": 0
     },
     {
+     "title": "Warum sich Anleihe-ETF nun für Sparer lohnen können",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSEM4N2JsRWFMM3ZUbXVOMHJoR1hoTDRyX3dGZWk0NlFvYWFES1NLUTVSZEt1ampIR3IxT21oNDgwZHJkSWdaUmFWamZhUUYtTTlLblRTTE92UV9QenRXalI4R05xV2Y2OWpsYUQ5U1FzMEVGcGgycGRyNWRDOWRrRGo2R0dnbjl5SGt0OS1TUk9PNWlZSkpDWVpfTG1sellkcGRWTVdUMERZdHk5QWtJ?oc=5",
+     "source": "FAZ",
+     "date": 1797168588000,
+     "tone": 0
+    },
+    {
      "title": "Devisenmarkt: Anhaltende Dollar-Rally löst Sorgen unter Marktexperten aus",
      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOODlwTHR2YTd6RzcwaUpXLTlKNERYekJScmhNRFFVUFVrcUs1Z0x5bm1xalpGNDhWS3R1Mnd6UnFQLVl0QXd0OU1LLWJRb0M3QWtsQzhqeG43cGlSakJ1QVJ4eUF2cG5aTjNEYTd2dGxxQ1BfeW42dENQaGR2RXc3cHprblVVSjhzQjYyX0wzN2VYMFUxaW5CTV9mSzRGeWpkelQwWlNPeHhKa0drNW96ckRrVFROM21XUm1CVHRjdHA4QkdtdTJ4Wjl2Q1JYa0ZjeGNNRi1KYnR3T2NlQWJjRHZfZklHNDA?oc=5",
      "source": "Handelsblatt",
@@ -1236,19 +1242,26 @@
      "tone": 0.5
     }
    ],
-   "positive": 3,
+   "positive": 2,
    "negative": 3,
-   "neutral": 18,
-   "score": 49,
+   "neutral": 20,
+   "score": 48,
    "topics": [
-    "KI/Tech",
     "Liquidität/Banken",
+    "KI/Tech",
     "Notenbanken/Zinsen",
-    "Gold/Sachwerte"
+    "ETF/Institutionelle"
    ]
   },
   "alternative": {
    "items": [
+    {
+     "title": "Satellite Images Expose China's Desert Drone Lab, Home Of The 'Monster Of Malan'",
+     "url": "https://www.zerohedge.com/technology/satellite-images-expose-chinas-desert-drone-lab-home-monster-malan",
+     "source": "ZeroHedge",
+     "date": 1797393600000,
+     "tone": 0
+    },
     {
      "title": "Australians Are Second-Heaviest Claude Users In The World, As Anthropic Warns AI Could Erode Young Minds",
      "url": "https://www.zerohedge.com/ai/australians-are-second-heaviest-claude-users-world-anthropic-warns-ai-could-erode-young-minds",
@@ -1261,13 +1274,6 @@
      "url": "https://www.zerohedge.com/ai/after-sacks-unloads-anthropic-even-washington-post-defending-open-source-ai",
      "source": "ZeroHedge",
      "date": 1797376800000,
-     "tone": 0
-    },
-    {
-     "title": "Gun-Smugglers Allegedly Hid A Belt-Fed Rifle Under A Christmas Tree, Trooper Found It",
-     "url": "https://www.zerohedge.com/political/gun-smugglers-allegedly-hid-belt-fed-rifle-under-christmas-tree-trooper-found-it",
-     "source": "ZeroHedge",
-     "date": 1797365100000,
      "tone": 0
     },
     {
@@ -1397,6 +1403,13 @@
  },
  "breaking": [
   {
+   "title": "🇨🇳 Bank of America warns of potential recession in China. 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16805",
+   "date": 1797401181000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": -1
+  },
+  {
    "title": "🇨🇦 Canada urges citizens to prepare for potential digital disruptions to banking, internet, phone and utility services. The Canadian federal government published a preparedness checklist advising households to keep emergency cash, maintain printed copies of important documents and establish backup communication plans. The guidance is precautionary and does not indicate an imminent disruption. 🔴Source: WG News Terminal",
    "url": "https://t.me/WatcherGuru/16804",
    "date": 1797391419000,
@@ -1491,13 +1504,6 @@
    "title": "UK's second-largest supermarket chain Sainsbury confirms a cyberattack on its food-to-order website.",
    "url": "https://t.me/WatcherGuru/16786",
    "date": 1797347074000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": 0
-  },
-  {
-   "title": "🇺🇸 JPMorgan CEO Jamie Dimon and Microsoft President Brad Smith warn AI cyberattacks could disrupt critical infrastructure, including banks and tech companies. 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16784",
-   "date": 1797345599000,
    "source": "Watcher Guru (Telegram)",
    "tone": 0
   }
