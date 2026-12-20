@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T01:06:02.748Z",
+ "updated": "2026-12-20T02:51:49.150Z",
  "top": [
   {
    "id": "1hejcsj",
@@ -13,15 +13,15 @@
     "Yahoo Finance",
     "24/7 Wall St.",
     "Webull",
-    "NiftyTrader",
-    "TipRanks"
+    "TipRanks",
+    "NiftyTrader"
    ],
    "count": 8,
    "date": 1797704105000,
    "firstSeen": 1797349793701,
    "topic": "Crash/Liquidationen",
    "tone": 0,
-   "score": 9.535
+   "score": 8.645
   },
   {
    "id": "14gz83f",
@@ -36,7 +36,7 @@
    "firstSeen": 1797439986439,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 3.733
+   "score": 3.385
   },
   {
    "id": "1uwl0el",
@@ -51,7 +51,7 @@
    "firstSeen": 1797439986439,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 3.645
+   "score": 3.305
   },
   {
    "id": "1vakwla",
@@ -66,7 +66,7 @@
    "firstSeen": 1797439986439,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 3.429
+   "score": 3.109
   },
   {
    "id": "2lnc64",
@@ -84,7 +84,7 @@
    "firstSeen": 1797684980552,
    "topic": "Crash/Liquidationen",
    "tone": 1,
-   "score": 3.371
+   "score": 3.056
   },
   {
    "id": "1rce4aq",
@@ -99,7 +99,7 @@
    "firstSeen": 1797706271200,
    "topic": "Sicherheit/Hacks",
    "tone": -0.5,
-   "score": 2.853
+   "score": 2.587
   },
   {
    "id": "vj7q7g",
@@ -114,7 +114,22 @@
    "firstSeen": 1797713073525,
    "topic": "Regulierung",
    "tone": -0.5,
-   "score": 2.445
+   "score": 2.217
+  },
+  {
+   "id": "qgaz1p",
+   "title": "Gold Futures Gain as Yields, U.S. Dollar Slip",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTjVDMmtzbmRZLVJPWThGRDNoYkJ6UlNzZlJ4aGRXTnc4aXNTLUI5bW1SQWZETzF3RXQxQ3N2YzB6eTVwYmRpR0UwN00xeENEX0k0a1pWZE9XaG1kUXRvQXY5RW9sdGtnSkwtTXQ5bFZxMUdhUWVMRFhSZTJmRG5IQWhUaHd1YnRJSmJpZnJTV2F0bTZwc01HTThMSU1xWUE?oc=5",
+   "source": "WSJ",
+   "sources": [
+    "WSJ"
+   ],
+   "count": 1,
+   "date": 1797710856000,
+   "firstSeen": 1797369807206,
+   "topic": "Makro/Schulden",
+   "tone": 0.5,
+   "score": 2.063
   },
   {
    "id": "1lesosd",
@@ -129,7 +144,7 @@
    "firstSeen": 1797706271200,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 2.222
+   "score": 2.014
   },
   {
    "id": "173n263",
@@ -144,7 +159,7 @@
    "firstSeen": 1797706271200,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.905
+   "score": 1.727
   },
   {
    "id": "vgs13m",
@@ -160,7 +175,7 @@
    "firstSeen": 1797620274724,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.825
+   "score": 1.655
   },
   {
    "id": "1rr5lvw",
@@ -175,7 +190,37 @@
    "firstSeen": 1797642456987,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.815
+   "score": 1.646
+  },
+  {
+   "id": "16lvcl6",
+   "title": "China Parades Its Shark-Nosed Reaper Rival, Days Before The US Restarts The Reaper Line",
+   "url": "https://www.zerohedge.com/geopolitical/china-parades-its-shark-nosed-reaper-rival-days-us-restarts-reaper-line",
+   "source": "ZeroHedge",
+   "sources": [
+    "ZeroHedge"
+   ],
+   "count": 1,
+   "date": 1797733800000,
+   "firstSeen": 1797735109136,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 1.529
+  },
+  {
+   "id": "4vvl9w",
+   "title": "Calamos Bitcoin Structured Alt Protection ETF - July (CBOY) ETF Price and Holdings - Business Insider",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdjNIbS1PVDVjYVdoYTg4MU93LVNVVklGOUFFWnl1SWdtd3RsRUNIRUpIZWVDeWpfdlVsLWZKN29HaXYyREV4MVlGQ3lmcTBPWEdTT0Vla0RmQXFFTl93eVZZbFo2RVBXUDZCTVhZeGllSGtOLVFjNzFQOGVJUHNwQlRDdkR4S1RxWE9XYk1EbWhYd3hYbU00cWtJQ05EYndHRk9mZURmMWZRZDlE?oc=5",
+   "source": "Google News (EN)",
+   "sources": [
+    "Google News (EN)"
+   ],
+   "count": 1,
+   "date": 1797728663000,
+   "firstSeen": 1797735109136,
+   "topic": "ETF/Flüsse",
+   "tone": 0,
+   "score": 1.448
   },
   {
    "id": "gl9rup",
@@ -190,7 +235,7 @@
    "firstSeen": 1797698822264,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 1.544
+   "score": 1.4
   },
   {
    "id": "nhjdml",
@@ -206,7 +251,22 @@
    "firstSeen": 1797713073525,
    "topic": "Crash/Liquidationen",
    "tone": 0.5,
-   "score": 1.516
+   "score": 1.374
+  },
+  {
+   "id": "1erlrvr",
+   "title": "Valar Atomics Wants 456 Nuclear Reactors In The Utah Desert To Power A 9.6 GW AI Campus",
+   "url": "https://www.zerohedge.com/energy/valar-atomics-wants-456-nuclear-reactors-utah-desert-power-96-gw-ai-campus",
+   "source": "ZeroHedge",
+   "sources": [
+    "ZeroHedge"
+   ],
+   "count": 1,
+   "date": 1797725209000,
+   "firstSeen": 1797698822264,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 1.339
   },
   {
    "id": "1i1zf6i",
@@ -221,7 +281,22 @@
    "firstSeen": 1797728762724,
    "topic": "Makro/Schulden",
    "tone": 0.5,
-   "score": 1.467
+   "score": 1.33
+  },
+  {
+   "id": "1qhwy2e",
+   "title": "Jake Paul Reveals Why He Dumped All His Bitcoin at $82,000 Before the Crypto Crash: ‘Rumors Are More True Than the Truth’ - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWUlKTUdjdVNuY0JDcjhyVjB2U3JqZm1CekN3NlJJcXNmcHFBZFF5OXExWTJKZS1ybklPZWlheEdkbjEyR1dqd0NEelA2dXZBODZ1bnRESkdhLWhIclRYQU9HR09YbmRZRjcyWVdMajdrZVd4M1V4SVhtY0E4ZUlyNmgtalZDb0lFM2hPZWI4TnYzWlZ4ZFcxVA?oc=5",
+   "source": "Google News (EN)",
+   "sources": [
+    "Google News (EN)"
+   ],
+   "count": 1,
+   "date": 1797726600000,
+   "firstSeen": 1797735109136,
+   "topic": "Crash/Liquidationen",
+   "tone": -0.5,
+   "score": 1.315
   },
   {
    "id": "12j89dk",
@@ -236,22 +311,7 @@
    "firstSeen": 1797713073525,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 1.424
-  },
-  {
-   "id": "1v9gbxq",
-   "title": "McGlone Doubles Down on $10K Bitcoin Crash Call for 2027 - Bitcoin News",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNzBQMjJla1g4ZktRc1k0S2t1SEF6ZVl3eEFCaVV0dnZnZXJLdUhxNFJOdldtcEdocGpjWmQzdUlQNzFwY255S1dicnV2RDhORl9sbmNULVpEd0tFVE9XS1U0YW9DRTk3TnR3Qm80MHJDMHpncGV1TVlTdVZnVzRqUVZFSU8zRHM2Z3ZLVFFjdllLb1d4bXB4TDAyRzBqM0RR?oc=5",
-   "source": "Google News (EN)",
-   "sources": [
-    "Google News (EN)"
-   ],
-   "count": 1,
-   "date": 1797724675000,
-   "firstSeen": 1797728762724,
-   "topic": "Crash/Liquidationen",
-   "tone": -0.5,
-   "score": 1.408
+   "score": 1.291
   },
   {
    "id": "14c0qy0",
@@ -266,7 +326,22 @@
    "firstSeen": 1797728762724,
    "topic": "Crash/Liquidationen",
    "tone": -0.5,
-   "score": 1.358
+   "score": 1.232
+  },
+  {
+   "id": "174oi3a",
+   "title": "Commerce adds 47 foreign entities to export blacklist amid chip smuggling concerns",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTW5Pb2x5aWpMXzlVUHZjQTNRdUJLbUx3cnR4TE9KV2NUdnZqTklRdkdXaXhOWUh0b1JJZHFHUE96MklqRGFTUnZ6NlhpQ0pETXY2U3JyaVhDWTgxWXBHcjd5NlMwSTA4bTV0VEFibHlnS3JBbzRJdklBRU9yRFVoR05YMVpLR0kxZlZYWDM3ZjMwTHFaV1BVNjlHbFlOVnZsZEtFSWphSFY1RXNra2NGOG9hb2hfcWxhUXc3R2w3NTM?oc=5",
+   "source": "WSTM",
+   "sources": [
+    "WSTM"
+   ],
+   "count": 1,
+   "date": 1797730873000,
+   "firstSeen": 1797713073525,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 1.124
   },
   {
    "id": "10f6bkb",
@@ -281,22 +356,22 @@
    "firstSeen": 1797728762724,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.189
+   "score": 1.078
   },
   {
-   "id": "174oi3a",
-   "title": "Commerce adds 47 foreign entities to export blacklist amid chip smuggling concerns",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSGt2dm5LVm5jVUloZEdGR2Q5NU1ZX2d2T1ROejVnc0htUUFUYUNUZVRBY2tZem9VSVVUR0g1b0VMdlk3VzFvUGNDdzhtWEV4OVhfOFJUaXBiaFNxZEkyVzZmeUkzWWp3RmFDbEZmRVRmdWxwSDBCU1o5QzlNWFNDRko5OW4tTUVkYjBGcDVMcDNUbm9SaVNtZWV0OVRJOHZpNjR5REdyVFk1a3dMNnhCUEVuaG9keHQxTE8wM3dpaG41YTQ?oc=5",
-   "source": "WTVC",
+   "id": "142dwfa",
+   "title": "US Congress eyes tightened chip controls after Nvidia scandal",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5oRGkzOW9rV0xGNnFoWDVZMXVDNnpmQ2piQXpUSExzRzdzWXhST1JNN2RvZWhMRkxncWVsN1lERUMtaVl6dG0tbXpWTQ?oc=5",
+   "source": "AFP.com",
    "sources": [
-    "WTVC"
+    "AFP.com"
    ],
    "count": 1,
-   "date": 1797728175000,
-   "firstSeen": 1797713073525,
+   "date": 1797726801000,
+   "firstSeen": 1797735109136,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.189
+   "score": 1.056
   },
   {
    "id": "823pjk",
@@ -311,7 +386,7 @@
    "firstSeen": 1797642456987,
    "topic": "Regulierung",
    "tone": 0,
-   "score": 1.087
+   "score": 0.986
   },
   {
    "id": "1aknwnv",
@@ -327,7 +402,7 @@
    "firstSeen": 1797691420779,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.062
+   "score": 0.963
   },
   {
    "id": "pdqdg3",
@@ -344,7 +419,7 @@
    "firstSeen": 1797562549382,
    "topic": "Allgemein",
    "tone": 0.5,
-   "score": 1.01
+   "score": 0.916
   },
   {
    "id": "o0mey2",
@@ -359,7 +434,7 @@
    "firstSeen": 1797728762724,
    "topic": "KI/Chips/China",
    "tone": -0.5,
-   "score": 1.003
+   "score": 0.91
   },
   {
    "id": "yd2ry3",
@@ -374,22 +449,7 @@
    "firstSeen": 1797728762724,
    "topic": "Makro/Schulden",
    "tone": 0,
-   "score": 0.976
-  },
-  {
-   "id": "1erlrvr",
-   "title": "Valar Atomics Wants 456 Nuclear Reactors In The Utah Desert To Power A 9.6 GW AI Campus",
-   "url": "https://www.zerohedge.com/energy/valar-atomics-wants-456-nuclear-reactors-utah-desert-power-96-gw-ai-campus",
-   "source": "ZeroHedge",
-   "sources": [
-    "ZeroHedge"
-   ],
-   "count": 1,
-   "date": 1797692809000,
-   "firstSeen": 1797698822264,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 0.896
+   "score": 0.885
   },
   {
    "id": "1y1hbtm",
@@ -404,67 +464,7 @@
    "firstSeen": 1797698822264,
    "topic": "KI/Chips/China",
    "tone": -0.5,
-   "score": 0.876
-  },
-  {
-   "id": "am6cnx",
-   "title": "Bitcoin Has Fallen in the Last Week of the Year 5 Years in a Row. Could 2026 Be Different? - Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdS1YNUhZOGhzVmlnYWlqT1BKZ1ptaXZDb1ZNdnFJdXZCTk5NaVkwNUdQLVlfWFJ6Tzc5eWhyMExLS1pVbVZsVkxKcE1HSnR3NDNoOFVvRDNVSEZ6cHAteTJXMXVabjRQbEZNQVVOY2dCYjJ0MlNZOEhGQWJKRi04emR3UEw5ZDFuajZIbVhpcWd2cmUxbFE?oc=5",
-   "source": "Google News (EN)",
-   "sources": [
-    "Google News (EN)"
-   ],
-   "count": 1,
-   "date": 1797719940000,
-   "firstSeen": 1797720094344,
-   "topic": "Allgemein",
-   "tone": -0.5,
-   "score": 0.873
-  },
-  {
-   "id": "1fl9xhy",
-   "title": "Bitcoin Quantenschutz: JPMorgan sieht Einigung nach Januar - AktienCheck.de",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQanV1UXY3Sy1senZock5UZWozanEySURXRmVIY2tfU3hZMkpYQnZLU2lxWENtSndSSUNVNGpFNC1FdnIzR191MGF5TTI2elNjNDhidnJMdlhiQXA0RXRQNVFMZkkyYVpDWHNBeFgyVUxSTHdhWHBGdTZFT0pVaFl5UFFSNE5WU2g2V2c?oc=5",
-   "source": "Google News (DE)",
-   "sources": [
-    "Google News (DE)"
-   ],
-   "count": 1,
-   "date": 1797718269000,
-   "firstSeen": 1797720094344,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 0.85
-  },
-  {
-   "id": "a8z3pl",
-   "title": "Foxconn cooperating with probe after report of Nvidia chip theft",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBGQUw5VHNZMm1ESVNGZDZXYS1CSkFQbkNMb05OeHc2ZkgtRC13ZjNGOG0xRktCSGlYb0NhSHdiOE9oNVlocV8xU1V6QQ?oc=5",
-   "source": "AFP.com",
-   "sources": [
-    "AFP.com"
-   ],
-   "count": 1,
-   "date": 1797706093000,
-   "firstSeen": 1797713073525,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 0.846
-  },
-  {
-   "id": "2mtio9",
-   "title": "Hat Bitcoin seinen Boden erreicht? Benjamin Cowen sagt, der Prozess hat begonnen - CoinMarketCap",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdG9hejNHX0RQX0NrN1UwekVsT3JaZzJEN0tmVXBBR2NyZFA4X0dkTmhoUUpFWGpNNHlvX29aa1pJdDFGdlc2MWNiZE4yYjZ2X2d3cFJvLXZibDJ1anNHMmhvVUtJaXR2OGRhbHlaV05UZ1ljMW1SOW5TMGV0LWFZc1ZFMUlIeFg1UWVqYmRn?oc=5",
-   "source": "Google News (DE)",
-   "sources": [
-    "Google News (DE)"
-   ],
-   "count": 1,
-   "date": 1797717600000,
-   "firstSeen": 1797728762724,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 0.842
+   "score": 0.794
   }
  ],
  "aiHistory": [
@@ -523,13 +523,13 @@
    "media": "Etablierte Medien rahmen den Einbruch vor allem über Zinsen, Risikoappetit und den Bärenmarkt im US-Bankensektor; Bloomberg betont dabei, dass das Quantenrisiko für Bitcoin abnehme. Alternative Quellen stellen schließende Finanzierungskanäle für KI-Firmen, politische Einflussnahme auf die KI-Branche und Schuldenfragen in den Vordergrund, und Blocktrainer konzentriert sich auf Steuerfragen sowie die Frage, ob Banken im KI-Zeitalter gefährdeter sind als Bitcoin. Im Tonfall liegen beide Seiten mit 47 und 49 nahezu gleichauf."
   }
  ],
- "score": 59.7,
+ "score": 55,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
    "positive": 12,
-   "negative": 11,
-   "neutral": 37
+   "negative": 9,
+   "neutral": 36
   },
   "forum": {
    "positive": 1,
@@ -538,8 +538,8 @@
   }
  },
  "stocktwits": {
-  "bull": 11,
-  "bear": 2,
+  "bull": 7,
+  "bear": 4,
   "total": 30
  },
  "headlines": [
@@ -549,8 +549,8 @@
    "source": "Hacker News",
    "kind": "forum",
    "tone": 0,
-   "score": 1029,
-   "comments": 351
+   "score": 1146,
+   "comments": 379
   },
   {
    "title": "Bitcoin Developers Drop 'Tripwire' in Revised Quantum-Era Plan Dubbed 'Waystone'",
@@ -760,8 +760,17 @@
    "comments": null
   },
   {
-   "title": "McGlone Doubles Down on $10K Bitcoin Crash Call for 2027 - Bitcoin News",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNzBQMjJla1g4ZktRc1k0S2t1SEF6ZVl3eEFCaVV0dnZnZXJLdUhxNFJOdldtcEdocGpjWmQzdUlQNzFwY255S1dicnV2RDhORl9sbmNULVpEd0tFVE9XS1U0YW9DRTk3TnR3Qm80MHJDMHpncGV1TVlTdVZnVzRqUVZFSU8zRHM2Z3ZLVFFjdllLb1d4bXB4TDAyRzBqM0RR?oc=5",
+   "title": "Calamos Bitcoin Structured Alt Protection ETF - July (CBOY) ETF Price and Holdings - Business Insider",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdjNIbS1PVDVjYVdoYTg4MU93LVNVVklGOUFFWnl1SWdtd3RsRUNIRUpIZWVDeWpfdlVsLWZKN29HaXYyREV4MVlGQ3lmcTBPWEdTT0Vla0RmQXFFTl93eVZZbFo2RVBXUDZCTVhZeGllSGtOLVFjNzFQOGVJUHNwQlRDdkR4S1RxWE9XYk1EbWhYd3hYbU00cWtJQ05EYndHRk9mZURmMWZRZDlE?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Jake Paul Reveals Why He Dumped All His Bitcoin at $82,000 Before the Crypto Crash: ‘Rumors Are More True Than the Truth’ - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWUlKTUdjdVNuY0JDcjhyVjB2U3JqZm1CekN3NlJJcXNmcHFBZFF5OXExWTJKZS1ybklPZWlheEdkbjEyR1dqd0NEelA2dXZBODZ1bnRESkdhLWhIclRYQU9HR09YbmRZRjcyWVdMajdrZVd4M1V4SVhtY0E4ZUlyNmgtalZDb0lFM2hPZWI4TnYzWlZ4ZFcxVA?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": -0.5,
@@ -850,20 +859,11 @@
    "comments": null
   },
   {
-   "title": "Aus 4.111 Dollar wurden 22,9 Millionen: Bitcoin-Wal regt sich wieder - Bitcoin News",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeHF3RVpPZjZlUmZxNWw3a2MzMVBBQUpBSTZ6b1JlNHg5SXNPaUJqZDlXWEk1NzRTbjFZNjFSakZkcUNJckZZMGRBNzlQZ21nZU91TDYySFBGMENVOGZ0djQwY1B5RnhlUzN0NEpmUUFFUlVXd1RRcWZaTHNRWURuNlZybzRDSXUxSVl1UUhOVm5VdkUtWDRhR0l6cU1KOVd2V2tsRnhESmduVi11?oc=5",
+   "title": "Bitcoin: Erholung unter Quantenvorbehalt - AktienCheck.de",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5xVEwxUjBfTGVDc3VacEFCbkpjdmhwa2xYb0dFelhmbEZ6ZUxrVGp1cWNrRVRsQnFWRjRJTGVXSTZYQ2hqbndfTlEyWHlqN25YR1FsTFB2LXRuYXZiMTFmX1IxVHI5aHFVT1RoZy1CZVdEY3h5NjBaODJn?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Grant Cardone says he'll sell Bitcoin if it hits $1 million. His own forecast doesn't get it halfway there. So what now? - Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTG8yOHltWXpEN0l5cUs0Y2dPWEFfRWtFaTBFQUNGbTJXWlB0TTB2N0ZVYlBSMW1BLXlYczNxc1lzdXBrakVFeEk3MnhJTVB6VlBVSU9qRlJ3enRZSk5NanB2RjJCWUJqTExBYW1yN2FHR0FZejlwaUFKcEdfZW1QdFhNajFKT0VtN0hzVDhLc3lEeVJOcmN4Mg?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
+   "tone": 0.5,
    "score": null,
    "comments": null
   },
@@ -956,19 +956,19 @@
   {
    "name": "Angst-Thema: Hack/Börsenpleite",
    "ok": true,
-   "count": "17 Quellen, 29/100, ok",
+   "count": "16 Quellen, 28/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Kryptografie/Quantenrechner",
    "ok": true,
-   "count": "25 Quellen, 21/100, ok",
+   "count": "26 Quellen, 22/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Netzwerk/Protokoll-Fehler",
    "ok": true,
-   "count": "2 Quellen, 2/100, ok",
+   "count": "1 Quellen, 1/100, ok",
    "error": null
   },
   {
@@ -980,7 +980,7 @@
   {
    "name": "Angst-Thema: Verbot/harte Regulierung",
    "ok": true,
-   "count": "3 Quellen, 3/100, ok",
+   "count": "5 Quellen, 4/100, ok",
    "error": null
   },
   {
@@ -992,7 +992,7 @@
   {
    "name": "Bitcoin Magazine",
    "ok": true,
-   "count": 7,
+   "count": 4,
    "error": null
   },
   {
@@ -1066,6 +1066,13 @@
   "mainstream": {
    "items": [
     {
+     "title": "Gold Futures Gain as Yields, U.S. Dollar Slip",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTjVDMmtzbmRZLVJPWThGRDNoYkJ6UlNzZlJ4aGRXTnc4aXNTLUI5bW1SQWZETzF3RXQxQ3N2YzB6eTVwYmRpR0UwN00xeENEX0k0a1pWZE9XaG1kUXRvQXY5RW9sdGtnSkwtTXQ5bFZxMUdhUWVMRFhSZTJmRG5IQWhUaHd1YnRJSmJpZnJTV2F0bTZwc01HTThMSU1xWUE?oc=5",
+     "source": "WSJ",
+     "date": 1797710856000,
+     "tone": 0.5
+    },
+    {
      "title": "Crypto Stocks Cap Brutal Year of Hacks, AI Fears and Politics",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOaWtWWXlhRGNLNUkzWDREbnpoYWtnQVZBX3dod1BoZ01ZNExWbVk3RERRU01nMnUtMmNkV2M2NktTcFBKZWF1cFh4OHczZ3YwdkFyY1BrbnIxNmIzMEl5NWs2dkFwWVZkMkNYVTJPeHRBV0lwV0FCY013a2FxSVdSYS10TTg0SU1QWGRKN1pxeTM3dUJJa2wyUzJqbkpjUFZuZkNpVjJFVk12MVVoV3J3aA?oc=5",
      "source": "Bloomberg",
@@ -1125,14 +1132,7 @@
      "title": "Chinese Researcher Stirs Encryption Fears With Claim of AI Breakthrough",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMGEtdlV2bkZ4ME1fRERHNmY1MkRyQ25lNmkzVnlIemRZTmRjU3NjbXBybVAzVkFQdk0talcwTVhybm5qT1BZNmNGeW1HTm5WVUJqQmhYTjF2YThKc1FDSHVhWHV3YUt3QXd4Zjhrb05JZ0cxTFJmb1lsM1U4VS1Gcy1KUjFhVHRTTmE5RlRhOFJpUjZ2bzNGTHFCOEx3UDNHU05VRklzREY0WnJM?oc=5",
      "source": "WSJ",
-     "date": 1797601564000,
-     "tone": -0.5
-    },
-    {
-     "title": "Bitcoin Is a Tough Sell When There’s a Risk-Free, 5% Alternative",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPaDh0NUhGeFdRazNFbDBmZDRZV0VOeVliTzFNNGpMTFZOU1Q0MFpUY0FzeXBXZjRoNWhWNmdXSWJBRVdiQ2xERGlkRnhlSFE3S2dpX3Bkdm5nMnFGeG80MnhITHd5R1JteWhEdzJmUnVlS0VtS1lJYjFVbFBCLXl6VXZJODQydDF4ZS10UW9HX0hLdWh6SDhYVldrRW9VcEJwcHhiNF9VMmxXVldWTFFoU1RfNWpmYkk?oc=5",
-     "source": "Bloomberg",
-     "date": 1797590490000,
+     "date": 1797601440000,
      "tone": -0.5
     },
     {
@@ -1143,9 +1143,16 @@
      "tone": 0.5
     },
     {
+     "title": "Bitcoin Is a Tough Sell When There’s a Risk-Free, 5% Alternative",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPaDh0NUhGeFdRazNFbDBmZDRZV0VOeVliTzFNNGpMTFZOU1Q0MFpUY0FzeXBXZjRoNWhWNmdXSWJBRVdiQ2xERGlkRnhlSFE3S2dpX3Bkdm5nMnFGeG80MnhITHd5R1JteWhEdzJmUnVlS0VtS1lJYjFVbFBCLXl6VXZJODQydDF4ZS10UW9HX0hLdWh6SDhYVldrRW9VcEJwcHhiNF9VMmxXVldWTFFoU1RfNWpmYkk?oc=5",
+     "source": "Bloomberg",
+     "date": 1797580800000,
+     "tone": -0.5
+    },
+    {
      "title": "Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5%",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbHNEWTVaUVY5Mk5qZERPdDhPVXVXalN4NWNTem5odGVkVFJ5MXBtVVMxdS1PQmdUb2JjZ0l0cHQwR3pCV281TkdoejhnMGlPVnNsYlNFc2hXay12QnNnQmR4Qy1BVWNaTE5SVTZFSUJ6ZFN2aEIwT2xOakZUbmlJN09YU1NtZXZUNlR4Ml80V3Y0azZ4SnQ0NHlDLXNibHFhSWk4dnJKU1pDR3A5U2VkT3BB?oc=5",
-     "source": "Bloomberg.com",
+     "source": "Bloomberg",
      "date": 1797552420000,
      "tone": 0
     },
@@ -1171,13 +1178,6 @@
      "tone": -0.5
     },
     {
-     "title": "Tether’s $526 Million Case Exposes Battle Over Crypto Freezes",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbDQ4d1dTQUozMmFaSExaOUpNUjRCMVZfS2R0U1dCT2JfMVdrNU5oTUpoREtiQV94dTlDMnlIT2ZPRFNoYUd3QmprMWZxbXN6NzNuQ1hEY3Vka3BDQS0yVlJ6bGRRYUVUTkkwZFFzYWs2VHh3TEhMWTEzTEd2dFN5dW94VFRxSS1MdUl3eVBfd0tkV004cDF6dHNCb3FXNllKMU9mNkhidmx0dTZDMUhRag?oc=5",
-     "source": "Bloomberg",
-     "date": 1797530032000,
-     "tone": 0
-    },
-    {
      "title": "Crypto thefts double to $10 billion in 2026 after record Binance heist, researchers say",
      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQenpuWXExX2RVeWNHaXpPSmtHc0ZSZ01VX0VrZmdiajZFVUFHVnhOV3hTRkNuT1IxOS1yUzdhWHJOSTVBSWNKRmZLWmZMQzZYLXpPY0JpRnNwbWtYOW5qZl9aSmFWY2JwZ21Kb1h3VXQxVkM0eWpjWktkMVJKcUV4Y1lnWXJ6d19hWU9hX1VIajgtZmgyRWtaQWNUQWVBSGI2TFR3OUtuTDVDRU1vVHVTTjMxNkZ6SEV1WnRiVWlVMXlIWUl3ZWpFSTRJTVI?oc=5",
      "source": "Reuters",
@@ -1199,19 +1199,33 @@
      "tone": 0
     }
    ],
-   "positive": 4,
+   "positive": 5,
    "negative": 6,
-   "neutral": 9,
-   "score": 49,
+   "neutral": 8,
+   "score": 50,
    "topics": [
     "KI/Tech",
+    "Gold/Sachwerte",
     "Notenbanken/Zinsen",
-    "ETF/Institutionelle",
-    "Crash/Rezession"
+    "ETF/Institutionelle"
    ]
   },
   "alternative": {
    "items": [
+    {
+     "title": "China Parades Its Shark-Nosed Reaper Rival, Days Before The US Restarts The Reaper Line",
+     "url": "https://www.zerohedge.com/geopolitical/china-parades-its-shark-nosed-reaper-rival-days-us-restarts-reaper-line",
+     "source": "ZeroHedge",
+     "date": 1797733800000,
+     "tone": 0
+    },
+    {
+     "title": "Valar Atomics Wants 456 Nuclear Reactors In The Utah Desert To Power A 9.6 GW AI Campus",
+     "url": "https://www.zerohedge.com/energy/valar-atomics-wants-456-nuclear-reactors-utah-desert-power-96-gw-ai-campus",
+     "source": "ZeroHedge",
+     "date": 1797725209000,
+     "tone": 0
+    },
     {
      "title": "Treasury 1-Year Yield Hits 4.74%, Highest since 2024. Yield Curve Could Re-Invert as Short-Term Treasury Yields Surge",
      "url": "https://wolfstreet.com/2026/12/19/treasury-1-year-yield-hits-4-74-highest-since-2024-yield-curve-could-re-invert-as-short-term-treasury-yields-surge/",
@@ -1227,25 +1241,11 @@
      "tone": 0
     },
     {
-     "title": "Valar Atomics Wants 456 Nuclear Reactors In The Utah Desert To Power A 9.6 GW AI Campus",
-     "url": "https://www.zerohedge.com/energy/valar-atomics-wants-456-nuclear-reactors-utah-desert-power-96-gw-ai-campus",
-     "source": "ZeroHedge",
-     "date": 1797692809000,
-     "tone": 0
-    },
-    {
      "title": "China Nukes 'Dune: Part Three' Screening After Dalai Lama Controversy Crosses Beijing's Censorship 'Red Line'",
      "url": "https://www.zerohedge.com/geopolitical/china-nukes-dune-part-three-screening-after-dalai-lama-controversy-crosses-beijings",
      "source": "ZeroHedge",
      "date": 1797691352000,
      "tone": -0.5
-    },
-    {
-     "title": "Microsoft AI Boss Says Your Kids Shouldn't Inherit Your Wealth, Calls For Massive Inheritance Tax Hike",
-     "url": "https://www.zerohedge.com/personal-finance/microsoft-ai-boss-says-your-kids-shouldnt-inherit-your-wealth-calls-massive",
-     "source": "ZeroHedge",
-     "date": 1797675600000,
-     "tone": 0
     },
     {
      "title": "Neuer JPMorgan-Bericht: Short-Interesse bei BlackRocks Bitcoin-ETF erreicht Rekordniveau",
@@ -1339,8 +1339,8 @@
    "topics": [
     "KI/Tech",
     "Schulden/Anleihen",
-    "ETF/Institutionelle",
-    "Liquidität/Banken"
+    "China/Geopolitik",
+    "ETF/Institutionelle"
    ]
   }
  },
