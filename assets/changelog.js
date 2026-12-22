@@ -2,6 +2,10 @@
 // important: true markiert Änderungen an der Kauflogik oder an Empfehlungen.
 export const CHANGELOG = [
   {
+    version: '1.12', date: '2026-12-22', title: 'Kaufplan speichert zuverlässig', important: true,
+    items: ['Plan-Werte werden zusätzlich in der Adresse gespeichert (nur im Browser, nicht auf dem Server); Button „Plan-Link kopieren“ für Lesezeichen und andere Browser', 'Anzeige, ob und wann gespeichert wurde, mit Warnung, wenn der Browser nicht dauerhaft speichert oder nur Standardwerte vorliegen', 'Neues Feld „Letzter Kauf aus dem Kernbudget am“; fehlt das Datum, wird höchstens eine Woche Rate angesammelt statt ab Planstart nachzukaufen', 'Ansammeln bis zum Mindestkauf auf höchstens zwei Wochen Rate begrenzt (oder so lange, wie der Mindestkauf braucht)', 'Ist das Budget aufgebraucht, steht dort „Budget vollständig investiert“ statt einer Kaufstufe'],
+  },
+  {
     version: '1.11', date: '2026-12-03', title: 'Akkumulation & Börsenbestände',
     items: ['Neuer Bereich: BTC-Bestand auf Börsen (CoinMetrics) mit Veränderung über 7, 30 und 90 Tage, Netto-Zufluss und Jahresverlauf', 'Einordnung: Abfluss von Börsen spricht für Akkumulation, Zufluss für Verkaufsbereitschaft', 'Meldungen über Akkumulation großer Adressen werden gezählt und mit den Messdaten abgeglichen; Widersprüche werden angezeigt', 'Verlauf meldet, wenn das Signal der Börsenbestände wechselt; die KI berücksichtigt die Daten', 'Workflow: gleichzeitige Läufe führen nicht mehr zu Fehlschlägen'],
   },

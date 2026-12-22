@@ -50,6 +50,7 @@ export const multiplier = (bottom, val) => clamp(1 + 0.5 * bottom + (bottom > 0 
 export const dayStart = (t) => { const x = new Date(t); return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
 const daysBetween = (a, b) => Math.round((dayStart(b) - dayStart(a)) / DAY);
 const RELEASE_DAYS = 35;
+const MAX_ACCRUE = 14; // höchstens zwei Wochen Rate auf einmal nachkaufen
 
 /**
  * Heutige Empfehlung für den Plan.
@@ -121,8 +122,13 @@ export function planToday({ a, d, cfg, low = null, now = Date.now() }) {
     rate = pool0 / daysPhase;
     lastDay = daysPhase <= 1;
     const fromStart = Math.max(1, daysBetween(phaseStart, today0) + 1);
-    daysSince = cfg.lastBuy !== null && cfg.lastBuy !== undefined && cfg.lastBuy >= phaseStart ? Math.max(0, daysBetween(cfg.lastBuy, today0)) : fromStart;
-    daysSince = Math.min(daysSince, fromStart);
+    const known = cfg.lastBuy !== null && cfg.lastBuy !== undefined && cfg.lastBuy >= phaseStart;
+    daysSince = known ? Math.max(0, daysBetween(cfg.lastBuy, today0)) : fromStart;
+    // Ohne Kaufdatum, aber mit bereits investiertem Kernbudget: nicht ab Planstart nachholen (das ergäbe einen Klumpenkauf),
+    // sondern höchstens eine Woche ansammeln. Verpasste Tage verteilen sich ohnehin über die Tagesrate auf den Rest.
+    const needMin = rate * m > 0 ? Math.ceil(minBuy / (rate * m)) : 0; // so viele Tage braucht der Mindestkauf
+    if (!known && coreInvested > 0.5 && totalLeft > 0.5 && phase === 'active') { daysSince = Math.min(daysSince, Math.max(7, needMin)); warnings.push('Datum des letzten Kaufs fehlt. Bitte unter „Letzter Kauf aus dem Kernbudget am“ eintragen; bis dahin wird mit höchstens einer Woche gerechnet.'); }
+    daysSince = Math.min(daysSince, fromStart, Math.max(MAX_ACCRUE, needMin));
     due = lastDay ? (knife ? pool0 * 0.5 : pool0) : rate * daysSince * m;
     due = Math.min(due, poolNow);
     if (lastDay && knife) guards.push('Letzter Tag mit starkem Tagesverlust: nur die Hälfte heute, der Rest wird danach verteilt.');
@@ -162,6 +168,7 @@ export function planToday({ a, d, cfg, low = null, now = Date.now() }) {
     elapsedPct: clamp(1 - daysLeft / daysTotal, 0, 1), coreLeft, reserveLeft, coreBudget, reserveBudget, todayBought, daysInRelease };
   let label;
   if (phase === 'error') label = 'Eingaben prüfen';
+  else if (!notStarted && totalLeft <= 0.5) label = 'Budget vollständig investiert';
   else if (phase === 'pending') label = `Plan startet am ${new Date(cfg.start).toLocaleDateString('de-DE')}`;
   else if (peg) label = 'Heute nicht kaufen';
   else if (today <= 0.5 && todayBought > 0) label = 'Für heute erledigt';

@@ -566,8 +566,22 @@ function readPlan() {
     minBuy: num2('pl-budget') * Math.min(0.5, num2('pl-min') / 100),
   };
 }
+// Speichern: im Browser (localStorage) und zusätzlich im Adress-Anker (#plan=…), der nie an einen Server geht.
+// So überlebt der Plan auch Browser, die den Speicher löschen, sowie das Öffnen über Lesezeichen oder den Home-Bildschirm.
+const planB64 = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function planFromHash() {
+  const m = /[#&]plan=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+  if (!m) return null;
+  try { const o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))))); return o && typeof o === 'object' ? o : null; } catch { return null; }
+}
+function planStatus(text, warn = false) { const el = $('pl-status'); if (el) { el.textContent = text; el.classList.toggle('warn-text', warn); } }
 function savePlan() {
-  try { localStorage.setItem(PLAN_KEY, JSON.stringify(Object.fromEntries(PLAN_FIELDS.map((f) => [f, $(f).value])))); } catch { /* kein Speicher */ }
+  const o = { ...Object.fromEntries(PLAN_FIELDS.map((f) => [f, $(f).value])), ts: Date.now() };
+  let ok = false;
+  try { localStorage.setItem(PLAN_KEY, JSON.stringify(o)); ok = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null')?.ts === o.ts; } catch { ok = false; }
+  try { history.replaceState(null, '', `${location.pathname}${location.search}#plan=${planB64(o)}`); } catch { /* ohne Anker */ }
+  const tm = new Date(o.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  planStatus(ok ? `Gespeichert um ${tm}.` : `Dieser Browser speichert nicht dauerhaft (z. B. privates Fenster). Die Werte stecken aber in der Adresse: Lesezeichen jetzt neu setzen oder „Plan-Link kopieren“.`, !ok);
 }
 let backtestCache = null, backtestKey = null;
 
@@ -849,13 +863,25 @@ async function load() {
 
 function bindOnce() {
   $('refresh-btn').addEventListener('click', load);
-  try {
-    const saved = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null');
-    if (saved) for (const id of PLAN_FIELDS) if (saved[id] !== undefined && saved[id] !== null) $(id).value = saved[id];
-  } catch { /* kein Speicher */ }
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null'); } catch { /* kein Speicher */ }
+  const fromHash = planFromHash();
+  // Die neueste Fassung gewinnt (alte Speicherstände ohne Zeitstempel zählen als älteste)
+  const saved = [local, fromHash].filter(Boolean).sort((x, y) => (y.ts || 0) - (x.ts || 0))[0] || null;
+  if (saved) for (const id of PLAN_FIELDS) if (saved[id] !== undefined && saved[id] !== null) $(id).value = saved[id];
+  if (saved) savePlan();
+  try { navigator.storage?.persist?.(); } catch { /* optional */ }
+  $('pl-copy').addEventListener('click', async () => {
+    savePlan();
+    try { await navigator.clipboard.writeText(location.href); planStatus('Plan-Link kopiert. Als Lesezeichen speichern oder in einem anderen Browser öffnen, dann sind die Werte dort auch.'); } catch { planStatus('Kopieren nicht möglich. Die aktuelle Adresse in der Adresszeile enthält deine Werte.', true); }
+  });
+  window.addEventListener('pagehide', savePlan);
   if (localDay($('pl-start').value) === null) { $('pl-start').value = isoDay(Date.now()); savePlan(); }
   if (localDay($('pl-end').value) === null) { $('pl-end').value = '2027-03-31'; savePlan(); }
-  for (const id of PLAN_FIELDS) $(id).addEventListener('input', () => { savePlan(); if (state) renderForecast(state.a, state.d); });
+  if (!saved) planStatus('Keine gespeicherten Plan-Werte gefunden, es gelten die Standardwerte. Trag deine Werte ein, sie werden automatisch gespeichert.', true);
+  // Datum von Hand geändert: der alte Tagesbetrag gehört nicht zum neuen Datum
+  $('pl-todaydate').addEventListener('input', () => { $('pl-todaybought').value = '0'; });
+  for (const id of PLAN_FIELDS) for (const ev of ['input', 'change']) $(id).addEventListener(ev, () => { savePlan(); if (state) renderForecast(state.a, state.d); });
   $('log-btn').addEventListener('click', () => {
     const v = parseFloat($('log-amount').value);
     if (!Number.isFinite(v) || v <= 0) { $('log-msg').textContent = 'Bitte einen Betrag größer 0 eingeben.'; return; }
