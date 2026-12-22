@@ -8,7 +8,7 @@ const candles = mk.candles.map(([t,o,h,l,c,v])=>({t,o,h,l,c,v}));
 const a0 = analyze({ candles, fng: mk.fng });
 const d = { candles, fng: mk.fng, macro, source: 'Binance' };
 const D = (s) => { const [y,m,dd] = s.split('-').map(Number); return new Date(y, m-1, dd).getTime(); };
-const base = { budget: 10000, start: D('2026-11-28'), end: D('2027-03-31'), reservePct: 0.25, levels: [45000, 40000], invested: 0, reserveUsed: 0, todayBought: 0, lastBuy: null, minBuy: 0 };
+const base = { budget: 10000, start: D('2026-11-28'), end: D('2027-03-31'), reservePct: 0.25, levels: [45000, 40000], invested: 0, reserveUsed: 0, todayBought: 0, lastBuy: null, minBuy: 0, cheapRelease: false };
 const now = new Date(2026, 10, 28, 12).getTime();
 const withPrice = (p, chg = a0.values.change24h) => ({ ...a0, price: p, values: { ...a0.values, change24h: chg } });
 let ok = 0, bad = 0;
@@ -96,4 +96,43 @@ console.log(`\n${ok} OK, ${bad} Fehler (inkl. Zusatztests)`);
   check('M6 Volle Reserve-Tranche (1.250 €) wird gekauft', x.reserveAction && Math.round(x.reserveAction.amount) === 1250);
 }
 console.log(`\n${ok} OK, ${bad} Fehler (mit Mindestkauf)`);
+
+// ---------------- v1.12: verpasste Tranche, günstige Bewertung, Steuer-Stichtag, Quanten-Vorbehalt ----------------
+{
+  const today0 = dayStart(Date.now()), lastC = candles[candles.length - 1];
+  const real = { budget: 60000, start: D('2026-11-28'), end: D('2027-03-31'), reservePct: 0.25, levels: [45000, 40000], invested: 10000, reserveUsed: 0, todayBought: 0, lastBuy: today0 - 10 * 864e5, minBuy: 3000 };
+  const minLow = Math.min(...candles.filter((k) => k.t >= real.start - 864e5).map((k) => k.l));
+  const dQ = { ...d, macro: { ...macro, radar: { ...macro.radar, items: [...macro.radar.items, { key: 'nar-crypto', label: 'Angst-Thema: Kryptografie', level: 'alert' }] } } };
+  const at = (p) => withPrice(p);
+  // Verpasste Tranche: Limit 1 wurde seit Planstart berührt (Tief ${minLow})
+  let x = planToday({ a: at(minLow * 1.04 > 45000 ? 46500 : 46500), d, cfg: { ...real, cheapRelease: false }, now: Date.now() });
+  check('V1 Limit 45.000 seit Planstart berührt, Kurs 46.500 (≤ +5 %): Tranche nachholen', minLow > 45000 || (x.reserveAction && x.reserveAction.type === 'catchup' && Math.round(x.reserveAction.amount) === 7500), x.reserveAction && x.reserveAction.text);
+  x = planToday({ a: at(48000), d, cfg: { ...real, cheapRelease: false }, now: Date.now() });
+  check('V2 Kurs 48.000 (> +5 %): keine Nachhol-Tranche', !x.reserveAction);
+  x = planToday({ a: at(46500), d: dQ, cfg: { ...real, cheapRelease: false }, now: Date.now() });
+  check('V3 Quanten-Alarm: keine Nachhol-Tranche, Faktor höchstens 1', !x.reserveAction && x.m <= 1, `m ${x.m}`);
+  x = planToday({ a: at(44000), d: dQ, cfg: { ...real, cheapRelease: false }, now: Date.now() });
+  check('V4 Quanten-Alarm, Kurs echt unter Limit: Tranche bleibt erlaubt', x.reserveAction && x.reserveAction.type === 'limit');
+  // Günstige Bewertung
+  x = planToday({ a: a0, d, cfg: real, now: Date.now() });
+  const y = planToday({ a: a0, d: dQ, cfg: real, now: Date.now() });
+  check('V5 Freigabe: Reserve 15.000 → 10.000 nur bei ≥ 21 günstigen Tagen; nie bei Quanten-Alarm', (x.progress.cheapRelease === 0 || Math.round(x.progress.reserveBudget) === 10000) && y.progress.cheapRelease === 0, `Freigabe ${Math.round(x.progress.cheapRelease)}`);
+  // Steuer-Stichtag (fiktives Datum 10 Tage ab heute, damit der Test zeitunabhängig ist)
+  const tcfg = { ...real, cheapRelease: false, taxAhead: 31, taxDate: today0 + 10 * 864e5 };
+  x = planToday({ a: a0, d, cfg: tcfg, now: Date.now() });
+  check('V6 Stichtag in 10 Tagen: Vorziehen aktiv, Teilbetrag ≥ Mindestkauf und ≤ Fehlbetrag', x.tax && x.tax.amount >= 3000 - 0.01 && x.tax.amount <= x.tax.shortfall + 0.01 && x.today >= x.tax.amount - 0.01, x.tax && `${Math.round(x.tax.amount)} von ${Math.round(x.tax.shortfall)}`);
+  x = planToday({ a: a0, d: dQ, cfg: tcfg, now: Date.now() });
+  check('V7 Quanten-Alarm: kein Vorziehen', x.tax && x.tax.amount === 0 && x.tax.blocked === 'quantum');
+  x = planToday({ a: a0, d, cfg: { ...tcfg, todayBought: 3000, invested: 13000, lastBuy: today0 }, now: Date.now() });
+  check('V8 Heute schon gekauft: kein zweiter Vorzieh-Kauf', x.tax && x.tax.amount === 0);
+  x = planToday({ a: a0, d, cfg: { ...tcfg, taxDate: today0 - 864e5 }, now: Date.now() });
+  check('V9 Stichtag vorbei: normale Rate', !x.tax || x.tax.amount === 0);
+  // Ganzer Plan mit Vorziehen: Budget bleibt exakt eingehalten
+  let c = { ...tcfg, invested: 0, lastBuy: null, start: today0, end: today0 + 99 * 864e5, taxDate: today0 + 20 * 864e5 };
+  let inv = 0;
+  for (let k = 0; k < 140; k++) { const t = today0 + k * 864e5 + 12 * 3600e3; const z = planToday({ a: a0, d, cfg: c, now: t }); if (z.today > 0) { inv += z.today; c = { ...c, invested: c.invested + z.today, lastBuy: dayStart(t) }; } }
+  check('V10 Ganzer Plan mit Vorziehen: Kernbudget plus ungenutzte Reserve genau einmal investiert', Math.abs(inv - 60000) < 1, `${inv.toFixed(2)} €`);
+  console.log(`\n${ok} OK, ${bad} Fehler (mit v1.12)`);
+  if (bad) process.exit(1);
+}
 if (bad) process.exit(1);

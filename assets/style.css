@@ -314,7 +314,7 @@ h2 { font-size: 16px; margin: 0 0 12px; }
 /* Plan-Einstellungen */
 .settings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 16px; margin-top: 8px; }
 .settings-grid label { display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); }
-.settings-grid input { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
+.settings-grid input, .settings-grid select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
 .progress { height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; margin-top: 4px; }
 .progress span { display: block; height: 100%; background: var(--s1); }
 
@@ -352,3 +352,5 @@ mark.chg { background: color-mix(in srgb, var(--s1) 18%, transparent); color: in
 details.removed { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
 details.removed li { text-decoration: line-through; }
 .chg-dot { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--s1); border: 1px solid var(--s1); border-radius: 999px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; }
+
+.warn-text { color: var(--critical-ink); font-weight: 600; }

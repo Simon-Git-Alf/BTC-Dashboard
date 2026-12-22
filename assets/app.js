@@ -545,7 +545,7 @@ function renderBreaking(d) {
 // ---------------- Kauf-Forecast ----------------
 let fcHorizon = 90;
 const PLAN_KEY = 'btc-dash-plan-v2';
-const PLAN_FIELDS = ['pl-budget', 'pl-start', 'pl-end', 'pl-res', 'pl-min', 'pl-l1', 'pl-l2', 'pl-inv', 'pl-resused', 'pl-todaybought', 'pl-todaydate'];
+const PLAN_FIELDS = ['pl-budget', 'pl-start', 'pl-end', 'pl-res', 'pl-min', 'pl-l1', 'pl-l2', 'pl-inv', 'pl-resused', 'pl-todaybought', 'pl-todaydate', 'pl-tax', 'pl-taxdate'];
 // Datum als lokaler Tag (YYYY-MM-DD), unabhängig von UTC
 const isoDay = (t) => { const x = new Date(t); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
 function localDay(str) {
@@ -564,10 +564,25 @@ function readPlan() {
     todayBought: $('pl-todaydate').value === isoDay(Date.now()) ? num2('pl-todaybought') : 0,
     lastBuy: localDay($('pl-todaydate').value),
     minBuy: num2('pl-budget') * Math.min(0.5, num2('pl-min') / 100),
+    taxAhead: Math.min(31, num2('pl-tax')), taxDate: localDay($('pl-taxdate').value),
   };
 }
+// Speichern: im Browser (localStorage) und zusätzlich im Adress-Anker (#plan=…), der nie an einen Server geht.
+// So überlebt der Plan auch Browser, die den Speicher löschen, sowie das Öffnen über Lesezeichen oder den Home-Bildschirm.
+const planB64 = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function planFromHash() {
+  const m = /[#&]plan=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+  if (!m) return null;
+  try { const o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))))); return o && typeof o === 'object' ? o : null; } catch { return null; }
+}
+function planStatus(text, warn = false) { const el = $('pl-status'); if (el) { el.textContent = text; el.classList.toggle('warn-text', warn); } }
 function savePlan() {
-  try { localStorage.setItem(PLAN_KEY, JSON.stringify(Object.fromEntries(PLAN_FIELDS.map((f) => [f, $(f).value])))); } catch { /* kein Speicher */ }
+  const o = { ...Object.fromEntries(PLAN_FIELDS.map((f) => [f, $(f).value])), ts: Date.now() };
+  let ok = false;
+  try { localStorage.setItem(PLAN_KEY, JSON.stringify(o)); ok = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null')?.ts === o.ts; } catch { ok = false; }
+  try { history.replaceState(null, '', `${location.pathname}${location.search}#plan=${planB64(o)}`); } catch { /* ohne Anker */ }
+  const tm = new Date(o.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  planStatus(ok ? `Gespeichert um ${tm}.` : `Dieser Browser speichert nicht dauerhaft (z. B. privates Fenster). Die Werte stecken aber in der Adresse: Lesezeichen jetzt neu setzen oder „Plan-Link kopieren“.`, !ok);
 }
 let backtestCache = null, backtestKey = null;
 
@@ -592,7 +607,7 @@ function renderForecast(a, d) {
   const ra = plan.reserveAction;
   const head = plan.phase === 'error' ? 'Keine Empfehlung'
     : plan.phase === 'pending' ? 'Heute nichts kaufen'
-      : plan.today > 0.5 ? `Heute ${eur(plan.today)} kaufen` : plan.progress.todayBought > 0 ? 'Heute nichts weiter kaufen' : 'Heute kein Kauf';
+      : plan.today > 0.5 ? `Heute ${eur(plan.today)} kaufen${ra ? ` + ${eur(ra.amount)} aus der Reserve` : ''}` : ra ? `Heute ${eur(ra.amount)} aus der Reserve kaufen` : plan.progress.todayBought > 0 ? 'Heute nichts weiter kaufen' : 'Heute kein Kauf';
   const sub = plan.phase === 'active' || plan.phase === 'release'
     ? `${escapeHtml(plan.label)} · Faktor ${num(plan.m, 2)}${plan.progress.todayBought > 0 ? ` · heute schon eingetragen ${eur(plan.progress.todayBought)}` : ''}`
     : escapeHtml(plan.label);
@@ -603,7 +618,7 @@ function renderForecast(a, d) {
   $('fc-advice').innerHTML = `<div class="eyebrow">Empfehlung für heute, ${dateOnly.format(new Date())}</div>
     <div class="big">${head}<small>${sub}</small></div>
     ${accrue}
-    ${ra ? `<div class="small"><strong>Reserve:</strong> ${escapeHtml(ra.text)} <strong>${eur(ra.amount)}</strong></div>` : ''}
+    ${ra ? `<div class="small"><strong>Reserve:</strong> ${escapeHtml(ra.text)} <strong>${eur(ra.amount)}</strong>${plan.today > 0.5 ? ' Bitte als zwei Käufe eintragen: zuerst den Kernbetrag, dann die Reserve mit Haken „aus der Reserve“.' : ''}</div>` : ''}
     <ul>${plan.errors.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}${plan.warnings.map((g) => `<li><span class="warn">Hinweis:</span> ${escapeHtml(g)}</li>`).join('')}${plan.guards.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}
       ${plan.phase === 'release' ? `<li><strong>Nachlauf:</strong> Das Planende ist erreicht. Restliches Kernbudget und ungenutzte Reserve werden über ${plan.progress.daysInRelease} weitere Tage verteilt.</li>` : ''}
       <li><strong>Bodenbildung:</strong> ${plan.bottom.score <= -0.3 ? 'Der Abverkauf verschärft sich noch, die Rate ist gesenkt.' : plan.bottom.score >= 0.3 ? 'Es gibt Anzeichen einer Bodenbildung, die Rate ist erhöht.' : 'Keine klare Richtung, Rate nahe normal.'} (Signal ${num(plan.bottom.score * 100, 0)}/100)</li>
@@ -611,7 +626,7 @@ function renderForecast(a, d) {
       <li><strong>Marktphase:</strong> ${REGIME_DE[plan.reg.raw] || 'k. A.'}${plan.reg.raw ? ` seit ${plan.reg.since} Tagen${plan.reg.isConfirmed ? '' : ' (noch unbestätigt)'}` : ''}.</li></ul>
     <div class="tiny muted">Gekauft wird erst ab dem Mindestkauf; bis dahin sammelt sich die tägliche Rate an. Nach dem Kauf unten eintragen, dann beginnt das Ansparen neu.</div>`;
   const amt = $('log-amount');
-  if (document.activeElement !== amt) amt.value = ra ? Math.round(ra.amount) : Math.round(plan.today);
+  if (document.activeElement !== amt) amt.value = plan.today > 0.5 ? Math.round(plan.today) : ra ? Math.round(ra.amount) : 0;
   if (document.activeElement !== $('log-reserve')) $('log-reserve').checked = !!ra && plan.today <= 0.5;
 
   // --- Plan-Stand ---
@@ -622,11 +637,13 @@ function renderForecast(a, d) {
     ['Kernbudget übrig', `${eur(pr.coreLeft)} von ${eur(pr.coreBudget)}`],
     ['Normale Tagesrate', `${eur(pr.daysLeft ? pr.coreLeft / pr.daysLeft : pr.coreLeft)} (Faktor 1)`],
     ['Reserve übrig', `${eur(pr.reserveLeft)} von ${eur(pr.reserveBudget)}`],
+    ...(pr.cheapRelease > 0 ? [['Reserve-Freigabe', `${eur(pr.cheapRelease)} ins Kernbudget (Bewertung sehr günstig)`]] : []),
+    ...(plan.tax && plan.tax.shortfall > 0.5 ? [['Steuer-Stichtag', `noch ${eur(plan.tax.shortfall)} vorzuziehen bis ${dateOnly.format(new Date(plan.tax.lastTaxDay))}`]] : []),
   ].map(([k, v]) => `<tr><td>${k}</td><td class="num">${v}</td></tr>`).join('');
 
   // --- Reserve ---
-  $('fc-reserve').querySelector('tbody').innerHTML = plan.levels.length ? plan.levels.map((l) => `<tr><td>${usd(l.level)}${l.filled ? ' <span class="tiny muted">(ausgeführt)</span>' : l.hitNow ? ' <strong class="up">jetzt erreicht</strong>' : ''}</td><td class="num">${signed(l.dist, 1)}</td><td class="num">${l.prob === null ? 'k. A.' : `${num(l.prob * 100, 0)} %`}</td><td class="num">${eur(l.amount)}</td></tr>`).join('') : (plan.progress.reserveBudget > 0 ? '<tr><td colspan="4" class="muted">Keine Reserve-Limits gesetzt.</td></tr>' : '<tr><td colspan="4" class="muted">Keine Crash-Reserve eingestellt.</td></tr>');
-  $('fc-reserve-rules').textContent = 'Freigabe-Regeln: Wird ein Limit erreicht, wird diese Tranche gekauft (Limits werden von oben nach unten abgearbeitet). Bei bestätigtem Bullenmarkt wird die ungenutzte Reserve auf die restlichen Plantage verteilt, nach Planende über 5 Wochen. Die Chance ist aus der Simulation bis Planende geschätzt.';
+  $('fc-reserve').querySelector('tbody').innerHTML = plan.levels.length ? plan.levels.map((l) => `<tr><td>${usd(l.level)}${l.filled ? ' <span class="tiny muted">(ausgeführt)</span>' : l.hitNow ? ' <strong class="up">jetzt erreicht</strong>' : l.catchUp ? ' <strong class="up">berührt, nachholen</strong>' : ''}</td><td class="num">${signed(l.dist, 1)}</td><td class="num">${l.prob === null ? 'k. A.' : `${num(l.prob * 100, 0)} %`}</td><td class="num">${eur(l.amount)}</td></tr>`).join('') : (plan.progress.reserveBudget > 0 ? '<tr><td colspan="4" class="muted">Keine Reserve-Limits gesetzt.</td></tr>' : '<tr><td colspan="4" class="muted">Keine Crash-Reserve eingestellt.</td></tr>');
+  $('fc-reserve-rules').textContent = 'Freigabe-Regeln: Wird ein Limit erreicht, wird diese Tranche gekauft (Limits werden von oben nach unten abgearbeitet). Wurde ein Limit seit Planstart berührt und liegt der Kurs höchstens 5 % darüber, wird die verpasste Tranche nachgeholt. Ist die Bewertung mindestens 21 Tage am Stück sehr günstig, wandert ein Drittel der Reserve ins Kernbudget. Bei Quanten-Alarm im Risiko-Radar gibt es kein Nachholen und keine Freigabe. Bei bestätigtem Bullenmarkt wird die ungenutzte Reserve auf die restlichen Plantage verteilt, nach Planende über 5 Wochen. Die Chance ist aus der Simulation bis Planende geschätzt.';
 
   // --- Faktoren ---
   const bp = plan.bottom.parts;
@@ -849,13 +866,25 @@ async function load() {
 
 function bindOnce() {
   $('refresh-btn').addEventListener('click', load);
-  try {
-    const saved = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null');
-    if (saved) for (const id of PLAN_FIELDS) if (saved[id] !== undefined && saved[id] !== null) $(id).value = saved[id];
-  } catch { /* kein Speicher */ }
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null'); } catch { /* kein Speicher */ }
+  const fromHash = planFromHash();
+  // Die neueste Fassung gewinnt (alte Speicherstände ohne Zeitstempel zählen als älteste)
+  const saved = [local, fromHash].filter(Boolean).sort((x, y) => (y.ts || 0) - (x.ts || 0))[0] || null;
+  if (saved) for (const id of PLAN_FIELDS) if (saved[id] !== undefined && saved[id] !== null) $(id).value = saved[id];
+  if (saved) savePlan();
+  try { navigator.storage?.persist?.(); } catch { /* optional */ }
+  $('pl-copy').addEventListener('click', async () => {
+    savePlan();
+    try { await navigator.clipboard.writeText(location.href); planStatus('Plan-Link kopiert. Als Lesezeichen speichern oder in einem anderen Browser öffnen, dann sind die Werte dort auch.'); } catch { planStatus('Kopieren nicht möglich. Die aktuelle Adresse in der Adresszeile enthält deine Werte.', true); }
+  });
+  window.addEventListener('pagehide', savePlan);
   if (localDay($('pl-start').value) === null) { $('pl-start').value = isoDay(Date.now()); savePlan(); }
   if (localDay($('pl-end').value) === null) { $('pl-end').value = '2027-03-31'; savePlan(); }
-  for (const id of PLAN_FIELDS) $(id).addEventListener('input', () => { savePlan(); if (state) renderForecast(state.a, state.d); });
+  if (!saved) planStatus('Keine gespeicherten Plan-Werte gefunden, es gelten die Standardwerte. Trag deine Werte ein, sie werden automatisch gespeichert.', true);
+  // Datum von Hand geändert: der alte Tagesbetrag gehört nicht zum neuen Datum
+  $('pl-todaydate').addEventListener('input', () => { $('pl-todaybought').value = '0'; });
+  for (const id of PLAN_FIELDS) for (const ev of ['input', 'change']) $(id).addEventListener(ev, () => { savePlan(); if (state) renderForecast(state.a, state.d); });
   $('log-btn').addEventListener('click', () => {
     const v = parseFloat($('log-amount').value);
     if (!Number.isFinite(v) || v <= 0) { $('log-msg').textContent = 'Bitte einen Betrag größer 0 eingeben.'; return; }
