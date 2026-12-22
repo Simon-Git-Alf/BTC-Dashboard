@@ -545,7 +545,7 @@ function renderBreaking(d) {
 // ---------------- Kauf-Forecast ----------------
 let fcHorizon = 90;
 const PLAN_KEY = 'btc-dash-plan-v2';
-const PLAN_FIELDS = ['pl-budget', 'pl-start', 'pl-end', 'pl-res', 'pl-min', 'pl-l1', 'pl-l2', 'pl-inv', 'pl-resused', 'pl-todaybought', 'pl-todaydate'];
+const PLAN_FIELDS = ['pl-budget', 'pl-start', 'pl-end', 'pl-res', 'pl-min', 'pl-l1', 'pl-l2', 'pl-inv', 'pl-resused', 'pl-todaybought', 'pl-todaydate', 'pl-tax', 'pl-taxdate'];
 // Datum als lokaler Tag (YYYY-MM-DD), unabhängig von UTC
 const isoDay = (t) => { const x = new Date(t); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
 function localDay(str) {
@@ -564,6 +564,7 @@ function readPlan() {
     todayBought: $('pl-todaydate').value === isoDay(Date.now()) ? num2('pl-todaybought') : 0,
     lastBuy: localDay($('pl-todaydate').value),
     minBuy: num2('pl-budget') * Math.min(0.5, num2('pl-min') / 100),
+    taxAhead: Math.min(31, num2('pl-tax')), taxDate: localDay($('pl-taxdate').value),
   };
 }
 // Speichern: im Browser (localStorage) und zusätzlich im Adress-Anker (#plan=…), der nie an einen Server geht.
@@ -606,7 +607,7 @@ function renderForecast(a, d) {
   const ra = plan.reserveAction;
   const head = plan.phase === 'error' ? 'Keine Empfehlung'
     : plan.phase === 'pending' ? 'Heute nichts kaufen'
-      : plan.today > 0.5 ? `Heute ${eur(plan.today)} kaufen` : plan.progress.todayBought > 0 ? 'Heute nichts weiter kaufen' : 'Heute kein Kauf';
+      : plan.today > 0.5 ? `Heute ${eur(plan.today)} kaufen${ra ? ` + ${eur(ra.amount)} aus der Reserve` : ''}` : ra ? `Heute ${eur(ra.amount)} aus der Reserve kaufen` : plan.progress.todayBought > 0 ? 'Heute nichts weiter kaufen' : 'Heute kein Kauf';
   const sub = plan.phase === 'active' || plan.phase === 'release'
     ? `${escapeHtml(plan.label)} · Faktor ${num(plan.m, 2)}${plan.progress.todayBought > 0 ? ` · heute schon eingetragen ${eur(plan.progress.todayBought)}` : ''}`
     : escapeHtml(plan.label);
@@ -617,7 +618,7 @@ function renderForecast(a, d) {
   $('fc-advice').innerHTML = `<div class="eyebrow">Empfehlung für heute, ${dateOnly.format(new Date())}</div>
     <div class="big">${head}<small>${sub}</small></div>
     ${accrue}
-    ${ra ? `<div class="small"><strong>Reserve:</strong> ${escapeHtml(ra.text)} <strong>${eur(ra.amount)}</strong></div>` : ''}
+    ${ra ? `<div class="small"><strong>Reserve:</strong> ${escapeHtml(ra.text)} <strong>${eur(ra.amount)}</strong>${plan.today > 0.5 ? ' Bitte als zwei Käufe eintragen: zuerst den Kernbetrag, dann die Reserve mit Haken „aus der Reserve“.' : ''}</div>` : ''}
     <ul>${plan.errors.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}${plan.warnings.map((g) => `<li><span class="warn">Hinweis:</span> ${escapeHtml(g)}</li>`).join('')}${plan.guards.map((g) => `<li class="guard">${escapeHtml(g)}</li>`).join('')}
       ${plan.phase === 'release' ? `<li><strong>Nachlauf:</strong> Das Planende ist erreicht. Restliches Kernbudget und ungenutzte Reserve werden über ${plan.progress.daysInRelease} weitere Tage verteilt.</li>` : ''}
       <li><strong>Bodenbildung:</strong> ${plan.bottom.score <= -0.3 ? 'Der Abverkauf verschärft sich noch, die Rate ist gesenkt.' : plan.bottom.score >= 0.3 ? 'Es gibt Anzeichen einer Bodenbildung, die Rate ist erhöht.' : 'Keine klare Richtung, Rate nahe normal.'} (Signal ${num(plan.bottom.score * 100, 0)}/100)</li>
@@ -625,7 +626,7 @@ function renderForecast(a, d) {
       <li><strong>Marktphase:</strong> ${REGIME_DE[plan.reg.raw] || 'k. A.'}${plan.reg.raw ? ` seit ${plan.reg.since} Tagen${plan.reg.isConfirmed ? '' : ' (noch unbestätigt)'}` : ''}.</li></ul>
     <div class="tiny muted">Gekauft wird erst ab dem Mindestkauf; bis dahin sammelt sich die tägliche Rate an. Nach dem Kauf unten eintragen, dann beginnt das Ansparen neu.</div>`;
   const amt = $('log-amount');
-  if (document.activeElement !== amt) amt.value = ra ? Math.round(ra.amount) : Math.round(plan.today);
+  if (document.activeElement !== amt) amt.value = plan.today > 0.5 ? Math.round(plan.today) : ra ? Math.round(ra.amount) : 0;
   if (document.activeElement !== $('log-reserve')) $('log-reserve').checked = !!ra && plan.today <= 0.5;
 
   // --- Plan-Stand ---
@@ -636,11 +637,13 @@ function renderForecast(a, d) {
     ['Kernbudget übrig', `${eur(pr.coreLeft)} von ${eur(pr.coreBudget)}`],
     ['Normale Tagesrate', `${eur(pr.daysLeft ? pr.coreLeft / pr.daysLeft : pr.coreLeft)} (Faktor 1)`],
     ['Reserve übrig', `${eur(pr.reserveLeft)} von ${eur(pr.reserveBudget)}`],
+    ...(pr.cheapRelease > 0 ? [['Reserve-Freigabe', `${eur(pr.cheapRelease)} ins Kernbudget (Bewertung sehr günstig)`]] : []),
+    ...(plan.tax && plan.tax.shortfall > 0.5 ? [['Steuer-Stichtag', `noch ${eur(plan.tax.shortfall)} vorzuziehen bis ${dateOnly.format(new Date(plan.tax.lastTaxDay))}`]] : []),
   ].map(([k, v]) => `<tr><td>${k}</td><td class="num">${v}</td></tr>`).join('');
 
   // --- Reserve ---
-  $('fc-reserve').querySelector('tbody').innerHTML = plan.levels.length ? plan.levels.map((l) => `<tr><td>${usd(l.level)}${l.filled ? ' <span class="tiny muted">(ausgeführt)</span>' : l.hitNow ? ' <strong class="up">jetzt erreicht</strong>' : ''}</td><td class="num">${signed(l.dist, 1)}</td><td class="num">${l.prob === null ? 'k. A.' : `${num(l.prob * 100, 0)} %`}</td><td class="num">${eur(l.amount)}</td></tr>`).join('') : (plan.progress.reserveBudget > 0 ? '<tr><td colspan="4" class="muted">Keine Reserve-Limits gesetzt.</td></tr>' : '<tr><td colspan="4" class="muted">Keine Crash-Reserve eingestellt.</td></tr>');
-  $('fc-reserve-rules').textContent = 'Freigabe-Regeln: Wird ein Limit erreicht, wird diese Tranche gekauft (Limits werden von oben nach unten abgearbeitet). Bei bestätigtem Bullenmarkt wird die ungenutzte Reserve auf die restlichen Plantage verteilt, nach Planende über 5 Wochen. Die Chance ist aus der Simulation bis Planende geschätzt.';
+  $('fc-reserve').querySelector('tbody').innerHTML = plan.levels.length ? plan.levels.map((l) => `<tr><td>${usd(l.level)}${l.filled ? ' <span class="tiny muted">(ausgeführt)</span>' : l.hitNow ? ' <strong class="up">jetzt erreicht</strong>' : l.catchUp ? ' <strong class="up">berührt, nachholen</strong>' : ''}</td><td class="num">${signed(l.dist, 1)}</td><td class="num">${l.prob === null ? 'k. A.' : `${num(l.prob * 100, 0)} %`}</td><td class="num">${eur(l.amount)}</td></tr>`).join('') : (plan.progress.reserveBudget > 0 ? '<tr><td colspan="4" class="muted">Keine Reserve-Limits gesetzt.</td></tr>' : '<tr><td colspan="4" class="muted">Keine Crash-Reserve eingestellt.</td></tr>');
+  $('fc-reserve-rules').textContent = 'Freigabe-Regeln: Wird ein Limit erreicht, wird diese Tranche gekauft (Limits werden von oben nach unten abgearbeitet). Wurde ein Limit seit Planstart berührt und liegt der Kurs höchstens 5 % darüber, wird die verpasste Tranche nachgeholt. Ist die Bewertung mindestens 21 Tage am Stück sehr günstig, wandert ein Drittel der Reserve ins Kernbudget. Bei Quanten-Alarm im Risiko-Radar gibt es kein Nachholen und keine Freigabe. Bei bestätigtem Bullenmarkt wird die ungenutzte Reserve auf die restlichen Plantage verteilt, nach Planende über 5 Wochen. Die Chance ist aus der Simulation bis Planende geschätzt.';
 
   // --- Faktoren ---
   const bp = plan.bottom.parts;

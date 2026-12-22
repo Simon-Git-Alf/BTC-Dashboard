@@ -235,6 +235,8 @@
           <label>Bereits investiert gesamt (€)<input id="pl-inv" type="number" min="0" step="10" value="0"></label>
           <label>davon aus der Reserve (€)<input id="pl-resused" type="number" min="0" step="10" value="0"></label>
           <label>Letzter Kauf aus dem Kernbudget am<input id="pl-todaydate" type="date" value=""></label>
+          <label>Vor Steuer-Stichtag vorziehen<select id="pl-tax"><option value="0">aus</option><option value="15" selected>halber Januar (Kompromiss)</option><option value="31">ganzer Januar</option></select></label>
+          <label>Steuer-Stichtag<input id="pl-taxdate" type="date" value="2026-12-31"></label>
           <input id="pl-todaybought" type="hidden" value="0">
         </div>
         <p class="tiny"><span id="pl-status" class="muted"></span> <button class="btn" id="pl-copy" type="button">Plan-Link kopieren</button></p>

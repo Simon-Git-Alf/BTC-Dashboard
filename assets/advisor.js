@@ -51,6 +51,8 @@ export const dayStart = (t) => { const x = new Date(t); return new Date(x.getFul
 const daysBetween = (a, b) => Math.round((dayStart(b) - dayStart(a)) / DAY);
 const RELEASE_DAYS = 35;
 const MAX_ACCRUE = 14; // höchstens zwei Wochen Rate auf einmal nachkaufen
+const CATCHUP = 1.05; // verpasste Reserve-Tranche nachholen, solange der Kurs höchstens 5 % über dem berührten Limit liegt
+const CHEAP_VAL = 0.8, CHEAP_DAYS = 21, CHEAP_SHARE = 1 / 3; // sehr günstige Bewertung über 21 Tage: ein Drittel der Reserve freigeben
 
 /**
  * Heutige Empfehlung für den Plan.
@@ -65,10 +67,25 @@ export function planToday({ a, d, cfg, low = null, now = Date.now() }) {
   const reg = confirmedRegime(C, a.ma.sma200);
   const errors = [], warnings = [], guards = [];
 
-  const reserveBudget = cfg.budget * cfg.reservePct;
+  const radarItems = d.macro && d.macro.radar && Array.isArray(d.macro.radar.items) ? d.macro.radar.items : [];
+  // Angst-Thema Kryptografie/Quantenrechner im Alarm: Sicherheit geht vor (keine Erhöhung, kein Vorziehen, keine vorzeitige Freigabe)
+  const quantum = radarItems.find((i) => i.key === 'nar-crypto' && i.level === 'alert') || null;
+
+  // Sehr günstige Bewertung über mindestens 21 Tage am Stück seit Planstart: ein Drittel der Reserve wandert ins Kernbudget.
+  // Die 200-Wochen-Linie ändert sich in wenigen Wochen kaum, daher wird ihr heutiger Wert für die Vergangenheit genutzt.
+  let cheapRun = 0, cheapBest = 0;
+  for (let i = 0; i < n; i++) {
+    if (d.candles[i].t < cfg.start - DAY) continue;
+    const s2 = a.ma.sma200 ? a.ma.sma200[i] : null;
+    const vi = s2 ? valuationSignal(C[i] / s2, a.values.sma200w ? C[i] / a.values.sma200w : null) : -1;
+    cheapRun = vi >= CHEAP_VAL ? cheapRun + 1 : 0; cheapBest = Math.max(cheapBest, cheapRun);
+  }
+  const reserveBudget0 = cfg.budget * cfg.reservePct;
+  const cheapRelease = cfg.cheapRelease !== false && cheapBest >= CHEAP_DAYS && !quantum ? reserveBudget0 * CHEAP_SHARE : 0;
+  const reserveBudget = reserveBudget0 - cheapRelease;
   const coreBudget = cfg.budget - reserveBudget;
   const reserveUsed = Math.min(cfg.reserveUsed, reserveBudget);
-  const coreInvested = Math.max(0, cfg.invested - cfg.reserveUsed);
+  const coreInvested = Math.max(0, cfg.invested - reserveUsed);
   // Alles ist durch das tatsächlich verbleibende Gesamtbudget begrenzt (egal, wie Käufe eingetragen wurden)
   const totalLeft = Math.max(0, cfg.budget - cfg.invested);
   const reserveLeft = Math.min(Math.max(0, reserveBudget - reserveUsed), totalLeft);
@@ -79,14 +96,16 @@ export function planToday({ a, d, cfg, low = null, now = Date.now() }) {
   if (!(cfg.budget > 0)) errors.push('Bitte oben in den Plan-Einstellungen ein Budget eintragen.');
   if (cfg.invested > cfg.budget + 0.5) warnings.push('Investiert ist mehr als das Budget. Bitte Eingaben prüfen.');
   if (cfg.reserveUsed > cfg.invested + 0.5) warnings.push('„Davon aus der Reserve“ ist größer als „Bereits investiert“. Bitte Eingaben prüfen.');
-  if (cfg.reserveUsed > reserveBudget + 0.5) warnings.push('Aus der Reserve wurde mehr gekauft, als die Reserve vorsieht.');
+  if (cfg.reserveUsed > reserveBudget0 + 0.5) warnings.push('Aus der Reserve wurde mehr gekauft, als die Reserve vorsieht.');
   const stale = /Zwischenspeicher/.test(d.source || '');
   if (stale) warnings.push('Live-Kurse nicht erreichbar, der Kurs kann bis zu einen Tag alt sein. Limits und Tagesverlust vor dem Kauf selbst prüfen.');
 
   const v = a.values;
   const knife = v.change24h !== null && v.change24h <= -8;
   if (knife) { m = Math.min(m, 0.5); guards.push('Starker Tagesverlust (≥ 8 %): Rate auf das Minimum gesenkt. Nicht gekaufte Beträge verteilen sich auf die folgenden Tage.'); }
-  const peg = d.macro && d.macro.radar && Array.isArray(d.macro.radar.items) ? d.macro.radar.items.find((i) => String(i.key).startsWith('peg-') && i.level === 'alert') : null;
+  if (quantum) { m = Math.min(m, 1); guards.push('Angst-Thema Kryptografie/Quantenrechner im Alarm: keine erhöhte Rate, kein Vorziehen vor dem Steuer-Stichtag und keine vorzeitige Reserve-Freigabe. Sicherheit geht vor Steuerersparnis.'); }
+  if (cheapRelease > 0) guards.push(`Bewertung seit mindestens ${CHEAP_DAYS} Tagen sehr günstig: ein Drittel der Reserve (${Math.round(cheapRelease).toLocaleString('de-DE')} €) ist ins Kernbudget gewandert. Der Rest bleibt für die Limits.`);
+  const peg = radarItems.find((i) => String(i.key).startsWith('peg-') && i.level === 'alert') || null;
 
   // Phase des Plans
   const today0 = dayStart(now);
@@ -152,30 +171,61 @@ export function planToday({ a, d, cfg, low = null, now = Date.now() }) {
   const levels = lv.map((L, k) => {
     const cum = perLevel * (k + 1);
     const filled = reserveUsed >= cum - 0.5;
-    return { level: L, amount: perLevel, cum, filled, hitNow: !filled && a.price <= L, dist: (L / a.price - 1) * 100, prob: low && daysLeft > 0 ? low.probBelow(L) : null };
+    // Wurde das Limit seit Planstart schon einmal berührt (Tagestief)?
+    const touchedAt = d.candles.find((k) => k.t >= cfg.start - DAY && (k.l ?? k.c) <= L);
+    const hitNow = !filled && a.price <= L;
+    const catchUp = !filled && !hitNow && !!touchedAt && a.price <= L * CATCHUP && !quantum;
+    return { level: L, amount: perLevel, cum, filled, hitNow, catchUp, touched: touchedAt ? touchedAt.t : null, dist: (L / a.price - 1) * 100, prob: low && daysLeft > 0 ? low.probBelow(L) : null };
   });
   let reserveAction = null;
-  const hits = levels.filter((l) => l.hitNow);
+  const hits = levels.filter((l) => l.hitNow || l.catchUp);
   if (phase === 'active' && !bullRelease && hits.length) {
     const amount = Math.max(0, Math.min(reserveLeft, Math.max(...hits.map((l) => l.cum)) - reserveUsed));
-    if (amount > 0.5 && (amount >= Math.min(minBuy, perLevel) - 0.5)) reserveAction = { type: 'limit', amount, text: `Reserve-Limit ${hits.map((l) => Math.round(l.level).toLocaleString('de-DE') + ' $').join(' und ')} erreicht: diese Tranche kaufen und unter „aus der Reserve“ eintragen.` };
+    const fmtL = (l) => Math.round(l.level).toLocaleString('de-DE') + ' $';
+    const now2 = hits.filter((l) => l.hitNow), late = hits.filter((l) => !l.hitNow);
+    const why = [now2.length ? `Reserve-Limit ${now2.map(fmtL).join(' und ')} erreicht` : '',
+      late.length ? `Reserve-Limit ${late.map((l) => `${fmtL(l)} am ${new Date(l.touched).toLocaleDateString('de-DE')} berührt`).join(' und ')}, Kurs liegt noch höchstens 5 % darüber (verpasste Tranche nachholen)` : ''].filter(Boolean).join('; ');
+    if (amount > 0.5 && (amount >= Math.min(minBuy, perLevel) - 0.5)) reserveAction = { type: late.length && !now2.length ? 'catchup' : 'limit', amount, text: `${why}: diese Tranche kaufen und unter „aus der Reserve“ eintragen.` };
+  }
+
+  // Steuer-Stichtag: Die planmäßigen Käufe der ersten cfg.taxAhead Tage nach dem Stichtag bis zum Tag davor kaufen, in Tranchen etwa alle 3 Tage.
+  // Nicht bei Quanten-Alarm, starkem Tagesverlust oder Stablecoin-Alarm.
+  let tax = null;
+  if (cfg.taxAhead > 0 && cfg.taxDate && phase === 'active' && !bullRelease) {
+    const lastTaxDay = cfg.taxDate - DAY;
+    const daysToTax = daysBetween(today0, lastTaxDay) + 1;
+    if (daysToTax >= 1) {
+      const target = coreBudget * Math.min(1, (daysBetween(cfg.start, cfg.taxDate) + 1 + cfg.taxAhead) / daysTotal);
+      const shortfall = Math.max(0, Math.min(coreLeft, target - coreInvested));
+      tax = { target, shortfall, daysToTax, lastTaxDay, amount: 0, blocked: quantum ? 'quantum' : knife ? 'knife' : peg ? 'peg' : null };
+      // Tranche nur, wenn der letzte Kauf mindestens 3 Tage her ist (oder am letzten Tag); keine Reste unter dem Mindestkauf
+      if (shortfall > 0.5 && !tax.blocked && todayBought < 0.5 && (daysSince >= 3 || daysToTax <= 1)) {
+        let part = daysToTax <= 3 ? shortfall : Math.min(shortfall, Math.max(minBuy, shortfall * 3 / daysToTax));
+        if (shortfall - part < minBuy) part = shortfall;
+        tax.amount = Math.min(part, poolNow); today = Math.max(today, tax.amount);
+      } else if (shortfall > 0.5 && !tax.blocked) tax.next = Math.min(Math.max(1, 3 - daysSince), daysToTax);
+      if (tax.amount > 0) guards.push(`Steuer-Stichtag ${new Date(cfg.taxDate).toLocaleDateString('de-DE')}: Die Käufe der ersten ${cfg.taxAhead} Tage nach dem Stichtag werden vorgezogen. Bis ${new Date(lastTaxDay).toLocaleDateString('de-DE')} noch ${Math.round(shortfall).toLocaleString('de-DE')} € offen, heute ein Teil davon. Ob die Steuerregel kommt, ist nicht beschlossen.`);
+      else if (shortfall > 0.5 && tax.next) guards.push(`Steuer-Stichtag ${new Date(cfg.taxDate).toLocaleDateString('de-DE')}: noch ${Math.round(shortfall).toLocaleString('de-DE')} € vorzuziehen, nächste Tranche in ${tax.next} ${tax.next === 1 ? 'Tag' : 'Tagen'}.`);
+      else if (shortfall > 0.5 && tax.blocked === 'quantum') guards.push('Vorziehen vor dem Steuer-Stichtag ausgesetzt, solange das Quanten-Thema im Alarm ist.');
+    }
   }
 
   if (peg) { today = 0; week = 0; reserveAction = null; guards.push(`${peg.label} im Alarm: heute nichts kaufen, auch nicht aus der Reserve, bis sich die Lage klärt.`); }
   if (stale && reserveAction) { reserveAction.text += ' Achtung: Kurs möglicherweise veraltet, Limit vor dem Kauf prüfen.'; }
 
   const progress = { invested: cfg.invested, pct: cfg.budget ? Math.min(1, cfg.invested / cfg.budget) : 0, daysLeft, daysTotal,
-    elapsedPct: clamp(1 - daysLeft / daysTotal, 0, 1), coreLeft, reserveLeft, coreBudget, reserveBudget, todayBought, daysInRelease };
+    elapsedPct: clamp(1 - daysLeft / daysTotal, 0, 1), coreLeft, reserveLeft, coreBudget, reserveBudget, reserveBudget0, cheapRelease, todayBought, daysInRelease };
   let label;
   if (phase === 'error') label = 'Eingaben prüfen';
   else if (!notStarted && totalLeft <= 0.5) label = 'Budget vollständig investiert';
   else if (phase === 'pending') label = `Plan startet am ${new Date(cfg.start).toLocaleDateString('de-DE')}`;
   else if (peg) label = 'Heute nicht kaufen';
   else if (today <= 0.5 && todayBought > 0) label = 'Für heute erledigt';
+  else if (tax && tax.amount > 0) label = 'Vorziehen vor dem Steuer-Stichtag';
   else if (today <= 0.5 && nextBuy) label = 'Betrag sammelt sich bis zum Mindestkauf';
   else if (phase === 'release') label = 'Nachlauf nach Planende';
   else label = m >= 1.4 ? 'Mehr kaufen als üblich' : m >= 1.1 ? 'Etwas mehr als üblich' : m > 0.9 ? 'Normale Rate' : m > 0.6 ? 'Weniger als üblich' : 'Minimum (Abverkauf läuft)';
-  return { phase, today, week, m, label, bottom, val, reg, guards, warnings, errors, levels, reserveAction, progress, dayTarget, due, minBuy, nextBuy, rate, daysSince };
+  return { phase, today, week, m, label, tax, quantum: !!quantum, bottom, val, reg, guards, warnings, errors, levels, reserveAction, progress, dayTarget, due, minBuy, nextBuy, rate, daysSince };
 }
 
 // ---------------- Historischer Test ----------------
