@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T01:16:38.096Z",
+ "updated": "2026-12-23T02:58:15.671Z",
  "top": [
   {
    "id": "1iekhz7",
@@ -8,17 +8,50 @@
    "source": "Watcher Guru (Telegram)",
    "sources": [
     "Watcher Guru (Telegram)",
-    "Google News (EN)",
     "CoinDesk",
     "Bitcoin Magazine",
+    "Google News (EN)",
     "CNBC"
    ],
    "count": 5,
-   "date": 1797981478000,
+   "date": 1797991348000,
    "firstSeen": 1797865277124,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 11.826
+   "score": 12.535
+  },
+  {
+   "id": "jaz9id",
+   "title": "Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMUhjUDlfN1lHeFVnNVZvN1FNUVp1ekp2cEV6eENDd2ptdWVQYTZmaUVHQUJ4U3ZLRjFlajJLWklaUjctSTdYeHpFS2N2eHJRQVdyU3lNc0FQWmFkTXRhQVYyOEROSmhya1RZYVp4ekJBd1l2cWhfbHo1dmZGbTNTangyY2xXblJ2N3ZCM01uRHNmcDA1SWlLbEFBZVFOM0lsU0Jjb3JjUVBHZ2Y5WVQxclVB?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com",
+    "The Motley Fool",
+    "Seeking Alpha",
+    "Yahoo Finance"
+   ],
+   "count": 4,
+   "date": 1797993000000,
+   "firstSeen": 1797349793701,
+   "topic": "Kryptografie",
+   "tone": 0,
+   "score": 9.255
+  },
+  {
+   "id": "1qniuo1",
+   "title": "Apple $AAPL says hackers may have exploited an iPhone security flaw in an \"extremely sophisticated attack.\" 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16941",
+   "source": "Watcher Guru (Telegram)",
+   "sources": [
+    "Watcher Guru (Telegram)"
+   ],
+   "count": 1,
+   "date": 1797989014000,
+   "firstSeen": 1797958772311,
+   "topic": "Sicherheit/Hacks",
+   "tone": 0,
+   "score": 5.496
   },
   {
    "id": "1lj7kla",
@@ -26,15 +59,14 @@
    "url": "https://t.me/WatcherGuru/16934",
    "source": "Watcher Guru (Telegram)",
    "sources": [
-    "Watcher Guru (Telegram)",
-    "Google News (EN)"
+    "Watcher Guru (Telegram)"
    ],
-   "count": 2,
-   "date": 1797979769000,
+   "count": 1,
+   "date": 1797972856000,
    "firstSeen": 1797972873486,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 6.806
+   "score": 4.283
   },
   {
    "id": "4jrz68",
@@ -42,8 +74,8 @@
    "url": "https://bitcoinmagazine.com/markets/bitcoin-price-soars-past-48000",
    "source": "Bitcoin Magazine",
    "sources": [
-    "Google News (EN)",
     "Bitcoin Magazine",
+    "Google News (EN)",
     "Google News (DE)"
    ],
    "count": 3,
@@ -51,7 +83,7 @@
    "firstSeen": 1797977373064,
    "topic": "Kryptografie",
    "tone": 0.5,
-   "score": 4.312
+   "score": 3.925
   },
   {
    "id": "1iyn3yt",
@@ -67,7 +99,22 @@
    "firstSeen": 1797951575123,
    "topic": "Kryptografie",
    "tone": -0.5,
-   "score": 4.194
+   "score": 3.817
+  },
+  {
+   "id": "jiv49b",
+   "title": "Elon Musk says it \"doesn't sound like the humans are fully in control\" of AI at Anthropic.",
+   "url": "https://t.me/WatcherGuru/16942",
+   "source": "Watcher Guru (Telegram)",
+   "sources": [
+    "Watcher Guru (Telegram)"
+   ],
+   "count": 1,
+   "date": 1797993416000,
+   "firstSeen": 1797994695654,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 3.53
   },
   {
    "id": "72w1yn",
@@ -82,37 +129,7 @@
    "firstSeen": 1797977373064,
    "topic": "Crash/Liquidationen",
    "tone": -1,
-   "score": 3.854
-  },
-  {
-   "id": "bk3ovk",
-   "title": "🇬🇧 UK admits hackers could sell taxpayers' personal information on the dark web following cyberattack. 🔴Source: WG News Terminal",
-   "url": "https://t.me/WatcherGuru/16927",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1797955731000,
-   "firstSeen": 1797958772311,
-   "topic": "Sicherheit/Hacks",
-   "tone": 0,
-   "score": 3.613
-  },
-  {
-   "id": "1jdajzh",
-   "title": "Bitmine, Coinbase, Kraken and BNY form alliance to protect Ethereum from quantum attacks.",
-   "url": "https://t.me/WatcherGuru/16921",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1797948083000,
-   "firstSeen": 1797951575123,
-   "topic": "Kryptografie",
-   "tone": 0,
-   "score": 3.211
+   "score": 3.508
   },
   {
    "id": "1fb38bl",
@@ -123,27 +140,11 @@
     "Bloomberg.com"
    ],
    "count": 1,
-   "date": 1797986049000,
+   "date": 1797991449000,
    "firstSeen": 1797951575123,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.884
-  },
-  {
-   "id": "1ssatix",
-   "title": "Bitcoin Bears See More Pain Even After a 65% Plunge From Peak",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObzVRNnJualZ2c0N5NG9MNm1xRmxtLWNWWFhFVEVZcW9TOGdveHpUWjhweUMwYXkxaHpoM3FXejlmU2dMTHdnLUtjZnNkUlpfUG1yRzlxQkhnVTU3cDNQc2Y2R28xZm5yTXRVSm5GTFF3TWR2SWFGcUV1d3FvZjJ6UngxU013TWwwWWlqSldDZ0VydVQzRml6VW93TVZObE5oNHltWjZXZnd3T2FIbDhRUg?oc=5",
-   "source": "Bloomberg.com",
-   "sources": [
-    "Google News (EN)",
-    "Bloomberg.com"
-   ],
-   "count": 2,
-   "date": 1797953060000,
-   "firstSeen": 1797958772311,
-   "topic": "Crash/Liquidationen",
-   "tone": -0.5,
-   "score": 2.817
+   "score": 2.853
   },
   {
    "id": "1r11u28",
@@ -158,7 +159,7 @@
    "firstSeen": 1797979715336,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 2.742
+   "score": 2.496
   },
   {
    "id": "19677g8",
@@ -174,22 +175,7 @@
    "firstSeen": 1797977373064,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.739
-  },
-  {
-   "id": "q6fbvn",
-   "title": "China warns of countermeasures if US proceeds with AI export controls passed by Congress",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUGtIejZBT1pZREZGTk1PVFpoNnc3eXBodm1XS1dxTVd6bzB2dU5MNVMzX0FpMHhUaWxUSi1PVEpuTXEtSnY3bG1YTW1KYWlIZDdHX1V4MEZHY1JkZ2MwVng3NHJNOTItSnl1TGZ1UlJnMHRiMWRPU3ZoTHIxRGdCUS1xdVcwTjUxUjh5Mm5QQldtUUFrTFdvd2gtbm9HQQ?oc=5",
-   "source": "AP News",
-   "sources": [
-    "AP News"
-   ],
-   "count": 1,
-   "date": 1797980160000,
-   "firstSeen": 1797958772311,
-   "topic": "KI/Chips/China",
-   "tone": -0.5,
-   "score": 2.634
+   "score": 2.493
   },
   {
    "id": "1lx0j76",
@@ -204,7 +190,7 @@
    "firstSeen": 1797977373064,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.631
+   "score": 2.394
   },
   {
    "id": "1ytwkcl",
@@ -219,7 +205,7 @@
    "firstSeen": 1797865277124,
    "topic": "KI/Chips/China",
    "tone": 0.5,
-   "score": 2.582
+   "score": 2.35
   },
   {
    "id": "1n39tho",
@@ -234,7 +220,7 @@
    "firstSeen": 1797972873486,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.553
+   "score": 2.323
   },
   {
    "id": "1ittldk",
@@ -249,7 +235,7 @@
    "firstSeen": 1797979715336,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.549
+   "score": 2.32
   },
   {
    "id": "qw0bst",
@@ -264,7 +250,24 @@
    "firstSeen": 1797865277124,
    "topic": "KI/Chips/China",
    "tone": -0.5,
-   "score": 2.247
+   "score": 2.046
+  },
+  {
+   "id": "m0vl0x",
+   "title": "Bitcoin Price Jumps 10% After $600 Million Crypto Liquidation Wave - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdzh6TUxNQURDaEd1VW1KbUVYSGJDOUFDczZ2YVhnN1ZEa01vM25pUWJFQjc2Qjd6eWxHZEdtZ0hPM0xLUjFGT1cxeVVLTFpxWXducVJXSjBoZWhKNXZSalhZOGNXNGgyd3k4OTRNZGh0eTFwbG5WQUFqR3BtQjVCSDNpeXJTWGxpOHdhSDhvTVRWRERYM0E?oc=5",
+   "source": "Google News (EN)",
+   "sources": [
+    "Google News (EN)",
+    "Yahoo Finance",
+    "BeInCrypto"
+   ],
+   "count": 3,
+   "date": 1797983703000,
+   "firstSeen": 1797988598069,
+   "topic": "Crash/Liquidationen",
+   "tone": 0,
+   "score": 2.026
   },
   {
    "id": "1ibaaiu",
@@ -279,41 +282,22 @@
    "firstSeen": 1797893416482,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.212
+   "score": 2.014
   },
   {
-   "id": "1p8kizq",
-   "title": "Peter Schiff to Michael Saylor: 'Sell Enough Bitcoin Now' to 'Avoid Bankruptcy Later' - Strategy (NASDAQ",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQOXlTYjVKRGN6Wm44dkZsZmtQY2hWTDI0N2FLT1lZZ0NzX3JHdUd0aHltdlBVVW5WMFZZUHRiNzMxUng1dzJXTVBVY00yajRxbUoyaTRSRDZDWG0zLU9FMXJhYjE3S1lKcmROUFc5X0EwZFRuZ3E2V0hhN3FvRmc5Wk5tZXpEMHRvYlhqV1FYaDgzZC1qLUNJR0IxRERQajFfc2pkQ1JvcnNGRUdTdjk1ZERlTVNNWUEwSnI0bmh0SFB5Tm5ibHc2ck1kVVh0bEdsM3lrcjluc1Vpdw?oc=5",
-   "source": "Benzinga",
+   "id": "1ssatix",
+   "title": "Bitcoin Bears See More Pain Even After a 65% Plunge From Peak",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObzVRNnJualZ2c0N5NG9MNm1xRmxtLWNWWFhFVEVZcW9TOGdveHpUWjhweUMwYXkxaHpoM3FXejlmU2dMTHdnLUtjZnNkUlpfUG1yRzlxQkhnVTU3cDNQc2Y2R28xZm5yTXRVSm5GTFF3TWR2SWFGcUV1d3FvZjJ6UngxU013TWwwWWlqSldDZ0VydVQzRml6VW93TVZObE5oNHltWjZXZnd3T2FIbDhRUg?oc=5",
+   "source": "Bloomberg.com",
    "sources": [
-    "Benzinga",
-    "NewsBreak: Local News & Alerts",
-    "BigGo Finance"
+    "Bloomberg.com"
    ],
-   "count": 3,
-   "date": 1797963900000,
+   "count": 1,
+   "date": 1797953060000,
    "firstSeen": 1797958772311,
-   "topic": "Sicherheit/Hacks",
+   "topic": "Crash/Liquidationen",
    "tone": -0.5,
-   "score": 2.186
-  },
-  {
-   "id": "1tomctx",
-   "title": "Korea's Bitmax rode the bitcoin buying boom. Now its stock jumps 30% as it plans to sell all BTC",
-   "url": "https://www.coindesk.com/markets/2026/12/22/korea-s-bitmax-rode-the-bitcoin-buying-boom-now-its-stock-jumps-30-as-it-plans-to-sell-all-btc",
-   "source": "CoinDesk",
-   "sources": [
-    "CoinDesk",
-    "Cointelegraph",
-    "Bitcoin Magazine"
-   ],
-   "count": 3,
-   "date": 1797955200000,
-   "firstSeen": 1797865277124,
-   "topic": "Strategy/Treasuries",
-   "tone": 1,
-   "score": 2.141
+   "score": 1.972
   },
   {
    "id": "dk7nfn",
@@ -328,7 +312,7 @@
    "firstSeen": 1797958772311,
    "topic": "KI/Chips/China",
    "tone": -0.5,
-   "score": 2.12
+   "score": 1.93
   },
   {
    "id": "z5nekq",
@@ -343,7 +327,7 @@
    "firstSeen": 1797988598069,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.084
+   "score": 1.897
   },
   {
    "id": "1bdf170",
@@ -359,7 +343,24 @@
    "firstSeen": 1797944976629,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.049
+   "score": 1.865
+  },
+  {
+   "id": "1w5h3qb",
+   "title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
+   "url": "https://cointelegraph.com/markets/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "sources": [
+    "Cointelegraph",
+    "Decrypt",
+    "CoinDesk"
+   ],
+   "count": 3,
+   "date": 1797959735000,
+   "firstSeen": 1797923957264,
+   "topic": "KI/Chips/China",
+   "tone": -0.5,
+   "score": 1.791
   },
   {
    "id": "1gmtg9",
@@ -374,7 +375,7 @@
    "firstSeen": 1797977373064,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.957
+   "score": 1.781
   },
   {
    "id": "1twlpvu",
@@ -389,7 +390,7 @@
    "firstSeen": 1797988598069,
    "topic": "Sicherheit/Hacks",
    "tone": -0.5,
-   "score": 1.91
+   "score": 1.739
   },
   {
    "id": "n0alqg",
@@ -404,7 +405,24 @@
    "firstSeen": 1797988598069,
    "topic": "Sicherheit/Hacks",
    "tone": -0.5,
-   "score": 1.854
+   "score": 1.688
+  },
+  {
+   "id": "1ua0f7u",
+   "title": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
+   "url": "https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "sources": [
+    "Cointelegraph",
+    "CoinDesk",
+    "Bitcoin Magazine"
+   ],
+   "count": 3,
+   "date": 1797955200000,
+   "firstSeen": 1797865277124,
+   "topic": "Makro/Schulden",
+   "tone": 0,
+   "score": 1.67
   },
   {
    "id": "ya1tn",
@@ -419,39 +437,7 @@
    "firstSeen": 1797958772311,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.712
-  },
-  {
-   "id": "yul618",
-   "title": "🇺🇸 Over $500,000,000,000 erased from the US stock market in the first 30 minutes of trading today.",
-   "url": "https://t.me/WatcherGuru/16922",
-   "source": "Watcher Guru (Telegram)",
-   "sources": [
-    "Watcher Guru (Telegram)"
-   ],
-   "count": 1,
-   "date": 1797951698000,
-   "firstSeen": 1797958772311,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 1.698
-  },
-  {
-   "id": "jaz9id",
-   "title": "Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMUhjUDlfN1lHeFVnNVZvN1FNUVp1ekp2cEV6eENDd2ptdWVQYTZmaUVHQUJ4U3ZLRjFlajJLWklaUjctSTdYeHpFS2N2eHJRQVdyU3lNc0FQWmFkTXRhQVYyOEROSmhya1RZYVp4ekJBd1l2cWhfbHo1dmZGbTNTangyY2xXblJ2N3ZCM01uRHNmcDA1SWlLbEFBZVFOM0lsU0Jjb3JjUVBHZ2Y5WVQxclVB?oc=5",
-   "source": "Bloomberg.com",
-   "sources": [
-    "Bloomberg.com",
-    "Seeking Alpha",
-    "Yahoo Finance"
-   ],
-   "count": 3,
-   "date": 1797887129000,
-   "firstSeen": 1797349793701,
-   "topic": "Kryptografie",
-   "tone": 0,
-   "score": 1.671
+   "score": 1.558
   },
   {
    "id": "2zblln",
@@ -466,7 +452,22 @@
    "firstSeen": 1797908411250,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.623
+   "score": 1.477
+  },
+  {
+   "id": "zvo1fd",
+   "title": "Novogratz’s Galaxy Must Pay $100 Million for Busted Crypto Deal",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQenJvdkxaenZpUUtrVFhoRHVQc21HdHZMUlhCOGtRS3NKWVJza2NkV25xSkRoOVppY2JXQnpJNU1DVWtOTEZ2elF2Z01qSm11dlBDVVpBTDZQaW5lYmZRVnJNdzlWekFnOFhjNlN1Z193MXlvdVZMLUQ0OS1qeXprSEd5MmxZOWRkZGlCeXdIa3A1RWxIN2xwVTNoTERrYk50b203TnVvdUlPVzFRRXJpcmtrbw?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "count": 1,
+   "date": 1797954896000,
+   "firstSeen": 1797902022163,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 1.353
   }
  ],
  "aiHistory": [
@@ -525,13 +526,13 @@
    "media": "Etablierte Medien betonen Zinsen und Verluste. Sie schreiben von Zinserhöhungswetten, einer risikofreien 5-%-Alternative, Buchverlusten über 400 Mrd. USD und einer Citi-Warnung zu ETF-Zuflüssen wegen Verschlüsselungsrisiken. Alternative Quellen sind bei nahezu gleicher Tonalität (50 gegenüber 49) thematisch breiter. Blocktrainer stellt die Quantenfrage mit dem Waystone-Upgrade eher lösungsorientiert dar und behandelt Steuer, EU-Überwachung und Strategy-Liquidationsschwellen. ZeroHedge und Wolf Street setzen auf China-Geopolitik, Datenschutzrisiken durch KI-Agenten sowie steigende kurzfristige Renditen und Inflation."
   }
  ],
- "score": 55.3,
+ "score": 57.1,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 19,
-   "negative": 9,
-   "neutral": 35
+   "positive": 18,
+   "negative": 8,
+   "neutral": 34
   },
   "forum": {
    "positive": 1,
@@ -541,7 +542,7 @@
  },
  "stocktwits": {
   "bull": 10,
-  "bear": 7,
+  "bear": 5,
   "total": 30
  },
  "headlines": [
@@ -562,6 +563,24 @@
    "tone": 0.5,
    "score": 2,
    "comments": 0
+  },
+  {
+   "title": "Elon Musk says it \"doesn't sound like the humans are fully in control\" of AI at Anthropic.",
+   "url": "https://t.me/WatcherGuru/16942",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Apple $AAPL says hackers may have exploited an iPhone security flaw in an \"extremely sophisticated attack.\" 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16941",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
   },
   {
    "title": "Crypto is pumping $BTC rises to $49,000 $ETH rises to $1,570 $ZEC rises to $850 $SOL rises to $62 $180,000,000 in leveraged cryptocurrency positions liquidated in the past 60 minutes. 🔴Live Crypto Liquidations",
@@ -672,24 +691,6 @@
    "comments": null
   },
   {
-   "title": "🇺🇸 Over $500,000,000,000 erased from the US stock market in the first 30 minutes of trading today.",
-   "url": "https://t.me/WatcherGuru/16922",
-   "source": "Watcher Guru (Telegram)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitmine, Coinbase, Kraken and BNY form alliance to protect Ethereum from quantum attacks.",
-   "url": "https://t.me/WatcherGuru/16921",
-   "source": "Watcher Guru (Telegram)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "South Korea's largest Bitcoin treasury firm quits BTC as new owner steps in",
    "url": "https://news.ycombinator.com/item?id=51016496",
    "source": "Hacker News",
@@ -697,6 +698,24 @@
    "tone": 0,
    "score": 1,
    "comments": 0
+  },
+  {
+   "title": "Claudes Krypto-Notizen lassen Bitcoin über 48.000 Dollar springen - Trending Topics",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE83Y3RUVjBndzRDU2FkQ0tnbHBBZ0QwWWJFbnZVVENXcXN6bXZzSVNnM0NxLThIalhXV3JWQWxhTkhaeEpHM0d5QW5KV2FMUHhQTUg4c092M2xEdjdMM3BYTmJYdkpGN2QzVVVSMlBkd0Z2SWltU21sTXJfeWFmUQ?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Anthropic’s Claude Ignites Bitcoin and Zcash Rally With Quantum Research - Bitcoin News",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPc3poN1BXVkJkRUZ1WWNnb1ZoSFNtbU1UeVZvS1ZadktMYmhGTnhTWVBJWHNqZ3lGODVsVkdBV1cxNlpzRzJnX0FYRVlteDZiOWE2ZE5zSzFRa0s5Wkc1Z1lSUUZodi1Obkpua3lCVXdMbkFJRzNidUt3QktVNjRaS2FtaWplNVBUSTN0SHoxQzhCdTJ3ZWxybFFKR3gtY3lHRlZuQ29hdk9iaHMzTG5qeXV3?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
   },
   {
    "title": "Zcash Jumps 41%, Outpacing Bitcoin as AI Notes Surface - The Defiant",
@@ -708,11 +727,29 @@
    "comments": null
   },
   {
+   "title": "Bitcoin Price Jumps 10% After $600 Million Crypto Liquidation Wave - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdzh6TUxNQURDaEd1VW1KbUVYSGJDOUFDczZ2YVhnN1ZEa01vM25pUWJFQjc2Qjd6eWxHZEdtZ0hPM0xLUjFGT1cxeVVLTFpxWXducVJXSjBoZWhKNXZSalhZOGNXNGgyd3k4OTRNZGh0eTFwbG5WQUFqR3BtQjVCSDNpeXJTWGxpOHdhSDhvTVRWRERYM0E?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Bitcoin-Kurs steigt um 10 % nach Krypto-Liquidationen in Höhe von 600 Millionen USD - BeInCrypto",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE81NXpfOGNHQ05abEtHaUVfUkVtaDMzRXdHaUtnTFoyeEt1RlUyVk9WMVBndXFGRmdZai1xc1hycm85NEx1MWtmMlJKNDZxaDM1akVPVG9FRjE0UGxQZlBXVHplbFduVnotZmpNbDRfbjA5Z0hIZlE?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "2027 Bitcoin Outlook: AI Security Narrative Set to Weigh Throughout Q1? - www.stonex.com",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOaUpSeTZEYzUtQ3dzODY3bXVtNnNPMkRfXzR3azlJVGlWRkhoS0lNNFZCdDQ1M25CMGhaZmJjc1VUZEdzTUl0bnZ6MWJwYTFTVkRWQzRJRGV1bFRBMlV0eW5OQkEzMHNLYmxZbzRUWnF5ZVhSLTZuWjVLekJUY2dzdERjOTRvanpLeENWMDJ0cFJLa19jMHhCY0NfcUczdVgwVi1zdzdFZFYzcVJmdy1XcGI0YlRnaGJj?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
    "score": null,
    "comments": null
   },
@@ -731,15 +768,6 @@
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Crypto Market Today, Dec. 22: Bitcoin Climbs 10%, Zcash Surges Nearly 20% as Anthropic Releases New Crypto Security Research - The Motley Fool",
-   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPdFVKbUI0VkgxVk9CX3IzYUh6UFpaMDBZVjIwZlR1M2FCZThadmpaUjk0TTIxQWFuSWhOb3pMem5vS0UzV0FUSWR1WWdJekNTMmFzQUZRaEJPbjlSQXZUZTM5YzJNOExqWTZ2WDdyNnY0QUNGc1JqOGNFa3NpVDMyZUViaWdja2VzdjQwVHhyT0xRY180VGVfZ0xfTzBTUm5kYzNOdkg1Y1BZS0hhdVdSMm5tSENVNF9rQzZSeDFKNmRRXzFsQ1VOaHl0ZkpwejZudDlmTE9VS0pia1pSWHZhZlBtclRrZzZKTHRQQk9NTXNrYy1kN3Q2aElwWXVvR1UzYWxrWTBSN05EWU0?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 1,
    "score": null,
    "comments": null
   },
@@ -789,8 +817,17 @@
    "comments": null
   },
   {
-   "title": "Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on Quantum Defenses - Bitcoin Magazine",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1neHZMT0E1d1NIQWZNNmwyVTBjME9fM2V5QXlVUXJKRkRhVkdXa2p1Z0J3RnN2a3ZYMDlROGZiajRFOXZqU2tUa1pfZVE2b2tITUNsMkYxelpVd0U5TkVidUR5VXBBckE5WV96c29tbGpKZUg4?oc=5",
+   "title": "Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on Quantum Defenses",
+   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-soars-past-48000",
+   "source": "Bitcoin Magazine",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin rallies to top $48,000 after Anthropic publishes Claude’s crypto notes on quantum threat - CoinDesk",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNWDRLVXUzRVpJTnNzeU9aaF9WVW4wNV9wc2lMZHZvMkFNVEZMNmtNc1l6VUk1V21zaGV4UGtUNExxc1ZiQmwzZ096eUp0NkxoYkp4anpkUVlBLTBYckhmMHlZNUxDdU1ILUdBTnZnVHdrMHRNVEJadXVzSG9NdUpVMU51UXpWVFRZYVZHMFFsNmEzWlZqREdzRkh3eEVoZVBPck9hUFdIUHNfcThyWVJ6R1JLMU9Zd0UzQk1SMHJqQ3FWWGRUbnMwd200b2VxalFrZG9tU0hHbw?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0.5,
@@ -803,15 +840,6 @@
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin rallies to top $48,000 after Anthropic publishes Claude’s crypto notes on quantum threat - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNWDRLVXUzRVpJTnNzeU9aaF9WVW4wNV9wc2lMZHZvMkFNVEZMNmtNc1l6VUk1V21zaGV4UGtUNExxc1ZiQmwzZ096eUp0NkxoYkp4anpkUVlBLTBYckhmMHlZNUxDdU1ILUdBTnZnVHdrMHRNVEJadXVzSG9NdUpVMU51UXpWVFRZYVZHMFFsNmEzWlZqREdzRkh3eEVoZVBPck9hUFdIUHNfcThyWVJ6R1JLMU9Zd0UzQk1SMHJqQ3FWWGRUbnMwd200b2VxalFrZG9tU0hHbw?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0.5,
    "score": null,
    "comments": null
   },
@@ -861,15 +889,6 @@
    "comments": null
   },
   {
-   "title": "Krypto-Tagesbilanz: Bitcoin bei 45.400 Dollar, Angstindex bei 7, ETFs verlieren 902 Millionen – was bringt die Weihnachtswoche? - AktienCheck.de",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQ19xV2NPV2FCRTdHMmtTVS1Mc203MmR5Ry15em81a2h0bnVfbEFUYnFVQVVGX3hld2lpRWlOTG5TOFRmdnp6OEtFaGdqcXdSeXNUeHVRZDdxWWhHOWNvUTJQTnFhZE0yUVdyVDZaTnhHbEktSm9XSWRzOERmaDNkLS1wd3NtcE1wdWtDT01ubkNoWGxhbVBDYXlFVE1sLTVoMlU5MUhjbXdfeVRjd21Z?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Warum steigt Bitcoin heute? Kurs über 47.000 Dollar nach Anthropic-Notizen - Around Prague",
    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNElpeEExdlFLSXhBNVA4S2ZaRlc4RVNEWlF4QnprOHhBZ2swM0tqVTNQcVVuQ2M2T1A2TUJLUC00VGZTOVYtUnlCYjRjV0FzQUFudEdxVzktNDFxOXhQNXFJalR2OHQ5c3VLN3BtNEppTUhwdWgyb0kwbnhFUFZQZkVVN0Mwdy1rX0FzeW9DbkRxWWRWWkhycw?oc=5",
    "source": "Google News (DE)",
@@ -882,24 +901,6 @@
    "title": "Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadmap",
    "url": "https://bitcoinmagazine.com/videos/lyn-alden-nic-carter-debate-the-future-of-satoshis-coins-bitcoins-post-quantum-roadmap",
    "source": "Bitcoin Magazine",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade - Bitcoin Magazine",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1FejJwc0swU3FNTml5U3hiaXlKcmJIT05mMXpDR2h2RlhyQlVKU1h4QVBtQ3plWHgtVFpSV2c0NHhIMGdqTlNqemVEUEhxQ2tNMUNBNkRDSWtLMlhFMWF6a0hIVlNDWENsY1NXM0FXM1h4dEJP?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Streit um Krypto-Milliarden: Bitcoin droht eine Spaltung - Newsbit.de",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOcmdiYVI5Q1NVVDF3ZHZINFdBQkJYbnNKWWx0cFNqWmg4NFZQZ21UVkJ5RXlGdDZqOUZQQUhzNy1QWkFoUnhZbVdNbXVPWDZ2M2g1UDdOTTRqUXZLbllxOUE5ZW9aM052cGl0SzRubDhkQk9aN1ZadVJURFZvUVlKRw?oc=5",
-   "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
    "score": null,
@@ -952,19 +953,19 @@
   {
    "name": "Alternativ: ZeroHedge",
    "ok": true,
-   "count": 5,
+   "count": 4,
    "error": null
   },
   {
    "name": "Angst-Thema: Hack/Börsenpleite",
    "ok": true,
-   "count": "18 Quellen, 30/100, ok",
+   "count": "17 Quellen, 29/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Kryptografie/Quantenrechner",
    "ok": true,
-   "count": "44 Quellen, 59/100, ok",
+   "count": "50 Quellen, 62/100, ok",
    "error": null
   },
   {
@@ -982,7 +983,7 @@
   {
    "name": "Angst-Thema: Verbot/harte Regulierung",
    "ok": true,
-   "count": "10 Quellen, 17/100, ok",
+   "count": "9 Quellen, 14/100, ok",
    "error": null
   },
   {
@@ -1006,13 +1007,13 @@
   {
    "name": "Cointelegraph",
    "ok": true,
-   "count": 6,
+   "count": 5,
    "error": null
   },
   {
    "name": "Decrypt",
    "ok": true,
-   "count": 3,
+   "count": 1,
    "error": null
   },
   {
@@ -1071,7 +1072,7 @@
      "title": "AI’s Debt Binge Goes Into Overdrive With $1 Trillion More Expected",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNc3FDZDVWLWZWOVExRkZrNTVuMGVmaUVKb2EzaVpyYjEtT1RkNUlOc2JYc3lMTFJTS3o2dFVIbGlJd09hMzRaaWttbnBfb0JmcmdQTUVSbEtBN1V4TDc0alhyb042MDkwSmxPQ1BJWHFWRWJFTGd0WDVMV2Z5MjVCV1FZb2NKbXZaLU9vcW1GSkN5YWZFVzJVOTdXYzY2OTFEUkRYb3lfLV9BNmswcnRmdlM0cXdTQXZJMDY0?oc=5",
      "source": "Bloomberg.com",
-     "date": 1797986049000,
+     "date": 1797991449000,
      "tone": 0
     },
     {
@@ -1131,13 +1132,6 @@
      "tone": -0.5
     },
     {
-     "title": "Japan plans curbs on overseas access to data centre computing power",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQm9fRkFXcV9zSkI3TDJTUFZnWFlFRFRnYVlTbEZqN0NBckVZejFoRXAxS1kyRlE3WDNnSWZHb3FqMmthMWc4aDFWN0k5Z0NhQmJIRGQtemo2bDNfRVdDVGs3UXMzbXFBMXBLdjhiLWZXSktCSDd5Q1RXUUtOQmZfRlBQS1ozemVGZ29qTXpVbjBtaDUtVnhQbVBBVHlfRzZXeHV1YngxOVdadXpC?oc=5",
-     "source": "Reuters",
-     "date": 1797937184000,
-     "tone": 0
-    },
-    {
      "title": "US-Kongress verschärft Chiplieferungen nach China – Kritik aus Europa - Wirtschaft - SZ.de",
      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWDZDQmZVcEppMDdjbnJzNGVQbW5hMWtucUxTa2MyUFgzMkRFM3lZMEUxaTNnRXNobHhjQlFoOElDNTN4ck1lTEw0SC1JZzNLcmJZUURLRDFxZTBXbUJrQ2N4NU41bGNWaEstQmxqcHZJdTlpb1RDSFZUODdtX1hyRUx3bmR4WkRNVWRxTENQMUdadw?oc=5",
      "source": "SZ.de",
@@ -1180,6 +1174,13 @@
      "tone": 0
     },
     {
+     "title": "Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQXkyUEMzb3FxU0NpZXNmTjZTNEt1WThVaWtUdXRucU5iVE1NeUs4M3R2dzZEX2dPUHpZTmlXRGowUE1DZklmRmpRY2NxMHZQRkotaE82ZmNBSU44UWo1YU9udkNweE5Sa2I4Um9QeXRQZnZNbzVYWkp1bEx3T2lTU3R2eWNJT05mTGVYQWlxQ1NseXk1SWoxYURzOXhxZVZ3Zk1iUk9xRDR1dXdBODNyTmNRcWc?oc=5",
+     "source": "Bloomberg.com",
+     "date": 1797887620000,
+     "tone": 0.5
+    },
+    {
      "title": "Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMUhjUDlfN1lHeFVnNVZvN1FNUVp1ekp2cEV6eENDd2ptdWVQYTZmaUVHQUJ4U3ZLRjFlajJLWklaUjctSTdYeHpFS2N2eHJRQVdyU3lNc0FQWmFkTXRhQVYyOEROSmhya1RZYVp4ekJBd1l2cWhfbHo1dmZGbTNTangyY2xXblJ2N3ZCM01uRHNmcDA1SWlLbEFBZVFOM0lsU0Jjb3JjUVBHZ2Y5WVQxclVB?oc=5",
      "source": "Bloomberg.com",
@@ -1187,7 +1188,7 @@
      "tone": 0
     },
     {
-     "title": "Idled Nomura Crypto Team Plays Padel as Trades Put on Hold",
+     "title": "Idled Nomura Crypto Team Plays Padel as Bank Puts Trades on Hold",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWWZqVnlkMUgtS2tDYzZ5T1VUUklxdFJsNXN0dVZJT3BCWmJac1dnU01kWHRqc3dxREFKNzdmOWY0U2R3U1lGWUxmTEd0TVpCdWJ3Mmd2cVZ4UldybEs2aG1fM25NemVaSzJKVE1HX1lCeXFhdWF0M044T2xsMG5QVy13bkhHbDJQeDNVNVp2eC1MTlJkUGRUbEhkQklZYWpYUThLV0hwbkx5c1ZsT3NoQzR5UUZYZw?oc=5",
      "source": "Bloomberg.com",
      "date": 1797886603000,
@@ -1243,14 +1244,14 @@
      "tone": 0
     }
    ],
-   "positive": 1,
+   "positive": 2,
    "negative": 3,
-   "neutral": 22,
-   "score": 48,
+   "neutral": 21,
+   "score": 49,
    "topics": [
     "KI/Tech",
-    "Gold/Sachwerte",
     "Liquidität/Banken",
+    "Gold/Sachwerte",
     "ETF/Institutionelle"
    ]
   },
@@ -1289,13 +1290,6 @@
      "url": "https://www.zerohedge.com/energy/ai-giants-are-turning-huge-commodity-traders-and-amazon-already-sitting-690-million-megawatt",
      "source": "ZeroHedge",
      "date": 1797966300000,
-     "tone": 0
-    },
-    {
-     "title": "S&P Downgrades Nvidia To AA-, Outlook Negative; CDS Asks What Took So Long",
-     "url": "https://www.zerohedge.com/markets/sp-downgrades-nvidia-aa-outlook-negative-cds-asks-what-took-so-long",
-     "source": "ZeroHedge",
-     "date": 1797962010000,
      "tone": 0
     },
     {
@@ -1392,7 +1386,7 @@
    ],
    "positive": 2,
    "negative": 1,
-   "neutral": 16,
+   "neutral": 15,
    "score": 51,
    "topics": [
     "KI/Tech",
@@ -1403,6 +1397,20 @@
   }
  },
  "breaking": [
+  {
+   "title": "Elon Musk says it \"doesn't sound like the humans are fully in control\" of AI at Anthropic.",
+   "url": "https://t.me/WatcherGuru/16942",
+   "date": 1797993416000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": 0
+  },
+  {
+   "title": "Apple $AAPL says hackers may have exploited an iPhone security flaw in an \"extremely sophisticated attack.\" 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16941",
+   "date": 1797989014000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": 0
+  },
   {
    "title": "Crypto is pumping $BTC rises to $49,000 $ETH rises to $1,570 $ZEC rises to $850 $SOL rises to $62 $180,000,000 in leveraged cryptocurrency positions liquidated in the past 60 minutes. 🔴Live Crypto Liquidations",
    "url": "https://t.me/WatcherGuru/16937",
@@ -1484,20 +1492,6 @@
    "title": "Microsoft's Xbox Live suffers major outage, leaving many users unable to sign in or play online.",
    "url": "https://t.me/WatcherGuru/16923",
    "date": 1797952237000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": 0
-  },
-  {
-   "title": "🇺🇸 Over $500,000,000,000 erased from the US stock market in the first 30 minutes of trading today.",
-   "url": "https://t.me/WatcherGuru/16922",
-   "date": 1797951698000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": 0
-  },
-  {
-   "title": "Bitmine, Coinbase, Kraken and BNY form alliance to protect Ethereum from quantum attacks.",
-   "url": "https://t.me/WatcherGuru/16921",
-   "date": 1797948083000,
    "source": "Watcher Guru (Telegram)",
    "tone": 0
   }
