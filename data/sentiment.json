@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:49:44.526Z",
+ "updated": "2026-12-24T01:14:12.103Z",
  "top": [
   {
    "id": "casj2i",
@@ -8,18 +8,32 @@
    "source": "Watcher Guru (Telegram)",
    "sources": [
     "Watcher Guru (Telegram)",
-    "ZeroHedge",
-    "Reuters",
     "WSJ",
+    "Reuters",
     "Forbes",
     "The Guardian"
    ],
-   "count": 6,
+   "count": 5,
    "date": 1798060789000,
    "firstSeen": 1797994695654,
    "topic": "Regulierung",
    "tone": -0.5,
-   "score": 10.351
+   "score": 7.969
+  },
+  {
+   "id": "xbqlmz",
+   "title": "🇺🇸🇨🇳 President Trump says the Federal Reserve is a bigger problem for US than China. \"The biggest problem we have isn't China, it's the Fed.\"",
+   "url": "https://t.me/WatcherGuru/16956",
+   "source": "Watcher Guru (Telegram)",
+   "sources": [
+    "Watcher Guru (Telegram)"
+   ],
+   "count": 1,
+   "date": 1798069515000,
+   "firstSeen": 1798074852086,
+   "topic": "Notenbanken/Zinsen",
+   "tone": 0.5,
+   "score": 4.421
   },
   {
    "id": "8nny1f",
@@ -35,7 +49,7 @@
    "firstSeen": 1798052489512,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 4.917
+   "score": 4.301
   },
   {
    "id": "jaz9id",
@@ -53,7 +67,23 @@
    "firstSeen": 1797349793701,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 4.636
+   "score": 4.055
+  },
+  {
+   "id": "1c33ja7",
+   "title": "🇨🇦 Some Canadian bank branches are running out of cash just days after the government urged citizens to keep an emergency cash reserve in case of an AI cyberattack. 🔴Source: WG News Terminal",
+   "url": "https://t.me/WatcherGuru/16944",
+   "source": "Watcher Guru (Telegram)",
+   "sources": [
+    "Watcher Guru (Telegram)",
+    "ZeroHedge"
+   ],
+   "count": 2,
+   "date": 1798064400000,
+   "firstSeen": 1797958772311,
+   "topic": "KI/Chips/China",
+   "tone": 0.5,
+   "score": 3.983
   },
   {
    "id": "1runnzi",
@@ -68,7 +98,7 @@
    "firstSeen": 1797865277124,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 4.313
+   "score": 3.773
   },
   {
    "id": "v067p9",
@@ -83,7 +113,40 @@
    "firstSeen": 1798059146418,
    "topic": "Regulierung",
    "tone": 0,
-   "score": 3.896
+   "score": 3.408
+  },
+  {
+   "id": "1j7hr03",
+   "title": "🇦🇪🇺🇸 UAE royal Sheikh Tahnoon exits President Trump's crypto venture World Liberty Financial $WLFI. The 49% stake, originally purchased for $500,000,000 was donated to a US charitable trust.",
+   "url": "https://t.me/WatcherGuru/16951",
+   "source": "Watcher Guru (Telegram)",
+   "sources": [
+    "Watcher Guru (Telegram)",
+    "ZeroHedge"
+   ],
+   "count": 2,
+   "date": 1798063200000,
+   "firstSeen": 1798052489512,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 3.258
+  },
+  {
+   "id": "b75zr3",
+   "title": "Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF",
+   "url": "https://bitcoinmagazine.com/videos/allen-helm-bitcoin-treasury-company-2027-outlook-mstr-asst-mtplf",
+   "source": "Bitcoin Magazine",
+   "sources": [
+    "Bitcoin Magazine",
+    "Google News (EN)",
+    "Forbes"
+   ],
+   "count": 3,
+   "date": 1798067720000,
+   "firstSeen": 1798052489512,
+   "topic": "Strategy/Treasuries",
+   "tone": 0,
+   "score": 3.21
   },
   {
    "id": "1m86yad",
@@ -99,7 +162,7 @@
    "firstSeen": 1798059146418,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 3.558
+   "score": 3.113
   },
   {
    "id": "1e2dxw3",
@@ -114,7 +177,7 @@
    "firstSeen": 1798052489512,
    "topic": "Regulierung",
    "tone": 0,
-   "score": 3.532
+   "score": 3.09
   },
   {
    "id": "yulyqo",
@@ -129,7 +192,7 @@
    "firstSeen": 1798052489512,
    "topic": "Regulierung",
    "tone": 0,
-   "score": 3.343
+   "score": 2.925
   },
   {
    "id": "1rm6lc9",
@@ -144,23 +207,7 @@
    "firstSeen": 1798066184510,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 3.261
-  },
-  {
-   "id": "eix9li",
-   "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts",
-   "url": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts",
-   "source": "Decrypt",
-   "sources": [
-    "Decrypt",
-    "Google News (EN)"
-   ],
-   "count": 2,
-   "date": 1798048065000,
-   "firstSeen": 1797865277124,
-   "topic": "Kryptografie",
-   "tone": 0.5,
-   "score": 3.145
+   "score": 2.853
   },
   {
    "id": "17m3iet",
@@ -176,7 +223,7 @@
    "firstSeen": 1798010336080,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 3.07
+   "score": 2.686
   },
   {
    "id": "131ut4g",
@@ -192,7 +239,7 @@
    "firstSeen": 1797865277124,
    "topic": "Kryptografie",
    "tone": 0.5,
-   "score": 3.062
+   "score": 2.679
   },
   {
    "id": "obvfqy",
@@ -207,7 +254,7 @@
    "firstSeen": 1798066184510,
    "topic": "Kryptografie",
    "tone": 0.5,
-   "score": 2.959
+   "score": 2.589
   },
   {
    "id": "gwm3zw",
@@ -222,7 +269,24 @@
    "firstSeen": 1798066184510,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.9
+   "score": 2.537
+  },
+  {
+   "id": "vjeopw",
+   "title": "Turkish crypto exchange Paribu loses $13.6 million in hack, vows to cover all losses",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1IT3REbng1ekUwRE1BQk91Sjl5UDZVWXEzOW14TWppSWxXVXBHb0h6WjBwcUpycVJJSTdSQS1nOXE5eXFFbXZVejRTVjI2V2hkcC1JRjFCVVlIVVdEZlUwNXJwcXBNWnNlYU9FTE9qSkdvQQ?oc=5",
+   "source": "Crypto News",
+   "sources": [
+    "Crypto News",
+    "CoinMarketCap",
+    "CoinCodex"
+   ],
+   "count": 3,
+   "date": 1798055100000,
+   "firstSeen": 1798023370546,
+   "topic": "Sicherheit/Hacks",
+   "tone": -0.5,
+   "score": 2.359
   },
   {
    "id": "1kn3vfm",
@@ -237,7 +301,7 @@
    "firstSeen": 1798045129921,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 2.638
+   "score": 2.307
   },
   {
    "id": "mn6310",
@@ -252,7 +316,7 @@
    "firstSeen": 1797865277124,
    "topic": "KI/Chips/China",
    "tone": 1,
-   "score": 2.347
+   "score": 2.053
   },
   {
    "id": "1ar6nng",
@@ -267,7 +331,7 @@
    "firstSeen": 1798052489512,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.347
+   "score": 2.053
   },
   {
    "id": "1rg216r",
@@ -282,38 +346,22 @@
    "firstSeen": 1798038140419,
    "topic": "ETF/Flüsse",
    "tone": 0,
-   "score": 2.317
+   "score": 2.027
   },
   {
-   "id": "1j7hr03",
-   "title": "🇦🇪🇺🇸 UAE royal Sheikh Tahnoon exits President Trump's crypto venture World Liberty Financial $WLFI. The 49% stake, originally purchased for $500,000,000 was donated to a US charitable trust.",
-   "url": "https://t.me/WatcherGuru/16951",
-   "source": "Watcher Guru (Telegram)",
+   "id": "lqc62x",
+   "title": "Drift hack lawsuit tests whether Circle had a legal duty to freeze stolen funds",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRTI3ZFJfVFVsXzhxbFZuMXY5aWZ5NGRlaUFiR3YyckZkUTRsN1BDSjFmMHA0eF8zY1k1bDEyaGMwZ3RSV2FnYzZZMDhHcGV2UVoyRTVyWk44LUp1SlQ0MlJwMWs3dTBGbE9WVnJnMkhaQnJNWHVrVjdaeGJCRXBDQ0xpYURBbjVtY3JjdV9YSWNZbUFIRkNUWnNSZklyMzVXYVBic3JNQQ?oc=5",
+   "source": "CryptoSlate",
    "sources": [
-    "Watcher Guru (Telegram)"
+    "CryptoSlate"
    ],
    "count": 1,
-   "date": 1798047894000,
-   "firstSeen": 1798052489512,
-   "topic": "Allgemein",
-   "tone": 0,
-   "score": 2.262
-  },
-  {
-   "id": "vjeopw",
-   "title": "Turkish crypto exchange Paribu loses $13.6 million in hack, vows to cover all losses",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1IT3REbng1ekUwRE1BQk91Sjl5UDZVWXEzOW14TWppSWxXVXBHb0h6WjBwcUpycVJJSTdSQS1nOXE5eXFFbXZVejRTVjI2V2hkcC1JRjFCVVlIVVdEZlUwNXJwcXBNWnNlYU9FTE9qSkdvQQ?oc=5",
-   "source": "Crypto News",
-   "sources": [
-    "Crypto News",
-    "CoinMarketCap"
-   ],
-   "count": 2,
-   "date": 1798055100000,
-   "firstSeen": 1798023370546,
+   "date": 1798074000000,
+   "firstSeen": 1798074852086,
    "topic": "Sicherheit/Hacks",
-   "tone": -0.5,
-   "score": 2.191
+   "tone": -1,
+   "score": 1.974
   },
   {
    "id": "1g2tnwt",
@@ -328,7 +376,23 @@
    "firstSeen": 1798045129921,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.188
+   "score": 1.914
+  },
+  {
+   "id": "138v1e7",
+   "title": "Tether’s USDT Launches on the Bitcoin Network | Viktor Ihnatiuk, UTEXO",
+   "url": "https://bitcoinmagazine.com/videos/tethers-usdt-launches-on-the-bitcoin-network-viktor-ihnatiuk-utexo",
+   "source": "Bitcoin Magazine",
+   "sources": [
+    "Bitcoin Magazine",
+    "Google News (EN)"
+   ],
+   "count": 2,
+   "date": 1798064130000,
+   "firstSeen": 1798074852086,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 1.763
   },
   {
    "id": "1r7wtop",
@@ -343,23 +407,7 @@
    "firstSeen": 1798052489512,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.009
-  },
-  {
-   "id": "14uocqg",
-   "title": "10-year Treasury yield rises above 5.03% as inflation remains elevated",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBTZmRkWnkydXhJSGlzVzMydEpueU9KZ0E5NUtVcnNvb3FpLTdkbG1yRU8xVE5QNXRKSzhoZThCY2hicUFvNGZnaTBERmV6LUx1Ty1MUmhZVkJPYWRTOGRtRUJCMGF3N19hSnZleGU4UdIBdEFVX3lxTE5KZ2xXSVhfaXhNV05UOWtUSE5lVGJUVzhiZVFkLVBqYXMxeDZwNmlScjZaZ2dFNVNmUDh4Z0tlYU1fM0EzTFFuY3dGX1ZFTW5LR3hDWGdlSlN6bFdDWXJUWEhaZy1TU1k4TmlZNGJrRHNYRFdz?oc=5",
-   "source": "CNBC",
-   "sources": [
-    "AktienCheck.de",
-    "CNBC"
-   ],
-   "count": 2,
-   "date": 1798020364000,
-   "firstSeen": 1797865277124,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 1.923
+   "score": 1.758
   },
   {
    "id": "hjurpx",
@@ -374,23 +422,22 @@
    "firstSeen": 1798052489512,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 1.922
+   "score": 1.682
   },
   {
-   "id": "1vr9tzx",
-   "title": "Inside Claude's review of bitcoin's quantum defenses and the gaps it found",
-   "url": "https://www.coindesk.com/tech/2026/12/23/anthropic-s-claude-flags-gaps-in-bitcoin-s-plan-to-guard-against-quantum-computers",
-   "source": "CoinDesk",
+   "id": "eix9li",
+   "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts",
+   "url": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts",
+   "source": "Decrypt",
    "sources": [
-    "CoinDesk",
-    "Google News (EN)"
+    "Decrypt"
    ],
-   "count": 2,
-   "date": 1798010779000,
-   "firstSeen": 1797977373064,
+   "count": 1,
+   "date": 1798022630000,
+   "firstSeen": 1797865277124,
    "topic": "Kryptografie",
-   "tone": 0,
-   "score": 1.769
+   "tone": 0.5,
+   "score": 1.429
   },
   {
    "id": "2w72ya",
@@ -405,7 +452,7 @@
    "firstSeen": 1798066184510,
    "topic": "Sicherheit/Hacks",
    "tone": -1,
-   "score": 1.602
+   "score": 1.401
   },
   {
    "id": "cjsv8u",
@@ -420,54 +467,7 @@
    "firstSeen": 1798023370546,
    "topic": "Kryptografie",
    "tone": 0.5,
-   "score": 1.538
-  },
-  {
-   "id": "1u90664",
-   "title": "Trump signals growing willingness to veto AI chip export controls to China",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVEROdi0zTUhVR3NkbU5ySjJvSGRDV2UtWkxkUnRhMFFXdGxwT09ZRjJHQmx6MEE5NEtRU3lZakNTY3U3Z3Y1YmdqUEVEOHNWbUN6ejd2TUFfZjQzcGVKYWtyMGZNV3RLM092ejhSZDlDLUNMWGpYbUEyRlVfWTRvWWI0bGVoTmphZE5LbUln?oc=5",
-   "source": "Los Angeles Times",
-   "sources": [
-    "Los Angeles Times",
-    "MS NOW"
-   ],
-   "count": 2,
-   "date": 1798063408000,
-   "firstSeen": 1798066184510,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 1.495
-  },
-  {
-   "id": "mo7tvr",
-   "title": "Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report",
-   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report",
-   "source": "Bitcoin Magazine",
-   "sources": [
-    "Bitcoin Magazine",
-    "Google News (EN)"
-   ],
-   "count": 2,
-   "date": 1798044396000,
-   "firstSeen": 1797977373064,
-   "topic": "Allgemein",
-   "tone": 0.5,
-   "score": 1.486
-  },
-  {
-   "id": "1sktorb",
-   "title": "Live updates: Bitcoin slips back to $47,000 as inflation data points to more rate hikes",
-   "url": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
-   "source": "CoinDesk",
-   "sources": [
-    "CoinDesk"
-   ],
-   "count": 1,
-   "date": 1798030581000,
-   "firstSeen": 1798045129921,
-   "topic": "Notenbanken/Zinsen",
-   "tone": 0,
-   "score": 1.478
+   "score": 1.345
   }
  ],
  "aiHistory": [
@@ -526,12 +526,12 @@
    "media": "Etablierte Medien wie Bloomberg, Reuters und CNBC betonen Verluste, Exportkontrollen und einen gedämpften Ausblick für 2027, im Ton nüchtern bis negativ. Alternative Quellen setzen andere Schwerpunkte. ZeroHedge rahmt die KI-Debatte politisch und deutet die KI-Angst als gezielt erzeugt. Blocktrainer behandelt technische Quanten-Upgrades (Waystone, Hashstone), Regulierung und eine Strategy-Liquidationsschwelle. Wolf Street rückt Zinsen und Inflation in den Vordergrund."
   }
  ],
- "score": 58.6,
+ "score": 58.8,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 14,
-   "negative": 5,
+   "positive": 12,
+   "negative": 6,
    "neutral": 45
   },
   "forum": {
@@ -541,7 +541,7 @@
   }
  },
  "stocktwits": {
-  "bull": 9,
+  "bull": 11,
   "bear": 3,
   "total": 30
  },
@@ -563,6 +563,15 @@
    "tone": 0,
    "score": 2,
    "comments": 0
+  },
+  {
+   "title": "🇺🇸🇨🇳 President Trump says the Federal Reserve is a bigger problem for US than China. \"The biggest problem we have isn't China, it's the Fed.\"",
+   "url": "https://t.me/WatcherGuru/16956",
+   "source": "Watcher Guru (Telegram)",
+   "kind": "news",
+   "tone": 0.5,
+   "score": null,
+   "comments": null
   },
   {
    "title": "🇺🇸 OpenAI CEO Sam Altman says AI models are now \"smarter than people\" and calls for US government to limit how much smarter AI can become than humans.",
@@ -700,15 +709,6 @@
    "comments": null
   },
   {
-   "title": "Bitcoin surges to $48,000 and $ETH surpasses $1,550 🔴Live Crypto Liquidations",
-   "url": "https://t.me/WatcherGuru/16935",
-   "source": "Watcher Guru (Telegram)",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "South Korea's largest Bitcoin treasury firm quits BTC as new owner steps in",
    "url": "https://news.ycombinator.com/item?id=51016496",
    "source": "Hacker News",
@@ -718,8 +718,44 @@
    "comments": 0
   },
   {
+   "title": "Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF",
+   "url": "https://bitcoinmagazine.com/videos/allen-helm-bitcoin-treasury-company-2027-outlook-mstr-asst-mtplf",
+   "source": "Bitcoin Magazine",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF - Bitcoin Magazine",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOYzF6UV94TzBFODJubzloTVNGMFR5cUx0STk5RVBBdU1yOXBEOTBCZktWZ0VCeElwV3ZMUUt6M0FmNnFVZXBiLTZSQWVUWFZZMHFvNmNlNk1YZFVKVFlFY2RtVUZyQV9fSTZUUWFabmllNUNIMUhzY2tzN0c2V1FtRTNuMnJWcHViRVAtM1VTUUV0QWFqbW9aVm9xSG9TLTh5?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
    "title": "Did Tesla Really Sell 75% of Its Bitcoin? - 24/7 Wall St.",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdUFZRF9YVWFJQUYzVzI5R25DUWpiemoyQ0NJazBCQU1jaGEybUhDRVRPTHBDbmFzQTYyS0FvUjBoSl92RGV4UWVkRHpIdTNuU1pzeDF2dUpUclYtdFh6VGtpQWZ5bW5OWVVidXRodGktRHBLWmREYUY4UXhzbWxPSHZOclVDb0xUOTczWll5aDEzY1dYNW5XOHdza2JyNUE?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Tether’s USDT Launches on the Bitcoin Network | Viktor Ihnatiuk, UTEXO",
+   "url": "https://bitcoinmagazine.com/videos/tethers-usdt-launches-on-the-bitcoin-network-viktor-ihnatiuk-utexo",
+   "source": "Bitcoin Magazine",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Tether’s USDT Launches On The Bitcoin Network | Viktor Ihnatiuk, UTEXO - Bitcoin Magazine",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQc0FqYmpEakY3Mk1XTndnUHBMUDhLNlhoc09QNGdDU0I0STdfV2lPZmZBdVRqS09scE5CSHlpamZITHJ5QjQwejIyaTV1ejRNM3pxclp4bFluckFSamEzcHJpZVZZR0ZGYU83al9EdGh0ZFpJSXJQY1ZaV1lTN2dBSjdYWktWRkxwMzJoaTB2SnRsbExOUFd1VGp1TVVLQ3hKbVM4?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
@@ -732,6 +768,15 @@
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Is Recovering. Why Is Crypto Market Sentiment Still in Extreme Fear? - Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZzR0RHVNNVpTMDdnaGV4NWN0M1RidmgxYWZaMFFkRTl1RHMxMnZ4T2ozUjh3RWhkMVYxTC1DOHB6aUpybEQ2aXFXUWZRRVhNcG1Hd1haQ3I2N1FqMWtIdjJkS3pLbmttcnpwU0NTVW5PUTNoZi1mc2gzdnFsVFJjYkkyMHljYU9rUF9SbFdpVUNIMGhFaUV2Q25BN2ZUZ1o3TjNV?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
    "score": null,
    "comments": null
   },
@@ -750,6 +795,15 @@
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin is Flashing a Rare Signal That Preceded a 26% Christmas Rally - BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0tWmM0Y2ZFS2s4djhkM3ZnbXR5VUg1dmZRR0Z3WTBYNXNfZ2tISlFmaUFONUNYOEF3WmZRODVaZTlhSkU5VUY2ME5FYXpqQUswMjkwTkhERnBaRlo4WHloRHRIaXhXanBmVmluQ0FSYTZUbWZubkFJ?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0.5,
    "score": null,
    "comments": null
   },
@@ -826,17 +880,17 @@
    "comments": null
   },
   {
-   "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand - CNBC",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SMlZEalFuN2dmTmJLM1FRMm9waWpTcEJ0c0pmMUluVnByWVoyRGZGSkQ1SE53VnNpRkdVZm94azdyR1E1bC1JTDl4ekczMEdqMWdfd01sZWdmZ0REdEQzRWhOdUFLNWNBRVRzWlBZZGIxaWgzMG90Yk5LaUJSUdIBgwFBVV95cUxQVlpzSmdOb2NwcmZGYk45UTRjUms5aDlUd3FVZmZZOFhMdmF5d2VINEJDVC0xc2dlQmVEdXllUDhYNGlya0EzYlc2ckpNRFhYc1hNTDFCX1hWZVoyZ1JLcEx5YjhsRUxiSFlCVXNGd3FYTUxQam93d2QtU25PZGFXMEpNTQ?oc=5",
-   "source": "Google News (EN)",
+   "title": "Bitcoin-Kurs: Warum die Bullen jetzt nicht locker lassen dürfen - BTC-ECHO",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMUpCUHNkZnJkSnRTbEVZU1NDTlU0RFdUUGVkRTJ0eVc0ampRTHljOXZCZWdzc3NFOHdpTlh6MGlBZm96VE5ZamYyMThFOHViSmZKTjJTX1A3dDdZZjYySEd2TE1UVmFfbUNCRWNtc3NiZWdTYWpTY2sxNEctX1J2MnNVSmtBM2Z2bDFyaC1XX0NTd3RVcGl3eWs3dHQ?oc=5",
+   "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
    "score": null,
    "comments": null
   },
   {
-   "title": "Anthropic Posts Quantum Notes on Bitcoin and Zcash - The Defiant",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQQmhYZjFPejVrZlNoV3Q0SzdYS2NmcGk4XzhWbXdyX3g1Wm1hNmFIV3RRcjJ0Q25LbXNBVTZWcHlzQTBqOUVqbnVBYWFEVTdmVzF5Y3c2WHJsYXFUcnNOSTY2d29FcEtRT2ZvaU1FbTNhQU5FOV9CVlZ1QXA2UnJIM2l5SjllWVUycGlyamFDRQ?oc=5",
+   "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand - CNBC",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SMlZEalFuN2dmTmJLM1FRMm9waWpTcEJ0c0pmMUluVnByWVoyRGZGSkQ1SE53VnNpRkdVZm94azdyR1E1bC1JTDl4ekczMEdqMWdfd01sZWdmZ0REdEQzRWhOdUFLNWNBRVRzWlBZZGIxaWgzMG90Yk5LaUJSUdIBgwFBVV95cUxQVlpzSmdOb2NwcmZGYk45UTRjUms5aDlUd3FVZmZZOFhMdmF5d2VINEJDVC0xc2dlQmVEdXllUDhYNGlya0EzYlc2ckpNRFhYc1hNTDFCX1hWZVoyZ1JLcEx5YjhsRUxiSFlCVXNGd3FYTUxQam93d2QtU25PZGFXMEpNTQ?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
    "tone": 0,
@@ -851,67 +905,13 @@
    "tone": 0,
    "score": null,
    "comments": null
-  },
-  {
-   "title": "Bitcoin’s Attention Vacuum - The Block",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOS29HYldaQmstTmY3NHdPaUlsREYwaVZkRHd1ZU42Yy14MmM0ZWZsMTJKLTZ0MnA1SHNDSnlJVVpZVTNzaUFlNGRKbHBNOHAzRm9uWGdOMTNHWUIxa1dXY1FLWVRQVUtsS0F2UGlZZEN6NjhsdF9sQTI0a0VSRXFkaVFyUFJOVzU2TWFZMGFMVERvQTJ5c2JiRllJNXlPUzNWN1RaSWxFbksybkdQYzVwdzVHbi1FR1ZJbHNmQWVqYWl5aTVUZVE?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Morgan Stanley Strategist Says Bitcoin Is ‘Somewhat Behind’ on Quantum Prep, but AI and Quantum Risks Don’t Invalidate Digital Assets",
-   "url": "https://bitcoinmagazine.com/news/morgan-stanley-strategist-says-bitcoin",
-   "source": "Bitcoin Magazine",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "China plant Ausweitung des Bitcoin-Mining-Verbots auf gesamte Hardware-Lieferkette - BeInCrypto",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBmcnA0c2ZaV1BNQXhKM1JNZDRXbUdhZUF0czA4dXpjckc1b2FFa3BtQ2ZybW5CMkFUWEhfdHNOWkdnVzd3Zm9CVzZyTHkwX285U05zRFhkOFpITnYzb3ljV2M3cS1RaDFhdVlkUHRoNlY1OXc?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report",
-   "url": "https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report",
-   "source": "Bitcoin Magazine",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Kryptomarkt 23. Dezember 2026: Bitcoin-Kurs aktuell: US-Inflation, PCE-Daten und Optionsverfall - Finanzen.net",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNaEowSVZQR3l6Mmx5Y19OcjJ0ZkhJUjEzbmVGWmZLbkV6NDFRdWhKQlo5blNDWEtWUDU4NGk5QjNZSXR3MEwwY1NIY0J6V2x5Y3IzRzJsZU9CV0RmdHlJb21LYXo1YlZ6b2JDSVFtaG5VYlZuM0ZORzdseUZuUldteFNzeURIdl9QY0ZvWFgxOERSR0wtdGpJeER3S1pWdVpFcXhxNWs1ZURGTlZJTWJsSUhaM1pmeWVEVURLQ3MySFFEdzJHc0RUNGFvenV1anlfU3JTZ1pKMUwtX3Nq?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin-Quantenangst: Michael Saylor nennt den wahren Risikofaktor - BTC-ECHO",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPeEhsTFJ3cC1ac1JaQ0JQV3AzNWhzUUljODdfTlJqNkpITmdKTWJHWnBIZDNIODhCMFFSSDFhaHBTblZIQlJFMVhQYWo4cmszOXRUd29BYTVZUDZTVXFpNUFmeVFFekxacG12cXVlME9DYjhIVHFialluNlc5RFhoUUFPQWtpQW5fRjVBQU5JTnhIallxcldUSGlueE5FX0hRM0tpcG9uTDA0Rk9OTlNVSlhiTHVfeG1x?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
   }
  ],
  "sources": [
   {
    "name": "Akkumulations-Meldungen",
    "ok": true,
-   "count": "8 Quellen, 2 Kauf, 1 Verkauf",
+   "count": "10 Quellen, 4 Kauf, 1 Verkauf",
    "error": null
   },
   {
@@ -959,14 +959,14 @@
   {
    "name": "Angst-Thema: Hack/Börsenpleite",
    "ok": true,
-   "count": "20 Quellen, 32/100, ok",
+   "count": "19 Quellen, 31/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Kryptografie/Quantenrechner",
-   "ok": true,
-   "count": "40 Quellen, 57/100, ok",
-   "error": null
+   "ok": false,
+   "count": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Angst-Thema: Netzwerk/Protokoll-Fehler",
@@ -982,9 +982,9 @@
   },
   {
    "name": "Angst-Thema: Verbot/harte Regulierung",
-   "ok": true,
-   "count": "20 Quellen, 62/100, warn",
-   "error": null
+   "ok": false,
+   "count": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Angst-Thema: Zwangsverkäufe großer Halter",
@@ -1001,13 +1001,13 @@
   {
    "name": "CoinDesk",
    "ok": true,
-   "count": 6,
+   "count": 5,
    "error": null
   },
   {
    "name": "Cointelegraph",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": null
   },
   {
@@ -1258,6 +1258,20 @@
   "alternative": {
    "items": [
     {
+     "title": "\"How Can The Bank Be Out Of Money?\" Canadian Branches Run Dry After Ottawa Tells Everyone To Stash Cash",
+     "url": "https://www.zerohedge.com/geopolitical/how-can-bank-be-out-money-canadian-branches-run-dry-after-ottawa-tells-everyone-stash",
+     "source": "ZeroHedge",
+     "date": 1798064400000,
+     "tone": 0
+    },
+    {
+     "title": "UAE's 'Spy Sheikh' Suddenly Gives Up His Secret $500 Million Trump Crypto Deal... And Guess Who Gets It",
+     "url": "https://www.zerohedge.com/crypto/uaes-spy-sheikh-suddenly-gives-his-secret-500-million-trump-crypto-deal-and-guess-who-gets",
+     "source": "ZeroHedge",
+     "date": 1798063200000,
+     "tone": 0
+    },
+    {
      "title": "US, China Extend Trade Truce To July 10... Which Means Nothing If The Chip Bill Becomes Law",
      "url": "https://www.zerohedge.com/markets/us-china-extend-trade-truce-july-10-which-means-nothing-if-chip-bill-becomes-law",
      "source": "ZeroHedge",
@@ -1305,20 +1319,6 @@
      "source": "ZeroHedge",
      "date": 1798045200000,
      "tone": 0
-    },
-    {
-     "title": "Nearly 4,000 Fraud Tips Answered Bessent's Call, And Treasury Hasn't Said What Happened To Them",
-     "url": "https://www.zerohedge.com/political/nearly-4000-fraud-tips-answered-bessents-call-and-treasury-hasnt-said-what-happened-them",
-     "source": "ZeroHedge",
-     "date": 1798044300000,
-     "tone": -0.5
-    },
-    {
-     "title": "Beijing Weighs Nuclear Option In US Chip War: Possible Outright Rare Earth Export Ban",
-     "url": "https://www.zerohedge.com/commodities/beijing-weighs-nuclear-option-us-chip-war-possible-outright-rare-earth-export-ban",
-     "source": "ZeroHedge",
-     "date": 1798041300000,
-     "tone": -0.5
     },
     {
      "title": "Neuer Forschungsbeitrag von Claude: Anthropic hilft bei Bitcoins Kryptografie-Upgrade",
@@ -1399,18 +1399,25 @@
     }
    ],
    "positive": 1,
-   "negative": 4,
-   "neutral": 15,
-   "score": 46,
+   "negative": 2,
+   "neutral": 17,
+   "score": 49,
    "topics": [
     "KI/Tech",
     "China/Geopolitik",
-    "Schulden/Anleihen",
-    "ETF/Institutionelle"
+    "ETF/Institutionelle",
+    "Liquidität/Banken"
    ]
   }
  },
  "breaking": [
+  {
+   "title": "🇺🇸🇨🇳 President Trump says the Federal Reserve is a bigger problem for US than China. \"The biggest problem we have isn't China, it's the Fed.\"",
+   "url": "https://t.me/WatcherGuru/16956",
+   "date": 1798069515000,
+   "source": "Watcher Guru (Telegram)",
+   "tone": 0.5
+  },
   {
    "title": "🇺🇸 OpenAI CEO Sam Altman says AI models are now \"smarter than people\" and calls for US government to limit how much smarter AI can become than humans.",
    "url": "https://t.me/WatcherGuru/16955",
@@ -1508,13 +1515,6 @@
    "date": 1797989014000,
    "source": "Watcher Guru (Telegram)",
    "tone": 0
-  },
-  {
-   "title": "Crypto is pumping $BTC rises to $49,000 $ETH rises to $1,570 $ZEC rises to $850 $SOL rises to $62 $180,000,000 in leveraged cryptocurrency positions liquidated in the past 60 minutes. 🔴Live Crypto Liquidations",
-   "url": "https://t.me/WatcherGuru/16937",
-   "date": 1797978552000,
-   "source": "Watcher Guru (Telegram)",
-   "tone": -1
   }
  ],
  "ai": {
