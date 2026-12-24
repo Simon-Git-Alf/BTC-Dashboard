@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T08:59:58.066Z",
+ "updated": "2026-12-24T10:59:45.598Z",
  "top": [
   {
    "id": "casj2i",
@@ -10,14 +10,14 @@
     "Watcher Guru (Telegram)",
     "Reuters",
     "WSJ",
-    "Forbes"
+    "MarketWatch"
    ],
    "count": 4,
-   "date": 1798060789000,
+   "date": 1798099380000,
    "firstSeen": 1797994695654,
    "topic": "Regulierung",
    "tone": -0.5,
-   "score": 4.471
+   "score": 7.259
   },
   {
    "id": "caxt3e",
@@ -25,15 +25,15 @@
    "url": "https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees",
    "source": "CoinDesk",
    "sources": [
-    "Google News (EN)",
-    "CoinDesk"
+    "CoinDesk",
+    "24/7 Wall St."
    ],
    "count": 2,
-   "date": 1798092212000,
-   "firstSeen": 1798010336080,
+   "date": 1798091983000,
+   "firstSeen": 1797349793701,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 3.533
+   "score": 3.151
   },
   {
    "id": "1c33ja7",
@@ -49,26 +49,7 @@
    "firstSeen": 1797958772311,
    "topic": "KI/Chips/China",
    "tone": 0.5,
-   "score": 3.172
-  },
-  {
-   "id": "1ft7vw2",
-   "title": "Strategy Buys Bitcoin as Saylor Downplays Quantum Threat",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMUhjUDlfN1lHeFVnNVZvN1FNUVp1ekp2cEV6eENDd2ptdWVQYTZmaUVHQUJ4U3ZLRjFlajJLWklaUjctSTdYeHpFS2N2eHJRQVdyU3lNc0FQWmFkTXRhQVYyOEROSmhya1RZYVp4ekJBd1l2cWhfbHo1dmZGbTNTangyY2xXblJ2N3ZCM01uRHNmcDA1SWlLbEFBZVFOM0lsU0Jjb3JjUVBHZ2Y5WVQxclVB?oc=5",
-   "source": "Bloomberg.com",
-   "sources": [
-    "Yahoo Finance",
-    "Bloomberg.com",
-    "The Motley Fool",
-    "Seeking Alpha",
-    "24/7 Wall St."
-   ],
-   "count": 5,
-   "date": 1798019690000,
-   "firstSeen": 1797349793701,
-   "topic": "Kryptografie",
-   "tone": 0,
-   "score": 3.051
+   "score": 2.839
   },
   {
    "id": "7x1y82",
@@ -79,27 +60,11 @@
     "Bloomberg.com"
    ],
    "count": 1,
-   "date": 1798101268000,
+   "date": 1798105357000,
    "firstSeen": 1798102798047,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.93
-  },
-  {
-   "id": "1ucsac5",
-   "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
-   "url": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next",
-   "source": "CoinDesk",
-   "sources": [
-    "Google News (EN)",
-    "CoinDesk"
-   ],
-   "count": 2,
-   "date": 1798098452000,
-   "firstSeen": 1798102798047,
-   "topic": "Crash/Liquidationen",
-   "tone": -0.5,
-   "score": 2.918
+   "score": 2.793
   },
   {
    "id": "illcr6",
@@ -114,7 +79,7 @@
    "firstSeen": 1798102798047,
    "topic": "Makro/Schulden",
    "tone": -0.5,
-   "score": 2.914
+   "score": 2.608
   },
   {
    "id": "xbqlmz",
@@ -129,12 +94,12 @@
    "firstSeen": 1798074852086,
    "topic": "Notenbanken/Zinsen",
    "tone": 0.5,
-   "score": 2.872
+   "score": 2.57
   },
   {
    "id": "8nny1f",
    "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SMlZEalFuN2dmTmJLM1FRMm9waWpTcEJ0c0pmMUluVnByWVoyRGZGSkQ1SE53VnNpRkdVZm94azdyR1E1bC1JTDl4ekczMEdqMWdfd01sZWdmZ0REdEQzRWhOdUFLNWNBRVRzWlBZZGIxaWgzMG90Yk5LaUJSUQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SMlZEalFuN2dmTmJLM1FRMm9waWpTcEJ0c0pmMUluVnByWVoyRGZGSkQ1SE53VnNpRkdVZm94azdyR1E1bC1JTDl4ekczMEdqMWdfd01sZWdmZ0REdEQzRWhOdUFLNWNBRVRzWlBZZGIxaWgzMG90Yk5LaUJSUdIBgwFBVV95cUxQVlpzSmdOb2NwcmZGYk45UTRjUms5aDlUd3FVZmZZOFhMdmF5d2VINEJDVC0xc2dlQmVEdXllUDhYNGlya0EzYlc2ckpNRFhYc1hNTDFCX1hWZVoyZ1JLcEx5YjhsRUxiSFlCVXNGd3FYTUxQam93d2QtU25PZGFXMEpNTQ?oc=5",
    "source": "CNBC",
    "sources": [
     "Google News (EN)",
@@ -145,7 +110,23 @@
    "firstSeen": 1798052489512,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.794
+   "score": 2.501
+  },
+  {
+   "id": "1tkjr1n",
+   "title": "Auch ASIC-Hersteller betroffen: China plant Verschärfung des Bitcoin-Mining-Verbots",
+   "url": "https://www.blocktrainer.de/blog/china-plant-verschaerfung-des-bitcoin-mining-verbots",
+   "source": "Blocktrainer",
+   "sources": [
+    "Google News (DE)",
+    "Blocktrainer"
+   ],
+   "count": 2,
+   "date": 1798107600000,
+   "firstSeen": 1798109985579,
+   "topic": "Regulierung",
+   "tone": 0,
+   "score": 2.443
   },
   {
    "id": "owyw72",
@@ -160,7 +141,25 @@
    "firstSeen": 1798096717977,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.718
+   "score": 2.433
+  },
+  {
+   "id": "1ft7vw2",
+   "title": "Strategy Buys Bitcoin as Saylor Downplays Quantum Threat",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMUhjUDlfN1lHeFVnNVZvN1FNUVp1ekp2cEV6eENDd2ptdWVQYTZmaUVHQUJ4U3ZLRjFlajJLWklaUjctSTdYeHpFS2N2eHJRQVdyU3lNc0FQWmFkTXRhQVYyOEROSmhya1RZYVp4ekJBd1l2cWhfbHo1dmZGbTNTangyY2xXblJ2N3ZCM01uRHNmcDA1SWlLbEFBZVFOM0lsU0Jjb3JjUVBHZ2Y5WVQxclVB?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Yahoo Finance",
+    "Bloomberg.com",
+    "The Motley Fool",
+    "Seeking Alpha"
+   ],
+   "count": 4,
+   "date": 1798019690000,
+   "firstSeen": 1797349793701,
+   "topic": "Kryptografie",
+   "tone": 0,
+   "score": 2.358
   },
   {
    "id": "166bccv",
@@ -175,7 +174,7 @@
    "firstSeen": 1798096717977,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.54
+   "score": 2.273
   },
   {
    "id": "1runnzi",
@@ -190,7 +189,7 @@
    "firstSeen": 1797865277124,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 2.451
+   "score": 2.194
   },
   {
    "id": "1mp652w",
@@ -201,11 +200,26 @@
     "Financial Times"
    ],
    "count": 1,
-   "date": 1798088493000,
+   "date": 1798088418000,
    "firstSeen": 1798096717977,
    "topic": "KI/Chips/China",
    "tone": 0.5,
-   "score": 2.406
+   "score": 2.151
+  },
+  {
+   "id": "1ucsac5",
+   "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
+   "url": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next",
+   "source": "CoinDesk",
+   "sources": [
+    "CoinDesk"
+   ],
+   "count": 1,
+   "date": 1798098072000,
+   "firstSeen": 1798102798047,
+   "topic": "Crash/Liquidationen",
+   "tone": -0.5,
+   "score": 1.997
   },
   {
    "id": "v067p9",
@@ -220,7 +234,22 @@
    "firstSeen": 1798059146418,
    "topic": "Regulierung",
    "tone": 0,
-   "score": 2.214
+   "score": 1.982
+  },
+  {
+   "id": "fttem9",
+   "title": "Bitcoin climbs above $48,000 as quantum-security optimism supports crypto - Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcGZqVGZYMnZlbVdNLVRnN1N3endZRmJFQTZPSmwzeXVQQjFDMEplOXpNcWRsUlczU1MwdjdDalRfeTRURlFQTHFQVTBRblZ5M3RiS0JvTWtZWFA2M25rWUV3TjlJVTMtUnZsdlZxSnJ0NzhCcHprbjRtSGFNLTAzSEdqbnh5QndYLWR4YnF0T25qQmRTaWljX0pTSWpaUzFydkVRRUxZSGNZRnNGQWJHXzJIUE53cS1pM1oyNjVmT1JFUQ?oc=5",
+   "source": "Google News (EN)",
+   "sources": [
+    "Google News (EN)"
+   ],
+   "count": 1,
+   "date": 1798107672000,
+   "firstSeen": 1798109985579,
+   "topic": "Kryptografie",
+   "tone": 1,
+   "score": 1.93
   },
   {
    "id": "1butwr7",
@@ -236,7 +265,22 @@
    "firstSeen": 1797599020613,
    "topic": "Strategy/Treasuries",
    "tone": 0,
-   "score": 2.151
+   "score": 1.925
+  },
+  {
+   "id": "jlg87z",
+   "title": "Crypto’s Nightmare Before Christmas: How Much Money Did Hackers Steal in 2026?",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9POU1JWEQ4bmg0OHRSM2ljT1R6RWs3Q3hScTBIWWVTcHROTVM1RjNrMjd5RG5LMG9ueFRrOUdxRUVIWHI1VERRUmhhbWs5N0VBR3lSckZJNTg4Y3ZPdVlZbTBFYU5aWUx4WnA4bEljbGFLV1cwODFQc1duSXI?oc=5",
+   "source": "CCN.com",
+   "sources": [
+    "CCN.com"
+   ],
+   "count": 1,
+   "date": 1798106536000,
+   "firstSeen": 1798109985579,
+   "topic": "Sicherheit/Hacks",
+   "tone": 0,
+   "score": 1.896
   },
   {
    "id": "1j7hr03",
@@ -252,24 +296,37 @@
    "firstSeen": 1798052489512,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 2.117
+   "score": 1.895
   },
   {
-   "id": "b75zr3",
-   "title": "Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF",
-   "url": "https://bitcoinmagazine.com/videos/allen-helm-bitcoin-treasury-company-2027-outlook-mstr-asst-mtplf",
-   "source": "Bitcoin Magazine",
+   "id": "6gyii0",
+   "title": "Can Bitcoin Go Quantum-Safe Without a Soft Fork? Ben Fisch Says ‘It Works Today’ - unchainedcrypto.com",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVmlhNVFydGdSV1R4NFNjQXpIWjQyWHB0VVNiNlNkNmhPRlAwWnNWdGRJZzJQbDR4NW41UGRfWHJDcTZ2a0ZpLWRLZ2hHeTVHeWtGcFdGQkNXRjR2aWUxX0NabkROdEs2S2ctcTh1V3VYVkdPdzgwOUJiR3M3Szc5bklFRWV1MjJydllWVWNOUDRJa1dPdmRNMldlZlJyb2ozYVY0TzA4cVJjZw?oc=5",
+   "source": "Google News (EN)",
    "sources": [
-    "Google News (EN)",
-    "Bitcoin Magazine",
-    "Forbes"
+    "Google News (EN)"
    ],
-   "count": 3,
-   "date": 1798067720000,
-   "firstSeen": 1798052489512,
-   "topic": "Strategy/Treasuries",
+   "count": 1,
+   "date": 1798106400000,
+   "firstSeen": 1798109985579,
+   "topic": "Kryptografie",
    "tone": 0,
-   "score": 2.086
+   "score": 1.892
+  },
+  {
+   "id": "w8ig9v",
+   "title": "Hylo hires ZeroShadow and files FBI complaint after 9.86 million hyUSD exploit",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKVUhaSVNQZUtWUHlybko5ZDZ5Z3RHUW5TU2Y5amdhVVFsZllzUzgteURQQ2NPbkFkY2VqTjZacHQ4QlY1TFBlSEtqMF9pV3lQZDVlY0NtX2xqRVJqYzduN3dmM1VjMVk3eWVqLVU2d0sxOUZ6cXc?oc=5",
+   "source": "Crypto News",
+   "sources": [
+    "Crypto News"
+   ],
+   "count": 1,
+   "date": 1798105451000,
+   "firstSeen": 1798109985579,
+   "topic": "Sicherheit/Hacks",
+   "tone": 0,
+   "score": 1.865
   },
   {
    "id": "1e2dxw3",
@@ -284,7 +341,7 @@
    "firstSeen": 1798052489512,
    "topic": "Regulierung",
    "tone": 0,
-   "score": 2.007
+   "score": 1.797
   },
   {
    "id": "khcbku",
@@ -299,7 +356,22 @@
    "firstSeen": 1798096717977,
    "topic": "Allgemein",
    "tone": -0.5,
-   "score": 2.005
+   "score": 1.794
+  },
+  {
+   "id": "1kzzfee",
+   "title": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
+   "url": "https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "sources": [
+    "Cointelegraph"
+   ],
+   "count": 1,
+   "date": 1798103288000,
+   "firstSeen": 1798109985579,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 1.731
   },
   {
    "id": "yulyqo",
@@ -314,22 +386,7 @@
    "firstSeen": 1798052489512,
    "topic": "Regulierung",
    "tone": 0,
-   "score": 1.9
-  },
-  {
-   "id": "10rdjn2",
-   "title": "BTC-Kursanalyse: Dreiecksformation im Fokus - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNOFRuS3N4WXcwbUdPczlhQUQtenpKWGdJQ3pheDdDRmhEdkRHOHdOV1ZXcHlTSnFtNFFQRjQtVVVRZE53RU9oRGxVUlJ5TGh0N0hqVkdkSXVreXU2RWxsS0NYQ3NmU3psNXE5WFZRdWJDbFdYSEd1UVJQRTh4ZnhrSjZrR25mMGFSVUxsNHdiMExLOEF1SGhGY01sNUNWcWlXOGxISUxuNTA3d0RhWkxaaEQwX3U1UW93WVZVSXBZa2JpNzFaU2lyNnlRSjBDOEZuZXE0?oc=5",
-   "source": "Google News (DE)",
-   "sources": [
-    "Google News (DE)"
-   ],
-   "count": 1,
-   "date": 1798098072000,
-   "firstSeen": 1798102798047,
-   "topic": "Kryptografie",
-   "tone": 0,
-   "score": 1.859
+   "score": 1.701
   },
   {
    "id": "1rm6lc9",
@@ -344,7 +401,7 @@
    "firstSeen": 1798066184510,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.854
+   "score": 1.659
   },
   {
    "id": "jc9boq",
@@ -359,7 +416,7 @@
    "firstSeen": 1798102798047,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 1.759
+   "score": 1.574
   },
   {
    "id": "17m3iet",
@@ -375,7 +432,23 @@
    "firstSeen": 1798010336080,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.745
+   "score": 1.562
+  },
+  {
+   "id": "b75zr3",
+   "title": "Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF",
+   "url": "https://bitcoinmagazine.com/videos/allen-helm-bitcoin-treasury-company-2027-outlook-mstr-asst-mtplf",
+   "source": "Bitcoin Magazine",
+   "sources": [
+    "Bitcoin Magazine",
+    "Forbes"
+   ],
+   "count": 2,
+   "date": 1798067720000,
+   "firstSeen": 1798052489512,
+   "topic": "Strategy/Treasuries",
+   "tone": 0,
+   "score": 1.517
   },
   {
    "id": "obvfqy",
@@ -390,87 +463,16 @@
    "firstSeen": 1798066184510,
    "topic": "Kryptografie",
    "tone": 0.5,
-   "score": 1.682
-  },
-  {
-   "id": "gwm3zw",
-   "title": "Apple can lean on others' AI spending, says Maxim Group's Tom Forte",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaE9zZWdVYXJRZ04xeVpaeGxoalgxSEo2dUlSTnFLZ3FTWjlGTmtYUDAxT1NfOEV1dkZ5WHJjeXJPWGppTERXUmFlT1FvUGpnMkRpSldWMEFWVHR2N2lUakxsWVZhSnBCWG9FLUcxcExjQTR2VWpLblhjcWFqM29iU0ZNbHByUTUyYnJ1V3doR2R5RlhHVzdWV1E2RlFvQzd0NWdzUkZOWkl5dkU?oc=5",
-   "source": "CNBC",
-   "sources": [
-    "CNBC"
-   ],
-   "count": 1,
-   "date": 1798063994000,
-   "firstSeen": 1798066184510,
-   "topic": "KI/Chips/China",
-   "tone": 0,
-   "score": 1.648
-  },
-  {
-   "id": "1m86yad",
-   "title": "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors",
-   "url": "https://decrypt.co/385031/the-year-in-bitcoin-2026-war-and-cryptography-threats-scare-investors",
-   "source": "Decrypt",
-   "sources": [
-    "Decrypt"
-   ],
-   "count": 1,
-   "date": 1798056062000,
-   "firstSeen": 1798059146418,
-   "topic": "Kryptografie",
-   "tone": 0,
-   "score": 1.556
-  },
-  {
-   "id": "vjeopw",
-   "title": "Turkish crypto exchange Paribu loses $13.6 million in hack, vows to cover all losses",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1IT3REbng1ekUwRE1BQk91Sjl5UDZVWXEzOW14TWppSWxXVXBHb0h6WjBwcUpycVJJSTdSQS1nOXE5eXFFbXZVejRTVjI2V2hkcC1JRjFCVVlIVVdEZlUwNXJwcXBNWnNlYU9FTE9qSkdvQQ?oc=5",
-   "source": "Crypto News",
-   "sources": [
-    "Crypto News",
-    "CoinMarketCap",
-    "CoinCodex"
-   ],
-   "count": 3,
-   "date": 1798055100000,
-   "firstSeen": 1798023370546,
-   "topic": "Sicherheit/Hacks",
-   "tone": -0.5,
-   "score": 1.533
-  },
-  {
-   "id": "1tq8n03",
-   "title": "Paribu Reopens Withdrawals After $13.6 Million Hack",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcTA1SG1iR3k5cGR1RTJBUDFneUJKZE9yd3VVdEw3WWNrbndiVC1EczBXNTl0aTJ5eHRYVEIxb19aOWJZV2hJeF9xWlB3ajJWV3RFYzJ3T3FuNERwYXl3YUFxbTZoQV9BdjBXQ1R5eTNBdmxjY3hCVkI3a0dKYUM2c1VMbDFnTUNZdE0w?oc=5",
-   "source": "The Defiant",
-   "sources": [
-    "The Defiant"
-   ],
-   "count": 1,
-   "date": 1798084363000,
-   "firstSeen": 1798088534984,
-   "topic": "Sicherheit/Hacks",
-   "tone": -0.5,
    "score": 1.505
-  },
-  {
-   "id": "1kn3vfm",
-   "title": "Trade Republic: Zu Weihnachten mehr Zinsen für Bestandskunden",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE43ZUItYnEyT2lVRnRMRlNuZC1rMzU0bjRBSXdpVjBka2h4ckNKdmVvZERkSTIyQWhacWktXzN2cUJtaGJSeGM3OHVDekZWVTQwVlMxSFdoUGxlSXpGQURyNFRTWmxlN1FfWVZucUt3SXVzd1hWSW9r?oc=5",
-   "source": "Handelsblatt",
-   "sources": [
-    "Handelsblatt"
-   ],
-   "count": 1,
-   "date": 1798039200000,
-   "firstSeen": 1798045129921,
-   "topic": "Notenbanken/Zinsen",
-   "tone": 0,
-   "score": 1.499
   }
  ],
  "aiHistory": [
+  {
+   "generated": "2026-12-24T02:59:54.064Z",
+   "statement": "Dominierende Themen sind KI-gestützte Cyberangriffe mit Bargeldengpässen in Kanada und Warnungen in Polen, Quantensicherheit samt Upgrade-Vorschlägen für Bitcoin sowie der Optionsverfall über 9 Mrd. USD zu Weihnachten. Auf Stocktwits überwiegen bullische Markierungen (13 bull, 2 bear bei 30 Beiträgen), die Texte schwanken aber zwischen Durchhalteparolen und Stimmen wie „no buyers, too much selling pressure“. Das freundliche Textsentiment von 61 widerspricht dem extremen Angstwert von 13 und dem klaren Abwärtstrend (Wochen-RSI 28,3, Mayer Multiple 0,69). Die Börsenabflüsse von 246.641 BTC in 7 Tagen deuten weiter auf Eigenverwahrung hin. In den nächsten Tagen zählen der Optionsverfall, ob die Zone um 48.000 USD überwunden wird, Trumps Entscheidung zum Chip-Gesetz und das dünne Feiertagsvolumen.",
+   "macro": "Das KI-Blasen-Modell steht unverändert bei 53/100 in der Phase „Platzen beginnt“ mit 53,7 % Fallhöhe. Nvidia (41 % unter Hoch), Oracle (53 %) und CoreWeave (62 %) bleiben schwach, und bei einer BTC-Nasdaq-Korrelation von 0,44 bleibt die Ansteckung über Tech ein reales Risiko. Im KI-Kreditsegment melden Schlagzeilen verdoppelte Anleihespreads, eine Oracle-Anleihe mit 9,38 % Rendite und ein „AI Hyperscaler Credit Event“ als zweitgrößtes Extremrisiko laut BofA. Die breiten Indikatoren bleiben dagegen ruhig: High-Yield-Spread 3,58 % (vor einem Jahr 2,88 %), VIX 15,68, Stressindizes und Stablecoin-Bindungen ohne Befund. Im Chip-Konflikt erwägt China laut Berichten ein Exportverbot für seltene Erden, Trump lässt ein Veto offen, und laut ZeroHedge wurde der Handelsfrieden bis 10. Juli verlängert. Der Markt reagiert gespalten: Nvidia −14,7 %, TSMC −3,8 % und FXI −0,4 % im Monat, KWEB dagegen +7,2 %. Die stärksten Warnsignale sind die Japan-Rendite von 2,64 % (Alarm) und die US-Rendite von 5,02 % bei nur 0,17 Prozentpunkten Zinskurve, begleitet von Zinserhöhungserwartungen wegen hoher Inflation. USD/JPY bei 161,76 zeigt einen schwachen Yen, ein Auflösen von Carry-Trades ist daraus nicht ablesbar. Strategy hält 855.000 BTC zu durchschnittlich 75.339 USD mit 37,4 % Buchverlust und kauft weiter, die Aktie liegt 68,7 % unter dem Hoch und im Quartal 31,9 % hinter Bitcoin zurück. Daten zur Verschuldung von Strategy fehlen. Die Wettmärkte sehen für den 25. Dezember 79,5 % für einen Kurs über 46.000 USD, 29 % über 48.000 USD und 5,6 % über 50.000 USD. Für ein Erreichen von 50.000 USD im Dezember liegt die Wahrscheinlichkeit bei 45,5 %.",
+   "media": "Etablierte Medien rahmen Bitcoin über Marktmechanik und Institutionen: Optionsverfall, Viererzyklus unter Druck durch Zinserhöhungen, mögliche „Zombie“-ETFs. Den Rückzug des Emirate-Investors aus World Liberty Financial berichten sie nüchtern. Alternative Quellen setzen stärker auf Geopolitik und Systemrisiken, etwa leere Bankfilialen in Kanada, einen „Spy Sheikh“ hinter dem WLFI-Deal und angeblich verheimlichende KI-Agenten bei Anthropic. Bitcoin-nahe Seiten wie Blocktrainer behandeln das Quantenthema dagegen technisch und konstruktiv."
+  },
   {
    "generated": "2026-12-23T22:50:19.811Z",
    "statement": "Dominierende Themen sind die Anthropic-Studie, die laut CNBC und Finanzen.net Quantensorgen dämpft, außerdem KI-gestützte Cyberangriffe mit Bargeldwarnungen in Polen und Kanada sowie der Optionsverfall über 9 Mrd. USD zu Weihnachten. Die Stocktwits-Beiträge sind gemischt: Neben „back long“ und „added“ stehen skeptische Stimmen wie „relief rally smells fishy“ und „hot air from yesterday's spike“. Fear & Greed von 10, Wochen-RSI 28,1 und Mayer Multiple 0,69 zeigen eine stark überverkaufte Lage im klaren Abwärtstrend, das Textsentiment von 58,6 ist dafür auffällig freundlich, und die Börsenabflüsse von 254.337 BTC in 7 Tagen deuten auf Eigenverwahrung hin. In den nächsten Tagen zählen der Optionsverfall, ob die Zone zwischen 46.000 und 48.000 USD hält, und das dünne Feiertagsvolumen.",
@@ -518,31 +520,25 @@
    "statement": "Die Nachrichten drehen sich um KI-gestützte Angriffe auf Verschlüsselung und Quantenrisiken, ETF-Abflüsse und weitere Strategy-Käufe. In den Foren überwiegen Resignation und Spott über Bitcoin als irrelevant, vereinzelt ist von Shakeout und höheren Tiefs die Rede. Technisch ist der Markt mit Fear & Greed 14, Wochen-RSI 26,3 und Mayer Multiple 0,65 stark überverkauft im klaren Abwärtstrend. Die Börsenabflüsse von 7,7 % in 30 Tagen deuten auf Akkumulation und passen nicht zur pessimistischen Tonlage. In den nächsten Tagen zählen die PCE-Daten, das Fed-Protokoll, die ETF-Flüsse, die Zone 44.000 bis 46.000 USD und die Abstimmung zum Chip-Gesetz im Repräsentantenhaus.",
    "macro": "Das KI-Blasen-Modell steht bei 52/100 in der Phase „Platzen beginnt“ mit 56,7 % Fallhöhe. Nvidia (41,3 % unter Hoch), Oracle (51,3 %, Anleihe 2046 mit 9,38 % Rendite) und CoreWeave (60,3 %, Eisman hält eine Insolvenz für möglich) sind die schwächsten Glieder, und bei einer BTC-Nasdaq-Korrelation von 0,47 kann ein weiterer Einbruch Bitcoin mitziehen. Der Senat hat Chip-Exportkontrollen gegen China verabschiedet, das Repräsentantenhaus soll abstimmen und China kündigt Gegenmaßnahmen an. Der Markt reagiert bisher verhalten: Halbleiter-ETF plus 5,5 % im Monat, Nvidia minus 3,7 %, FXI minus 2,9 %. USD/JPY bei 161,67 zeigt keine Yen-Aufwertung, die japanische 10-Jahres-Rendite von 2,64 % steht aber auf Alarm, ebenso die US-Rendite nahe 5 % auf Warnung bei einer Zinskurve von nur noch 0,17 Prozentpunkten. Strategy hält 853.500 BTC mit 40,8 % Buchverlust, die Aktie notiert 70,6 % unter dem Hoch. Die Kreditaufschläge (High Yield 3,65 % nach 2,95 %), der VIX und die Stablecoin-Bindungen sind unauffällig. Wettmärkte sehen 32,6 % für 40.000 USD und 53,1 % für 47.500 USD noch im Dezember.",
    "media": "Etablierte Medien (Tonalität 49) rahmen Bitcoin als Verlierer eines Aktienrebounds, betonen ETF-Abflüsse, ruhende Krypto-Handelsteams bei Banken und KI-Risiken für Verschlüsselung. Alternative Quellen (Tonalität 51) stellen bei Anthropic einen „#DeClaude“-Aufstand und Vergleiche mit der Dotcom-Blase in den Vordergrund und warnen vor einer erneuten Inversion der Zinskurve. Bitcoin-nahe Kanäle wie Blocktrainer fokussieren dagegen technische Antworten wie die Upgrades Waystone und Hashstone sowie die EU-Überwachung von Blockchains."
-  },
-  {
-   "generated": "2026-12-21T13:14:29.755Z",
-   "statement": "Die Themen sind die Quantendebatte um Satoshis Coins (Adam Back gegen Saylor), ETF-Abflüsse, die Aussicht auf das erste doppelte Verlustjahr in Folge und eine Häufung KI-gestützter Cyberangriffe auf US-Unternehmen. Technisch ist der Markt stark überverkauft: Fear & Greed 14, Wochen-RSI 26,5, Mayer Multiple 0,66. Die Textstimmung liegt mit 51,1 dagegen neutral, und Stocktwits ist mit 9 bullischen zu 8 bärischen von 30 Beiträgen ausgeglichen und wenig aussagekräftig. Die Börsenbestände sanken in 7 Tagen um rund 111.000 BTC und in 30 Tagen um 12 %, was auf Eigenverwahrung deutet und der Angst in den Schlagzeilen widerspricht. In den nächsten Tagen zählen die US-Inflationsdaten und das Fed-Protokoll vor Weihnachten, die ETF-Flüsse, die Marke von 46.000 USD und die Behandlung des Chip-Gesetzes im Repräsentantenhaus.",
-   "macro": "Das KI-Blasen-Modell steht bei 55/100 in der Phase „Platzen beginnt“ mit 62,6 % Fallhöhe. Nvidia (41 % unter Hoch), Oracle (51,5 %) und CoreWeave (59,8 %, laut Schlagzeilen aus dem Nasdaq-100 entfernt, Eisman hält eine Insolvenz für möglich) sind stark angeschlagen, und bei einer BTC-Nasdaq-Korrelation von 0,47 kann ein weiterer Einbruch Bitcoin mitziehen. Der Senat hat Chip-Exportkontrollen gegen China an das Repräsentantenhaus weitergeleitet, während Trump den Streit als „geklärt“ bezeichnet. Der Markt reagiert gemischt: Der Halbleiter-ETF liegt im Monat bei plus 4,86 %, Nvidia bei minus 6,45 % und FXI bei minus 5,53 %. Mit USD/JPY bei 161,62 (plus 1,2 % im Monat) gibt es keine Yen-Aufwertung, die japanische 10-Jahres-Rendite von 2,64 % (Vorjahr 1,81 %) steht aber auf Alarm. Strategy hält 853.500 BTC bei 75.392 USD Einstand und liegt 40,2 % im Minus, die Aktie notiert 69,8 % unter dem Hoch und 33,5 % schwächer als Bitcoin über 3 Monate. Damit wird die Kaufkraft des größten Unternehmenskäufers zum Risiko für die Stimmung. Der High-Yield-Spread (3,71 % nach 2,99 % vor einem Jahr), der VIX und die Stablecoin-Bindungen sind unauffällig, die US-Zinsausgaben steigen jedoch auf 1.329 Mrd. USD. Die Wettmärkte sehen 31,7 % für ein Berühren von 40.000 USD noch in diesem Jahr.",
-   "media": "Etablierte Medien wie SZ und WSJ berichten sachlich über die Abschaltung des OpenAI-Agenten, Verschlüsselungssorgen durch einen chinesischen Forscher und die Dollar- und Goldbewegung. ZeroHedge greift dieselben KI-Vorfälle spöttisch und politisch zugespitzt auf, etwa mit Tulsi Gabbards Kritik an Anthropic. Alternative Bitcoin-Quellen wie Blocktrainer setzen auf Quanten-Upgrades (Waystone, Hashstone), eine mögliche Liquidationsschwelle bei Strategy und Regulierung wie EU-Überwachung und Steuern in den Niederlanden. Wolf Street hebt steigende kurze Renditen und Inflationsdruck hervor, die in den etablierten Schlagzeilen kaum vorkommen."
   }
  ],
- "score": 53.8,
+ "score": 61.4,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
    "positive": 11,
    "negative": 7,
-   "neutral": 45
+   "neutral": 46
   },
   "forum": {
    "positive": 0,
    "negative": 0,
-   "neutral": 4
+   "neutral": 6
   }
  },
  "stocktwits": {
-  "bull": 11,
-  "bear": 7,
+  "bull": 19,
+  "bear": 2,
   "total": 30
  },
  "headlines": [
@@ -567,6 +563,15 @@
   {
    "title": "MyNoise: Not Biting That Apple",
    "url": "https://news.ycombinator.com/item?id=51020786",
+   "source": "Hacker News",
+   "kind": "forum",
+   "tone": 0,
+   "score": 2,
+   "comments": 0
+  },
+  {
+   "title": "Show HN: Strom – A lightweight DAG execution engine for Kotlin coroutines",
+   "url": "https://news.ycombinator.com/item?id=51035908",
    "source": "Hacker News",
    "kind": "forum",
    "tone": 0,
@@ -727,6 +732,15 @@
    "comments": null
   },
   {
+   "title": "Show HN: Experimental post-quantum Bitcoin-style blockchain in PHP 8.3 (ML-DSA)",
+   "url": "https://news.ycombinator.com/item?id=51035103",
+   "source": "Hacker News",
+   "kind": "forum",
+   "tone": 0,
+   "score": 1,
+   "comments": 0
+  },
+  {
    "title": "South Korea's largest Bitcoin treasury firm quits BTC as new owner steps in",
    "url": "https://news.ycombinator.com/item?id=51016496",
    "source": "Hacker News",
@@ -736,11 +750,101 @@
    "comments": 0
   },
   {
-   "title": "Bitcoin, Ether & Co. am Donnerstagvormittag: Aktueller Kurs-Check - Finanzen.net",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxORVo0OWdWMktxT2QzZWZ1RnctbVJPbXhpZEFSckpWb0wtRzZMcnNfczYtVUVTcWtGdTgyVDNVS0dyR2dWXzE4RzgzMnVoNFlJWGxpSlBuNWY1MWhWMS1zb1BjTmdka3pPeVdIRENjMG5qdTU0T3J2QkItdHFLREVmcjA1aTVKd0VabFJOLTlneUotRWxJeHhNV0pCeThJOXVmdm5QN2ZtZVBUVmVObVpCazFjRExrMnc?oc=5",
+   "title": "Bitcoin Faces $10,000 Make-or-Break Move as Analyst Flags Critical Price Levels — Crypto Bettors Wager on - Benzinga",
+   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPYmh2N21ZZXVUWDJ2S1MxMFloTjBSM0IwYktZTXViRFk1SGh6Vkc2eXB1WFhHOWE3LTI2WWdHdzBQTHZ0MElpb0d3Ri1vb3lUY0RENDBkelpKNzZnY1NuZWh2YjRYUFhZS0VCR0dicHBHcFV6dGJiSVpia3hpSV9TRV9PR01aWmNzQWdmTnRJbktXWGVVa04wbVBGbk9mRlVuS1pkMkVEcGV0ZVhfNGxDeHZpWk05TkRIQkxjMlBTS2o1Ymhyd3lQTWgyZHVOQ1l2UXhKYnJndUFpZEpPQ0t0eXZiUE5Fa1F6NWIwTGJNdncxZjNJZlh0Rnc4Q2R5eldDa095b2gxbEZldw?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Prediction: Bitcoin Will Hit a Price of $100,000 in 2027 - Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQYWp6NjZPWWpZQVJITkFuTUFBbC0tWUZIMlJLd2ViVWUycUk2UE53OHNzMUNlWHM1ZUk1Rjl2cUZjMTVtdzVoN1JyNUdObl93aE1ySHMwbFhCeVdwdmkwLVNNUWRIVVE3Q2dmN3ZKa0NMTUFEbWxMeW5GV0JjdU1WZ0VpNA?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin climbs above $48,000 as quantum-security optimism supports crypto - Investing.com",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcGZqVGZYMnZlbVdNLVRnN1N3endZRmJFQTZPSmwzeXVQQjFDMEplOXpNcWRsUlczU1MwdjdDalRfeTRURlFQTHFQVTBRblZ5M3RiS0JvTWtZWFA2M25rWUV3TjlJVTMtUnZsdlZxSnJ0NzhCcHprbjRtSGFNLTAzSEdqbnh5QndYLWR4YnF0T25qQmRTaWljX0pTSWpaUzFydkVRRUxZSGNZRnNGQWJHXzJIUE53cS1pM1oyNjVmT1JFUQ?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 1,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Auch ASIC-Hersteller betroffen: China plant Verschärfung des Bitcoin-Mining-Verbots - Blocktrainer",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQVZOS3prMGhQV0xmYW8yYjd5WnZzd2lidjBWVTBTejJiWlVaT2ZBYlZUWld1bWpCTEFVUzRzVnc0d1czOXdyY0VXOXZnVWw0V001dzRKbXh1VXBibENMV0ZUb0NwNHhiSUd5ZUVNZEZZTVg2dFoweDRpdDNIQnRNUHJCNEwwQW16eE42ZThB?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Prediction: Bitcoin Will Hit a Price of $100,000 in 2027 - The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQNERIc3VKeDVTRXU2TmdiM2RKeFhkbWVfN1pSLU5OdEo3UE5LZUZKdFZHM2VIWklCSXc3cXdTUnFWMGx4VTVVSGd1QUd1N2wyOEtoTEJCd21sVzlldjVKVXpwVk54MklMWmJuTWJiVkMyX3FwdjMydGdDYkZhRnFRZnV3OHA2Q1FVOTZZX1dkTW5RUmJtSDJHVTNWQTZuR2xKakE?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Can Bitcoin Go Quantum-Safe Without a Soft Fork? Ben Fisch Says ‘It Works Today’ - unchainedcrypto.com",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVmlhNVFydGdSV1R4NFNjQXpIWjQyWHB0VVNiNlNkNmhPRlAwWnNWdGRJZzJQbDR4NW41UGRfWHJDcTZ2a0ZpLWRLZ2hHeTVHeWtGcFdGQkNXRjR2aWUxX0NabkROdEs2S2ctcTh1V3VYVkdPdzgwOUJiR3M3Szc5bklFRWV1MjJydllWVWNOUDRJa1dPdmRNMldlZlJyb2ozYVY0TzA4cVJjZw?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "BitGo Sets Q1 2027 Target for 100% Unexposed Bitcoin Keys - Blockhead",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZ2phNThpd0pBRS1kUkhmVk1vaGo3V2FLQ2doVF9waGk5SGhKYVdkdHY5TmtrUkEtM0JieTM1YkVhUEFjT1gwSnFGRUJyeFRKQ09JTFBfODZsM2xFRjNXUTM2Z1UwZ1AyTVZxUXdBbDdfV1lubzROZll0bE5xMzBNNHFUZ0h6T0Z2MVV2TVNreEhiOWp1QXhhRA?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Weihnachtsrally bei Bitcoin? Der Chart liefert positive Signale - Newsbit.de",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPRmlrLVdrTUdNRlFCcDE0bHU1NlVROVlCc3Y1YmI5NXZuR2ZlQnhGcGtvMHlJWFBiNUhHWmZtci1TS2pUZTZPRk1ORDNzOFNsbDIwdU5UcG42S1RHQmlpTDZqRTBNa1YtZGQ5UzZwMWZmN1ZFYlY0NFJVVVZBNUs1UlZ1aEJydVBMQUE?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin Price Prediction: BTC Faces Potential $10,000 Move as $45K–$48K Range Tightens - Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNmYzWjloVmU2bHRGT1VueXY1UUZ0dVZyNENrTEJ2ZGpUNjNFR3BPRWhudUpzdWNoWlNFeGV3LXBwSGpSdklQS2I3aVBMcWlWdk9oMW1DczMyWEZNU3BWUVJQaVV5UWdDM28wV0RyQ3JEbDNTMlFIeUpPZ3dUSFJmVG5Ga1JSN0xyUWpTakEyS0VIeVFiRUNadm5pZkxmVVB0OEhSWGV4b3JTRV9DLXfSAbMBQVVfeXFMTUF0cnF0ZVdfRC1mb0MzWEhSTUsycjh0OFF0Q0NFZzJoOWRtNzF1cmd2RVpQX0tVNG54eG9kVFhtMVpwUmxKSmR4Y0NaQW5tR3o2eVFlSDV5M2UteF9ZRmVOeUdGYUp5LXhacjNEMkd0aE9meU5NdkotVEZkbjVGSVluRUU0dXV3LVV5VTZCMWpyVG5uWVRONmJYRklJNjVzdFQ3WjhFRHlqYU5xRVpndWlwYXc?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
+   "url": "https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Coinbase-Technologiechef: 92 % der verwahrten Bitcoin sind quantensicher, kein Grund zur Panik - CoinMarketCap",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNVGp5bVVOT3BtanhoOG1tUTFPSEZjamFZMUQ0ZlVJZk5LclQyM1d6aWtPOEpNMmMyLWhqM2tLMFU2VWg2U3pVdnM0YmxyQnVVd2xfcUREVnltV2ZiOWRtTkkwMVJCM09qcFJCaWwxZndRR2pDbVZyLWFYaUJCMUJKaVlZSjlmdw?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": -0.5,
    "score": null,
    "comments": null
   },
@@ -750,15 +854,6 @@
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin nach dem Absturz von der 60.000-Dollar-Marke im „engen Dreieck“ – so geht es weiter - Cryptonews.net",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBZVG82enNmYldQdjVWaWRYTTlyeUtIa0RKZ09IS1hKMFZxdmhSa0xGQ0E0cnZ4V2xRN0VWa2psRFNsUDI5MHFKaVEzVkx3OWRqNHhsaFZuZlVhTVBx?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": -0.5,
    "score": null,
    "comments": null
   },
@@ -790,24 +885,6 @@
    "comments": null
   },
   {
-   "title": "Smarter Web Company dips into the bitcoin market - Yahoo Finance UK",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcFFOc0o5UWpSenBnYjM5SVlUWnhnMG9Gdkt0XzdqbnBydlRaNXZwSWgwWkhfdlRHM2tURVJOX29FOHJUSWlIRnl5aXFjR1pwaTNnLVA3RzZpMlZDc3NNUnNXeFUzU3lGd2QxRURSYnJTendhYWRMaFFOOUl2OWh4a3dxU1JJM3FFUU1ydg?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin Coils in a 'Tight Triangle' After Its Plunge From $60,000. Here's What Happens Next - Moomoo",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdDF4b0VuY2FYOVJVUEoxVTc3NjRKTWZmVmJBblB2QWEzMVNFYUx6TUVGd3VzcXNuSjdJNUU0d0h6R3ZPZUZHdjdqN2RvcWNIaUlCZGNOQnpRekI0SE9WbmstVHhHX0E0c2hyaFkza09vaG5uV0dvcWR4LTRIN3d0YkxYWFFSZmFtcFVzbEVMMEh2MGVIMTRLNHRqX0JHbV96?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
    "title": "Gold vs Bitcoin: Ratio Breakout Favours Gold Over Bitcoin - FXEmpire",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLWRvRFVuOGtENUdUSnVldWphM092Q0RyN0hyNVlFNFZRYTNYQW9ESzhaWjhydVlhV3haN1F3bWRxSDZRSHJybWVNN1Q0cWNPdjZuUlBmbFdjT29EaTMyU2x0SlpLLXRDS3VuU0tvT2dPWUFuWWI3QjI5SFFoYmEtYTlTaE45dzZ3b09vdVNPR3R5UHo4d1RXWkRsRnVfQy1ack1IdXUyWWxPczQ?oc=5",
    "source": "Google News (EN)",
@@ -817,92 +894,11 @@
    "comments": null
   },
   {
-   "title": "BTC-Kursanalyse: Dreiecksformation im Fokus - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNOFRuS3N4WXcwbUdPczlhQUQtenpKWGdJQ3pheDdDRmhEdkRHOHdOV1ZXcHlTSnFtNFFQRjQtVVVRZE53RU9oRGxVUlJ5TGh0N0hqVkdkSXVreXU2RWxsS0NYQ3NmU3psNXE5WFZRdWJDbFdYSEd1UVJQRTh4ZnhrSjZrR25mMGFSVUxsNHdiMExLOEF1SGhGY01sNUNWcWlXOGxISUxuNTA3d0RhWkxaaEQwX3U1UW93WVZVSXBZa2JpNzFaU2lyNnlRSjBDOEZuZXE0?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin-Prognose 2027: Wie hoch der Kurs laut Experten steigen könnte - Berliner Morgenpost",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaVVFZnlnVURCWTR6d2N2N3Y0QkRQYy1hZmRvbTlzQUR3Q2c5YVE5eE5JMnliZ25EZGlqLU83bHFzLTNDWG9iVmdxYmVzLUROOVk0NFM2WEk3WTZrdXRKa1lLMTktYVNaN19oeGNKbjZzZDhsYktQcGhlRHFRUy0yN3FQNWtKUHEwSkwzaXk4dVJuZ1U2bzdvTGk3WklHcll4NmI5WUpnaGl2NnloT1lDUnU2YWFBdmR5dHc3c19WVGVnbkc1U01PeWZ2SEJLNFotSlF0RW1TSGdHUQ?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin Kurs: 47.720 Dollar und minus 45 Prozent im Jahr – Bitwise hält 2027 eine schnelle Erholung für möglich – was spricht dagegen? - AktienCheck.de",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQ01RaUJnREVvT3FjSExMdHRkX3FhNjhCTDl2NGlOaWc5d1Jia2JsMmVYc0FJbXVVWEw5dTY0VzlQakkzX3NELXgwSXpBTXJwcThYbXp4cHlzQkttWEdvZVg3bHZBYm1vZGNGWkFMZmEyNXdiUnk3RTI5SFZhTTZPSnZRckdrZFZycGdMOEtSLWxGd0k1S1E2Ri1OUQ?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": 0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Outlook 2027, Teil 9: Bitcoin und Digital Assets – nach dem Absturz die grosse Frage | Investments | Aktuell - investrends.ch",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQREgyX2I0VWphckMxU3RUTHlGbTB3UDJUcHdpeTNCMG5mZGNCSVFOaUVBN0pYTkROLUNidy1OZTJpTGIwV1pKLURzQjJNaXhSX0xiWmo3Y0l3cUZrV0tXZ3Bwa3FKMlYzOVlsSDlNcUd2OVNteDdYdzFybm9LQWt0S2hja0dlN2ZfNjA1emRjTQ?oc=5",
-   "source": "Google News (DE)",
-   "kind": "news",
-   "tone": -0.5,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin holds near $47,600 as quantum-security push expands to banks - Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNY1l1LUVsZHAwdlExajFwbjYtSng4d2RrMUVrUHRkaU1JekhCaXkxVXBVWTFPVnRSSlJiTHRpdmY3Q3YtamJKUFg0bV9IMVR0RjVoZ3FfOXRLOUlLZjAtMHVvNmJFS1RBYTBuS1N4TXVaMVRpOWxEQXZ4UUVDUXc2QXI0dk50MS1OdUtkOEpjSVdIdHpk?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "BTC news: Bitcoin’s quantum security plans face a $1 fee for small balances - CoinDesk",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQmpVdFVodWpNeXUxa1lHeFpURktBLVpoV1djMEFadXo4QWtUT3o3Z2VWMUc4UFdTRExkOFd1UGVrRU1NblRsbVppTFNGdEduMXdaMEFJSzc1S1ZWaTJpc0pxajNoZkx6UmVLOFpPS2Y1M2tpaVVHWmVzRW5DVFM3YXhqVmxKVHRMV2RjZjRaMGRoMndmZ0duTTdDczJkci0xUU5ha3BfQTFlTE5ZNHppa2NaeTdiNU1LdGZIMw?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "A proposed bitcoin quantum fix could take more than 1% of small balances in fees",
-   "url": "https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees",
+   "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
+   "url": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next",
    "source": "CoinDesk",
    "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Could Bitcoin price rally to $56K or crash to $37K as Christmas nears? - Crypto News",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8zVGMxa3NXYzVycnl4V1Q2YURkQUZFd2JVc3lWdjhyakJNQ1IyejJ5VTNoNTJRZ2h1ZkVWRTZYYUw2TkktWnZCenBLQldmQ0hDZEVXYWNaWV9oNzhBemU3dXhaS0hnT0IxaTVuQkJZclB6amlUTjNJcQ?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Coinbase Just Erased $720 Billion From Its Stablecoin Forecast. Can Bitcoin Cope? - BeInCrypto",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE40eV9QTV83UWJNMjduWWNVWk80LThzMUN5M3hZeDhxMk5OaEpKbzlacDFfVTVBeE0zQVpuQjBQLVVaaWhEWjdndGVUUG5zSFE2ald0YmpXVlJwd2hweG0wTlZaajR1OTF0MUlwYlJBVk1vN2xseVNKMjA0Yw?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "He wanted to pay millions in bitcoin taxes. Israel blocked him, then fined him - Ynetnews",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE83bFZtcmFhXzBJQjR5QjRxNHNXN1hXeWhob1V2ZERISkx6b0lvU2hIaHZwekMyRkpVa0g2RVM4a2x0QW5vdEhoeVgwY19qdmR4U2hJdUZzOGRFUlVSTDRidnFR?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
+   "tone": -0.5,
    "score": null,
    "comments": null
   }
@@ -910,9 +906,9 @@
  "sources": [
   {
    "name": "Akkumulations-Meldungen",
-   "ok": false,
-   "count": 0,
-   "error": "HTTP 429"
+   "ok": true,
+   "count": "12 Quellen, 5 Kauf, 1 Verkauf",
+   "error": null
   },
   {
    "name": "Alternativ: Arthur Hayes",
@@ -923,7 +919,7 @@
   {
    "name": "Alternativ: Blocktrainer",
    "ok": true,
-   "count": 7,
+   "count": 8,
    "error": null
   },
   {
@@ -959,13 +955,13 @@
   {
    "name": "Angst-Thema: Hack/Börsenpleite",
    "ok": true,
-   "count": "20 Quellen, 32/100, ok",
+   "count": "22 Quellen, 35/100, ok",
    "error": null
   },
   {
    "name": "Angst-Thema: Kryptografie/Quantenrechner",
    "ok": true,
-   "count": "38 Quellen, 55/100, ok",
+   "count": "45 Quellen, 59/100, ok",
    "error": null
   },
   {
@@ -983,13 +979,13 @@
   {
    "name": "Angst-Thema: Verbot/harte Regulierung",
    "ok": true,
-   "count": "22 Quellen, 68/100, alert",
+   "count": "25 Quellen, 77/100, alert",
    "error": null
   },
   {
    "name": "Angst-Thema: Zwangsverkäufe großer Halter",
    "ok": true,
-   "count": "1 Quellen, 1/100, ok",
+   "count": "2 Quellen, 2/100, ok",
    "error": null
   },
   {
@@ -1001,13 +997,13 @@
   {
    "name": "CoinDesk",
    "ok": true,
-   "count": 7,
+   "count": 6,
    "error": null
   },
   {
    "name": "Cointelegraph",
    "ok": true,
-   "count": 2,
+   "count": 3,
    "error": null
   },
   {
@@ -1043,7 +1039,7 @@
   {
    "name": "Hacker News",
    "ok": true,
-   "count": 4,
+   "count": 6,
    "error": null
   },
   {
@@ -1084,14 +1080,14 @@
     },
     {
      "title": "USA: Emirate ziehen sich aus Trumps Krypto-Firma zurück",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQNEFVYl9jY1RXMHhzUGJNR3JaSTN1SzNBVTVvaHNBUkxoajhKdGdEOFhtMW5IemZvX2RrdkZKM2toaFRxNW1fRHBjWi1OWGZILUVSQ2p0aEVJOUs4M09sejRKYlJjM1NldzMtUWVWcmNIam5WUWlQcWZQTzVUWVdxRk1KX1BDYlh1YWtkYXFBQzUwTlI1cFlFWWpmajdLNFYtYmhwV25lOWRtNWprRTliNV9acG1nVzVvTmd5Umxn?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPRmhxM08zTUQxZ3cxVHNTNnRoR1Fqc0c3c2NZMTlaUG1uRUt0dVZqbGxYUmFQSmJ2TTYwa3NwN0dlQzlyYWtJdGpVMlpMNFBkSjItZGx6eEpENThhZnF0MVJmall4LWhUeU4xemlBb0RVb3M4R0pqTFIyTkZQeUdjZDlCaC1uVFloRjhJWTJRS0JyUHY1SjdjbHZLZHR2SExzMF9GQWtMVU1aRjE1ZmREamVkU2hYY1l0VU1tTDBYV1ZTX0FidV9WWEx6Ymx2MW8?oc=5",
      "source": "Handelsblatt",
      "date": 1798052029000,
      "tone": 0
     },
     {
      "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SMlZEalFuN2dmTmJLM1FRMm9waWpTcEJ0c0pmMUluVnByWVoyRGZGSkQ1SE53VnNpRkdVZm94azdyR1E1bC1JTDl4ekczMEdqMWdfd01sZWdmZ0REdEQzRWhOdUFLNWNBRVRzWlBZZGIxaWgzMG90Yk5LaUJSUQ?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SMlZEalFuN2dmTmJLM1FRMm9waWpTcEJ0c0pmMUluVnByWVoyRGZGSkQ1SE53VnNpRkdVZm94azdyR1E1bC1JTDl4ekczMEdqMWdfd01sZWdmZ0REdEQzRWhOdUFLNWNBRVRzWlBZZGIxaWgzMG90Yk5LaUJSUdIBgwFBVV95cUxQVlpzSmdOb2NwcmZGYk45UTRjUms5aDlUd3FVZmZZOFhMdmF5d2VINEJDVC0xc2dlQmVEdXllUDhYNGlya0EzYlc2ckpNRFhYc1hNTDFCX1hWZVoyZ1JLcEx5YjhsRUxiSFlCVXNGd3FYTUxQam93d2QtU25PZGFXMEpNTQ?oc=5",
      "source": "CNBC",
      "date": 1798048093000,
      "tone": 0
@@ -1258,6 +1254,13 @@
   "alternative": {
    "items": [
     {
+     "title": "Auch ASIC-Hersteller betroffen: China plant Verschärfung des Bitcoin-Mining-Verbots",
+     "url": "https://www.blocktrainer.de/blog/china-plant-verschaerfung-des-bitcoin-mining-verbots",
+     "source": "Blocktrainer",
+     "date": 1798107600000,
+     "tone": 0
+    },
+    {
      "title": "One Photo Of Your Face Is All This AI Needs To Predict If You're About To Die",
      "url": "https://www.zerohedge.com/medical/one-photo-your-face-all-ai-needs-predict-if-youre-about-die",
      "source": "ZeroHedge",
@@ -1379,13 +1382,13 @@
    ],
    "positive": 1,
    "negative": 1,
-   "neutral": 15,
+   "neutral": 16,
    "score": 50,
    "topics": [
     "KI/Tech",
     "ETF/Institutionelle",
-    "Liquidität/Banken",
-    "Inflation/Geldentwertung"
+    "China/Geopolitik",
+    "Liquidität/Banken"
    ]
   }
  },
@@ -1498,24 +1501,24 @@
  ],
  "ai": {
   "model": "claude-opus-5-5",
-  "statement": "Dominierende Themen sind KI-gestützte Cyberangriffe mit Bargeldengpässen in Kanada und Warnungen in Polen, Quantensicherheit samt Upgrade-Vorschlägen für Bitcoin sowie der Optionsverfall über 9 Mrd. USD zu Weihnachten. Auf Stocktwits überwiegen bullische Markierungen (13 bull, 2 bear bei 30 Beiträgen), die Texte schwanken aber zwischen Durchhalteparolen und Stimmen wie „no buyers, too much selling pressure“. Das freundliche Textsentiment von 61 widerspricht dem extremen Angstwert von 13 und dem klaren Abwärtstrend (Wochen-RSI 28,3, Mayer Multiple 0,69). Die Börsenabflüsse von 246.641 BTC in 7 Tagen deuten weiter auf Eigenverwahrung hin. In den nächsten Tagen zählen der Optionsverfall, ob die Zone um 48.000 USD überwunden wird, Trumps Entscheidung zum Chip-Gesetz und das dünne Feiertagsvolumen.",
+  "statement": "Dominierende Themen bleiben KI-Cyberangriffe mit Bargeldengpässen in Kanada und Polen sowie die Quantensicherheit, die laut Investing.com und CNBC inzwischen eher als Kurstreiber gilt. Hinzu kommt Chinas geplante Ausweitung des Mining-Verbots. Auf Stocktwits ist das Bild bullischer geworden (19 bull, 2 bear bei 30 Beiträgen), neben Kurszielen von 55.000 bis 60.000 USD finden sich aber auch spöttische Kommentare zur Erholung. Textsentiment 61,4 und Forenoptimismus stehen im Widerspruch zum Fear & Greed von 13 und zum klaren Abwärtstrend, passen aber zum überverkauften Wochen-RSI von 29,9, zum Mayer Multiple von 0,7 und zu den Börsenabflüssen von 246.641 BTC in 7 Tagen. In den nächsten Tagen zählen der Optionsverfall über 9 Mrd. USD, die in Foren genannten Marken 47.600 USD als Unterstützung und 49.593 USD als Hoch vom 22. Dezember, Trumps Haltung zum Chip-Gesetz und das dünne Feiertagsvolumen.",
   "narratives": {
-   "ban": "unklar. Eine Ausweitung des chinesischen Mining-Verbots auf Hardwarehersteller könnte Lieferketten treffen, ist aber nicht beschlossen; die Seltene-Erden-Meldung betrifft Chips, nicht Krypto."
+   "ban": "übertrieben. Der hohe Wert speist sich teils aus der Seltene-Erden-Meldung; Chinas Mining-Verbot besteht bereits, die geplante Ausweitung ist eine Verschärfung, kein neues Verbot."
   },
-  "macro": "Das KI-Blasen-Modell steht unverändert bei 53/100 in der Phase „Platzen beginnt“ mit 53,7 % Fallhöhe. Nvidia (41 % unter Hoch), Oracle (53 %) und CoreWeave (62 %) bleiben schwach, und bei einer BTC-Nasdaq-Korrelation von 0,44 bleibt die Ansteckung über Tech ein reales Risiko. Im KI-Kreditsegment melden Schlagzeilen verdoppelte Anleihespreads, eine Oracle-Anleihe mit 9,38 % Rendite und ein „AI Hyperscaler Credit Event“ als zweitgrößtes Extremrisiko laut BofA. Die breiten Indikatoren bleiben dagegen ruhig: High-Yield-Spread 3,58 % (vor einem Jahr 2,88 %), VIX 15,68, Stressindizes und Stablecoin-Bindungen ohne Befund. Im Chip-Konflikt erwägt China laut Berichten ein Exportverbot für seltene Erden, Trump lässt ein Veto offen, und laut ZeroHedge wurde der Handelsfrieden bis 10. Juli verlängert. Der Markt reagiert gespalten: Nvidia −14,7 %, TSMC −3,8 % und FXI −0,4 % im Monat, KWEB dagegen +7,2 %. Die stärksten Warnsignale sind die Japan-Rendite von 2,64 % (Alarm) und die US-Rendite von 5,02 % bei nur 0,17 Prozentpunkten Zinskurve, begleitet von Zinserhöhungserwartungen wegen hoher Inflation. USD/JPY bei 161,76 zeigt einen schwachen Yen, ein Auflösen von Carry-Trades ist daraus nicht ablesbar. Strategy hält 855.000 BTC zu durchschnittlich 75.339 USD mit 37,4 % Buchverlust und kauft weiter, die Aktie liegt 68,7 % unter dem Hoch und im Quartal 31,9 % hinter Bitcoin zurück. Daten zur Verschuldung von Strategy fehlen. Die Wettmärkte sehen für den 25. Dezember 79,5 % für einen Kurs über 46.000 USD, 29 % über 48.000 USD und 5,6 % über 50.000 USD. Für ein Erreichen von 50.000 USD im Dezember liegt die Wahrscheinlichkeit bei 45,5 %.",
-  "media": "Etablierte Medien rahmen Bitcoin über Marktmechanik und Institutionen: Optionsverfall, Viererzyklus unter Druck durch Zinserhöhungen, mögliche „Zombie“-ETFs. Den Rückzug des Emirate-Investors aus World Liberty Financial berichten sie nüchtern. Alternative Quellen setzen stärker auf Geopolitik und Systemrisiken, etwa leere Bankfilialen in Kanada, einen „Spy Sheikh“ hinter dem WLFI-Deal und angeblich verheimlichende KI-Agenten bei Anthropic. Bitcoin-nahe Seiten wie Blocktrainer behandeln das Quantenthema dagegen technisch und konstruktiv.",
-  "change": "Der Kurs hat sich auf 47.165 USD erholt (+5,2 % in 7 Tagen), Fear & Greed stieg leicht von 10 auf 13 und das Textsentiment von 58,6 auf 61. Neu sind Berichte, dass China sein Mining-Verbot auf Hardwarehersteller ausweiten will, sowie Trumps Aussage, die Fed sei ein größeres Problem als China. Im Chip-Konflikt hat sich das Marktbild deutlich eingetrübt: Der Halbleiter-ETF steht im Monat nur noch bei +2,1 % statt +16 %, Nvidia bei −14,7 % statt +12 %.",
+  "macro": "Das KI-Blasen-Modell steht bei 53/100 in der Phase „Platzen beginnt“ mit 53,7 % Fallhöhe. Nvidia (41 % unter Hoch), Oracle (53 %) und CoreWeave (60 %) bleiben schwach, und bei einer BTC-Nasdaq-Korrelation von 0,44 ist Ansteckung über Tech weiter möglich. Im Chip-Konflikt verschärft das US-Repräsentantenhaus die Exportregeln, China erwägt ein Exportverbot für seltene Erden und droht mit Vergeltung, Trump signalisiert Vetobereitschaft. Der Markt reagiert gespalten mit Halbleiter-ETF +2,1 % und KWEB +4,7 %, aber Nvidia −14,7 % im Monat. Die stärksten Warnsignale sind die Japan-Rendite von 2,64 % (Alarm), die US-Rendite von 5,02 % bei nur 0,17 Prozentpunkten Zinskurve, verdoppelte KI-Anleihespreads laut Schlagzeilen und der Buchverlust von 36 % bei Strategy (855.000 BTC zu durchschnittlich 75.339 USD, Aktie 68,7 % unter Hoch). Strategy kauft dennoch weiter, Daten zu dessen Verschuldung fehlen. USD/JPY bei 161,93 zeigt einen schwachen Yen ohne Anzeichen für ein Auflösen von Carry-Trades. Die breiten Kreditindikatoren bleiben unauffällig (High-Yield-Spread 3,58 %, VIX 15,59, Stressindizes ok), die Risiken für Bitcoin konzentrieren sich also auf Zinsen, KI-Kredite und Tech, nicht auf das Finanzsystem insgesamt. Die Wettmärkte sehen für den 26. Dezember 57 % über 48.000 USD und 16,7 % über 50.000 USD sowie 39,5 % für einen Rückfall auf 45.000 USD noch im Dezember.",
+  "media": "Etablierte Medien betonen Marktmechanik und Institutionelle, etwa den Optionsverfall, „Zombie“-ETFs, den Test des Vierjahreszyklus und die Verluste von Trumps Kryptofirmen, bei leicht gedämpftem Ton. Alternative Quellen setzen stärker auf Systemrisiken und Geopolitik: ZeroHedge berichtet zugespitzt über leere Bankfilialen in Kanada und einen „Spy Sheikh“, während Handelsblatt denselben WLFI-Ausstieg nüchtern als Rückzug der Emirate meldet. Wolf Street hebt eine zweite Inflationswelle und steigende kurze Renditen hervor, Blocktrainer konzentriert sich auf technische Upgrade-Vorschläge und Chinas Mining-Pläne.",
+  "change": "Seit der Einschätzung von heute früh hat Bitcoin die Zone um 48.000 USD überwunden und notiert bei 48.248 USD, zwischenzeitlich wurden 49.000 USD erreicht, begleitet von Liquidationen über 180 Mio. USD in einer Stunde. Die Wettmärkte sind deutlich optimistischer: 62,5 % für ein Erreichen von 50.000 USD im Dezember nach zuvor 45,5 %. Neu sind die Debatte über Gebühren eines Quanten-Upgrades für Kleinstbestände, der Einstieg der Sberbank in den Kryptohandel und leicht sinkende US-Renditen. Der Abwärtstrend und der extreme Angstwert bleiben unverändert.",
   "newsNotes": {
-   "casj2i": "Indirekt relevant, Eskalation im Chip-Konflikt belastet Tech und Risikoappetit; das Verbot wird nur erwogen und ist unbestätigt.",
-   "xbqlmz": "Kaum direkt relevant, signalisiert aber Druck auf die Fed, was Zinserwartungen und Liquidität beeinflussen kann.",
-   "8nny1f": "Direkt relevant, da Zinserhöhungen und Quantensorgen die institutionelle Nachfrage dämpfen könnten; es handelt sich um eine Einschätzung.",
-   "jaz9id": "Direkt relevant, weitere Käufe des größten Unternehmenshalters stützen die Nachfrage trotz 37 % Buchverlust.",
-   "1c33ja7": "Indirekt relevant, nährt Erzählungen über Systemfragilität; die Quellenlage ist dünn und wenig bestätigt.",
-   "1runnzi": "Indirekt relevant, erhöht den Vergleichsdruck auf Bitcoins eigene Quanten-Upgrade-Debatte.",
-   "v067p9": "Indirekt positiv, mehr Rechtsklarheit für Stablecoins stärkt die Krypto-Infrastruktur, betrifft Bitcoin aber nicht direkt.",
-   "1j7hr03": "Kaum relevant für Bitcoin, betrifft vor allem WLFI und die politische Debatte um Trumps Kryptogeschäfte.",
-   "b75zr3": "Indirekt relevant, der Ausblick für Treasury-Firmen betrifft künftige Nachfrage, ist aber eine Meinung ohne neue Fakten."
+   "casj2i": "Indirekt relevant, da Eskalation Tech belasten und über Korrelation auf Bitcoin wirken kann; Verbot nur erwogen.",
+   "caxt3e": "Direkt relevant, zeigt Zielkonflikte beim Quanten-Upgrade für Kleinanleger; bisher nur ein Vorschlag, nichts beschlossen.",
+   "1c33ja7": "Indirekt, zeigt Sorge um Zahlungssysteme, Folgen für Bitcoin unklar; nur von Watcher Guru und ZeroHedge gemeldet.",
+   "7x1y82": "Indirekt relevant, Vergeltungsdrohung erhöht Handelsrisiko für Tech und Risikoanlagen; konkrete Maßnahmen noch offen.",
+   "illcr6": "Indirekt leicht entlastend für Risikoanlagen, die Zehnjahresrendite bleibt mit 5,02 % aber auf Warnniveau.",
+   "xbqlmz": "Kaum relevant, politische Aussage ohne Maßnahme, allenfalls Hinweis auf Druck für niedrigere Zinsen; nur eine Quelle.",
+   "8nny1f": "Direkt relevant, Zinserhöhungen und Quantensorgen könnten institutionelle Nachfrage bremsen; Einschätzung, keine neue Tatsache.",
+   "1tkjr1n": "Direkt, aber begrenzt: Mining dort bereits verboten, Ausweitung auf ASIC-Hersteller könnte Hardwareangebot treffen; nur Plan.",
+   "owyw72": "Indirekt leicht positiv durch breiteren Zugang in Russland, Wirkung auf globale Nachfrage vermutlich gering; nur eine Quelle."
   },
-  "generated": "2026-12-24T02:59:54.064Z"
+  "generated": "2026-12-24T11:00:27.313Z"
  }
 }
