@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:55:38.115Z",
+ "updated": "2026-12-26T04:55:41.420Z",
  "top": [
   {
    "id": "1x3szkp",
@@ -9,15 +9,15 @@
    "sources": [
     "Watcher Guru (Telegram)",
     "Al Jazeera",
-    "South China Morning Post",
-    "upi"
+    "upi",
+    "South China Morning Post"
    ],
    "count": 4,
    "date": 1798237512000,
    "firstSeen": 1797994695654,
    "topic": "Regulierung",
    "tone": -0.5,
-   "score": 6.656
+   "score": 5.956
   },
   {
    "id": "kf5cea",
@@ -34,23 +34,7 @@
    "firstSeen": 1797865277124,
    "topic": "Sicherheit/Hacks",
    "tone": -0.5,
-   "score": 6.182
-  },
-  {
-   "id": "8nny1f",
-   "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SMlZEalFuN2dmTmJLM1FRMm9waWpTcEJ0c0pmMUluVnByWVoyRGZGSkQ1SE53VnNpRkdVZm94azdyR1E1bC1JTDl4ekczMEdqMWdfd01sZWdmZ0REdEQzRWhOdUFLNWNBRVRzWlBZZGIxaWgzMG90Yk5LaUJSUdIBgwFBVV95cUxQVlpzSmdOb2NwcmZGYk45UTRjUms5aDlUd3FVZmZZOFhMdmF5d2VINEJDVC0xc2dlQmVEdXllUDhYNGlya0EzYlc2ckpNRFhYc1hNTDFCX1hWZVoyZ1JLcEx5YjhsRUxiSFlCVXNGd3FYTUxQam93d2QtU25PZGFXMEpNTQ?oc=5",
-   "source": "CNBC",
-   "sources": [
-    "CNBC",
-    "富途牛牛"
-   ],
-   "count": 2,
-   "date": 1798204620000,
-   "firstSeen": 1798052489512,
-   "topic": "Kryptografie",
-   "tone": 0,
-   "score": 3.046
+   "score": 5.531
   },
   {
    "id": "6jk4ef",
@@ -66,7 +50,7 @@
    "firstSeen": 1798231669951,
    "topic": "Sicherheit/Hacks",
    "tone": -1,
-   "score": 2.681
+   "score": 2.399
   },
   {
    "id": "e74rny",
@@ -81,7 +65,7 @@
    "firstSeen": 1798224967953,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 2.104
+   "score": 1.883
   },
   {
    "id": "7vwfly",
@@ -97,7 +81,7 @@
    "firstSeen": 1798253738094,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 1.976
+   "score": 1.768
   },
   {
    "id": "1mxv4qw",
@@ -112,7 +96,7 @@
    "firstSeen": 1798247541294,
    "topic": "KI/Chips/China",
    "tone": -0.5,
-   "score": 1.859
+   "score": 1.664
   },
   {
    "id": "1wb4a8x",
@@ -127,7 +111,7 @@
    "firstSeen": 1798238984908,
    "topic": "Kryptografie",
    "tone": 0,
-   "score": 1.845
+   "score": 1.651
   },
   {
    "id": "19zq29p",
@@ -142,7 +126,22 @@
    "firstSeen": 1798224967953,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 1.606
+   "score": 1.437
+  },
+  {
+   "id": "p76d9",
+   "title": "Onyx says it stopped 99.85% of a 6 billion XCN exploit, with $29,200 lost",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9RZlFzb0RVSmhqRFNYLUROenQwWl96R1FlM0pCYU1ETGRscndNRlJGcGJPM01HWXFwbmI3dlloUFhoNFJpUmlNYUhxQkRHd0o1Z0ZSbVhCLWRILTNjOV93LUFsbnhaNi1aazBicllZOWJSdXlheUlJ?oc=5",
+   "source": "Cryptonews",
+   "sources": [
+    "Cryptonews"
+   ],
+   "count": 1,
+   "date": 1798237575000,
+   "firstSeen": 1798260941395,
+   "topic": "Sicherheit/Hacks",
+   "tone": 0,
+   "score": 1.395
   },
   {
    "id": "1yl6an4",
@@ -158,7 +157,7 @@
    "firstSeen": 1798217548874,
    "topic": "ETF/Flüsse",
    "tone": 0,
-   "score": 1.423
+   "score": 1.274
   },
   {
    "id": "182hctk",
@@ -173,7 +172,7 @@
    "firstSeen": 1797994695654,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.315
+   "score": 1.176
   },
   {
    "id": "1mqe0gu",
@@ -188,7 +187,7 @@
    "firstSeen": 1798210422156,
    "topic": "Notenbanken/Zinsen",
    "tone": 0,
-   "score": 1.248
+   "score": 1.117
   },
   {
    "id": "1gne93j",
@@ -203,7 +202,7 @@
    "firstSeen": 1798203640729,
    "topic": "KI/Chips/China",
    "tone": -0.5,
-   "score": 1.246
+   "score": 1.114
   },
   {
    "id": "4heg91",
@@ -220,22 +219,7 @@
    "firstSeen": 1797994695654,
    "topic": "Regulierung",
    "tone": 0,
-   "score": 1.23
-  },
-  {
-   "id": "df8fdo",
-   "title": "Coinbase confirms exploit",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBTa01iM3laeUFYemRvcDlSb0t3dF9YNS03UFNyN3FKekNPVzVKVEwtRExPUkxqSEFmckc3TVRZcE9fSHlkLVFERC16NjlfdHJYbWY1VjB0dEotMUdhNFJmRnR3dTlkcGVxTUFoWmtXNzZ0RndITjQ5T1g5TVNHZzg?oc=5",
-   "source": "TheStreet",
-   "sources": [
-    "TheStreet"
-   ],
-   "count": 1,
-   "date": 1798220349000,
-   "firstSeen": 1798247541294,
-   "topic": "Sicherheit/Hacks",
-   "tone": 0,
-   "score": 1.195
+   "score": 1.101
   },
   {
    "id": "1nwg8ic",
@@ -250,7 +234,7 @@
    "firstSeen": 1798247541294,
    "topic": "Sicherheit/Hacks",
    "tone": 0,
-   "score": 1.179
+   "score": 1.055
   },
   {
    "id": "1ercv6w",
@@ -265,7 +249,22 @@
    "firstSeen": 1798175105972,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.165
+   "score": 1.042
+  },
+  {
+   "id": "d46yv7",
+   "title": "Vom Schürfen zum Vermieten: Warum Bitcoin-Miner wie IREN & Co. auf KI-Rechenleistung umschwenken - finanzen.ch",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPZ0ctWk95ZDlUM1k1aEM5UEJBTGxyWWdkODBVVU1ndlUtSnN2ZXF2NENNazQ3UUZlcWtFcnJrSVhIT0tQdWY1RXZZVlZVQm0zZ3ZSMnpIeFZ1dkk1WFExUnhfamJfVFg3WmZ4b0NPVWxjODMtZ3lqNWpnWlBmN1E1aGdIOE5HQ3l0ejVHX29PTDhRN2w0dy1iYnRSR2dBWmxFTDlhS3VpcEZvUjhLcWUycUxzZ1E2cTdzckpiWmRaREY1ZmJST3E2Unc1UkY1Z25Kelh6RmROMXRIOXNJY2hWVlB0Wjc?oc=5",
+   "source": "Google News (DE)",
+   "sources": [
+    "Google News (DE)"
+   ],
+   "count": 1,
+   "date": 1798249260000,
+   "firstSeen": 1798260941395,
+   "topic": "KI/Chips/China",
+   "tone": 0,
+   "score": 1.002
   },
   {
    "id": "1l0nqc5",
@@ -280,7 +279,7 @@
    "firstSeen": 1798224967953,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.106
+   "score": 0.99
   },
   {
    "id": "pp8ef4",
@@ -295,7 +294,7 @@
    "firstSeen": 1798183123360,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.087
+   "score": 0.972
   },
   {
    "id": "zak3ru",
@@ -310,7 +309,22 @@
    "firstSeen": 1798247541294,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 1.078
+   "score": 0.965
+  },
+  {
+   "id": "qzl1u9",
+   "title": "EL SALVADOR ACCUMULATES $1.53M IN BITCOIN IN 30 DAYS 🇸🇻 - Moomoo",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVTRtT3ZHcF9rUVpSWGNJYmEtMHVxZE9KUzBjbnNNd2lsX0hQT25IbThiUFhsbGlJWGJGZnFncVBoQTkwUUNSaEpiajNjeHJUY3ZWaHhKOWpXbHo4Uk42eXFUcHF3eFdDbTNtNTJvTU9WT24ycDJkX3Y4d3ptdl9hWXYxTGJ3X1JqS0Z0dWhqZTVEUTQtaExaUVdTbnNId1ZqV09rdjlqazg?oc=5",
+   "source": "Google News (EN)",
+   "sources": [
+    "Google News (EN)"
+   ],
+   "count": 1,
+   "date": 1798257112000,
+   "firstSeen": 1798260941395,
+   "topic": "Allgemein",
+   "tone": 0,
+   "score": 0.943
   },
   {
    "id": "1gva4yl",
@@ -325,7 +339,7 @@
    "firstSeen": 1798189059002,
    "topic": "Allgemein",
    "tone": 0.5,
-   "score": 1.044
+   "score": 0.934
   },
   {
    "id": "13n7duz",
@@ -340,7 +354,22 @@
    "firstSeen": 1798253738094,
    "topic": "Makro/Schulden",
    "tone": 0,
-   "score": 1.026
+   "score": 0.918
+  },
+  {
+   "id": "1mtoys1",
+   "title": "Bitcoin's Death Cross Came at $45,414, After a 48% Drop for CRYPTO:BTCUSD by AuricVerse_HQ - TradingView",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQV18xaG1YNUhnOEU0dUJQWlVWR3lqOUJDUGpUbl83dVFhZ2JFT1czOHVSYlZPQ0ZDalpIeUdrSmpsdVd3TjQ0bElvRjRreG9ndXZyWm54NV93M1B2VWJUU0ozNll2UWQtQ3d6U2E0UHVzRTlUS0ZzOGRrLW90cnJ3VnRNLVk4MUc2WGd5QUlhcVpRbTV2YzdrczhBR1VFclpCMFJfNFZB?oc=5",
+   "source": "Google News (EN)",
+   "sources": [
+    "Google News (EN)"
+   ],
+   "count": 1,
+   "date": 1798255277000,
+   "firstSeen": 1798260941395,
+   "topic": "Allgemein",
+   "tone": -0.5,
+   "score": 0.916
   },
   {
    "id": "1dnjfgr",
@@ -355,7 +384,7 @@
    "firstSeen": 1798224967953,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 0.974
+   "score": 0.872
   },
   {
    "id": "hyisim",
@@ -370,37 +399,7 @@
    "firstSeen": 1798247541294,
    "topic": "Makro/Schulden",
    "tone": 0.5,
-   "score": 0.973
-  },
-  {
-   "id": "pazyeu",
-   "title": "A5T6U6 | LMA-Anleihe: bis 04.01.2027",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAzS0QzNmE0RDhwZS1Ha24zYi1aVTJzZXFRQWFTQXBMc3ZCNGNhc0E5NkdNYjJ6d0ZiVXRXcnpBeDBCdXoycXBiRnQyeldRZ2F0bldkV1lXRDdlcEhBTnpFNk93?oc=5",
-   "source": "Finanzen.net",
-   "sources": [
-    "Finanzen.net"
-   ],
-   "count": 1,
-   "date": 1798239745000,
-   "firstSeen": 1798253738094,
-   "topic": "Makro/Schulden",
-   "tone": 0,
-   "score": 0.967
-  },
-  {
-   "id": "24pwtp",
-   "title": "Bitcoin's Santa Rally Has a 50% Win Rate Over 14 Years for CRYPTO:BTCUSD by EthanCryptoLab - TradingView",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNY3Y4eHFyUW9OZWdfclFwcmhyX2k2UWdTNFZMdzRzZjBNekdlQVNXODJEMThaSmdQaEtUMlo4VTdRYkFOdVRHR2ZNdnBBS3dMX2ZucjBlSFNFbUVTTTZWeGN2N2lNT3VlVnJvYy1zRlZUVEZ3QW5FOXlhYkFPZExSWGdCSFdESm96WHowbTc1aEZoWUhob1VOT09YM1VDV1FTaXRMSTRfMA?oc=5",
-   "source": "Google News (EN)",
-   "sources": [
-    "Google News (EN)"
-   ],
-   "count": 1,
-   "date": 1798251419000,
-   "firstSeen": 1798253738094,
-   "topic": "Allgemein",
-   "tone": 0.5,
-   "score": 0.965
+   "score": 0.871
   },
   {
    "id": "1f99whc",
@@ -415,7 +414,7 @@
    "firstSeen": 1798253738094,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 0.95
+   "score": 0.85
   },
   {
    "id": "vic2mb",
@@ -430,7 +429,7 @@
    "firstSeen": 1798253738094,
    "topic": "Allgemein",
    "tone": 0,
-   "score": 0.946
+   "score": 0.847
   },
   {
    "id": "9uyc57",
@@ -445,7 +444,7 @@
    "firstSeen": 1798189059002,
    "topic": "ETF/Flüsse",
    "tone": -0.5,
-   "score": 0.932
+   "score": 0.834
   },
   {
    "id": "1uj938b",
@@ -460,7 +459,7 @@
    "firstSeen": 1798247541294,
    "topic": "KI/Chips/China",
    "tone": 0,
-   "score": 0.927
+   "score": 0.83
   }
  ],
  "aiHistory": [
@@ -519,12 +518,12 @@
    "media": "Etablierte Medien betonen bei Bitcoin die Schwäche (schlechtestes Quartal seit 2022, weitere Verluste erwartet, Coinbase-Herabstufung) und bei KI die wachsende Verschuldung. Alternative Quellen setzen stärker auf China als Thema (Investitionseinbruch, Militärtechnik, ASML-Abhängigkeit), auf Vergleiche mit der Dotcom-Blase und, bei Blocktrainer, auf technische Details konkurrierender Kryptografie-Upgrades wie Hashstone. Der gemessene Tonfall ist mit 49 auf beiden Seiten gleich, die Schwerpunkte unterscheiden sich aber deutlich."
   }
  ],
- "score": 54.9,
+ "score": 50.7,
  "method": "Lexikon-Tonalität der Schlagzeilen und Foren-Titel (Reddit nach Upvotes gewichtet), 25 % Stocktwits Bull/Bear-Anteil",
  "counts": {
   "news": {
-   "positive": 10,
-   "negative": 9,
+   "positive": 8,
+   "negative": 10,
    "neutral": 36
   },
   "forum": {
@@ -534,8 +533,8 @@
   }
  },
  "stocktwits": {
-  "bull": 10,
-  "bear": 4,
+  "bull": 7,
+  "bear": 5,
   "total": 30
  },
  "headlines": [
@@ -702,11 +701,20 @@
    "comments": 0
   },
   {
-   "title": "Bitcoin's Santa Rally Has a 50% Win Rate Over 14 Years for CRYPTO:BTCUSD by EthanCryptoLab - TradingView",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNY3Y4eHFyUW9OZWdfclFwcmhyX2k2UWdTNFZMdzRzZjBNekdlQVNXODJEMThaSmdQaEtUMlo4VTdRYkFOdVRHR2ZNdnBBS3dMX2ZucjBlSFNFbUVTTTZWeGN2N2lNT3VlVnJvYy1zRlZUVEZ3QW5FOXlhYkFPZExSWGdCSFdESm96WHowbTc1aEZoWUhob1VOT09YM1VDV1FTaXRMSTRfMA?oc=5",
+   "title": "EL SALVADOR ACCUMULATES $1.53M IN BITCOIN IN 30 DAYS 🇸🇻 - Moomoo",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVTRtT3ZHcF9rUVpSWGNJYmEtMHVxZE9KUzBjbnNNd2lsX0hQT25IbThiUFhsbGlJWGJGZnFncVBoQTkwUUNSaEpiajNjeHJUY3ZWaHhKOWpXbHo4Uk42eXFUcHF3eFdDbTNtNTJvTU9WT24ycDJkX3Y4d3ptdl9hWXYxTGJ3X1JqS0Z0dWhqZTVEUTQtaExaUVdTbnNId1ZqV09rdjlqazg?oc=5",
    "source": "Google News (EN)",
    "kind": "news",
-   "tone": 0.5,
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Bitcoin's Death Cross Came at $45,414, After a 48% Drop for CRYPTO:BTCUSD by AuricVerse_HQ - TradingView",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQV18xaG1YNUhnOEU0dUJQWlVWR3lqOUJDUGpUbl83dVFhZ2JFT1czOHVSYlZPQ0ZDalpIeUdrSmpsdVd3TjQ0bElvRjRreG9ndXZyWm54NV93M1B2VWJUU0ozNll2UWQtQ3d6U2E0UHVzRTlUS0ZzOGRrLW90cnJ3VnRNLVk4MUc2WGd5QUlhcVpRbTV2YzdrczhBR1VFclpCMFJfNFZB?oc=5",
+   "source": "Google News (EN)",
+   "kind": "news",
+   "tone": -0.5,
    "score": null,
    "comments": null
   },
@@ -731,6 +739,15 @@
   {
    "title": "Bitcoin, Ethereum & Co. in KW 52: Gewinner und Verlierer am Kryptomarkt - Finanzen.net",
    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPaV9kWFFWS2dEbFZWQ25nTnEzMHZJcE9IUklabXkzcnlMNzFtNTFWWXRJY2tVZ0RKekFGV2xkTldaaGRmS1h3dkxpWW9EcWREcnpUdWVvZUhaVlVDV01EUDZheXNtXzROVWN4VGUxbGxrWnBKejFGRXE0Skx6UmE3OC1pSXdmOG1HVEhCZkFUQzdXbFBoOWxIY2g4c2hEc2dBaXRVV1BnVDdfdE9SdzlPR093U1BuRzRoUGV1QUZqcnNfR2huMlYwOXNUVGpmd2VCNnRZZ1hZeVNqVEk?oc=5",
+   "source": "Google News (DE)",
+   "kind": "news",
+   "tone": 0,
+   "score": null,
+   "comments": null
+  },
+  {
+   "title": "Vom Schürfen zum Vermieten: Warum Bitcoin-Miner wie IREN & Co. auf KI-Rechenleistung umschwenken - finanzen.ch",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPZ0ctWk95ZDlUM1k1aEM5UEJBTGxyWWdkODBVVU1ndlUtSnN2ZXF2NENNazQ3UUZlcWtFcnJrSVhIT0tQdWY1RXZZVlZVQm0zZ3ZSMnpIeFZ1dkk1WFExUnhfamJfVFg3WmZ4b0NPVWxjODMtZ3lqNWpnWlBmN1E1aGdIOE5HQ3l0ejVHX29PTDhRN2w0dy1iYnRSR2dBWmxFTDlhS3VpcEZvUjhLcWUycUxzZ1E2cTdzckpiWmRaREY1ZmJST3E2Unc1UkY1Z25Kelh6RmROMXRIOXNJY2hWVlB0Wjc?oc=5",
    "source": "Google News (DE)",
    "kind": "news",
    "tone": 0,
@@ -880,24 +897,6 @@
    "tone": 0,
    "score": null,
    "comments": null
-  },
-  {
-   "title": "Bitcoin Is Down for 2026. Is It a Buy for 2027? - Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51ZW0yZTJIR0F1YmwwV0ZpbmttQmhBbG5DbUxLUl9uOTE2M2JveDl5elFBRVdNLWJmdHN1M1VRTTRmY3ZieVJ3czZKWnlOVEtuRlFnaVNGSHYtYXNpazZ1R3FXM0JoSndtRktSeW13?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
-  },
-  {
-   "title": "Bitcoin Is Down for 2026. Is It a Buy for 2027? - The Motley Fool",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPN29VOVJWQ05tVEh4Y0xPVklhX0FQeFF3TTVEQWgyMGdJUElNZ3FQaXJxS2s2NGloWlR2WVBqWFFDVGVNRGZiUERmVzJ0SHU4VWZHUTc4dVUxUTBDcEhJWlFjTGE3SHJpdkFVazNybWNGNmo1LWJMWFNNWXVlVVNUUHczVE1MTk50SVZ6a0IwVjZEZw?oc=5",
-   "source": "Google News (EN)",
-   "kind": "news",
-   "tone": 0,
-   "score": null,
-   "comments": null
   }
  ],
  "sources": [
@@ -946,7 +945,7 @@
   {
    "name": "Alternativ: ZeroHedge",
    "ok": true,
-   "count": 6,
+   "count": 5,
    "error": null
   },
   {
@@ -958,7 +957,7 @@
   {
    "name": "Angst-Thema: Kryptografie/Quantenrechner",
    "ok": true,
-   "count": "31 Quellen, 25/100, ok",
+   "count": "32 Quellen, 25/100, ok",
    "error": null
   },
   {
@@ -982,7 +981,7 @@
   {
    "name": "Angst-Thema: Zwangsverkäufe großer Halter",
    "ok": true,
-   "count": "0 Quellen, 0/100, ok",
+   "count": "2 Quellen, 2/100, ok",
    "error": null
   },
   {
@@ -1000,7 +999,7 @@
   {
    "name": "Cointelegraph",
    "ok": true,
-   "count": 4,
+   "count": 3,
    "error": null
   },
   {
@@ -1012,7 +1011,7 @@
   {
    "name": "Etablierte Medien (DE)",
    "ok": true,
-   "count": 11,
+   "count": 10,
    "error": null
   },
   {
@@ -1069,6 +1068,13 @@
      "tone": 0
     },
     {
+     "title": "USA: Jon Ossoff – Hoffnungsträger der Demokraten für das Weiße Haus",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQVFBtdWRJMFBUN2d2Mjh6d25LdGVSb0pidWxnZzVHS0FjMTgxdEM2bXhIR01nbGhYUTk3TTc0RFFlNHNjY2d4VGFiVjdkTEExRVRGZkoyT0JiZ2o3aGYwcnFCMWxfV1AtQ2JDb0dDR0RMcWJxMkRMOUNhRzBFX1hZSWVmU2dPTk0wa0ZhanQ4bUFIZ0RQaTg0SHgyUXdLZTVEeGlCNWY4UTF0em9wcVZRSVhESklJdlBQTUZTQ0JhX1pGX0J1UzRjTFlGQnRYUF9VaWJxd2Y3M1BzX2JNVXc?oc=5",
+     "source": "Spiegel",
+     "date": 1798196640000,
+     "tone": 0
+    },
+    {
      "title": "Japan: »Sauna Mother« in Tokio – die Sauna, die die Wiedergeburt verspricht",
      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNV0ZsbDhrNl8wWUFJaWFlZjl5eHdMaEpfMzVUcjkzOXYzam1LbWt6Z29tUkFDalNNa2Q1LWY4bzVSbVpKVVpSRXJJcmhxYzFHaWNnN0RPc2RpUjNvV0xTQzB2UWhuZndBa0R3RWV2Y0c2aW9wMmlIUnFWNk42V0IyaUc2QWlJaE1WU0dQZ1NnM29jUnAzU3VoR1VsX2RNb0NJTmRkSnI4RHZQZ21hUjdxeDNFV3ZONkpLWF9lUmJ6Tm1RYXB2SEFZNTFFV1lKU1hZZkJfSGtB?oc=5",
      "source": "Spiegel",
@@ -1080,6 +1086,13 @@
      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNQjFmcm1qS1RSQWtLLWRuUE10czVUV0ZJUUtodDI1ZUVrRGlPazlsU2ZySmtmVktPejRGblZ6R09Oek4tOWVybXdLYXVMQjhnWXRkY2lFUVkzdVhNXy0ybURpMnV6QW54UVhkQzRNTDNybG5nOS1ibkNhVUI2MUVUaFBpcHNRVHdYSmY1c0RJbUx4OTd6ODlxUlA0ak1yT0RoQjl1bi1RdXd6ZWpLZnFjRGhPQW04VFh1Z1FxdVdOYWs4TmlqaFhTY1dRVmY5eGpzdEFSVEl5bktFcGtNc0c3Z1o4SmFwZ0NudHN3eEQ0aHFOejAzSkVUaHI3Vlp0bk1pdnc?oc=5",
      "source": "Spiegel",
      "date": 1798135680000,
+     "tone": 0
+    },
+    {
+     "title": "Stock Movers: USA Rare Earth, Crypto Stocks, SK Hynix(Podcast)",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOXzNDNVB6Tnp2U3FPc3plMkszRnROTlhQTEZra0ROckM0TXZmeUF1TFF6NnlTcmsxUmllTktyWVc0Yl82dUlVSm80Ql96VWhPZ21KZU1KNmNKYTFGYjFDTEQ5dlM1RzBIdERKMzRBRWxEM013dHFfaEo2Q3pPTHFUNEpqS3hyVEppc0ZlUWxac3FrUGJldnF2cHV1YVBxMXFwbExlM3FTOHFrZw?oc=5",
+     "source": "Bloomberg.com",
+     "date": 1798133104000,
      "tone": 0
     },
     {
@@ -1195,24 +1208,10 @@
      "tone": 0
     },
     {
-     "title": "USA: Jon Ossoff von den Demokraten will das gebrochene Herz Amerikas erobern",
-     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPMmZNdXhSVkxCQ0VpNXJ1VHYtUVRFeUpxZk5MeC14OFdFZEVzNWtsc3ZZQkpzSWt1R0ZmY2M3dUJoYUk4VW9pSVl5NmZtRnFKam5QbnlCSjFvX3FwTExuUWV0YTM4Q3VTdEpHNWdyUnFJQ04tdHN4LTZkcFN0Tk00Q295d2JXSWhnUVVSTGExbGw1b1JEMlhadEh4bnJtSC15YnNQajdMZzAtUzZBTXh2dXRFLVE0QmdvYWhNX2RqRk1oQnRQZ0lpamNiVXdGOVpJQUh3ckhTdkcxUWtULV9MbkF1Tk5HdHlBX296LVpDSXI?oc=5",
-     "source": "Spiegel",
-     "date": 1798027200000,
-     "tone": 0
-    },
-    {
      "title": "China: Star-Podcasterin Zhuge Yiyang über den Westen, die Gen Z und KI",
-     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPLVpDV1Vvdzk0UlpWODFiQUtMcFdnM1BpYlo2R3dzT0pTUVhZMGNLUHBpZkZqZlV0emdMdDdlTmZBakx0X2RJdnNsR1drcWFPYlRNX3F1Vmw0dkFLTnA0Ml9EeG1pY3F6ZUZCR3o1MVV0aVkxdGxXVUhrQ0lKRkpSUm9WbUtHc1VrOEJOX1VrT1VKamlZMzlyYVhibUtoNWdiaTBXNUR1SUFVX1ZQanBxWktCd1g5bDN5RElJZzBxamVQb2ZwMXFNd2s2TTBpVzNUN0JZZEFn?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQTUZuTlBRX3JTcWgzdENyRW04UFRibGgwZS13UlFpWFVaQTB1UFY3WXZfX240a2dmcmhYYkxCQ3hfNEJrOWRxdklXdDlLYTRJTlJyMkFaVVg2Y3hIM1lqTUtlVUUtdjEzZHFaUWVSZjRsN3duT2Jhdi1BblJ5bWk2aWNMQldMV0hqVUtrOWJ1WEtmMDFuV0p4dktNenh1NEJYX1o4OTJXQ3ZGME93c2Q2YnpDTFR2eDRmZldhaDdoQXpVRmhMMzBZNG1vay15T1R6VnZQVy1OeEJ0c1Z1N3VvVF8zekhkZ3l5?oc=5",
      "source": "Spiegel",
      "date": 1798027200000,
-     "tone": 0
-    },
-    {
-     "title": "Weakest Borrowers Face a $2.1 Trillion Debt Wall They Can’t Escape",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSFV6MVZzYXRtY0hjSmlKMkRxQXVmbnoxTmRNSnF6MjlEeEFESTM3ZXpmNHd6YmpkdWQzdEktMGlwWDVpSmhubGs5cDlyRkhCN3NnU0VLSmhScUEtUUNMRjBOWk1pcXUxYnpQeW4zbU5oSURfc3lnc2VOZldTWU01QkUwdHZRaXJpQzMxcDVJTGlxdW1fSFB0U2xjSmdvdzk3T2VORmN5YnlNTEZnQkRubmlMOTZWWTNpeFJJ?oc=5",
-     "source": "Bloomberg.com",
-     "date": 1798022451000,
      "tone": 0
     },
     {
@@ -1239,13 +1238,13 @@
    ],
    "positive": 2,
    "negative": 1,
-   "neutral": 23,
+   "neutral": 22,
    "score": 52,
    "topics": [
     "KI/Tech",
     "China/Geopolitik",
     "Notenbanken/Zinsen",
-    "Schulden/Anleihen"
+    "ETF/Institutionelle"
    ]
   },
   "alternative": {
@@ -1291,13 +1290,6 @@
      "source": "Blocktrainer",
      "date": 1798210568000,
      "tone": 0.5
-    },
-    {
-     "title": "Beijing 'Mouthpiece' Media Warns Trump's Nvidia Chip Crackdown Will Backfire",
-     "url": "https://www.zerohedge.com/geopolitical/beijing-newspaper-warns-trumps-nvidia-chip-crackdown-will-backfire",
-     "source": "ZeroHedge",
-     "date": 1798199849000,
-     "tone": -0.5
     },
     {
      "title": "AI Cyberattacks Are Making Cash Essential Again",
@@ -1371,9 +1363,9 @@
     }
    ],
    "positive": 2,
-   "negative": 3,
+   "negative": 2,
    "neutral": 12,
-   "score": 49,
+   "score": 50,
    "topics": [
     "KI/Tech",
     "Inflation/Geldentwertung",
